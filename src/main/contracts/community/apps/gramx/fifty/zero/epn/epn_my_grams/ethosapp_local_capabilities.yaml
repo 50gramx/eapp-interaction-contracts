@@ -7,3 +7,261 @@
         capability: EAMC17001
         request: EAIV17001
         assign-to: EAIV17002
+      # The settings on every gram, on the same appearance.
+      - command: call
+        capability: EALC17002
+
+# Read every gram's settings, each time the page appears.
+- name-code: EALC17002
+  name: Load Gram Settings
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17013
+        value: EAIV17005
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17014
+        value: ""
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17015
+        value: ""
+      - command: mesh-invoke
+        capability: EAMC17002
+        request: EAIV17003
+        assign-to: EAIV17004
+
+# Tap a gram (or "All my grams"): the next change applies to it.
+- name-code: EALC17003
+  name: Select Gram
+  context:
+    expects:
+      - id: ELVT1011
+    steps:
+      - command: set
+        target: EAIV17005
+        value: id
+      - command: call
+        capability: EALC17002
+
+# Catalog On: on the selected gram, or on all of them.
+- name-code: EALC17004
+  name: Catalog On
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17013
+        value: EAIV17005
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17014
+        value: "catalog"
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17015
+        value: "on"
+      - command: mesh-invoke
+        capability: EAMC17002
+        request: EAIV17003
+        assign-to: EAIV17004
+
+# Catalog Off: on the selected gram, or on all of them.
+- name-code: EALC17005
+  name: Catalog Off
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17013
+        value: EAIV17005
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17014
+        value: "catalog"
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17015
+        value: "off"
+      - command: mesh-invoke
+        capability: EAMC17002
+        request: EAIV17003
+        assign-to: EAIV17004
+
+# Probes On: on the selected gram, or on all of them.
+- name-code: EALC17006
+  name: Probes On
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17013
+        value: EAIV17005
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17014
+        value: "probes"
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17015
+        value: "on"
+      - command: mesh-invoke
+        capability: EAMC17002
+        request: EAIV17003
+        assign-to: EAIV17004
+
+# Probes Off: on the selected gram, or on all of them.
+- name-code: EALC17007
+  name: Probes Off
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17013
+        value: EAIV17005
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17014
+        value: "probes"
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17015
+        value: "off"
+      - command: mesh-invoke
+        capability: EAMC17002
+        request: EAIV17003
+        assign-to: EAIV17004
+
+# Edge On: on the selected gram, or on all of them.
+- name-code: EALC17008
+  name: Edge On
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17013
+        value: EAIV17005
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17014
+        value: "edge"
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17015
+        value: "on"
+      - command: mesh-invoke
+        capability: EAMC17002
+        request: EAIV17003
+        assign-to: EAIV17004
+
+# Edge Off: on the selected gram, or on all of them.
+- name-code: EALC17009
+  name: Edge Off
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17013
+        value: EAIV17005
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17014
+        value: "edge"
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17015
+        value: "off"
+      - command: mesh-invoke
+        capability: EAMC17002
+        request: EAIV17003
+        assign-to: EAIV17004
+
+# Mode Full: on the selected gram, or on all of them.
+- name-code: EALC17010
+  name: Mode Full
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17013
+        value: EAIV17005
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17014
+        value: "mode"
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17015
+        value: "full"
+      - command: mesh-invoke
+        capability: EAMC17002
+        request: EAIV17003
+        assign-to: EAIV17004
+
+# Mode Lite: on the selected gram, or on all of them.
+- name-code: EALC17011
+  name: Mode Lite
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17013
+        value: EAIV17005
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17014
+        value: "mode"
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17015
+        value: "lite"
+      - command: mesh-invoke
+        capability: EAMC17002
+        request: EAIV17003
+        assign-to: EAIV17004
+
+# Speech First: on the selected gram, or on all of them.
+- name-code: EALC17012
+  name: Speech First
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17013
+        value: EAIV17005
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17014
+        value: "focus"
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17015
+        value: "whisper,kokoro"
+      - command: mesh-invoke
+        capability: EAMC17002
+        request: EAIV17003
+        assign-to: EAIV17004
+
+# Clear Focus: on the selected gram, or on all of them.
+- name-code: EALC17013
+  name: Clear Focus
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17013
+        value: EAIV17005
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17014
+        value: "focus"
+      - command: set-map-value
+        target-map: EAIV17003
+        key: EAMVT17015
+        value: ""
+      - command: mesh-invoke
+        capability: EAMC17002
+        request: EAIV17003
+        assign-to: EAIV17004

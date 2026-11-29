@@ -154,3 +154,119 @@
     column-weights: [2.2, 1.4, 1.1, 0.8, 1, 1.4, 1]
     min-width: 640
     empty-message: No grams on your account yet.
+
+# ── SETTINGS ON YOUR GRAMS ────────────────────────────────────────────────
+- name-code: EAIC17016
+  name: Settings Header
+  component:
+    name-code: EIC1004
+    label: Settings on your grams
+
+- name-code: EAIC17017
+  name: Settings Summary
+  component:
+    name-code: EIC1020
+    text: EAIV17004.eamvt17017
+    variant: body01
+
+# Tap "All my grams" or one gram; the buttons below change what is selected.
+- name-code: EAIC17018
+  name: Gram Settings List
+  component:
+    name-code: EIC1026
+    source: EAIV17004.eamvt17016
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC17003
+
+- name-code: EAIC17019
+  name: Settings Buttons
+  component:
+    name-code: EIC1037
+    max-columns: 4
+    min-item-width: 140
+    spacing: 8
+    child-aspect-ratio: 3.2
+    children-components:
+      - EAIC17020
+      - EAIC17021
+      - EAIC17022
+      - EAIC17023
+      - EAIC17024
+      - EAIC17025
+      - EAIC17026
+      - EAIC17027
+      - EAIC17028
+      - EAIC17029
+
+- name-code: EAIC17020
+  name: Catalog on Button
+  component:
+    name-code: EIC1006
+    label: Catalog on
+    on-click: EALC17004
+
+- name-code: EAIC17021
+  name: Catalog off Button
+  component:
+    name-code: EIC1006
+    label: Catalog off
+    on-click: EALC17005
+
+- name-code: EAIC17022
+  name: Probes on Button
+  component:
+    name-code: EIC1006
+    label: Probes on
+    on-click: EALC17006
+
+- name-code: EAIC17023
+  name: Probes off Button
+  component:
+    name-code: EIC1006
+    label: Probes off
+    on-click: EALC17007
+
+- name-code: EAIC17024
+  name: Edge on Button
+  component:
+    name-code: EIC1006
+    label: Edge on
+    on-click: EALC17008
+
+- name-code: EAIC17025
+  name: Edge off Button
+  component:
+    name-code: EIC1006
+    label: Edge off
+    on-click: EALC17009
+
+- name-code: EAIC17026
+  name: Full Button
+  component:
+    name-code: EIC1006
+    label: Full
+    on-click: EALC17010
+
+- name-code: EAIC17027
+  name: Lite Button
+  component:
+    name-code: EIC1006
+    label: Lite
+    on-click: EALC17011
+
+- name-code: EAIC17028
+  name: Speech first Button
+  component:
+    name-code: EIC1006
+    label: Speech first
+    on-click: EALC17012
+
+- name-code: EAIC17029
+  name: Clear focus Button
+  component:
+    name-code: EIC1006
+    label: Clear focus
+    on-click: EALC17013

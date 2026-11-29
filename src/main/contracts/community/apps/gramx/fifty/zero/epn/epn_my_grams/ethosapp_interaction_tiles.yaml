@@ -25,3 +25,14 @@
     children-components:
       - EAIC17014
       - EAIC17015
+
+- name-code: EAIT17004
+  name: Settings Tile
+  about: Turn settings on or off on one gram or on all of them
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC17016
+      - EAIC17017
+      - EAIC17018
+      - EAIC17019

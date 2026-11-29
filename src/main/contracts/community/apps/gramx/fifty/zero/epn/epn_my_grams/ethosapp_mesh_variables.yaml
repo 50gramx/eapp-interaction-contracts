@@ -64,3 +64,49 @@
       name: devices
       type: ELVT1018
       default: []
+
+# EAMV17003 - Gram Settings request. gram: a gram's id, "all", or "" (read
+# only). setting: catalog | probes | edge | mode | focus ("" reads). value:
+# on | off (catalog, probes, edge), full | lite (mode), or for focus a
+# comma-separated list ("" clears it).
+- name-code: EAMV17003
+  name: Gram Settings Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT17013
+      name: gram
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT17014
+      name: setting
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT17015
+      name: value
+      type: ELVT1007
+      default: ""
+
+# EAMV17004 - every gram's settings after the request.
+- name-code: EAMV17004
+  name: Gram Settings
+  type: ELVT1021
+  modelled: true
+  properties:
+    # rows {id, title, subtitle, trailing}: the first row is "All my grams"
+    # (id "all"); subtitle is catalog, probes, edge, mode and what it measures
+    # first; trailing says reachable, unreachable or changed.
+    - name-code: EAMVT17016
+      name: grams
+      type: ELVT1018
+      default: []
+    # What was done, or what is selected.
+    - name-code: EAMVT17017
+      name: summary
+      type: ELVT1007
+      default: ""
+    # The gram the next change applies to ("all" or an id), echoed back.
+    - name-code: EAMVT17018
+      name: selected
+      type: ELVT1007
+      default: ""

@@ -9,3 +9,14 @@
     method: EAMC17001
     expects: EAMV17001
     returns: EAMV17002
+
+# EAMC17002 - the settings on the person's grams: read them all, or change one
+# setting on one gram or on all of them (founder, 29 Nov: "simple on off
+# things, from any device, and all my grams act on it").
+- name-code: EAMC17002
+  name: Gram Settings
+  mesh:
+    context: discover
+    method: EAMC17002
+    expects: EAMV17003
+    returns: EAMV17004
