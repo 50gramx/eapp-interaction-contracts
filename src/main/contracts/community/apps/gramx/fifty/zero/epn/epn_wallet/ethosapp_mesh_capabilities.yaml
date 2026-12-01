@@ -7,3 +7,55 @@
     method: EAMC8101
     expects: EAMV8101
     returns: EAMV8102
+
+# -- PAY: PLAN, INVOICE, SPEND AND WALLET AS CONTRACT CAPABILITIES (2 Dec 2026) --
+# These replace the gram's REST routes (127.0.0.1:53581). mode, scope and meter are
+# the opt-in contract fields; older engines ignore them.
+
+# EAMC8102 - Wallet: the commerce balance in micro-USD, what earnings are, and the period cap (was GET /v1/wallet).
+- name-code: EAMC8102
+  name: Wallet
+  mesh:
+    context: discover
+    method: EAMC8102
+    expects: EAMV8103
+    returns: EAMV8104
+  mode: read_only
+  scope: device
+  meter: calls
+
+# EAMC8103 - Top Up: credit the local wallet with NOTIONAL balance (was POST /v1/wallet/topup). Not real money: the gram refuses it when real money is on, and it is off unless the dev setting is on. The door only records on the gram own ledger; it never moves money, and it needs an approved card.
+- name-code: EAMC8103
+  name: Top Up
+  mesh:
+    context: discover
+    method: EAMC8103
+    expects: EAMV8105
+    returns: EAMV8106
+  mode: financial
+  scope: device
+  meter: calls
+
+# EAMC8104 - Spend Policy: the spend limits: per hour, per peer, and the amount above which Evo asks first (was GET /v1/settings/spend).
+- name-code: EAMC8104
+  name: Spend Policy
+  mesh:
+    context: discover
+    method: EAMC8104
+    expects: EAMV8107
+    returns: EAMV8108
+  mode: read_only
+  scope: device
+  meter: calls
+
+# EAMC8105 - Set Spend Policy: change the spend limits (was POST /v1/settings/spend).
+- name-code: EAMC8105
+  name: Set Spend Policy
+  mesh:
+    context: discover
+    method: EAMC8105
+    expects: EAMV8109
+    returns: EAMV8110
+  mode: action
+  scope: device
+  meter: calls

@@ -29,3 +29,151 @@
       name: cap
       type: ELVT1018
       default: []
+
+# -- PAY: PLAN, INVOICE, SPEND AND WALLET AS CONTRACT CAPABILITIES (2 Dec 2026) --
+# These replace the gram's REST routes (127.0.0.1:53581). mode, scope and meter are
+# the opt-in contract fields; older engines ignore them.
+
+# EAMV8103 - Wallet Request.
+- name-code: EAMV8103
+  name: Wallet Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT8105
+      name: scope
+      type: ELVT1007
+      default: ""
+
+# EAMV8104 - Wallet: the balance as the gram keeps it; json is the whole answer exactly as the REST route gave it
+- name-code: EAMV8104
+  name: Wallet
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT8106
+      name: balance_uusd
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT8107
+      name: balance_usd
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT8108
+      name: disclosure
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT8109
+      name: json
+      type: ELVT1007
+      default: ""
+
+# EAMV8105 - Top Up Request: amount_uusd must be positive
+- name-code: EAMV8105
+  name: Top Up Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT8110
+      name: amount_uusd
+      type: ELVT1006
+      default: 0
+
+# EAMV8106 - Top Up: the wallet after the notional credit
+- name-code: EAMV8106
+  name: Top Up
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT8111
+      name: balance_uusd
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT8112
+      name: balance_usd
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT8113
+      name: note
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT8114
+      name: json
+      type: ELVT1007
+      default: ""
+
+# EAMV8107 - Spend Policy Request.
+- name-code: EAMV8107
+  name: Spend Policy Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT8115
+      name: scope
+      type: ELVT1007
+      default: ""
+
+# EAMV8108 - Spend Policy.
+- name-code: EAMV8108
+  name: Spend Policy
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT8116
+      name: max_per_hour_uusd
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT8117
+      name: max_per_peer_uusd
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT8118
+      name: confirm_above_uusd
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT8119
+      name: json
+      type: ELVT1007
+      default: ""
+
+# EAMV8109 - Set Spend Policy Request.
+- name-code: EAMV8109
+  name: Set Spend Policy Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT8120
+      name: max_per_hour_uusd
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT8121
+      name: max_per_peer_uusd
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT8122
+      name: confirm_above_uusd
+      type: ELVT1006
+      default: 0
+
+# EAMV8110 - Set Spend Policy: the policy after the change
+- name-code: EAMV8110
+  name: Set Spend Policy
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT8123
+      name: max_per_hour_uusd
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT8124
+      name: max_per_peer_uusd
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT8125
+      name: confirm_above_uusd
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT8126
+      name: json
+      type: ELVT1007
+      default: ""

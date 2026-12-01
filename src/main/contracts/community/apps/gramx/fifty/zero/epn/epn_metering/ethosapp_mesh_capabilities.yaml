@@ -37,3 +37,79 @@
     method: EAMC11003
     expects: EAMV11005
     returns: EAMV11006
+
+# -- PAY: PLAN, INVOICE, SPEND AND WALLET AS CONTRACT CAPABILITIES (2 Dec 2026) --
+# These replace the gram's REST routes (127.0.0.1:53581). mode, scope and meter are
+# the opt-in contract fields; older engines ignore them.
+
+# EAMC11004 - Metering: every resource this gram metered, by network, with the recent receipts (was GET /v1/metering).
+- name-code: EAMC11004
+  name: Metering
+  mesh:
+    context: discover
+    method: EAMC11004
+    expects: EAMV11007
+    returns: EAMV11008
+  mode: read_only
+  scope: device
+  meter: calls
+
+# EAMC11005 - Plan: what a gramx has paid for; reports, never withholds (was GET /v1/plan).
+- name-code: EAMC11005
+  name: Plan
+  mesh:
+    context: discover
+    method: EAMC11005
+    expects: EAMV11009
+    returns: EAMV11010
+  mode: read_only
+  scope: gramx
+  meter: calls
+
+# EAMC11006 - Invoice: settled hours folded into months, per gramx (was GET /v1/invoice).
+- name-code: EAMC11006
+  name: Invoice
+  mesh:
+    context: discover
+    method: EAMC11006
+    expects: EAMV11011
+    returns: EAMV11012
+  mode: read_only
+  scope: gramx
+  meter: calls
+
+# EAMC11007 - Spend: what the person own agent work cost, computed on this gram (was GET /v1/spend).
+- name-code: EAMC11007
+  name: Spend
+  mesh:
+    context: discover
+    method: EAMC11007
+    expects: EAMV11013
+    returns: EAMV11014
+  mode: read_only
+  scope: device
+  meter: calls
+
+# EAMC11008 - Energy Policy: the batch-scheduling energy policy and place (was GET /v1/settings/energy).
+- name-code: EAMC11008
+  name: Energy Policy
+  mesh:
+    context: discover
+    method: EAMC11008
+    expects: EAMV11015
+    returns: EAMV11016
+  mode: read_only
+  scope: device
+  meter: calls
+
+# EAMC11009 - Set Energy Policy: change the energy policy: prefer-cheapest or prefer-green (was POST /v1/settings/energy).
+- name-code: EAMC11009
+  name: Set Energy Policy
+  mesh:
+    context: discover
+    method: EAMC11009
+    expects: EAMV11017
+    returns: EAMV11018
+  mode: action
+  scope: device
+  meter: calls

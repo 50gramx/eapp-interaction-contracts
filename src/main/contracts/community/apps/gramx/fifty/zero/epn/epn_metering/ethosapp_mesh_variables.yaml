@@ -176,3 +176,171 @@
       name: raw
       type: ELVT1007
       default: ""
+
+# -- PAY: PLAN, INVOICE, SPEND AND WALLET AS CONTRACT CAPABILITIES (2 Dec 2026) --
+# These replace the gram's REST routes (127.0.0.1:53581). mode, scope and meter are
+# the opt-in contract fields; older engines ignore them.
+
+# EAMV11007 - Metering Request.
+- name-code: EAMV11007
+  name: Metering Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT11040
+      name: scope
+      type: ELVT1007
+      default: ""
+
+# EAMV11008 - Metering: json is the whole answer exactly as the REST route gave it
+- name-code: EAMV11008
+  name: Metering
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT11041
+      name: json
+      type: ELVT1007
+      default: ""
+
+# EAMV11009 - Plan Request: gramx is required: a plan belongs to a gramx
+- name-code: EAMV11009
+  name: Plan Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT11042
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+# EAMV11010 - Plan.
+- name-code: EAMV11010
+  name: Plan
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT11043
+      name: tier
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT11044
+      name: json
+      type: ELVT1007
+      default: ""
+
+# EAMV11011 - Invoice Request: gramx "" = every gramx together; grain is the period size ("" = month)
+- name-code: EAMV11011
+  name: Invoice Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT11045
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT11046
+      name: grain
+      type: ELVT1007
+      default: ""
+
+# EAMV11012 - Invoice.
+- name-code: EAMV11012
+  name: Invoice
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT11047
+      name: json
+      type: ELVT1007
+      default: ""
+
+# EAMV11013 - Spend Request: days 0 = 30; at most 366
+- name-code: EAMV11013
+  name: Spend Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT11048
+      name: days
+      type: ELVT1006
+      default: 0
+
+# EAMV11014 - Spend.
+- name-code: EAMV11014
+  name: Spend
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT11049
+      name: summary
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT11050
+      name: json
+      type: ELVT1007
+      default: ""
+
+# EAMV11015 - Energy Policy Request.
+- name-code: EAMV11015
+  name: Energy Policy Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT11051
+      name: scope
+      type: ELVT1007
+      default: ""
+
+# EAMV11016 - Energy Policy.
+- name-code: EAMV11016
+  name: Energy Policy
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT11052
+      name: policy
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT11053
+      name: geo
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT11054
+      name: json
+      type: ELVT1007
+      default: ""
+
+# EAMV11017 - Set Energy Policy Request.
+- name-code: EAMV11017
+  name: Set Energy Policy Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT11055
+      name: policy
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT11056
+      name: geo
+      type: ELVT1007
+      default: ""
+
+# EAMV11018 - Set Energy Policy: the policy after the change
+- name-code: EAMV11018
+  name: Set Energy Policy
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT11057
+      name: policy
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT11058
+      name: geo
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT11059
+      name: json
+      type: ELVT1007
+      default: ""
