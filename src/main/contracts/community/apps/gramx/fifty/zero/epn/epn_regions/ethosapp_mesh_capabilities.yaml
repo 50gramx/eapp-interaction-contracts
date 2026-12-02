@@ -6,3 +6,7 @@
     method: EAMC16001
     expects: EAMV16001
     returns: EAMV16002
+  mode: read_only
+  scope: network
+  meter: calls
+  demo: true  # a site visitor's demo key may ask it (2 Dec 2026)
