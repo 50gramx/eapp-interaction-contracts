@@ -65,6 +65,7 @@
   mode: read_only
   scope: gramx
   meter: calls
+  demo: true  # a site visitor's demo key may ask its own gramx's plan (2 Dec 2026)
 
 # EAMC11006 - Invoice: settled hours folded into months, per gramx (was GET /v1/invoice).
 - name-code: EAMC11006
