@@ -1,0 +1,17 @@
+name-code: identity
+name: Sign-in
+org: fiftygramx
+version: 1.0.0
+about: Who you are across 50GRAMx apps. Any app can place its sign-in tile; the app only learns that it is you.
+icon: person
+platform: core
+# One check, many proofs (epn-daemon docs/IDENTITY_FABRIC_2026-12-06.md §6):
+# the person is read through the engine's person.* capabilities, so a passkey
+# or the person's own key is added beside today's Google sign-in without a
+# change here.
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+  - sign in
+  - account
+  - identity

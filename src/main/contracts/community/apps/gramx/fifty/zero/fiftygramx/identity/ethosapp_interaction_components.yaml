@@ -1,0 +1,42 @@
+- name-code: EAIC31001
+  name: Sign-in Heading
+  component:
+    name-code: EIC1004
+    label: Sign in
+
+- name-code: EAIC31002
+  name: Sign-in Why
+  component:
+    name-code: EIC1020
+    text: Sign in to work in your company's spaces. The app learns only that it is you.
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC31003
+  name: Continue With Google
+  component:
+    name-code: EIC1006
+    label: Continue with Google
+    on-click: EALC31001
+
+- name-code: EAIC31004
+  name: Signed-in Name
+  component:
+    name-code: EIC1020
+    text: EAIV31001.name
+    variant: heading03
+
+- name-code: EAIC31005
+  name: Signed-in Email
+  component:
+    name-code: EIC1020
+    text: EAIV31001.email
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC31006
+  name: Sign Out Button
+  component:
+    name-code: EIC1008
+    label: Sign out
+    on-click: EALC31002

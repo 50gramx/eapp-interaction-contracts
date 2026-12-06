@@ -324,3 +324,5 @@
   apps:
     - name: portfolio
       live: true
+    - name: identity
+      live: true

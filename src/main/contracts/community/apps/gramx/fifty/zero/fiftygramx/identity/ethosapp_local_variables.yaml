@@ -1,0 +1,18 @@
+# The person using this app, from the engine's person.state stream:
+# {signed_in, uid, name, email, photo, rung, proofs, providers, supported, why}.
+# Other eApps read it through a tile's `uses: gives:`.
+- name-code: EAIV31001
+  name: Person
+  type: ELVT1020
+  default:
+    platform-stream: person.state
+
+- name-code: EAIV31002
+  name: Sign-in Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31003
+  name: Sign-in Answer
+  type: ELVT1021
+  default: {}

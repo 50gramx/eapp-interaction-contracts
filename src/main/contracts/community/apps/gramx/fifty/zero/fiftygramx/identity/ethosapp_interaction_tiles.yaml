@@ -1,0 +1,26 @@
+# The sign-in tile other eApps place (`uses: {app: fiftygramx/identity, tile: EAIT31001}`).
+- name-code: EAIT31001
+  name: Sign In
+  about: Sign in, shown until the person is signed in
+  conditions:
+  - name-code: EAIV31001.signed_in
+    not: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31001
+    - EAIC31002
+    - EAIC31003
+
+- name-code: EAIT31002
+  name: Signed In
+  about: Who is signed in, and signing out
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31004
+    - EAIC31005
+    - EAIC31006

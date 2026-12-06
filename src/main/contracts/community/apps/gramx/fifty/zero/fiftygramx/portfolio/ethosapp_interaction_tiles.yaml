@@ -188,3 +188,15 @@
     - EAIC27086
     - EAIC27087
     - EAIC27088
+
+# Sign-in is the Sign-in eApp's own tile, placed here; it shows until the
+# person is signed in, and Themes load again once they are.
+- name-code: EAIT27060
+  name: Sign In
+  about: Sign in to see your company's themes
+  uses:
+    app: fiftygramx/identity
+    tile: EAIT31001
+    gives:
+      EAIV31001: EAIV27050
+    then: EALC27001

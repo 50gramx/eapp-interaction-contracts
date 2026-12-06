@@ -1,0 +1,11 @@
+- name-code: EAIP31001
+  name: Account
+  navigation:
+    heading: Account
+    label: Account
+    order: 90
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT31001
+    - EAIT31002

@@ -124,3 +124,9 @@
   name: Last Error
   type: ELVT1007
   default: ''
+
+# The person signed in, given by the Sign-in eApp's tile (EAIT27060 uses:).
+- name-code: EAIV27050
+  name: Person
+  type: ELVT1021
+  default: {}
