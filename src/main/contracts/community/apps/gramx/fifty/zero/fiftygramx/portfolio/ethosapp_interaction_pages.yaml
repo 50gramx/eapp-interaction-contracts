@@ -11,6 +11,7 @@
     name-code: EIC1005
     children-components:
     - EAIT27060
+    - EAIT27061
     - EAIT27001
 
 - name-code: EAIP27002
@@ -48,3 +49,10 @@
     children-components:
     - EAIT27030
     - EAIT27031
+
+- name-code: EAIP27005
+  name: Set Up
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27062

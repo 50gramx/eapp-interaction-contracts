@@ -383,3 +383,87 @@
     kind: info
     title: Owners come from Evo’s planner
     body: Asking Evo for owners from this page, and giving a story to a person, come with the rest of release 1.
+
+- name-code: EAIC27090
+  name: Setup Heading
+  component:
+    name-code: EIC1004
+    label: Set up Portfolio for your company
+
+- name-code: EAIC27091
+  name: Setup Reason
+  component:
+    name-code: EIC1020
+    text: EAIV27046
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC27092
+  name: Setup Button
+  component:
+    name-code: EIC1006
+    label: Set up
+    on-click: EALC27070
+
+- name-code: EAIC27093
+  name: Setup Intro
+  component:
+    name-code: EIC1020
+    text: 'Three things make Portfolio yours: your company, Portfolio installed in it, and a gram that runs it. Evo can do all three with you, or follow the steps.'
+    variant: body01
+
+- name-code: EAIC27094
+  name: Ask Evo Button
+  component:
+    name-code: EIC1006
+    label: 'Ask Evo: set up Portfolio'
+    on-click: EALC27072
+
+- name-code: EAIC27095
+  name: Step Company
+  component:
+    name-code: EIC1020
+    text: '1. Your company: create it, or join with an invite from someone in it.'
+    variant: body01
+
+- name-code: EAIC27096
+  name: Company Button
+  component:
+    name-code: EIC1008
+    label: Create or join a company
+    on-click: EALC27071
+
+- name-code: EAIC27097
+  name: Step Install
+  component:
+    name-code: EIC1020
+    text: '2. Install Portfolio in your company: ask Evo "install portfolio", or install it from your company page.'
+    variant: body01
+
+- name-code: EAIC27098
+  name: Step Gram
+  component:
+    name-code: EIC1020
+    text: '3. A gram that runs it: your own machine (free to you), or a rented one paid from credits, priced from what it uses.'
+    variant: body01
+
+- name-code: EAIC27099
+  name: Own Gram Button
+  component:
+    name-code: EIC1008
+    label: Run a gram on my machine
+    on-click: EALC27073
+
+- name-code: EAIC27100
+  name: Rent Gram Button
+  component:
+    name-code: EIC1008
+    label: Rent a gram
+    on-click: EALC27074
+
+- name-code: EAIC27101
+  name: Try Again Button
+  component:
+    name-code: EIC1006
+    label: Done, open my themes
+    on-click: EALC27075

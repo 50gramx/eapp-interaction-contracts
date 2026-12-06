@@ -200,3 +200,36 @@
     gives:
       EAIV31001: EAIV27050
     then: EALC27001
+
+# Shown on Themes when the person is signed in and Portfolio could not be
+# reached for them; the gram's reason is shown as it was said.
+- name-code: EAIT27061
+  name: Set Up
+  about: Portfolio is not running for this company yet
+  conditions:
+  - name-code: EAIV27050.signed_in
+    value: true
+  - name-code: EAIV27052
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27090
+    - EAIC27091
+    - EAIC27092
+
+- name-code: EAIT27062
+  name: Setup Steps
+  about: Evo, or step by step
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27093
+    - EAIC27094
+    - EAIC27095
+    - EAIC27096
+    - EAIC27097
+    - EAIC27098
+    - EAIC27099
+    - EAIC27100
+    - EAIC27101

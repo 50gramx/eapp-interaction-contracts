@@ -4,15 +4,22 @@
   name: Load Themes
   context:
     steps:
+    # When Portfolio cannot be reached for this person (not signed in, no
+    # company, not installed, no gram serving it) the page shows the way to
+    # set it up (EAIT27061) with the gram's own reason, instead of a toast.
     - command: mesh-invoke
       error-to: EAIV27046
       on-error:
-      - command: notify
-        text: EAIV27046
+      - command: set
+        target: EAIV27052
+        value: 'yes'
       - command: return
       capability: EAMC27001
       request: EAIV27034
       assign-to: EAIV27002
+    - command: set
+      target: EAIV27052
+      value: 'no'
 
 - name-code: EALC27010
   name: Open Item
@@ -696,3 +703,58 @@
       capability: EAMC27001
       request: EAIV27033
       assign-to: EAIV27013
+
+# SET UP (founder, 7 Dec 2026): someone who opens Portfolio directly sets it
+# up from here, with Evo or step by step. The company, the install and the
+# gram are other services' own pages until their tiles exist as eApps.
+- name-code: EALC27070
+  name: Open Setup
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27005
+      title: Set up Portfolio
+
+- name-code: EALC27071
+  name: Open Company
+  context:
+    steps:
+    - command: platform-invoke
+      handler: browser.navigate
+      params:
+        url: https://50gramx.com/gramx
+
+- name-code: EALC27072
+  name: Ask Evo To Set Up
+  context:
+    steps:
+    - command: platform-invoke
+      handler: browser.navigate
+      params:
+        url: https://live.50gramx.com/50/epn/epn_agent_chat
+
+- name-code: EALC27073
+  name: Own Gram
+  context:
+    steps:
+    - command: platform-invoke
+      handler: browser.navigate
+      params:
+        url: https://50gramx.com/gram
+
+- name-code: EALC27074
+  name: Rent A Gram
+  context:
+    steps:
+    - command: platform-invoke
+      handler: browser.navigate
+      params:
+        url: https://50gramx.com/pricing
+
+- name-code: EALC27075
+  name: Try Again
+  context:
+    steps:
+    - command: close-page
+    - command: call
+      capability: EALC27001

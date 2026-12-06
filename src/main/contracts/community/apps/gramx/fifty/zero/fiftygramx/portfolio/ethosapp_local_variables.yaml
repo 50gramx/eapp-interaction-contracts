@@ -130,3 +130,8 @@
   name: Person
   type: ELVT1021
   default: {}
+
+- name-code: EAIV27052
+  name: Needs Setup
+  type: ELVT1007
+  default: 'no'
