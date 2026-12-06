@@ -119,3 +119,8 @@
   type: ELVT1021
   modelled: true
   default: {}
+
+- name-code: EAIV27046
+  name: Last Error
+  type: ELVT1007
+  default: ''
