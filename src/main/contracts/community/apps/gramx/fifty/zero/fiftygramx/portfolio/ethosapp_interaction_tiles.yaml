@@ -238,6 +238,9 @@
 # the person reaching EAIV27050 through EAIT27060 reloads the themes).
 - name-code: EAIT27063
   name: Company
+  conditions:
+  - name-code: EAIV27050.signed_in
+    value: true
   uses:
     app: fiftygramx/identity
     tile: EAIT31003
