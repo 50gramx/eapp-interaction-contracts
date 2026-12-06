@@ -24,3 +24,16 @@
     - EAIC31004
     - EAIC31005
     - EAIC31006
+
+# Which company the app works in, for a signed-in person with more than one.
+- name-code: EAIT31003
+  name: Companies
+  about: Choose the company to work in
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31007
+    - EAIC31008

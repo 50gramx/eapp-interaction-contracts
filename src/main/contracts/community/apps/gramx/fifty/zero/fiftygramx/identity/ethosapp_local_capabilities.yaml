@@ -26,3 +26,26 @@
     - command: platform-invoke
       handler: person.sign-out
       assign-to: EAIV31003
+
+# Work in one of the person's companies (the list on EAIV31001.companies).
+# The web key is minted again for it; eApps that use the person reload.
+- name-code: EALC31003
+  name: Work In
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: platform-invoke
+      handler: person.work-in
+      params:
+        gramx: id
+      assign-to: EAIV31003
+    - command: get-map-value
+      target-map: EAIV31003
+      key: error
+      assign-to: EAIV31002
+    - command: if
+      condition: [EAIV31002, not-equals, ""]
+      then:
+      - command: notify
+        text: EAIV31002

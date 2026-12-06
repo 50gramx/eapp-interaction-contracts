@@ -233,3 +233,11 @@
     - EAIC27099
     - EAIC27100
     - EAIC27101
+
+# Which of the person's companies Portfolio works in (identity's own tile;
+# the person reaching EAIV27050 through EAIT27060 reloads the themes).
+- name-code: EAIT27063
+  name: Company
+  uses:
+    app: fiftygramx/identity
+    tile: EAIT31003

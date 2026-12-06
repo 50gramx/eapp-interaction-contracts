@@ -40,3 +40,18 @@
     name-code: EIC1008
     label: Sign out
     on-click: EALC31002
+
+- name-code: EAIC31007
+  name: Companies Heading
+  component:
+    name-code: EIC1004
+    label: Your companies
+
+- name-code: EAIC31008
+  name: Companies List
+  component:
+    name-code: EIC1026
+    source: EAIV31001.companies
+    title-field: name
+    trailing-text-field: mark
+    on-item-tap: EALC31003
