@@ -1,0 +1,418 @@
+# Portfolio messages. Property names are the operator's own (see the capabilities file).
+
+# EAMV27001 - Items Request: level (theme, portfolio, solution, product, epic, pi, sprint, story), or parent: its children.
+- name-code: EAMV27001
+  name: Items Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: level
+      type: ELVT1007
+      default: ""
+    - name: parent
+      type: ELVT1007
+      default: ""
+    - name: gramx
+      type: ELVT1007
+      default: ""
+
+# EAMV27002 - Items: items, oldest first: {id, level, parent_id, title, description, status, estimate, owner_did, created_at}.
+- name-code: EAMV27002
+  name: Items
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: items
+      type: ELVT1018
+      default: []
+
+# EAMV27003 - New Item Request: a parent one level up (portfolio and solution may be skipped); estimate in the company unit.
+- name-code: EAMV27003
+  name: New Item Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: level
+      type: ELVT1007
+      default: ""
+    - name: title
+      type: ELVT1007
+      default: ""
+    - name: parent
+      type: ELVT1007
+      default: ""
+    - name: description
+      type: ELVT1007
+      default: ""
+    - name: estimate
+      type: ELVT1007
+      default: ""
+    - name: gramx
+      type: ELVT1007
+      default: ""
+    - name: vision
+      type: ELVT1007
+      default: ""
+    - name: roadmap
+      type: ELVT1007
+      default: ""
+    - name: sprint_goal
+      type: ELVT1007
+      default: ""
+
+# EAMV27004 - New Item: the item as stored, or error.
+- name-code: EAMV27004
+  name: New Item
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: id
+      type: ELVT1007
+      default: ""
+    - name: level
+      type: ELVT1007
+      default: ""
+    - name: parent_id
+      type: ELVT1007
+      default: ""
+    - name: title
+      type: ELVT1007
+      default: ""
+    - name: status
+      type: ELVT1007
+      default: ""
+    - name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27005 - Status Request: any item id; runs: JSON {story_id: run status} from the planner.
+- name-code: EAMV27005
+  name: Status Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: id
+      type: ELVT1007
+      default: ""
+    - name: runs
+      type: ELVT1007
+      default: ""
+
+# EAMV27006 - Status: rollup: {id, level, title, status, stories, done, in_progress, blocked, failed}; tell_user: one sentence.
+- name-code: EAMV27006
+  name: Status
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: rollup
+      type: ELVT1034
+      default: {}
+    - name: tell_user
+      type: ELVT1007
+      default: ""
+    - name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27007 - Gate Request: a story id.
+- name-code: EAMV27007
+  name: Gate Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: story
+      type: ELVT1007
+      default: ""
+
+# EAMV27008 - Gate: open, and why not.
+- name-code: EAMV27008
+  name: Gate
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: open
+      type: ELVT1002
+      default: false
+    - name: why
+      type: ELVT1007
+      default: ""
+
+# EAMV27009 - Plan Epic Request: owners: JSON {story_id: {operator, run} | {reason}}; empty asks what is left to plan.
+- name-code: EAMV27009
+  name: Plan Epic Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: epic
+      type: ELVT1007
+      default: ""
+    - name: owners
+      type: ELVT1007
+      default: ""
+
+# EAMV27010 - Plan: status needs_owners lists what is left; committed, unowned, next.
+- name-code: EAMV27010
+  name: Plan
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: epic_id
+      type: ELVT1007
+      default: ""
+    - name: status
+      type: ELVT1007
+      default: ""
+    - name: needs_owners
+      type: ELVT1018
+      default: []
+    - name: committed
+      type: ELVT1018
+      default: []
+    - name: unowned
+      type: ELVT1018
+      default: []
+    - name: already_committed
+      type: ELVT1006
+      default: 0
+    - name: next
+      type: ELVT1007
+      default: ""
+    - name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27011 - Sprint Request: a sprint id.
+- name-code: EAMV27011
+  name: Sprint Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: sprint
+      type: ELVT1007
+      default: ""
+
+# EAMV27012 - Sprint Committed: or error: which stories have no commitment.
+- name-code: EAMV27012
+  name: Sprint Committed
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: sprint
+      type: ELVT1007
+      default: ""
+    - name: status
+      type: ELVT1007
+      default: ""
+    - name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27020 - Item Request: an item id (R7).
+- name-code: EAMV27020
+  name: Item Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: id
+      type: ELVT1007
+      default: ""
+
+# EAMV27021 - Item Detail: item, parents (breadcrumb, theme first), children, revision, cost so far (R7).
+- name-code: EAMV27021
+  name: Item Detail
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: item
+      type: ELVT1034
+      default: {}
+    - name: parents
+      type: ELVT1018
+      default: []
+    - name: children
+      type: ELVT1018
+      default: []
+    - name: revision
+      type: ELVT1007
+      default: ""
+    - name: cost
+      type: ELVT1034
+      default: {}
+    - name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27022 - Edit Item Request: base_revision: the revision being edited; a stale one is refused (R7).
+- name-code: EAMV27022
+  name: Edit Item Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: id
+      type: ELVT1007
+      default: ""
+    - name: base_revision
+      type: ELVT1007
+      default: ""
+    - name: title
+      type: ELVT1007
+      default: ""
+    - name: description
+      type: ELVT1007
+      default: ""
+    - name: estimate
+      type: ELVT1007
+      default: ""
+    - name: acceptance
+      type: ELVT1018
+      default: []
+
+# EAMV27023 - Move Item Request: to: the new parent or sprint (R7).
+- name-code: EAMV27023
+  name: Move Item Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: id
+      type: ELVT1007
+      default: ""
+    - name: to
+      type: ELVT1007
+      default: ""
+    - name: base_revision
+      type: ELVT1007
+      default: ""
+
+# EAMV27024 - Cancel Item Request: with a reason (R7).
+- name-code: EAMV27024
+  name: Cancel Item Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: id
+      type: ELVT1007
+      default: ""
+    - name: reason
+      type: ELVT1007
+      default: ""
+    - name: base_revision
+      type: ELVT1007
+      default: ""
+
+# EAMV27025 - Propose Owners Request: proposals: [{story_id, owner_kind (person|operator), owner, why, evidence}] (R7).
+- name-code: EAMV27025
+  name: Propose Owners Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: epic
+      type: ELVT1007
+      default: ""
+    - name: proposals
+      type: ELVT1018
+      default: []
+
+# EAMV27026 - Proposals: kept proposals, visible to the release train engineer (R7).
+- name-code: EAMV27026
+  name: Proposals
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: proposals
+      type: ELVT1018
+      default: []
+    - name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27027 - Re-plan Request: replace one commitment: owner_kind, owner, by, why (R7).
+- name-code: EAMV27027
+  name: Re-plan Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: story
+      type: ELVT1007
+      default: ""
+    - name: owner_kind
+      type: ELVT1007
+      default: ""
+    - name: owner
+      type: ELVT1007
+      default: ""
+    - name: by
+      type: ELVT1007
+      default: ""
+    - name: why
+      type: ELVT1007
+      default: ""
+
+# EAMV27028 - Capacity: per owner: {owner_kind, owner, estimate, capacity, over} (R7).
+- name-code: EAMV27028
+  name: Capacity
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: sprint
+      type: ELVT1007
+      default: ""
+    - name: owners
+      type: ELVT1018
+      default: []
+    - name: over
+      type: ELVT1002
+      default: false
+
+# EAMV27029 - Board: columns: [{status, stories: [{id, title, owner, estimate, cost, gate_open}]}] (R7).
+- name-code: EAMV27029
+  name: Board
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: sprint
+      type: ELVT1007
+      default: ""
+    - name: columns
+      type: ELVT1018
+      default: []
+    - name: tell_user
+      type: ELVT1007
+      default: ""
+
+# EAMV27030 - Cost: total, credited (own machines), paid, receipts [{story_id, where, seconds, amount, receipt_id}] in rupees (R7).
+- name-code: EAMV27030
+  name: Cost
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: id
+      type: ELVT1007
+      default: ""
+    - name: currency
+      type: ELVT1007
+      default: ""
+    - name: total
+      type: ELVT1007
+      default: ""
+    - name: credited
+      type: ELVT1007
+      default: ""
+    - name: paid
+      type: ELVT1007
+      default: ""
+    - name: receipts
+      type: ELVT1018
+      default: []
+
+# EAMV27031 - My Work Request: who: the person; with_agents: include their agents (R7).
+- name-code: EAMV27031
+  name: My Work Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name: who
+      type: ELVT1007
+      default: ""
+    - name: with_agents
+      type: ELVT1002
+      default: false

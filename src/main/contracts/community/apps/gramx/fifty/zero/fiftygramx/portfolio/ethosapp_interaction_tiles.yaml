@@ -1,0 +1,190 @@
+# Portfolio, release 1: tiles. Actions show only for the level they apply to.
+- name-code: EAIT27001
+  name: Themes
+  about: The company’s strategic themes
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27001
+    - EAIC27002
+    - EAIC27003
+    - EAIC27004
+
+- name-code: EAIT27002
+  name: Item
+  about: Where one item stands, rolled up from its stories
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27010
+    - EAIC27011
+    - EAIC27012
+    - EAIC27017
+    - EAIC27018
+
+- name-code: EAIT27003
+  name: Epic Actions
+  conditions:
+  - name-code: EAIV27017
+    value: epic
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27030
+    - EAIC27031
+
+- name-code: EAIT27004
+  name: Sprint Actions
+  conditions:
+  - name-code: EAIV27017
+    value: sprint
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27040
+    - EAIC27041
+    - EAIC27042
+
+- name-code: EAIT27005
+  name: Story Actions
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27050
+    - EAIC27051
+    - EAIC27052
+
+- name-code: EAIT27006
+  name: Inside
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27020
+    - EAIC27021
+    - EAIC27022
+
+- name-code: EAIT27010
+  name: New Item Fields
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27060
+    - EAIC27061
+    - EAIC27062
+
+- name-code: EAIT27011
+  name: Create Under None
+  conditions:
+  - name-code: EAIV27023
+    value: none
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27070
+
+- name-code: EAIT27012
+  name: Create Under Theme
+  conditions:
+  - name-code: EAIV27023
+    value: theme
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27071
+    - EAIC27072
+    - EAIC27073
+
+- name-code: EAIT27013
+  name: Create Under Portfolio
+  conditions:
+  - name-code: EAIV27023
+    value: portfolio
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27072
+    - EAIC27073
+
+- name-code: EAIT27014
+  name: Create Under Solution
+  conditions:
+  - name-code: EAIV27023
+    value: solution
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27073
+
+- name-code: EAIT27015
+  name: Create Under Product
+  conditions:
+  - name-code: EAIV27023
+    value: product
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27074
+
+- name-code: EAIT27016
+  name: Create Under Epic
+  conditions:
+  - name-code: EAIV27023
+    value: epic
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27075
+
+- name-code: EAIT27017
+  name: Create Under Pi
+  conditions:
+  - name-code: EAIV27023
+    value: pi
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27076
+
+- name-code: EAIT27018
+  name: Create Under Sprint
+  conditions:
+  - name-code: EAIV27023
+    value: sprint
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27077
+
+- name-code: EAIT27020
+  name: New Item Result
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27063
+    - EAIC27064
+    - EAIC27065
+
+- name-code: EAIT27030
+  name: Planning
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27080
+    - EAIC27081
+    - EAIC27082
+    - EAIC27089
+
+- name-code: EAIT27031
+  name: Planning Tables
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27083
+    - EAIC27084
+    - EAIC27085
+    - EAIC27086
+    - EAIC27087
+    - EAIC27088

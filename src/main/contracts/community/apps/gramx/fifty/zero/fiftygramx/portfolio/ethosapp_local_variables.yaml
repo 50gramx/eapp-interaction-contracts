@@ -1,0 +1,121 @@
+# Portfolio, release 1: what the pages hold. Requests and answers are maps
+# keyed by the operator's own field names (see ethosapp_mesh_variables.yaml).
+- name-code: EAIV27034
+  name: Themes Request
+  type: ELVT1021
+  modelled: true
+  default:
+    level: theme
+
+- name-code: EAIV27002
+  name: Themes
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27010
+  name: Current Item
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27017
+  name: Current Level
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27032
+  name: Status Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27011
+  name: Current Status
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27033
+  name: Children Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27013
+  name: Children
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27020
+  name: New Title
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27021
+  name: New Description
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27022
+  name: New Estimate
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27023
+  name: New Parent Level
+  type: ELVT1007
+  default: none
+
+- name-code: EAIV27024
+  name: New Parent
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27030
+  name: New Item Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27031
+  name: New Item Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27040
+  name: Plan Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27041
+  name: Plan Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27042
+  name: Sprint Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27043
+  name: Sprint Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27044
+  name: Gate Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27045
+  name: Gate Answer
+  type: ELVT1021
+  modelled: true
+  default: {}

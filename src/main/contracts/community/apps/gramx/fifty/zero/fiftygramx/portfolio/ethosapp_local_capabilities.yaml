@@ -1,0 +1,548 @@
+# Portfolio, release 1: what each action does. Only served capabilities
+# (EAMC27001-27006) are called.
+- name-code: EALC27001
+  name: Load Themes
+  context:
+    steps:
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27034
+      assign-to: EAIV27002
+
+- name-code: EALC27010
+  name: Open Item
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27010
+      value: id
+    - &id001
+      command: set-map-value
+      target-map: EAIV27032
+      key: id
+      value: EAIV27010
+    - &id002
+      command: mesh-invoke
+      capability: EAMC27003
+      request: EAIV27032
+      assign-to: EAIV27011
+    - &id003
+      command: set
+      target: EAIV27017
+      value: EAIV27011.rollup.level
+    - &id004
+      command: set-map-value
+      target-map: EAIV27033
+      key: parent
+      value: EAIV27010
+    - &id005
+      command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27033
+      assign-to: EAIV27013
+    - &id006
+      command: set
+      target: EAIV27043
+      value: {}
+    - &id007
+      command: set
+      target: EAIV27045
+      value: {}
+    - command: open-page
+      page: EAIP27002
+      title: EAIV27011.rollup.title
+
+- name-code: EALC27011
+  name: Reload Item
+  context:
+    steps:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+
+- name-code: EALC27020
+  name: New Theme
+  context:
+    steps:
+    - command: set
+      target: EAIV27023
+      value: none
+    - command: set
+      target: EAIV27024
+      value: ''
+    - command: set
+      target: EAIV27031
+      value: {}
+    - command: open-page
+      page: EAIP27003
+      title: New theme
+
+- name-code: EALC27021
+  name: Add Inside
+  context:
+    steps:
+    - command: set
+      target: EAIV27023
+      value: EAIV27017
+    - command: set
+      target: EAIV27024
+      value: EAIV27010
+    - command: set
+      target: EAIV27031
+      value: {}
+    - command: open-page
+      page: EAIP27003
+      title: Add inside
+
+- name-code: EALC27022
+  name: Back
+  context:
+    steps:
+    - command: close-page
+
+- name-code: EALC27030
+  name: Plan Epic
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV27040
+      key: epic
+      value: EAIV27010
+    - command: mesh-invoke
+      capability: EAMC27005
+      request: EAIV27040
+      assign-to: EAIV27041
+    - command: open-page
+      page: EAIP27004
+      title: Plan this epic
+
+- name-code: EALC27040
+  name: Commit Sprint
+  context:
+    steps:
+    - command: confirm
+      title: Commit this sprint?
+      message: Work can start on its stories once it is committed. Every story needs an owner first.
+      confirm-label: Commit
+    - command: set-map-value
+      target-map: EAIV27042
+      key: sprint
+      value: EAIV27010
+    - command: mesh-invoke
+      capability: EAMC27006
+      request: EAIV27042
+      assign-to: EAIV27043
+    - *id001
+    - *id002
+    - *id003
+
+- name-code: EALC27050
+  name: Check Gate
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV27044
+      key: story
+      value: EAIV27010
+    - command: mesh-invoke
+      capability: EAMC27004
+      request: EAIV27044
+      assign-to: EAIV27045
+
+- name-code: EALC27060
+  name: Create Theme
+  context:
+    steps:
+    - command: set
+      target: EAIV27030
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27030
+      key: level
+      value: theme
+    - command: set-map-value
+      target-map: EAIV27030
+      key: title
+      value: EAIV27020
+    - command: set-map-value
+      target-map: EAIV27030
+      key: description
+      value: EAIV27021
+    - command: set-map-value
+      target-map: EAIV27030
+      key: estimate
+      value: EAIV27022
+    - command: set-map-value
+      target-map: EAIV27030
+      key: parent
+      value: EAIV27024
+    - command: mesh-invoke
+      capability: EAMC27002
+      request: EAIV27030
+      assign-to: EAIV27031
+    - command: set
+      target: EAIV27020
+      value: ''
+    - command: set
+      target: EAIV27021
+      value: ''
+    - command: set
+      target: EAIV27022
+      value: ''
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27034
+      assign-to: EAIV27002
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27033
+      assign-to: EAIV27013
+
+- name-code: EALC27061
+  name: Create Portfolio
+  context:
+    steps:
+    - command: set
+      target: EAIV27030
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27030
+      key: level
+      value: portfolio
+    - command: set-map-value
+      target-map: EAIV27030
+      key: title
+      value: EAIV27020
+    - command: set-map-value
+      target-map: EAIV27030
+      key: description
+      value: EAIV27021
+    - command: set-map-value
+      target-map: EAIV27030
+      key: estimate
+      value: EAIV27022
+    - command: set-map-value
+      target-map: EAIV27030
+      key: parent
+      value: EAIV27024
+    - command: mesh-invoke
+      capability: EAMC27002
+      request: EAIV27030
+      assign-to: EAIV27031
+    - command: set
+      target: EAIV27020
+      value: ''
+    - command: set
+      target: EAIV27021
+      value: ''
+    - command: set
+      target: EAIV27022
+      value: ''
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27034
+      assign-to: EAIV27002
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27033
+      assign-to: EAIV27013
+
+- name-code: EALC27062
+  name: Create Solution
+  context:
+    steps:
+    - command: set
+      target: EAIV27030
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27030
+      key: level
+      value: solution
+    - command: set-map-value
+      target-map: EAIV27030
+      key: title
+      value: EAIV27020
+    - command: set-map-value
+      target-map: EAIV27030
+      key: description
+      value: EAIV27021
+    - command: set-map-value
+      target-map: EAIV27030
+      key: estimate
+      value: EAIV27022
+    - command: set-map-value
+      target-map: EAIV27030
+      key: parent
+      value: EAIV27024
+    - command: mesh-invoke
+      capability: EAMC27002
+      request: EAIV27030
+      assign-to: EAIV27031
+    - command: set
+      target: EAIV27020
+      value: ''
+    - command: set
+      target: EAIV27021
+      value: ''
+    - command: set
+      target: EAIV27022
+      value: ''
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27034
+      assign-to: EAIV27002
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27033
+      assign-to: EAIV27013
+
+- name-code: EALC27063
+  name: Create Product
+  context:
+    steps:
+    - command: set
+      target: EAIV27030
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27030
+      key: level
+      value: product
+    - command: set-map-value
+      target-map: EAIV27030
+      key: title
+      value: EAIV27020
+    - command: set-map-value
+      target-map: EAIV27030
+      key: description
+      value: EAIV27021
+    - command: set-map-value
+      target-map: EAIV27030
+      key: estimate
+      value: EAIV27022
+    - command: set-map-value
+      target-map: EAIV27030
+      key: parent
+      value: EAIV27024
+    - command: mesh-invoke
+      capability: EAMC27002
+      request: EAIV27030
+      assign-to: EAIV27031
+    - command: set
+      target: EAIV27020
+      value: ''
+    - command: set
+      target: EAIV27021
+      value: ''
+    - command: set
+      target: EAIV27022
+      value: ''
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27034
+      assign-to: EAIV27002
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27033
+      assign-to: EAIV27013
+
+- name-code: EALC27064
+  name: Create Epic
+  context:
+    steps:
+    - command: set
+      target: EAIV27030
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27030
+      key: level
+      value: epic
+    - command: set-map-value
+      target-map: EAIV27030
+      key: title
+      value: EAIV27020
+    - command: set-map-value
+      target-map: EAIV27030
+      key: description
+      value: EAIV27021
+    - command: set-map-value
+      target-map: EAIV27030
+      key: estimate
+      value: EAIV27022
+    - command: set-map-value
+      target-map: EAIV27030
+      key: parent
+      value: EAIV27024
+    - command: mesh-invoke
+      capability: EAMC27002
+      request: EAIV27030
+      assign-to: EAIV27031
+    - command: set
+      target: EAIV27020
+      value: ''
+    - command: set
+      target: EAIV27021
+      value: ''
+    - command: set
+      target: EAIV27022
+      value: ''
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27034
+      assign-to: EAIV27002
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27033
+      assign-to: EAIV27013
+
+- name-code: EALC27065
+  name: Create PI
+  context:
+    steps:
+    - command: set
+      target: EAIV27030
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27030
+      key: level
+      value: pi
+    - command: set-map-value
+      target-map: EAIV27030
+      key: title
+      value: EAIV27020
+    - command: set-map-value
+      target-map: EAIV27030
+      key: description
+      value: EAIV27021
+    - command: set-map-value
+      target-map: EAIV27030
+      key: estimate
+      value: EAIV27022
+    - command: set-map-value
+      target-map: EAIV27030
+      key: parent
+      value: EAIV27024
+    - command: mesh-invoke
+      capability: EAMC27002
+      request: EAIV27030
+      assign-to: EAIV27031
+    - command: set
+      target: EAIV27020
+      value: ''
+    - command: set
+      target: EAIV27021
+      value: ''
+    - command: set
+      target: EAIV27022
+      value: ''
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27034
+      assign-to: EAIV27002
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27033
+      assign-to: EAIV27013
+
+- name-code: EALC27066
+  name: Create Sprint
+  context:
+    steps:
+    - command: set
+      target: EAIV27030
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27030
+      key: level
+      value: sprint
+    - command: set-map-value
+      target-map: EAIV27030
+      key: title
+      value: EAIV27020
+    - command: set-map-value
+      target-map: EAIV27030
+      key: description
+      value: EAIV27021
+    - command: set-map-value
+      target-map: EAIV27030
+      key: estimate
+      value: EAIV27022
+    - command: set-map-value
+      target-map: EAIV27030
+      key: parent
+      value: EAIV27024
+    - command: mesh-invoke
+      capability: EAMC27002
+      request: EAIV27030
+      assign-to: EAIV27031
+    - command: set
+      target: EAIV27020
+      value: ''
+    - command: set
+      target: EAIV27021
+      value: ''
+    - command: set
+      target: EAIV27022
+      value: ''
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27034
+      assign-to: EAIV27002
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27033
+      assign-to: EAIV27013
+
+- name-code: EALC27067
+  name: Create Story
+  context:
+    steps:
+    - command: set
+      target: EAIV27030
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27030
+      key: level
+      value: story
+    - command: set-map-value
+      target-map: EAIV27030
+      key: title
+      value: EAIV27020
+    - command: set-map-value
+      target-map: EAIV27030
+      key: description
+      value: EAIV27021
+    - command: set-map-value
+      target-map: EAIV27030
+      key: estimate
+      value: EAIV27022
+    - command: set-map-value
+      target-map: EAIV27030
+      key: parent
+      value: EAIV27024
+    - command: mesh-invoke
+      capability: EAMC27002
+      request: EAIV27030
+      assign-to: EAIV27031
+    - command: set
+      target: EAIV27020
+      value: ''
+    - command: set
+      target: EAIV27021
+      value: ''
+    - command: set
+      target: EAIV27022
+      value: ''
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27034
+      assign-to: EAIV27002
+    - command: mesh-invoke
+      capability: EAMC27001
+      request: EAIV27033
+      assign-to: EAIV27013

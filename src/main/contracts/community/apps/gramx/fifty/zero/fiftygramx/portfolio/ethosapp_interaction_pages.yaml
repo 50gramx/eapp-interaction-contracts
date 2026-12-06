@@ -1,0 +1,49 @@
+# Portfolio, release 1: four pages. Themes is the way in; an item page opens
+# for any level and drills down the ladder.
+- name-code: EAIP27001
+  name: Portfolio
+  navigation:
+    heading: Portfolio
+    label: Themes
+    order: 10
+  on-appear: EALC27001
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27001
+
+- name-code: EAIP27002
+  name: Item
+  on-appear: EALC27011
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27002
+    - EAIT27003
+    - EAIT27004
+    - EAIT27005
+    - EAIT27006
+
+- name-code: EAIP27003
+  name: New Item
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27010
+    - EAIT27011
+    - EAIT27012
+    - EAIT27013
+    - EAIT27014
+    - EAIT27015
+    - EAIT27016
+    - EAIT27017
+    - EAIT27018
+    - EAIT27020
+
+- name-code: EAIP27004
+  name: Plan Epic
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27030
+    - EAIT27031

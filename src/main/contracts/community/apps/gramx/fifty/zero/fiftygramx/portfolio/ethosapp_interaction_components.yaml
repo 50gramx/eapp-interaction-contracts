@@ -1,0 +1,385 @@
+# Portfolio, release 1: components. Existing EIC parts only; where the design
+# has a part Jittery does not yet (board, breadcrumb, gate pill, cost chip),
+# a plainer one stands in until it exists (design 13_RENDERING_AND_DESIGN_KIT.md).
+- name-code: EAIC27001
+  name: Themes Header
+  component:
+    name-code: EIC1004
+    label: Themes
+
+- name-code: EAIC27002
+  name: Themes Intro
+  component:
+    name-code: EIC1020
+    text: Everything you build sits under a strategic theme. Open one to see what is inside it and where it stands.
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC27003
+  name: Themes List
+  component:
+    name-code: EIC1026
+    source: EAIV27002.items
+    title-field: title
+    subtitle-field: status
+    trailing-text-field: level
+    on-item-tap: EALC27010
+    empty-message: 'No themes yet. Start with one: what is the company trying to achieve?'
+
+- name-code: EAIC27004
+  name: New Theme Button
+  component:
+    name-code: EIC1006
+    label: New theme
+    on-click: EALC27020
+
+- name-code: EAIC27010
+  name: Item Level
+  component:
+    name-code: EIC1020
+    text: EAIV27011.rollup.level
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC27011
+  name: Item Title
+  component:
+    name-code: EIC1020
+    text: EAIV27011.rollup.title
+    variant: heading03
+
+- name-code: EAIC27012
+  name: Item Sentence
+  component:
+    name-code: EIC1020
+    text: EAIV27011.tell_user
+    variant: body01
+
+- name-code: EAIC27013
+  name: Stories Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27011.rollup.stories
+    label: Stories
+    status: neutral
+
+- name-code: EAIC27014
+  name: Done Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27011.rollup.done
+    label: Done
+    status: positive
+
+- name-code: EAIC27015
+  name: In Progress Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27011.rollup.in_progress
+    label: In progress
+    status: primary
+
+- name-code: EAIC27016
+  name: Blocked Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27011.rollup.blocked
+    label: Blocked
+    status: negative
+
+- name-code: EAIC27017
+  name: Metrics Row
+  component:
+    name-code: EIC1012
+    children-components:
+    - EAIC27013
+    - EAIC27014
+    - EAIC27015
+    - EAIC27016
+
+- name-code: EAIC27018
+  name: Item Error
+  component:
+    name-code: EIC1020
+    text: EAIV27011.error
+    variant: body01
+    color: negative
+
+- name-code: EAIC27020
+  name: Inside Header
+  component:
+    name-code: EIC1004
+    label: Inside it
+
+- name-code: EAIC27021
+  name: Children List
+  component:
+    name-code: EIC1026
+    source: EAIV27013.items
+    title-field: title
+    subtitle-field: status
+    trailing-text-field: level
+    on-item-tap: EALC27010
+    empty-message: Nothing inside it yet.
+
+- name-code: EAIC27022
+  name: Add Inside Button
+  component:
+    name-code: EIC1008
+    label: Add inside
+    on-click: EALC27021
+
+- name-code: EAIC27030
+  name: Plan Epic Button
+  component:
+    name-code: EIC1006
+    label: Plan this epic
+    on-click: EALC27030
+
+- name-code: EAIC27031
+  name: Plan Epic Note
+  component:
+    name-code: EIC1020
+    text: PI planning lists the stories that still need an owner. A story cannot start until its sprint is committed.
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC27040
+  name: Commit Sprint Button
+  component:
+    name-code: EIC1006
+    label: Commit this sprint
+    on-click: EALC27040
+
+- name-code: EAIC27041
+  name: Commit Result
+  component:
+    name-code: EIC1020
+    text: EAIV27043.status
+    variant: body01
+
+- name-code: EAIC27042
+  name: Commit Error
+  component:
+    name-code: EIC1020
+    text: EAIV27043.error
+    variant: body01
+    color: negative
+
+- name-code: EAIC27050
+  name: Gate Button
+  component:
+    name-code: EIC1008
+    label: Can work start?
+    on-click: EALC27050
+
+- name-code: EAIC27051
+  name: Gate Open
+  component:
+    name-code: EIC1031
+    value: EAIV27045.open
+    label: Work may start
+    status: neutral
+
+- name-code: EAIC27052
+  name: Gate Why
+  component:
+    name-code: EIC1020
+    text: EAIV27045.why
+    variant: body01
+
+- name-code: EAIC27060
+  name: Title Field
+  component:
+    name-code: EIC1009
+    label: Title
+    hint-text: What it is, in a few words
+    text-bind: EAIV27020
+
+- name-code: EAIC27061
+  name: Description Field
+  component:
+    name-code: EIC1009
+    label: Description
+    hint-text: Why it matters, and for whom
+    text-bind: EAIV27021
+
+- name-code: EAIC27062
+  name: Estimate Field
+  component:
+    name-code: EIC1009
+    label: Estimate (stories)
+    hint-text: Points or hours, as your company counts
+    text-bind: EAIV27022
+
+- name-code: EAIC27063
+  name: Created Title
+  component:
+    name-code: EIC1020
+    text: EAIV27031.title
+    variant: heading01
+
+- name-code: EAIC27064
+  name: Created Error
+  component:
+    name-code: EIC1020
+    text: EAIV27031.error
+    variant: body01
+    color: negative
+
+- name-code: EAIC27065
+  name: Back Button
+  component:
+    name-code: EIC1008
+    label: Back
+    on-click: EALC27022
+
+- name-code: EAIC27070
+  name: Create Theme Button
+  component:
+    name-code: EIC1006
+    label: Create a theme
+    on-click: EALC27060
+
+- name-code: EAIC27071
+  name: Create Portfolio Button
+  component:
+    name-code: EIC1008
+    label: Create a portfolio
+    on-click: EALC27061
+
+- name-code: EAIC27072
+  name: Create Solution Button
+  component:
+    name-code: EIC1008
+    label: Create a solution
+    on-click: EALC27062
+
+- name-code: EAIC27073
+  name: Create Product Button
+  component:
+    name-code: EIC1008
+    label: Create a product
+    on-click: EALC27063
+
+- name-code: EAIC27074
+  name: Create Epic Button
+  component:
+    name-code: EIC1006
+    label: Create an epic
+    on-click: EALC27064
+
+- name-code: EAIC27075
+  name: Create Pi Button
+  component:
+    name-code: EIC1008
+    label: Create a PI
+    on-click: EALC27065
+
+- name-code: EAIC27076
+  name: Create Sprint Button
+  component:
+    name-code: EIC1008
+    label: Create a sprint
+    on-click: EALC27066
+
+- name-code: EAIC27077
+  name: Create Story Button
+  component:
+    name-code: EIC1006
+    label: Create a story
+    on-click: EALC27067
+
+- name-code: EAIC27080
+  name: Plan Status
+  component:
+    name-code: EIC1020
+    text: EAIV27041.status
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC27081
+  name: Plan Next
+  component:
+    name-code: EIC1020
+    text: EAIV27041.next
+    variant: body01
+
+- name-code: EAIC27082
+  name: Plan Error
+  component:
+    name-code: EIC1020
+    text: EAIV27041.error
+    variant: body01
+    color: negative
+
+- name-code: EAIC27083
+  name: Needs Owners Header
+  component:
+    name-code: EIC1004
+    label: Still to plan
+
+- name-code: EAIC27084
+  name: Needs Owners Table
+  component:
+    name-code: EIC1032
+    source: EAIV27041.needs_owners
+    columns:
+    - Story
+    - Sprint
+    - Plan as
+    fields:
+    - story_id
+    - sprint_id
+    - plan_as
+    empty-message: Every story in this epic has an owner.
+
+- name-code: EAIC27085
+  name: Committed Header
+  component:
+    name-code: EIC1004
+    label: Committed
+
+- name-code: EAIC27086
+  name: Committed Table
+  component:
+    name-code: EIC1032
+    source: EAIV27041.committed
+    columns:
+    - Story
+    - Owner
+    - Sprint
+    fields:
+    - story_id
+    - operator_id
+    - sprint_id
+    empty-message: No commitments recorded in this planning.
+
+- name-code: EAIC27087
+  name: Unowned Header
+  component:
+    name-code: EIC1004
+    label: Nobody owns these yet
+
+- name-code: EAIC27088
+  name: Unowned Table
+  component:
+    name-code: EIC1032
+    source: EAIV27041.unowned
+    columns:
+    - Story
+    - Title
+    - Why
+    fields:
+    - story_id
+    - title
+    - reason
+    empty-message: None.
+
+- name-code: EAIC27089
+  name: Owners Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: Owners come from Evo’s planner
+    body: Asking Evo for owners from this page, and giving a story to a person, come with the rest of release 1.

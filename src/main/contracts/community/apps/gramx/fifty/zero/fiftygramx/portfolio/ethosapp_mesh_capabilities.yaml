@@ -1,0 +1,173 @@
+# PORTFOLIO, RELEASE 1: THE CONTRACT BOTH SIDES BUILD TO (6 Dec 2026)
+#
+# Served by the operator fiftygramx.portfolio.v1 (epn-operators-private
+# operators/portfolio/v1). Each capability names the operator capability that
+# answers it (`operator:`). Field names in the messages are the operator's own
+# argument and answer names (a shipped contract is the identity: no renaming
+# at the door, internal/eappbundle/codec.go), so properties carry `name` only.
+#
+# SERVED NOW: EAMC27001-27006. NOT SERVED YET: EAMC27010-27019, the backend
+# work of release 1 (epn-daemon backlog R7; gaps in
+# operators/portfolio/v1/design/11_BACKEND_READINESS.md). No page calls an
+# unserved capability. When the operator serves them, this file moves into the
+# bundle's eapp/ folder and the pages that need them are added.
+#
+# One change the served ones need first (R7-1): portfolio.item.list answers a
+# bare list; a contract answer is a message, so it must answer {"items": [...]}.
+
+# ── served ──────────────────────────────────────────────────────────────────
+
+# EAMC27001 - Items: the items at a level, or the children of one item.
+- name-code: EAMC27001
+  name: Items
+  operator: portfolio.item.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27001
+    expects: EAMV27001
+    returns: EAMV27002
+
+# EAMC27002 - New Item: an item at any level under its parent.
+- name-code: EAMC27002
+  name: New Item
+  operator: portfolio.item.create
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27002
+    expects: EAMV27003
+    returns: EAMV27004
+
+# EAMC27003 - Status: one item's status rolled up from its stories, and a sentence for a person.
+- name-code: EAMC27003
+  name: Status
+  operator: portfolio.status
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27003
+    expects: EAMV27005
+    returns: EAMV27006
+
+# EAMC27004 - Gate: whether work may start from a story, and what is missing if not.
+- name-code: EAMC27004
+  name: Gate
+  operator: portfolio.story.gate
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27004
+    expects: EAMV27007
+    returns: EAMV27008
+
+# EAMC27005 - Plan Epic: PI planning; without owners, the stories still to plan.
+- name-code: EAMC27005
+  name: Plan Epic
+  operator: portfolio.pi.plan
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27005
+    expects: EAMV27009
+    returns: EAMV27010
+
+# EAMC27006 - Commit Sprint: once every story in it has an owner's commitment.
+- name-code: EAMC27006
+  name: Commit Sprint
+  operator: portfolio.sprint.commit
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27006
+    expects: EAMV27011
+    returns: EAMV27012
+
+# ── not served yet (R7) ─────────────────────────────────────────────────────
+
+# EAMC27010 - Item: one item with its parents (for the breadcrumb), children and cost so far.
+- name-code: EAMC27010
+  name: Item
+  operator: portfolio.item.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27010, expects: EAMV27020, returns: EAMV27021}
+
+# EAMC27011 - Edit Item: title, description, estimate, acceptance; names the revision it edits (D120.6).
+- name-code: EAMC27011
+  name: Edit Item
+  operator: portfolio.item.update
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27011, expects: EAMV27022, returns: EAMV27021}
+
+# EAMC27012 - Move Item: to another parent or sprint; refused once work started.
+- name-code: EAMC27012
+  name: Move Item
+  operator: portfolio.item.move
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27012, expects: EAMV27023, returns: EAMV27021}
+
+# EAMC27013 - Cancel Item: with a reason; its stories stop counting (gap 8).
+- name-code: EAMC27013
+  name: Cancel Item
+  operator: portfolio.item.cancel
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27013, expects: EAMV27024, returns: EAMV27021}
+
+# EAMC27014 - Propose Owners: Evo's proposed owner per story, kept until accepted (gap 3, LP-16).
+- name-code: EAMC27014
+  name: Propose Owners
+  operator: portfolio.pi.propose
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27014, expects: EAMV27025, returns: EAMV27026}
+
+# EAMC27015 - Re-plan Story: replace a commitment, with who and why; refused once in progress (gap 4).
+- name-code: EAMC27015
+  name: Re-plan Story
+  operator: portfolio.pi.replan
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27015, expects: EAMV27027, returns: EAMV27010}
+
+# EAMC27016 - Capacity: a sprint's estimates per owner against capacity (gap 6).
+- name-code: EAMC27016
+  name: Capacity
+  operator: portfolio.sprint.capacity
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27016, expects: EAMV27011, returns: EAMV27028}
+
+# EAMC27017 - Board: a sprint's stories by status, with owner and cost (gap 7: status written down to sprints).
+- name-code: EAMC27017
+  name: Board
+  operator: portfolio.sprint.board
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27017, expects: EAMV27011, returns: EAMV27029}
+
+# EAMC27018 - Cost: what an item cost, story by story, from the signed receipts of the runs that served it.
+- name-code: EAMC27018
+  name: Cost
+  operator: portfolio.item.cost
+  mode: read_only
+  scope: gramx
+  meter: calls
+  mesh: {context: discover, method: EAMC27018, expects: EAMV27020, returns: EAMV27030}
+
+# EAMC27019 - My Work: what the person (or their agents) owns, by sprint (gap 5: people as owners).
+- name-code: EAMC27019
+  name: My Work
+  operator: portfolio.my.work
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27019, expects: EAMV27031, returns: EAMV27002}
