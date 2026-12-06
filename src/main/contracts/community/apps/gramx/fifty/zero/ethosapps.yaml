@@ -292,6 +292,13 @@
     window-title: "Portfolio"
     home-app: portfolio
     launch-environment: com.50gramx.50.fiftygramx.*
+    ios:
+      # iPhone and iPad (and Apple Silicon Macs, which run iPad apps from TestFlight
+      # and the App Store). Bundle id by the usual nomenclature: its Android
+      # applicationId, com.fiftygramx.fifty.zero.portfolio. TestFlight takes the
+      # build once App Store Connect has an app record for that bundle id.
+      team-id: V9YYYP7GU9
+      display-name: Portfolio
     site:
       summary: "Plan software from strategy to story, and start work only from a committed sprint."
       category: Productivity
