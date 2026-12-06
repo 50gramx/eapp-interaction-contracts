@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_sign_out_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Sign Out capability executes",
+  "capability": "EALC31002",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31003"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31003 is populated",
+    "state": "EAIV31003 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31002",
+    "When capability EALC31002 (Sign Out) is invoked": "EALC31002",
+    "Then EAIV31003 (Sign-in Answer) is not empty": "EAIV31003"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31002"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31003"
+    }
+  ]
+}
