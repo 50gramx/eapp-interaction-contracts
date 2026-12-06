@@ -338,8 +338,10 @@
 # THE FABRIC SERVICE APPS (founder, 7 Dec 2026): every person-facing service is
 # its own app in the stores, because most people start on a phone and look for
 # the one job they need. Each is the same engine and the same network: its
-# eApp is fiftygramx/<app>, its icon brands/<id>/icon.png (the gram mark in the
-# service group's hue), its bundle id the Android applicationId
+# eApp is fiftygramx/<app>, its icon brands/<id>/icon.png (the service's own
+# mark from the site: the glyph of what it does on its group's colour, the gram
+# in the corner; drawn by the site's scripts/make-app-icons.mjs), its bundle id
+# the Android applicationId
 # com.fiftygramx.fifty.zero.<id>. Names are working names until the narrative
 # gives store names. TestFlight takes a build once App Store Connect has an app
 # record for that bundle id.
