@@ -1,0 +1,101 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_create_solution_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Create Solution capability executes",
+  "capability": "EALC27062",
+  "inputs": {
+    "EAIV27020": "test-value",
+    "EAIV27021": "test-value",
+    "EAIV27022": "test-value",
+    "EAIV27024": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27031",
+      "EAIV27020",
+      "EAIV27021",
+      "EAIV27022",
+      "EAIV27002",
+      "EAIV27013"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27031 is populated; EAIV27020 is populated; EAIV27021 is populated; EAIV27022 is populated; EAIV27002 is populated; EAIV27013 is populated",
+    "state": "EAIV27031 populated, EAIV27020 populated, EAIV27021 populated, EAIV27022 populated, EAIV27002 populated, EAIV27013 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27020 (New Title) is set to \"test-value\"": "EAIV27020",
+    "And EAIV27021 (New Description) is set to \"test-value\"": "EAIV27021",
+    "And EAIV27022 (New Estimate) is set to \"test-value\"": "EAIV27022",
+    "And EAIV27024 (New Parent) is set to \"test-value\"": "EAIV27024",
+    "When capability EALC27062 (Create Solution) is invoked": "EALC27062",
+    "Then EAIV27031 (New Item Answer) is not empty": "EAIV27031",
+    "Then EAIV27020 (New Title) is not empty": "EAIV27020",
+    "Then EAIV27021 (New Description) is not empty": "EAIV27021",
+    "Then EAIV27022 (New Estimate) is not empty": "EAIV27022",
+    "Then EAIV27002 (Themes) is not empty": "EAIV27002",
+    "Then EAIV27013 (Children) is not empty": "EAIV27013"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27020",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27021",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27022",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27024",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27062"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27031"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27020"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27021"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27022"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27002"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27013"
+    }
+  ]
+}

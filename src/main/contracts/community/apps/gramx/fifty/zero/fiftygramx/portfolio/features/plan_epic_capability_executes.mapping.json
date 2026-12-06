@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_plan_epic_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Plan Epic capability executes",
+  "capability": "EALC27030",
+  "inputs": {
+    "EAIV27010": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27041"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27041 is populated",
+    "state": "EAIV27041 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "When capability EALC27030 (Plan Epic) is invoked": "EALC27030",
+    "Then EAIV27041 (Plan Answer) is not empty": "EAIV27041"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27030"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27041"
+    }
+  ]
+}
