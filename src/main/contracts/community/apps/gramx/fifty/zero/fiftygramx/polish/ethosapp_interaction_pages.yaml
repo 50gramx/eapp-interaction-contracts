@@ -1,0 +1,12 @@
+- name-code: EAIP47001
+  name: Polish
+  navigation:
+    heading: Polish
+    label: Polish
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT47001
+    - EAIT47002
+    - EAIT47003

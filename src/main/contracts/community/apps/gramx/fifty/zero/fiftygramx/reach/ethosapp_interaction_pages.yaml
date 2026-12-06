@@ -1,0 +1,12 @@
+- name-code: EAIP61001
+  name: Reach
+  navigation:
+    heading: Reach
+    label: Reach
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT61001
+    - EAIT61002
+    - EAIT61003

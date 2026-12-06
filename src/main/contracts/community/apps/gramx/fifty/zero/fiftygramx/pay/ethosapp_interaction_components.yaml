@@ -1,0 +1,43 @@
+- name-code: EAIC64001
+  name: Pay Heading
+  component:
+    name-code: EIC1004
+    label: Pay
+- name-code: EAIC64002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Meters every piece of work, signs a receipt for it, and settles what each gram is owed.
+    variant: body01
+- name-code: EAIC64003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: One record of what everything cost, signed, for every service here.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC64010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: 'Partly running: some of it works today.'
+    variant: body01
+- name-code: EAIC64011
+  name: Not There Yet
+  component:
+    name-code: EIC1020
+    text: 'Not there yet: Real money (taking payments and paying out) is switched off until the founder opens it.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC64020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC64001
+- name-code: EAIC64021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC64002

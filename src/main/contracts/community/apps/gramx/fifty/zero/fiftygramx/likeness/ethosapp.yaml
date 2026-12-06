@@ -1,0 +1,15 @@
+# Likeness: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "likeness" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: likeness
+name: Likeness
+org: fiftygramx
+version: 1.0.0
+about: Speaks in a voice you choose, only where you have the right to use it.
+icon: voice_chat
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- likeness
+- voice

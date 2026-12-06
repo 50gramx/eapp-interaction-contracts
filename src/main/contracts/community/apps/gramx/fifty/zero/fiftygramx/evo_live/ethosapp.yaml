@@ -1,0 +1,17 @@
+# Evo Live: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "evolive" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: evo_live
+name: Evo Live
+org: fiftygramx
+version: 1.0.0
+about: 'Talk to Evo by voice: it takes turns, you can interrupt, it sees through your camera when you let it, and it places what it sees in the world.'
+icon: mic
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- call
+- look
+- pin
+- voice

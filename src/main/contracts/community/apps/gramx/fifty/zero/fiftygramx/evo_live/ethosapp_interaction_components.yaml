@@ -1,0 +1,64 @@
+- name-code: EAIC40001
+  name: Evo Live Heading
+  component:
+    name-code: EIC1004
+    label: Evo Live
+- name-code: EAIC40002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: 'Talk to Evo by voice: it takes turns, you can interrupt, it sees through your camera when you let it, and it places what it sees in the world.'
+    variant: body01
+- name-code: EAIC40003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: A voice conversation with your own agent, on machines you own.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC40004
+  name: What You Get 2
+  component:
+    name-code: EIC1020
+    text: Show Evo the thing instead of describing it.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC40005
+  name: What You Get 3
+  component:
+    name-code: EIC1020
+    text: What you show Evo is remembered in its place.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC40010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Built, and being measured before it opens to everyone.
+    variant: body01
+- name-code: EAIC40011
+  name: Not There Yet
+  component:
+    name-code: EIC1020
+    text: 'Not there yet: Phones cannot take a call on their own yet: the phone app has no engine. Video in the call is Look.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC40012
+  name: Inside This App
+  component:
+    name-code: EIC1020
+    text: 'Inside this app: Call, Look, Pin.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC40020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC40001
+- name-code: EAIC40021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC40002

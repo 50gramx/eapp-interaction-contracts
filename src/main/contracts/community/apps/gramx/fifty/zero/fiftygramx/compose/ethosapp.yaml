@@ -1,0 +1,15 @@
+# Compose: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "compose" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: compose
+name: Compose
+org: fiftygramx
+version: 1.0.0
+about: Makes music from a description.
+icon: music_note
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- compose
+- sound

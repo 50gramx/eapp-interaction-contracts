@@ -292,6 +292,7 @@
     window-title: "Portfolio"
     home-app: portfolio
     launch-environment: com.50gramx.50.fiftygramx.*
+    app-icon: brands/portfolio/icon.png
     ios:
       # iPhone and iPad (and Apple Silicon Macs, which run iPad apps from TestFlight
       # and the App Store). Bundle id by the usual nomenclature: its Android
@@ -332,4 +333,1484 @@
     - name: portfolio
       live: true
     - name: identity
+      live: true
+
+# THE FABRIC SERVICE APPS (founder, 7 Dec 2026): every person-facing service is
+# its own app in the stores, because most people start on a phone and look for
+# the one job they need. Each is the same engine and the same network: its
+# eApp is fiftygramx/<app>, its icon brands/<id>/icon.png (the gram mark in the
+# service group's hue), its bundle id the Android applicationId
+# com.fiftygramx.fifty.zero.<id>. Names are working names until the narrative
+# gives store names. TestFlight takes a build once App Store Connect has an app
+# record for that bundle id.
+- organisation: fiftygramx
+  brand:
+    id: evolive
+    community-code: 50
+    display-name: "Evo Live"
+    product-name: "50GRAMx Evo Live"
+    window-title: "Evo Live"
+    home-app: evo_live
+    launch-environment: com.50gramx.50.fiftygramx.evo_live
+    app-icon: brands/evolive/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Evo Live"
+    site:
+      summary: "Talk to Evo by voice: it takes turns, you can interrupt, it sees through your camera when you let it, and it places what it sees in the world."
+      category: "Productivity"
+      developer: 50GRAMx
+      description: "Talk to Evo by voice: it takes turns, you can interrupt, it sees through your camera when you let it, and it places what it sees in the world. A voice conversation with your own agent, on machines you own. Show Evo the thing instead of describing it. What you show Evo is remembered in its place."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: evolive_session.json
+      singleton-name: 50gramx_evolive_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: evo_live
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: scribe
+    community-code: 50
+    display-name: "Scribe"
+    product-name: "50GRAMx Scribe"
+    window-title: "Scribe"
+    home-app: scribe
+    launch-environment: com.50gramx.50.fiftygramx.scribe
+    app-icon: brands/scribe/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Scribe"
+    site:
+      summary: "Transcribes your recordings in the background."
+      category: "Productivity"
+      developer: 50GRAMx
+      description: "Transcribes your recordings in the background. Hand over a recording; get back a transcript with who spoke and in which language. Live captions and transcripts, Indian languages included. Meeting transcripts split by speaker."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: scribe_session.json
+      singleton-name: 50gramx_scribe_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: scribe
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: interpret
+    community-code: 50
+    display-name: "Interpret"
+    product-name: "50GRAMx Interpret"
+    window-title: "Interpret"
+    home-app: interpret
+    launch-environment: com.50gramx.50.fiftygramx.interpret
+    app-icon: brands/interpret/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Interpret"
+    site:
+      summary: "Turns spoken language into another language."
+      category: "Travel"
+      developer: 50GRAMx
+      description: "Turns spoken language into another language. Speak in one language, be heard in another."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: interpret_session.json
+      singleton-name: 50gramx_interpret_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: interpret
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: translate
+    community-code: 50
+    display-name: "Translate"
+    product-name: "50GRAMx Translate"
+    window-title: "Translate"
+    home-app: translate
+    launch-environment: com.50gramx.50.fiftygramx.translate
+    app-icon: brands/translate/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Translate"
+    site:
+      summary: "Translates text, including Indian languages."
+      category: "Reference"
+      developer: 50GRAMx
+      description: "Translates text, including Indian languages. Text in the language people read."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: translate_session.json
+      singleton-name: 50gramx_translate_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: translate
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: speak
+    community-code: 50
+    display-name: "Speak"
+    product-name: "50GRAMx Speak"
+    window-title: "Speak"
+    home-app: speak
+    launch-environment: com.50gramx.50.fiftygramx.speak
+    app-icon: brands/speak/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Speak"
+    site:
+      summary: "Reads text aloud in a voice."
+      category: "Productivity"
+      developer: 50GRAMx
+      description: "Reads text aloud in a voice. Speech in Indian languages and English."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: speak_session.json
+      singleton-name: 50gramx_speak_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: speak
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: diction
+    community-code: 50
+    display-name: "Diction"
+    product-name: "50GRAMx Diction"
+    window-title: "Diction"
+    home-app: diction
+    launch-environment: com.50gramx.50.fiftygramx.diction
+    app-icon: brands/diction/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Diction"
+    site:
+      summary: "Checks the sounds that were spoken, not only the words: pronunciation."
+      category: "Education"
+      developer: 50GRAMx
+      description: "Checks the sounds that were spoken, not only the words: pronunciation. Pronunciation feedback for learners and teachers. Emotion in speech, per language."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: diction_session.json
+      singleton-name: 50gramx_diction_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: diction
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: likeness
+    community-code: 50
+    display-name: "Likeness"
+    product-name: "50GRAMx Likeness"
+    window-title: "Likeness"
+    home-app: likeness
+    launch-environment: com.50gramx.50.fiftygramx.likeness
+    app-icon: brands/likeness/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Likeness"
+    site:
+      summary: "Speaks in a voice you choose, only where you have the right to use it."
+      category: "Productivity"
+      developer: 50GRAMx
+      description: "Speaks in a voice you choose, only where you have the right to use it. Your own voice for your own agent."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: likeness_session.json
+      singleton-name: 50gramx_likeness_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: likeness
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: polish
+    community-code: 50
+    display-name: "Polish"
+    product-name: "50GRAMx Polish"
+    window-title: "Polish"
+    home-app: polish
+    launch-environment: com.50gramx.50.fiftygramx.polish
+    app-icon: brands/polish/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Polish"
+    site:
+      summary: "Cleans and converts audio files."
+      category: "Music"
+      developer: 50GRAMx
+      description: "Cleans and converts audio files. Cleaner recordings without uploading them. Know what was going on around the speech."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: polish_session.json
+      singleton-name: 50gramx_polish_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: polish
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: compose
+    community-code: 50
+    display-name: "Compose"
+    product-name: "50GRAMx Compose"
+    window-title: "Compose"
+    home-app: compose
+    launch-environment: com.50gramx.50.fiftygramx.compose
+    app-icon: brands/compose/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Compose"
+    site:
+      summary: "Makes music from a description."
+      category: "Music"
+      developer: 50GRAMx
+      description: "Makes music from a description. Music for a video or an app, made on your machines."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: compose_session.json
+      singleton-name: 50gramx_compose_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: compose
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: draw
+    community-code: 50
+    display-name: "Draw"
+    product-name: "50GRAMx Draw"
+    window-title: "Draw"
+    home-app: draw
+    launch-environment: com.50gramx.50.fiftygramx.draw
+    app-icon: brands/draw/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Draw"
+    site:
+      summary: "Makes images from a description."
+      category: "Graphics & Design"
+      developer: 50GRAMx
+      description: "Makes images from a description. Images for a page, a post or a product."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: draw_session.json
+      singleton-name: 50gramx_draw_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: draw
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: film
+    community-code: 50
+    display-name: "Film"
+    product-name: "50GRAMx Film"
+    window-title: "Film"
+    home-app: film
+    launch-environment: com.50gramx.50.fiftygramx.film
+    app-icon: brands/film/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Film"
+    site:
+      summary: "Makes and animates video."
+      category: "Photo & Video"
+      developer: 50GRAMx
+      description: "Makes and animates video. Short video from words or a still."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: film_session.json
+      singleton-name: 50gramx_film_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: film
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: research
+    community-code: 50
+    display-name: "Research"
+    product-name: "50GRAMx Research"
+    window-title: "Research"
+    home-app: research
+    launch-environment: com.50gramx.50.fiftygramx.research
+    app-icon: brands/research/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Research"
+    site:
+      summary: "A research helper that answers with its sources."
+      category: "Reference"
+      developer: 50GRAMx
+      description: "A research helper that answers with its sources. Answers you can check, with where each came from."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: research_session.json
+      singleton-name: 50gramx_research_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: research
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: see
+    community-code: 50
+    display-name: "See"
+    product-name: "50GRAMx See"
+    window-title: "See"
+    home-app: see
+    launch-environment: com.50gramx.50.fiftygramx.see
+    app-icon: brands/see/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "See"
+    site:
+      summary: "Reads an image and says what is in it."
+      category: "Utilities"
+      developer: 50GRAMx
+      description: "Reads an image and says what is in it. Describe, read and answer questions about images. Spot what changed between photos. How far away each part of a photo is."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: see_session.json
+      singleton-name: 50gramx_see_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: see
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: tally
+    community-code: 50
+    display-name: "Tally"
+    product-name: "50GRAMx Tally"
+    window-title: "Tally"
+    home-app: tally
+    launch-environment: com.50gramx.50.fiftygramx.tally
+    app-icon: brands/tally/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Tally"
+    site:
+      summary: "Cuts out objects in an image and counts them."
+      category: "Business"
+      developer: 50GRAMx
+      description: "Cuts out objects in an image and counts them. Count stock on a shelf or people in a room from a photo. Detection fast enough for a live camera."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: tally_session.json
+      singleton-name: 50gramx_tally_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: tally
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: footage
+    community-code: 50
+    display-name: "Footage"
+    product-name: "50GRAMx Footage"
+    window-title: "Footage"
+    home-app: footage
+    launch-environment: com.50gramx.50.fiftygramx.footage
+    app-icon: brands/footage/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Footage"
+    site:
+      summary: "Understands what happens in a video clip."
+      category: "Photo & Video"
+      developer: 50GRAMx
+      description: "Understands what happens in a video clip. Ask what happened in a clip."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: footage_session.json
+      singleton-name: 50gramx_footage_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: footage
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: scene
+    community-code: 50
+    display-name: "Scene"
+    product-name: "50GRAMx Scene"
+    window-title: "Scene"
+    home-app: scene
+    launch-environment: com.50gramx.50.fiftygramx.scene
+    app-icon: brands/scene/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Scene"
+    site:
+      summary: "Turns captures of a place into a 3D scene."
+      category: "Photo & Video"
+      developer: 50GRAMx
+      description: "Turns captures of a place into a 3D scene. A walk-through 3D copy of a room or a shop."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: scene_session.json
+      singleton-name: 50gramx_scene_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: scene
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: scan
+    community-code: 50
+    display-name: "Scan"
+    product-name: "50GRAMx Scan"
+    window-title: "Scan"
+    home-app: scan
+    launch-environment: com.50gramx.50.fiftygramx.scan
+    app-icon: brands/scan/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Scan"
+    site:
+      summary: "Scans a room with your phone’s camera."
+      category: "Utilities"
+      developer: 50GRAMx
+      description: "Scans a room with your phone’s camera. Point a phone at a room and get its shape."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: scan_session.json
+      singleton-name: 50gramx_scan_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: scan
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: redact
+    community-code: 50
+    display-name: "Redact"
+    product-name: "50GRAMx Redact"
+    window-title: "Redact"
+    home-app: redact
+    launch-environment: com.50gramx.50.fiftygramx.redact
+    app-icon: brands/redact/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Redact"
+    site:
+      summary: "Removes faces and number plates before images leave your machine."
+      category: "Photo & Video"
+      developer: 50GRAMx
+      description: "Removes faces and number plates before images leave your machine. Share a photo of a place without sharing the people in it."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: redact_session.json
+      singleton-name: 50gramx_redact_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: redact
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: store
+    community-code: 50
+    display-name: "Store"
+    product-name: "50GRAMx Store"
+    window-title: "Store"
+    home-app: store
+    launch-environment: com.50gramx.50.fiftygramx.store
+    app-icon: brands/store/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Store"
+    site:
+      summary: "Keeps files and objects on your grams, each one addressed by its content, with copies placed on more than one machine."
+      category: "Productivity"
+      developer: 50GRAMx
+      description: "Keeps files and objects on your grams, each one addressed by its content, with copies placed on more than one machine. Files that survive one machine dying. No charge to take your own data out."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: store_session.json
+      singleton-name: 50gramx_store_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: store
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: keep
+    community-code: 50
+    display-name: "Keep"
+    product-name: "50GRAMx Keep"
+    window-title: "Keep"
+    home-app: keep
+    launch-environment: com.50gramx.50.fiftygramx.keep
+    app-icon: brands/keep/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Keep"
+    site:
+      summary: "Backup: every version kept for a set time, copies in more than one place, restore from any device."
+      category: "Utilities"
+      developer: 50GRAMx
+      description: "Backup: every version kept for a set time, copies in more than one place, restore from any device. A deleted or overwritten file comes back. A copy outside the building, without a second vendor."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: keep_session.json
+      singleton-name: 50gramx_keep_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: keep
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: pocket
+    community-code: 50
+    display-name: "Pocket"
+    product-name: "50GRAMx Pocket"
+    window-title: "Pocket"
+    home-app: pocket
+    launch-environment: com.50gramx.50.fiftygramx.pocket
+    app-icon: brands/pocket/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Pocket"
+    site:
+      summary: "Phones and tablets hold copies of the gramx’s data and serve them, putting storage people already own to use."
+      category: "Utilities"
+      developer: 50GRAMx
+      description: "Phones and tablets hold copies of the gramx’s data and serve them, putting storage people already own to use. More copies, closer to people, without buying disks."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: pocket_session.json
+      singleton-name: 50gramx_pocket_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: pocket
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: reach
+    community-code: 50
+    display-name: "Reach"
+    product-name: "50GRAMx Reach"
+    window-title: "Reach"
+    home-app: reach
+    launch-environment: com.50gramx.50.fiftygramx.reach
+    app-icon: brands/reach/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Reach"
+    site:
+      summary: "Opens your home or office machine from anywhere, with no router ports opened."
+      category: "Utilities"
+      developer: 50GRAMx
+      description: "Opens your home or office machine from anywhere, with no router ports opened. Your own machine, from your phone, anywhere."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: reach_session.json
+      singleton-name: 50gramx_reach_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: reach
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: calendar
+    community-code: 50
+    display-name: "Calendar"
+    product-name: "50GRAMx Calendar"
+    window-title: "Calendar"
+    home-app: calendar
+    launch-environment: com.50gramx.50.fiftygramx.calendar
+    app-icon: brands/calendar/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Calendar"
+    site:
+      summary: "The gramx’s shared calendar: events, sessions, sprints and reminders, kept as the gramx’s own records."
+      category: "Productivity"
+      developer: 50GRAMx
+      description: "The gramx’s shared calendar: events, sessions, sprints and reminders, kept as the gramx’s own records. One calendar for the whole gramx. Reminders and sprints sit beside the work."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: calendar_session.json
+      singleton-name: 50gramx_calendar_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: calendar
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: mail
+    community-code: 50
+    display-name: "Mail"
+    product-name: "50GRAMx Mail"
+    window-title: "Mail"
+    home-app: mail
+    launch-environment: com.50gramx.50.fiftygramx.mail
+    app-icon: brands/mail/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Mail"
+    site:
+      summary: "Sends a business’s email (receipts, sign-in links, newsletters) and keeps its mailboxes on its own grams."
+      category: "Productivity"
+      developer: 50GRAMx
+      description: "Sends a business’s email (receipts, sign-in links, newsletters) and keeps its mailboxes on its own grams. Mail that arrives, with the mailbox under the business’s control. Reach customers without a per-message bill for every alert."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: mail_session.json
+      singleton-name: 50gramx_mail_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: mail
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: pay
+    community-code: 50
+    display-name: "Pay"
+    product-name: "50GRAMx Pay"
+    window-title: "Pay"
+    home-app: pay
+    launch-environment: com.50gramx.50.fiftygramx.pay
+    app-icon: brands/pay/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Pay"
+    site:
+      summary: "Meters every piece of work, signs a receipt for it, and settles what each gram is owed."
+      category: "Finance"
+      developer: 50GRAMx
+      description: "Meters every piece of work, signs a receipt for it, and settles what each gram is owed. One record of what everything cost, signed, for every service here."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: pay_session.json
+      singleton-name: 50gramx_pay_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: pay
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: sites
+    community-code: 50
+    display-name: "Sites"
+    product-name: "50GRAMx Sites"
+    window-title: "Sites"
+    home-app: sites
+    launch-environment: com.50gramx.50.fiftygramx.sites
+    app-icon: brands/sites/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Sites"
+    site:
+      summary: "Publishes a website from a folder or a build, and serves it from your own grams with the network’s edges in front."
+      category: "Business"
+      developer: 50GRAMx
+      description: "Publishes a website from a folder or a build, and serves it from your own grams with the network’s edges in front. A site that stays up while one machine is busy or off: copies sit on several grams. Each build is a version; going back is one step. No bill for bandwidth spikes from a cloud you do not control."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: sites_session.json
+      singleton-name: 50gramx_sites_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: sites
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: watch
+    community-code: 50
+    display-name: "Watch"
+    product-name: "50GRAMx Watch"
+    window-title: "Watch"
+    home-app: watch
+    launch-environment: com.50gramx.50.fiftygramx.watch
+    app-icon: brands/watch/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Watch"
+    site:
+      summary: "Counts a site’s visitors, pages, sources and errors at the edge, with no script on the page and no cookies."
+      category: "Business"
+      developer: 50GRAMx
+      description: "Counts a site’s visitors, pages, sources and errors at the edge, with no script on the page and no cookies. Traffic numbers without a consent banner or a tracking script slowing the page. Broken links and slow pages found by the same count."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: watch_session.json
+      singleton-name: 50gramx_watch_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: watch
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: status
+    community-code: 50
+    display-name: "Status"
+    product-name: "50GRAMx Status"
+    window-title: "Status"
+    home-app: status
+    launch-environment: com.50gramx.50.fiftygramx.status
+    app-icon: brands/status/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Status"
+    site:
+      summary: "A public page that shows whether services are up, built from what the grams report."
+      category: "Business"
+      developer: 50GRAMx
+      description: "A public page that shows whether services are up, built from what the grams report. Shows what is up from the grams’ own reports."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: status_session.json
+      singleton-name: 50gramx_status_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: status
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: voiceprint
+    community-code: 50
+    display-name: "Voiceprint"
+    product-name: "50GRAMx Voiceprint"
+    window-title: "Voiceprint"
+    home-app: voiceprint
+    launch-environment: com.50gramx.50.fiftygramx.voiceprint
+    app-icon: brands/voiceprint/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Voiceprint"
+    site:
+      summary: "Matches a voice to a person who has enrolled their voice."
+      category: "Utilities"
+      developer: 50GRAMx
+      description: "Matches a voice to a person who has enrolled their voice. Evo knows who is speaking in a call."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: voiceprint_session.json
+      singleton-name: 50gramx_voiceprint_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: voiceprint
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: faces
+    community-code: 50
+    display-name: "Faces"
+    product-name: "50GRAMx Faces"
+    window-title: "Faces"
+    home-app: faces
+    launch-environment: com.50gramx.50.fiftygramx.faces
+    app-icon: brands/faces/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Faces"
+    site:
+      summary: "Recognises the people who have enrolled and agreed, on your own grams; anyone else stays a stranger and nothing about their face is kept."
+      category: "Photo & Video"
+      developer: 50GRAMx
+      description: "Recognises the people who have enrolled and agreed, on your own grams; anyone else stays a stranger and nothing about their face is kept. Evo knows who is in the room, for the people who asked it to."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: faces_session.json
+      singleton-name: 50gramx_faces_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: faces
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: branch
+    community-code: 50
+    display-name: "Branch"
+    product-name: "50GRAMx Branch"
+    window-title: "Branch"
+    home-app: branch
+    launch-environment: com.50gramx.50.fiftygramx.branch
+    app-icon: brands/branch/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Branch"
+    site:
+      summary: "Shops, clinics and offices keep working offline and sync when the line comes back."
+      category: "Business"
+      developer: 50GRAMx
+      description: "Shops, clinics and offices keep working offline and sync when the line comes back. A till or a clinic that does not stop when the internet does. Your cameras recorded on your own gram, not a camera cloud. Know what happened at a site without streaming its video anywhere."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: branch_session.json
+      singleton-name: 50gramx_branch_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: branch
+      live: true
+
+- organisation: fiftygramx
+  brand:
+    id: clients
+    community-code: 50
+    display-name: "Clients"
+    product-name: "50GRAMx Clients"
+    window-title: "Clients"
+    home-app: clients
+    launch-environment: com.50gramx.50.fiftygramx.clients
+    app-icon: brands/clients/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Clients"
+    site:
+      summary: "One gramx for an agency’s clients: their sites, domains, backups and traffic in one place."
+      category: "Business"
+      developer: 50GRAMx
+      description: "One gramx for an agency’s clients: their sites, domains, backups and traffic in one place. Less time per client on hosting chores, which costs an agency more than the hosting does."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: clients_session.json
+      singleton-name: 50gramx_clients_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: clients
       live: true

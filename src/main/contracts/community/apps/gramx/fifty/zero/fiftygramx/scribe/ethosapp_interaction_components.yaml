@@ -1,0 +1,57 @@
+- name-code: EAIC41001
+  name: Scribe Heading
+  component:
+    name-code: EIC1004
+    label: Scribe
+- name-code: EAIC41002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Transcribes your recordings in the background.
+    variant: body01
+- name-code: EAIC41003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: Hand over a recording; get back a transcript with who spoke and in which language.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC41004
+  name: What You Get 2
+  component:
+    name-code: EIC1020
+    text: Live captions and transcripts, Indian languages included.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC41005
+  name: What You Get 3
+  component:
+    name-code: EIC1020
+    text: Meeting transcripts split by speaker.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC41010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Running on the network now.
+    variant: body01
+- name-code: EAIC41012
+  name: Inside This App
+  component:
+    name-code: EIC1020
+    text: 'Inside this app: Scribe, Listen, Roster, Tongue.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC41020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC41001
+- name-code: EAIC41021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC41002

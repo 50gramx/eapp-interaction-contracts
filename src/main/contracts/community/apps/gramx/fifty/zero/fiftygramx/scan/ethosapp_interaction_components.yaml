@@ -1,0 +1,36 @@
+- name-code: EAIC56001
+  name: Scan Heading
+  component:
+    name-code: EIC1004
+    label: Scan
+- name-code: EAIC56002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Scans a room with your phone’s camera.
+    variant: body01
+- name-code: EAIC56003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: Point a phone at a room and get its shape.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC56010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Planned; not built yet.
+    variant: body01
+- name-code: EAIC56020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC56001
+- name-code: EAIC56021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC56002

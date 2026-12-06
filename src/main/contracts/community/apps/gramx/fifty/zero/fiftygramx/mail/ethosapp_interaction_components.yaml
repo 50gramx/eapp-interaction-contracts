@@ -1,0 +1,50 @@
+- name-code: EAIC63001
+  name: Mail Heading
+  component:
+    name-code: EIC1004
+    label: Mail
+- name-code: EAIC63002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Sends a business’s email (receipts, sign-in links, newsletters) and keeps its mailboxes on its own grams.
+    variant: body01
+- name-code: EAIC63003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: Mail that arrives, with the mailbox under the business’s control.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC63004
+  name: What You Get 2
+  component:
+    name-code: EIC1020
+    text: Reach customers without a per-message bill for every alert.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC63010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Planned; not built yet.
+    variant: body01
+- name-code: EAIC63012
+  name: Inside This App
+  component:
+    name-code: EIC1020
+    text: 'Inside this app: Mail, Notify.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC63020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC63001
+- name-code: EAIC63021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC63002

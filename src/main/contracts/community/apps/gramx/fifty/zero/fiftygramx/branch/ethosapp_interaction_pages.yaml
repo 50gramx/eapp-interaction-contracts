@@ -1,0 +1,12 @@
+- name-code: EAIP70001
+  name: Branch
+  navigation:
+    heading: Branch
+    label: Branch
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT70001
+    - EAIT70002
+    - EAIT70003

@@ -1,0 +1,12 @@
+- name-code: EAIP60001
+  name: Pocket
+  navigation:
+    heading: Pocket
+    label: Pocket
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT60001
+    - EAIT60002
+    - EAIT60003

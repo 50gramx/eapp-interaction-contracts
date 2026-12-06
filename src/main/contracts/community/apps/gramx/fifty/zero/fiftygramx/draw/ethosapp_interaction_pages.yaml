@@ -1,0 +1,12 @@
+- name-code: EAIP49001
+  name: Draw
+  navigation:
+    heading: Draw
+    label: Draw
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT49001
+    - EAIT49002
+    - EAIT49003

@@ -1,0 +1,15 @@
+# Pocket: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "pocket" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: pocket
+name: Pocket
+org: fiftygramx
+version: 1.0.0
+about: Phones and tablets hold copies of the gramx’s data and serve them, putting storage people already own to use.
+icon: smartphone
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- pocket
+- hybrid

@@ -1,0 +1,15 @@
+# Film: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "film" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: film
+name: Film
+org: fiftygramx
+version: 1.0.0
+about: Makes and animates video.
+icon: movie
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- film
+- sound

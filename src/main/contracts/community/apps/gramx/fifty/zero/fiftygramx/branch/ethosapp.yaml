@@ -1,0 +1,17 @@
+# Branch: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "branch" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: branch
+name: Branch
+org: fiftygramx
+version: 1.0.0
+about: Shops, clinics and offices keep working offline and sync when the line comes back.
+icon: storefront
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- branch
+- feed
+- facts
+- hybrid

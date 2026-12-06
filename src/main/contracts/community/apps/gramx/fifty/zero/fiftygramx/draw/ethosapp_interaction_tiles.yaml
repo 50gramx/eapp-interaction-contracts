@@ -1,0 +1,24 @@
+- name-code: EAIT49001
+  name: What It Does
+  about: What the service does and what you get
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC49001
+    - EAIC49002
+    - EAIC49003
+- name-code: EAIT49002
+  name: Where It Stands
+  about: Status, said plainly
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC49010
+- name-code: EAIT49003
+  name: Start
+  about: Ask Evo, or read how it works
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC49020
+    - EAIC49021

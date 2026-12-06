@@ -1,0 +1,12 @@
+- name-code: EAIP69001
+  name: Faces
+  navigation:
+    heading: Faces
+    label: Faces
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT69001
+    - EAIT69002
+    - EAIT69003

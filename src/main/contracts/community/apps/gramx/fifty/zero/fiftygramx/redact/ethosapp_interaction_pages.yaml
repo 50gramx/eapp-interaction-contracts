@@ -1,0 +1,12 @@
+- name-code: EAIP57001
+  name: Redact
+  navigation:
+    heading: Redact
+    label: Redact
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT57001
+    - EAIT57002
+    - EAIT57003

@@ -1,0 +1,12 @@
+- name-code: EAIP65001
+  name: Sites
+  navigation:
+    heading: Sites
+    label: Sites
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT65001
+    - EAIT65002
+    - EAIT65003

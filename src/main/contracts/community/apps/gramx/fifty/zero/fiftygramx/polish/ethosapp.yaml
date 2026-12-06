@@ -1,0 +1,16 @@
+# Polish: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "polish" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: polish
+name: Polish
+org: fiftygramx
+version: 1.0.0
+about: Cleans and converts audio files.
+icon: graphic_eq
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- polish
+- ambient
+- sound

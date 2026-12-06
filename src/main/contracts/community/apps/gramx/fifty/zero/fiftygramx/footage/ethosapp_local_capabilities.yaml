@@ -1,0 +1,16 @@
+- name-code: EALC54001
+  name: Ask Evo
+  context:
+    steps:
+    - command: platform-invoke
+      handler: browser.navigate
+      params:
+        url: https://live.50gramx.com/50/epn/epn_agent_chat
+- name-code: EALC54002
+  name: How It Works
+  context:
+    steps:
+    - command: platform-invoke
+      handler: browser.navigate
+      params:
+        url: https://50gramx.com/fabric/footage

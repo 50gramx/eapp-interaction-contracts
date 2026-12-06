@@ -1,0 +1,12 @@
+- name-code: EAIP51001
+  name: Research
+  navigation:
+    heading: Research
+    label: Research
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT51001
+    - EAIT51002
+    - EAIT51003

@@ -1,0 +1,36 @@
+- name-code: EAIC61001
+  name: Reach Heading
+  component:
+    name-code: EIC1004
+    label: Reach
+- name-code: EAIC61002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Opens your home or office machine from anywhere, with no router ports opened.
+    variant: body01
+- name-code: EAIC61003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: Your own machine, from your phone, anywhere.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC61010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Running on the network now.
+    variant: body01
+- name-code: EAIC61020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC61001
+- name-code: EAIC61021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC61002

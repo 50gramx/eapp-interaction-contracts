@@ -1,0 +1,12 @@
+- name-code: EAIP55001
+  name: Scene
+  navigation:
+    heading: Scene
+    label: Scene
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT55001
+    - EAIT55002
+    - EAIT55003

@@ -1,0 +1,36 @@
+- name-code: EAIC60001
+  name: Pocket Heading
+  component:
+    name-code: EIC1004
+    label: Pocket
+- name-code: EAIC60002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Phones and tablets hold copies of the gramx’s data and serve them, putting storage people already own to use.
+    variant: body01
+- name-code: EAIC60003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: More copies, closer to people, without buying disks.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC60010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Designed; not built yet.
+    variant: body01
+- name-code: EAIC60020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC60001
+- name-code: EAIC60021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC60002

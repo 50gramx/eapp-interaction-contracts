@@ -1,0 +1,15 @@
+# Clients: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "clients" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: clients
+name: Clients
+org: fiftygramx
+version: 1.0.0
+about: 'One gramx for an agency’s clients: their sites, domains, backups and traffic in one place.'
+icon: groups
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- clients
+- hybrid

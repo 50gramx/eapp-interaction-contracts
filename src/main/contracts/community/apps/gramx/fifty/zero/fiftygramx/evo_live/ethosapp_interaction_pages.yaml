@@ -1,0 +1,12 @@
+- name-code: EAIP40001
+  name: Evo Live
+  navigation:
+    heading: Evo Live
+    label: Evo Live
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT40001
+    - EAIT40002
+    - EAIT40003

@@ -1,0 +1,12 @@
+- name-code: EAIP62001
+  name: Calendar
+  navigation:
+    heading: Calendar
+    label: Calendar
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT62001
+    - EAIT62002
+    - EAIT62003

@@ -1,0 +1,12 @@
+- name-code: EAIP64001
+  name: Pay
+  navigation:
+    heading: Pay
+    label: Pay
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT64001
+    - EAIT64002
+    - EAIT64003

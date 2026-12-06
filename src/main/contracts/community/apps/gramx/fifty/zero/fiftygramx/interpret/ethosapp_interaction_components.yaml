@@ -1,0 +1,36 @@
+- name-code: EAIC42001
+  name: Interpret Heading
+  component:
+    name-code: EIC1004
+    label: Interpret
+- name-code: EAIC42002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Turns spoken language into another language.
+    variant: body01
+- name-code: EAIC42003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: Speak in one language, be heard in another.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC42010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Planned; not built yet.
+    variant: body01
+- name-code: EAIC42020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC42001
+- name-code: EAIC42021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC42002

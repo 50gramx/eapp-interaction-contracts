@@ -1,0 +1,15 @@
+# Footage: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "footage" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: footage
+name: Footage
+org: fiftygramx
+version: 1.0.0
+about: Understands what happens in a video clip.
+icon: videocam
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- footage
+- seeing

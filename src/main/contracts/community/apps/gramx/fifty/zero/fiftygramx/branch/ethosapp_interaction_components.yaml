@@ -1,0 +1,57 @@
+- name-code: EAIC70001
+  name: Branch Heading
+  component:
+    name-code: EIC1004
+    label: Branch
+- name-code: EAIC70002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Shops, clinics and offices keep working offline and sync when the line comes back.
+    variant: body01
+- name-code: EAIC70003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: A till or a clinic that does not stop when the internet does.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC70004
+  name: What You Get 2
+  component:
+    name-code: EIC1020
+    text: Your cameras recorded on your own gram, not a camera cloud.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC70005
+  name: What You Get 3
+  component:
+    name-code: EIC1020
+    text: Know what happened at a site without streaming its video anywhere.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC70010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Planned; not built yet.
+    variant: body01
+- name-code: EAIC70012
+  name: Inside This App
+  component:
+    name-code: EIC1020
+    text: 'Inside this app: Branch, Feed, Facts.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC70020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC70001
+- name-code: EAIC70021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC70002

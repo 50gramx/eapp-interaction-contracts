@@ -1,0 +1,12 @@
+- name-code: EAIP54001
+  name: Footage
+  navigation:
+    heading: Footage
+    label: Footage
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT54001
+    - EAIT54002
+    - EAIT54003

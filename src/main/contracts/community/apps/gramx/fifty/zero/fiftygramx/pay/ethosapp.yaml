@@ -1,0 +1,15 @@
+# Pay: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "pay" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: pay
+name: Pay
+org: fiftygramx
+version: 1.0.0
+about: Meters every piece of work, signs a receipt for it, and settles what each gram is owed.
+icon: account_balance_wallet
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- pay
+- people

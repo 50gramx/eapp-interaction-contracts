@@ -1,0 +1,12 @@
+- name-code: EAIP63001
+  name: Mail
+  navigation:
+    heading: Mail
+    label: Mail
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT63001
+    - EAIT63002
+    - EAIT63003

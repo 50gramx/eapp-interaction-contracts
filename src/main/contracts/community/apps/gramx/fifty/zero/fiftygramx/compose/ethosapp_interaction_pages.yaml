@@ -1,0 +1,12 @@
+- name-code: EAIP48001
+  name: Compose
+  navigation:
+    heading: Compose
+    label: Compose
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT48001
+    - EAIT48002
+    - EAIT48003

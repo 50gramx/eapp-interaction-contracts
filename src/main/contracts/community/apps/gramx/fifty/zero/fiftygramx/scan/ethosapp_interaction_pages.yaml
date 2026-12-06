@@ -1,0 +1,12 @@
+- name-code: EAIP56001
+  name: Scan
+  navigation:
+    heading: Scan
+    label: Scan
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT56001
+    - EAIT56002
+    - EAIT56003

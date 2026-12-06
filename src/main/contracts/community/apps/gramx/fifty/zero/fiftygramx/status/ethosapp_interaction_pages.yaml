@@ -1,0 +1,12 @@
+- name-code: EAIP67001
+  name: Status
+  navigation:
+    heading: Status
+    label: Status
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT67001
+    - EAIT67002
+    - EAIT67003

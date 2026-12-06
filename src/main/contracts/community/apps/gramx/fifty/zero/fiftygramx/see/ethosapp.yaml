@@ -1,0 +1,17 @@
+# See: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "see" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: see
+name: See
+org: fiftygramx
+version: 1.0.0
+about: Reads an image and says what is in it.
+icon: visibility
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- see
+- compare
+- depth
+- seeing

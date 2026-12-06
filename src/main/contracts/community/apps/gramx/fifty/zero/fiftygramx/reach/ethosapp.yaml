@@ -1,0 +1,15 @@
+# Reach: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "reach" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: reach
+name: Reach
+org: fiftygramx
+version: 1.0.0
+about: Opens your home or office machine from anywhere, with no router ports opened.
+icon: lan
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- reach
+- hybrid

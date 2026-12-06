@@ -1,0 +1,64 @@
+- name-code: EAIC65001
+  name: Sites Heading
+  component:
+    name-code: EIC1004
+    label: Sites
+- name-code: EAIC65002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Publishes a website from a folder or a build, and serves it from your own grams with the network’s edges in front.
+    variant: body01
+- name-code: EAIC65003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: 'A site that stays up while one machine is busy or off: copies sit on several grams.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC65004
+  name: What You Get 2
+  component:
+    name-code: EIC1020
+    text: Each build is a version; going back is one step.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC65005
+  name: What You Get 3
+  component:
+    name-code: EIC1020
+    text: No bill for bandwidth spikes from a cloud you do not control.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC65010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Running on the network now.
+    variant: body01
+- name-code: EAIC65011
+  name: Not There Yet
+  component:
+    name-code: EIC1020
+    text: 'Not there yet: Preview links per change and a one-click import from other hosts are not built yet.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC65012
+  name: Inside This App
+  component:
+    name-code: EIC1020
+    text: 'Inside this app: Sites, Names, Near.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC65020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC65001
+- name-code: EAIC65021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC65002

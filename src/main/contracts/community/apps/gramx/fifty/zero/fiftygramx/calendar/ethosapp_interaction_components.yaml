@@ -1,0 +1,50 @@
+- name-code: EAIC62001
+  name: Calendar Heading
+  component:
+    name-code: EIC1004
+    label: Calendar
+- name-code: EAIC62002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: 'The gramx’s shared calendar: events, sessions, sprints and reminders, kept as the gramx’s own records.'
+    variant: body01
+- name-code: EAIC62003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: One calendar for the whole gramx.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC62004
+  name: What You Get 2
+  component:
+    name-code: EIC1020
+    text: Reminders and sprints sit beside the work.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC62010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Built, and being measured before it opens to everyone.
+    variant: body01
+- name-code: EAIC62011
+  name: Not There Yet
+  component:
+    name-code: EIC1020
+    text: 'Not there yet: Sync with outside calendars is not built.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC62020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC62001
+- name-code: EAIC62021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC62002

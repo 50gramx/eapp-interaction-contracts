@@ -1,0 +1,25 @@
+- name-code: EAIT68001
+  name: What It Does
+  about: What the service does and what you get
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC68001
+    - EAIC68002
+    - EAIC68003
+- name-code: EAIT68002
+  name: Where It Stands
+  about: Status, said plainly
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC68010
+    - EAIC68011
+- name-code: EAIT68003
+  name: Start
+  about: Ask Evo, or read how it works
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC68020
+    - EAIC68021

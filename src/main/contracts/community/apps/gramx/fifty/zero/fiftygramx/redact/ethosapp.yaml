@@ -1,0 +1,15 @@
+# Redact: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "redact" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: redact
+name: Redact
+org: fiftygramx
+version: 1.0.0
+about: Removes faces and number plates before images leave your machine.
+icon: blur_on
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- redact
+- world

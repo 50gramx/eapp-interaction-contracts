@@ -1,0 +1,50 @@
+- name-code: EAIC59001
+  name: Keep Heading
+  component:
+    name-code: EIC1004
+    label: Keep
+- name-code: EAIC59002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: 'Backup: every version kept for a set time, copies in more than one place, restore from any device.'
+    variant: body01
+- name-code: EAIC59003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: A deleted or overwritten file comes back.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC59004
+  name: What You Get 2
+  component:
+    name-code: EIC1020
+    text: A copy outside the building, without a second vendor.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC59010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: 'Partly running: some of it works today.'
+    variant: body01
+- name-code: EAIC59011
+  name: Not There Yet
+  component:
+    name-code: EIC1020
+    text: 'Not there yet: Version history for a set time and a copy in another region are not built.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC59020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC59001
+- name-code: EAIC59021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC59002
