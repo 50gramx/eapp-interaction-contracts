@@ -279,3 +279,48 @@
 - organisation: ethos
   apps:
     - test
+
+- organisation: fiftygramx
+  brand:
+    # PORTFOLIO, 50GRAMx's lean portfolio (founder, 6 Dec 2026). Its own app on
+    # every platform, and an eApp in every Ethos app. The operator behind it is
+    # fiftygramx.portfolio.v1 (epn-operators-private); the company gramx runs it.
+    id: portfolio
+    community-code: 50
+    display-name: "Portfolio"
+    product-name: "50GRAMx Portfolio"
+    window-title: "Portfolio"
+    home-app: portfolio
+    launch-environment: com.50gramx.50.fiftygramx.*
+    site:
+      summary: "Plan software from strategy to story, and start work only from a committed sprint."
+      category: Productivity
+      developer: 50GRAMx
+      description: "Portfolio is a lean portfolio for software teams: themes, products, epics, PIs, sprints and stories, with status rolled up from the stories. A story may start only when its sprint is committed and someone owns it."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: portfolio_session.json
+      singleton-name: 50gramx_portfolio_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: portfolio
+      live: true
