@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_roll_back_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Roll back capability executes",
+  "capability": "EALC27108",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27104"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27104 is populated",
+    "state": "EAIV27104 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27108",
+    "When capability EALC27108 (Roll back) is invoked": "EALC27108",
+    "Then EAIV27104 (Release Decision) is not empty": "EAIV27104"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27108"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27104"
+    }
+  ]
+}

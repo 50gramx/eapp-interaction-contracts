@@ -1,0 +1,87 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_business_case_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Business Case capability executes",
+  "capability": "EALC27099",
+  "inputs": {
+    "EAIV27078": "test-value",
+    "EAIV27086": "test-value",
+    "EAIV27087": "test-value",
+    "EAIV27088": "test-value",
+    "EAIV27089": "test-value",
+    "EAIV27090": "test-value",
+    "EAIV27091": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27079"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27079 is populated",
+    "state": "EAIV27079 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27078 (Epic Id) is set to \"test-value\"": "EAIV27078",
+    "And EAIV27086 (Case Problem) is set to \"test-value\"": "EAIV27086",
+    "And EAIV27087 (Case Hypothesis) is set to \"test-value\"": "EAIV27087",
+    "And EAIV27088 (Case Value) is set to \"test-value\"": "EAIV27088",
+    "And EAIV27089 (Case Urgency) is set to \"test-value\"": "EAIV27089",
+    "And EAIV27090 (Case Risk) is set to \"test-value\"": "EAIV27090",
+    "And EAIV27091 (Case Size) is set to \"test-value\"": "EAIV27091",
+    "When capability EALC27099 (Save Business Case) is invoked": "EALC27099",
+    "Then EAIV27079 (Case Answer) is not empty": "EAIV27079"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27078",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27086",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27087",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27088",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27089",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27090",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27091",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27099"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27079"
+    }
+  ]
+}

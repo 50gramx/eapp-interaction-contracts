@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_create_release_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Create Release capability executes",
+  "capability": "EALC27104",
+  "inputs": {
+    "EAIV27098": "test-value",
+    "EAIV27099": "test-value",
+    "EAIV27100": "test-value",
+    "EAIV27101": "test-value",
+    "EAIV27102": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27095"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27095 is populated",
+    "state": "EAIV27095 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27098 (Release Title) is set to \"test-value\"": "EAIV27098",
+    "And EAIV27099 (Release Date) is set to \"test-value\"": "EAIV27099",
+    "And EAIV27100 (Release Stories) is set to \"test-value\"": "EAIV27100",
+    "And EAIV27101 (Release Checklist) is set to \"test-value\"": "EAIV27101",
+    "And EAIV27102 (Release Decider) is set to \"test-value\"": "EAIV27102",
+    "When capability EALC27104 (Create Release) is invoked": "EALC27104",
+    "Then EAIV27095 (Release Answer) is not empty": "EAIV27095"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27098",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27099",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27100",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27101",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27102",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27104"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27095"
+    }
+  ]
+}

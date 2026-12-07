@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_releases_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Releases capability executes",
+  "capability": "EALC27100",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27092"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27092 is populated",
+    "state": "EAIV27092 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27100",
+    "When capability EALC27100 (Load Releases) is invoked": "EALC27100",
+    "Then EAIV27092 (Releases Answer) is not empty": "EAIV27092"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27100"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27092"
+    }
+  ]
+}

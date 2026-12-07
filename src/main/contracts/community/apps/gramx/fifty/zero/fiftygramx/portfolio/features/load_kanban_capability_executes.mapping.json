@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_kanban_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Kanban capability executes",
+  "capability": "EALC27091",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27076"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27076 is populated",
+    "state": "EAIV27076 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27091",
+    "When capability EALC27091 (Load Kanban) is invoked": "EALC27091",
+    "Then EAIV27076 (Kanban Answer) is not empty": "EAIV27076"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27091"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27076"
+    }
+  ]
+}

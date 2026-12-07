@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_business_case_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Business Case capability executes",
+  "capability": "EALC27093",
+  "inputs": {
+    "EAIV27078": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27079"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27079 is populated",
+    "state": "EAIV27079 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27078 (Epic Id) is set to \"test-value\"": "EAIV27078",
+    "When capability EALC27093 (Load Business Case) is invoked": "EALC27093",
+    "Then EAIV27079 (Case Answer) is not empty": "EAIV27079"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27078",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27093"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27079"
+    }
+  ]
+}

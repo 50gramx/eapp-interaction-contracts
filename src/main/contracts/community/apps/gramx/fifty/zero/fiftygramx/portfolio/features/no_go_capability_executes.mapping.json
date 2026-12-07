@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_no_go_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "No-go capability executes",
+  "capability": "EALC27096",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27082"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27082 is populated",
+    "state": "EAIV27082 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27096",
+    "When capability EALC27096 (No-go) is invoked": "EALC27096",
+    "Then EAIV27082 (Decision) is not empty": "EAIV27082"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27096"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27082"
+    }
+  ]
+}

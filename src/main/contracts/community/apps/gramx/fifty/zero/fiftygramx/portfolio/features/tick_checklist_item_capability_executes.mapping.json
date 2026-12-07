@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_tick_checklist_item_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Tick checklist item capability executes",
+  "capability": "EALC27109",
+  "inputs": {
+    "EAIV27094": "test-value",
+    "EAIV27107": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27107",
+      "EAIV27095"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27107 is populated; EAIV27095 is populated",
+    "state": "EAIV27107 populated, EAIV27095 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27094 (Release Id) is set to \"test-value\"": "EAIV27094",
+    "And EAIV27107 (Release Check Item) is set to \"test-value\"": "EAIV27107",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27109 (Tick checklist item) is invoked": "EALC27109",
+    "Then EAIV27107 (Release Check Item) is not empty": "EAIV27107",
+    "Then EAIV27095 (Release Answer) is not empty": "EAIV27095"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27094",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27107",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27109"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27107"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27095"
+    }
+  ]
+}
