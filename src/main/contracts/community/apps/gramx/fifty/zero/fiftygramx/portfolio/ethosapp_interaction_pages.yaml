@@ -194,14 +194,15 @@
     children-components:
     - EAIT27094
 
-# Release 5 (strategy documents): generated screens, see the R5 commit.
+
+# Release 5 (strategy documents): generated screens and pickers.
 - name-code: EAIP27017
   name: Portfolio vision
   navigation:
     heading: Portfolio vision
     label: Portfolio vision
     order: 23
-  on-appear: EALC27123
+  on-appear: EALC27125
   composition:
     name-code: EIC1005
     children-components:
@@ -212,7 +213,7 @@
     heading: Portfolio canvas
     label: Portfolio canvas
     order: 24
-  on-appear: EALC27125
+  on-appear: EALC27143
   composition:
     name-code: EIC1005
     children-components:
@@ -223,6 +224,7 @@
     heading: Strategic themes
     label: Strategic themes
     order: 25
+  on-appear: EALC27123
   composition:
     name-code: EIC1005
     children-components:
@@ -233,7 +235,7 @@
     heading: SWOT
     label: SWOT
     order: 26
-  on-appear: EALC27130
+  on-appear: EALC27169
   composition:
     name-code: EIC1005
     children-components:
@@ -244,7 +246,7 @@
     heading: Competitors
     label: Competitors
     order: 27
-  on-appear: EALC27133
+  on-appear: EALC27188
   composition:
     name-code: EIC1005
     children-components:

@@ -636,7 +636,8 @@
     - EAIC27239
     - EAIC27218
 
-# Release 5 (strategy documents): generated screens, see the R5 commit.
+
+# Release 5 (strategy documents): generated screens and pickers.
 - name-code: EAIT27095
   name: Portfolio vision
   composition:
@@ -649,34 +650,16 @@
     - EAIC27245
     - EAIC27246
     - EAIC27247
-    - EAIC27248
-    - EAIC27249
-    - EAIC27250
-    - EAIC27251
-    - EAIC27252
+    - EAIC27253
+    - EAIC27254
+    - EAIC27255
+    - EAIC27264
+    - EAIC27265
 - name-code: EAIT27096
   name: Portfolio canvas
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC27253
-    - EAIC27254
-    - EAIC27255
-    - EAIC27256
-    - EAIC27257
-    - EAIC27258
-    - EAIC27259
-    - EAIC27260
-    - EAIC27261
-    - EAIC27262
-    - EAIC27263
-    - EAIC27264
-- name-code: EAIT27097
-  name: Strategic themes
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC27265
     - EAIC27266
     - EAIC27267
     - EAIC27268
@@ -685,32 +668,18 @@
     - EAIC27271
     - EAIC27272
     - EAIC27273
-    - EAIC27274
-    - EAIC27275
-    - EAIC27276
-    - EAIC27277
-    - EAIC27278
-    - EAIC27279
-    - EAIC27280
-    - EAIC27281
-    - EAIC27282
-    - EAIC27283
-    - EAIC27284
-    - EAIC27285
-- name-code: EAIT27098
-  name: SWOT
-  composition:
-    name-code: EIC1005
-    children-components:
     - EAIC27286
-    - EAIC27287
-    - EAIC27288
     - EAIC27289
     - EAIC27290
     - EAIC27291
     - EAIC27292
     - EAIC27293
     - EAIC27294
+- name-code: EAIT27097
+  name: Strategic themes
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC27295
     - EAIC27296
     - EAIC27297
@@ -720,30 +689,29 @@
     - EAIC27301
     - EAIC27302
     - EAIC27303
-- name-code: EAIT27099
-  name: Competitors
-  composition:
-    name-code: EIC1005
-    children-components:
     - EAIC27304
     - EAIC27305
     - EAIC27306
     - EAIC27307
     - EAIC27308
     - EAIC27309
-    - EAIC27310
-    - EAIC27311
     - EAIC27312
     - EAIC27313
     - EAIC27314
     - EAIC27315
     - EAIC27316
-    - EAIC27317
-    - EAIC27318
-    - EAIC27319
     - EAIC27320
     - EAIC27321
     - EAIC27322
+- name-code: EAIT27098
+  name: SWOT
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27331
+    - EAIC27332
+    - EAIC27333
+    - EAIC27334
     - EAIC27323
     - EAIC27324
     - EAIC27325
@@ -752,5 +720,50 @@
     - EAIC27328
     - EAIC27329
     - EAIC27330
-    - EAIC27331
-    - EAIC27332
+    - EAIC27335
+    - EAIC27336
+    - EAIC27337
+    - EAIC27342
+    - EAIC27343
+    - EAIC27344
+    - EAIC27353
+    - EAIC27354
+    - EAIC27355
+    - EAIC27356
+    - EAIC27357
+- name-code: EAIT27099
+  name: Competitors
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27358
+    - EAIC27359
+    - EAIC27360
+    - EAIC27361
+    - EAIC27362
+    - EAIC27363
+    - EAIC27364
+    - EAIC27365
+    - EAIC27369
+    - EAIC27370
+    - EAIC27371
+    - EAIC27372
+    - EAIC27376
+    - EAIC27377
+    - EAIC27378
+    - EAIC27379
+    - EAIC27380
+    - EAIC27381
+    - EAIC27382
+    - EAIC27383
+    - EAIC27386
+    - EAIC27387
+    - EAIC27388
+    - EAIC27389
+    - EAIC27397
+    - EAIC27398
+    - EAIC27399
+    - EAIC27400
+    - EAIC27401
+    - EAIC27404
+    - EAIC27405

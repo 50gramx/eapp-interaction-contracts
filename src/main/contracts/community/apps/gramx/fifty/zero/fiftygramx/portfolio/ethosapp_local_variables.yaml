@@ -559,236 +559,255 @@
   type: ELVT1007
   default: ''
 
-# Release 5 (strategy documents): generated screens, see the R5 commit.
+
+# Release 5 (strategy documents): generated screens and pickers.
 - name-code: EAIV27131
   name: Strategy Request
   type: ELVT1021
   modelled: true
   default: {}
 - name-code: EAIV27132
-  name: Vision Answer
+  name: Theme List Answer
   type: ELVT1021
   modelled: true
   default: {}
 - name-code: EAIV27133
-  name: Vision Error
-  type: ELVT1007
-  default: ''
+  name: Epic List Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
 - name-code: EAIV27134
-  name: Vision Section Key
+  name: Themes Error
   type: ELVT1007
   default: ''
 - name-code: EAIV27135
-  name: Vision Words
+  name: Epics Error
   type: ELVT1007
   default: ''
 - name-code: EAIV27136
-  name: Vision Owner
-  type: ELVT1007
-  default: ''
+  name: Vision Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
 - name-code: EAIV27137
-  name: Vision Label
+  name: Vision Error
   type: ELVT1007
   default: ''
 - name-code: EAIV27138
-  name: Vision Revision
+  name: Vision Section Key
   type: ELVT1007
   default: ''
 - name-code: EAIV27139
+  name: Vision Words
+  type: ELVT1007
+  default: ''
+- name-code: EAIV27140
+  name: Vision Owner
+  type: ELVT1007
+  default: ''
+- name-code: EAIV27141
+  name: Vision Label
+  type: ELVT1007
+  default: ''
+- name-code: EAIV27142
+  name: Vision Revision
+  type: ELVT1007
+  default: ''
+- name-code: EAIV27143
   name: Canvas Answer
   type: ELVT1021
   modelled: true
   default: {}
-- name-code: EAIV27140
+- name-code: EAIV27144
   name: Canvas Error
   type: ELVT1007
   default: ''
-- name-code: EAIV27141
+- name-code: EAIV27145
   name: Canvas Revision
   type: ELVT1007
   default: ''
-- name-code: EAIV27142
+- name-code: EAIV27146
   name: Canvas Box Key
   type: ELVT1007
   default: ''
-- name-code: EAIV27143
+- name-code: EAIV27147
   name: Canvas Side
   type: ELVT1007
   default: ''
-- name-code: EAIV27144
+- name-code: EAIV27148
   name: Canvas Words
   type: ELVT1007
   default: ''
-- name-code: EAIV27145
+- name-code: EAIV27149
   name: Canvas Epic
   type: ELVT1007
   default: ''
-- name-code: EAIV27146
+- name-code: EAIV27150
   name: Theme Answer
   type: ELVT1021
   modelled: true
   default: {}
-- name-code: EAIV27147
+- name-code: EAIV27151
   name: Theme Error
   type: ELVT1007
   default: ''
-- name-code: EAIV27148
+- name-code: EAIV27152
   name: Theme Id
   type: ELVT1007
   default: ''
-- name-code: EAIV27149
+- name-code: EAIV27153
   name: Theme Revision
   type: ELVT1007
   default: ''
-- name-code: EAIV27150
+- name-code: EAIV27154
   name: Key Result Id
   type: ELVT1007
   default: ''
-- name-code: EAIV27151
+- name-code: EAIV27155
   name: Key Result Name
   type: ELVT1007
   default: ''
-- name-code: EAIV27152
+- name-code: EAIV27156
   name: Key Result Target
   type: ELVT1007
   default: ''
-- name-code: EAIV27153
+- name-code: EAIV27157
   name: Key Result Actual
   type: ELVT1007
   default: ''
-- name-code: EAIV27154
+- name-code: EAIV27158
   name: Key Result Unit
   type: ELVT1007
   default: ''
-- name-code: EAIV27155
+- name-code: EAIV27159
   name: Key Result Source
   type: ELVT1007
   default: ''
-- name-code: EAIV27156
+- name-code: EAIV27160
   name: Key Result Direction
   type: ELVT1007
   default: ''
-- name-code: EAIV27157
+- name-code: EAIV27161
   name: Key Result Score
   type: ELVT1007
   default: ''
-- name-code: EAIV27158
+- name-code: EAIV27162
   name: Key Result Action
   type: ELVT1007
   default: ''
-- name-code: EAIV27159
+- name-code: EAIV27163
   name: Key Result Raise To
   type: ELVT1007
   default: ''
-- name-code: EAIV27160
+- name-code: EAIV27164
   name: SWOT Answer
   type: ELVT1021
   modelled: true
   default: {}
-- name-code: EAIV27161
+- name-code: EAIV27165
   name: SWOT Entry Answer
   type: ELVT1021
   modelled: true
   default: {}
-- name-code: EAIV27162
+- name-code: EAIV27166
   name: SWOT Error
   type: ELVT1007
   default: ''
-- name-code: EAIV27163
+- name-code: EAIV27167
   name: SWOT Quadrant
   type: ELVT1007
   default: ''
-- name-code: EAIV27164
+- name-code: EAIV27168
   name: SWOT Statement
   type: ELVT1007
   default: ''
-- name-code: EAIV27165
+- name-code: EAIV27169
   name: SWOT Source
   type: ELVT1007
   default: ''
-- name-code: EAIV27166
+- name-code: EAIV27170
   name: SWOT Label
   type: ELVT1007
   default: ''
-- name-code: EAIV27167
+- name-code: EAIV27171
   name: SWOT Entry Id
   type: ELVT1007
   default: ''
-- name-code: EAIV27168
+- name-code: EAIV27172
   name: Competitor Answer
   type: ELVT1021
   modelled: true
   default: {}
-- name-code: EAIV27169
+- name-code: EAIV27173
   name: Competitor List Answer
   type: ELVT1021
   modelled: true
   default: {}
-- name-code: EAIV27170
+- name-code: EAIV27174
   name: Competitor Error
   type: ELVT1007
   default: ''
-- name-code: EAIV27171
+- name-code: EAIV27175
   name: Competitor Id
   type: ELVT1007
   default: ''
-- name-code: EAIV27172
+- name-code: EAIV27176
   name: Competitor Name
   type: ELVT1007
   default: ''
-- name-code: EAIV27173
+- name-code: EAIV27177
   name: Competitor Kind
   type: ELVT1007
   default: ''
-- name-code: EAIV27174
+- name-code: EAIV27178
   name: Competitor Price
   type: ELVT1007
   default: ''
-- name-code: EAIV27175
+- name-code: EAIV27179
   name: Competitor Strength
   type: ELVT1007
   default: ''
-- name-code: EAIV27176
+- name-code: EAIV27180
   name: Competitor Weakness
   type: ELVT1007
   default: ''
-- name-code: EAIV27177
+- name-code: EAIV27181
   name: Competitor Momentum
   type: ELVT1007
   default: ''
-- name-code: EAIV27178
+- name-code: EAIV27182
   name: Competitor X
   type: ELVT1007
   default: ''
-- name-code: EAIV27179
+- name-code: EAIV27183
   name: Competitor Y
   type: ELVT1007
   default: ''
-- name-code: EAIV27180
+- name-code: EAIV27184
   name: Competitor Outcome
   type: ELVT1007
   default: ''
-- name-code: EAIV27181
+- name-code: EAIV27185
   name: Competitor Deal
   type: ELVT1007
   default: ''
-- name-code: EAIV27182
+- name-code: EAIV27186
   name: Competitor Field
   type: ELVT1007
   default: ''
-- name-code: EAIV27183
+- name-code: EAIV27187
   name: Competitor Value
   type: ELVT1007
   default: ''
-- name-code: EAIV27184
+- name-code: EAIV27188
   name: Competitor Proposal Source
   type: ELVT1007
   default: ''
-- name-code: EAIV27185
+- name-code: EAIV27189
   name: Competitor Proposal Id
   type: ELVT1007
   default: ''
-- name-code: EAIV27186
+- name-code: EAIV27190
   name: Competitor Decision
   type: ELVT1007
   default: ''

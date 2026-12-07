@@ -1365,7 +1365,8 @@
     variant: body01
     color: on-surface-subtle
 
-# Release 5 (strategy documents): generated screens, see the R5 commit.
+
+# Release 5 (strategy documents): generated screens and pickers.
 - name-code: EAIC27241
   name: Heading Portfolio vision
   component:
@@ -1378,24 +1379,23 @@
     text: Why we exist, who we serve, the future state, what we will not do, and how we will know.
     variant: body01
 - name-code: EAIC27243
-  name: Notice Each section has an owner
-  component:
-    name-code: EIC1033
-    kind: info
-    title: Each section has an owner
-    body: A section changes when its owner or someone they ask proposes it, and every change is kept in the history.
-- name-code: EAIC27244
   name: Vision Error Text
   component:
     name-code: EIC1020
-    text: EAIV27133
+    text: EAIV27137
     variant: body01
     color: on-surface-subtle
+- name-code: EAIC27244
+  name: Button Reload
+  component:
+    name-code: EIC1008
+    label: Reload
+    on-click: EALC27125
 - name-code: EAIC27245
   name: Vision sections
   component:
     name-code: EIC1032
-    source: EAIV27132.eamvt27309.eamvt27237
+    source: EAIV27136.eamvt27309.eamvt27237
     columns:
     - Section
     - Words
@@ -1410,7 +1410,7 @@
   name: Vision key results
   component:
     name-code: EIC1026
-    source: EAIV27132.eamvt27309.eamvt27238
+    source: EAIV27136.eamvt27309.eamvt27238
     title-field: name
     subtitle-field: theme_title
     empty-message: No key results yet. Add them on Strategic themes.
@@ -1420,69 +1420,162 @@
     name-code: EIC1004
     label: Change a section
 - name-code: EAIC27248
-  name: Field Section
+  name: Choice vision section why
   component:
-    name-code: EIC1009
-    label: Section
-    hint-text: why, who, future, wont or know
-    text-bind: EAIV27134
+    name-code: EIC1024
+    title: Why we exist
+    on-tap: EALC27127
 - name-code: EAIC27249
+  name: Choice vision section who
+  component:
+    name-code: EIC1024
+    title: Who we serve
+    on-tap: EALC27128
+- name-code: EAIC27250
+  name: Choice vision section future
+  component:
+    name-code: EIC1024
+    title: The future state
+    on-tap: EALC27129
+- name-code: EAIC27251
+  name: Choice vision section wont
+  component:
+    name-code: EIC1024
+    title: What we will not do
+    on-tap: EALC27130
+- name-code: EAIC27252
+  name: Choice vision section know
+  component:
+    name-code: EIC1024
+    title: How we will know
+    on-tap: EALC27131
+- name-code: EAIC27253
+  name: Choices vision section
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27248
+    - EAIC27249
+    - EAIC27250
+    - EAIC27251
+    - EAIC27252
+- name-code: EAIC27254
   name: Field Words
   component:
     name-code: EIC1009
     label: Words
     hint-text: Up to 2000 characters
-    text-bind: EAIV27135
-- name-code: EAIC27250
+    text-bind: EAIV27139
+- name-code: EAIC27255
   name: Field Owner
   component:
     name-code: EIC1009
     label: Owner
     hint-text: Who owns this section
-    text-bind: EAIV27136
-- name-code: EAIC27251
-  name: Field Evidence label
+    text-bind: EAIV27140
+- name-code: EAIC27256
+  name: Choice vision label Vision
   component:
-    name-code: EIC1009
-    label: Evidence label
-    hint-text: Vision until evidence is named
-    text-bind: EAIV27137
-- name-code: EAIC27252
+    name-code: EIC1024
+    title: Vision
+    on-tap: EALC27132
+- name-code: EAIC27257
+  name: Choice vision label Designed
+  component:
+    name-code: EIC1024
+    title: Designed
+    on-tap: EALC27133
+- name-code: EAIC27258
+  name: Choice vision label Simulated
+  component:
+    name-code: EIC1024
+    title: Simulated
+    on-tap: EALC27134
+- name-code: EAIC27259
+  name: Choice vision label Experimentally tested
+  component:
+    name-code: EIC1024
+    title: Experimentally tested
+    on-tap: EALC27135
+- name-code: EAIC27260
+  name: Choice vision label Human tested
+  component:
+    name-code: EIC1024
+    title: Human tested
+    on-tap: EALC27136
+- name-code: EAIC27261
+  name: Choice vision label Customer validated
+  component:
+    name-code: EIC1024
+    title: Customer validated
+    on-tap: EALC27137
+- name-code: EAIC27262
+  name: Choice vision label Customer accepted
+  component:
+    name-code: EIC1024
+    title: Customer accepted
+    on-tap: EALC27138
+- name-code: EAIC27263
+  name: Choice vision label Operational
+  component:
+    name-code: EIC1024
+    title: Operational
+    on-tap: EALC27139
+- name-code: EAIC27264
+  name: Choices vision label
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27256
+    - EAIC27257
+    - EAIC27258
+    - EAIC27259
+    - EAIC27260
+    - EAIC27261
+    - EAIC27262
+    - EAIC27263
+- name-code: EAIC27265
   name: Button Save section
   component:
     name-code: EIC1006
     label: Save section
-    on-click: EALC27124
-- name-code: EAIC27253
+    on-click: EALC27126
+- name-code: EAIC27266
   name: Heading Portfolio canvas
   component:
     name-code: EIC1004
     label: Portfolio canvas
-- name-code: EAIC27254
+- name-code: EAIC27267
   name: Text Now and future, box by box. A gap names the epic that closes it.
   component:
     name-code: EIC1020
     text: Now and future, box by box. A gap names the epic that closes it.
     variant: body01
-- name-code: EAIC27255
+- name-code: EAIC27268
   name: Metric Gaps
   component:
     name-code: EIC1031
-    value: EAIV27139.eamvt27311.eamvt27250
+    value: EAIV27143.eamvt27311.eamvt27250
     label: Gaps
     status: neutral
-- name-code: EAIC27256
+- name-code: EAIC27269
   name: Canvas Error Text
   component:
     name-code: EIC1020
-    text: EAIV27140
+    text: EAIV27144
     variant: body01
     color: on-surface-subtle
-- name-code: EAIC27257
+- name-code: EAIC27270
+  name: Button Reload
+  component:
+    name-code: EIC1008
+    label: Reload
+    on-click: EALC27140
+- name-code: EAIC27271
   name: Canvas boxes
   component:
     name-code: EIC1032
-    source: EAIV27139.eamvt27311.eamvt27249
+    source: EAIV27143.eamvt27311.eamvt27249
     columns:
     - Box
     - Now
@@ -1493,341 +1586,612 @@
     - now
     - future
     - epic
-- name-code: EAIC27258
+- name-code: EAIC27272
   name: Button Start the future state
   component:
     name-code: EIC1008
     label: Start the future state
-    on-click: EALC27127
-- name-code: EAIC27259
+    on-click: EALC27142
+- name-code: EAIC27273
   name: Heading Change a box
   component:
     name-code: EIC1004
     label: Change a box
-- name-code: EAIC27260
-  name: Field Box
+- name-code: EAIC27274
+  name: Choice canvas box value_streams
   component:
-    name-code: EIC1009
-    label: Box
-    hint-text: key, e.g. segments
-    text-bind: EAIV27142
-- name-code: EAIC27261
-  name: Field Side
+    name-code: EIC1024
+    title: Value streams
+    on-tap: EALC27144
+- name-code: EAIC27275
+  name: Choice canvas box solutions
   component:
-    name-code: EIC1009
-    label: Side
-    hint-text: now or future
-    text-bind: EAIV27143
-- name-code: EAIC27262
+    name-code: EIC1024
+    title: Solutions
+    on-tap: EALC27145
+- name-code: EAIC27276
+  name: Choice canvas box segments
+  component:
+    name-code: EIC1024
+    title: Customer segments
+    on-tap: EALC27146
+- name-code: EAIC27277
+  name: Choice canvas box channels
+  component:
+    name-code: EIC1024
+    title: Channels
+    on-tap: EALC27147
+- name-code: EAIC27278
+  name: Choice canvas box relationships
+  component:
+    name-code: EIC1024
+    title: Customer relationships
+    on-tap: EALC27148
+- name-code: EAIC27279
+  name: Choice canvas box budget
+  component:
+    name-code: EIC1024
+    title: Budget
+    on-tap: EALC27149
+- name-code: EAIC27280
+  name: Choice canvas box kpis_revenue
+  component:
+    name-code: EIC1024
+    title: Key figures and revenue
+    on-tap: EALC27150
+- name-code: EAIC27281
+  name: Choice canvas box partners
+  component:
+    name-code: EIC1024
+    title: Key partners
+    on-tap: EALC27151
+- name-code: EAIC27282
+  name: Choice canvas box activities
+  component:
+    name-code: EIC1024
+    title: Key activities
+    on-tap: EALC27152
+- name-code: EAIC27283
+  name: Choice canvas box resources
+  component:
+    name-code: EIC1024
+    title: Key resources
+    on-tap: EALC27153
+- name-code: EAIC27284
+  name: Choice canvas box cost_structure
+  component:
+    name-code: EIC1024
+    title: Cost structure
+    on-tap: EALC27154
+- name-code: EAIC27285
+  name: Choice canvas box revenue_streams
+  component:
+    name-code: EIC1024
+    title: Revenue streams
+    on-tap: EALC27155
+- name-code: EAIC27286
+  name: Choices canvas box
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27274
+    - EAIC27275
+    - EAIC27276
+    - EAIC27277
+    - EAIC27278
+    - EAIC27279
+    - EAIC27280
+    - EAIC27281
+    - EAIC27282
+    - EAIC27283
+    - EAIC27284
+    - EAIC27285
+- name-code: EAIC27287
+  name: Choice canvas side now
+  component:
+    name-code: EIC1024
+    title: Now
+    on-tap: EALC27156
+- name-code: EAIC27288
+  name: Choice canvas side future
+  component:
+    name-code: EIC1024
+    title: Future
+    on-tap: EALC27157
+- name-code: EAIC27289
+  name: Choices canvas side
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27287
+    - EAIC27288
+- name-code: EAIC27290
   name: Field Words
   component:
     name-code: EIC1009
     label: Words
     hint-text: Up to 2000 characters
-    text-bind: EAIV27144
-- name-code: EAIC27263
+    text-bind: EAIV27148
+- name-code: EAIC27291
+  name: Heading The epic that closes the gap
+  component:
+    name-code: EIC1004
+    label: The epic that closes the gap
+- name-code: EAIC27292
+  name: Pick canvas epic
+  component:
+    name-code: EIC1026
+    source: EAIV27133.eamvt27414
+    title-field: title
+    subtitle-field: status
+    on-item-tap: EALC27158
+    empty-message: No epics yet. Plan one on the backlog.
+- name-code: EAIC27293
   name: Field Epic
   component:
     name-code: EIC1009
     label: Epic
-    hint-text: The epic that closes the gap (optional)
-    text-bind: EAIV27145
-- name-code: EAIC27264
+    hint-text: The chosen epic's id (optional)
+    text-bind: EAIV27149
+- name-code: EAIC27294
   name: Button Save box
   component:
     name-code: EIC1006
     label: Save box
-    on-click: EALC27126
-- name-code: EAIC27265
+    on-click: EALC27141
+- name-code: EAIC27295
   name: Heading Strategic themes
   component:
     name-code: EIC1004
     label: Strategic themes
-- name-code: EAIC27266
+- name-code: EAIC27296
+  name: Pick theme
+  component:
+    name-code: EIC1026
+    source: EAIV27132.eamvt27409
+    title-field: title
+    subtitle-field: status
+    on-item-tap: EALC27162
+    empty-message: No strategic themes yet.
+- name-code: EAIC27297
   name: Field Theme id
   component:
     name-code: EIC1009
     label: Theme id
-    hint-text: The theme's id
-    text-bind: EAIV27148
-- name-code: EAIC27267
+    hint-text: The chosen theme's id
+    text-bind: EAIV27152
+- name-code: EAIC27298
   name: Theme Error Text
   component:
     name-code: EIC1020
-    text: EAIV27147
+    text: EAIV27151
     variant: body01
     color: on-surface-subtle
-- name-code: EAIC27268
+- name-code: EAIC27299
+  name: Button Reload
+  component:
+    name-code: EIC1008
+    label: Reload
+    on-click: EALC27159
+- name-code: EAIC27300
   name: Metric Status
   component:
     name-code: EIC1031
-    value: EAIV27146.eamvt27313.eamvt27265
+    value: EAIV27150.eamvt27313.eamvt27265
     label: Status
     status: neutral
-- name-code: EAIC27269
+- name-code: EAIC27301
   name: Theme asks
   component:
     name-code: EIC1026
-    source: EAIV27146.eamvt27313.eamvt27268
+    source: EAIV27150.eamvt27313.eamvt27268
     title-field: question
     subtitle-field: kr
     empty-message: Nothing is off track.
-- name-code: EAIC27270
-  name: Key results
+- name-code: EAIC27302
+  name: Pick key result
   component:
     name-code: EIC1026
-    source: EAIV27146.eamvt27313.eamvt27267
+    source: EAIV27150.eamvt27313.eamvt27267
     title-field: name
     subtitle-field: status
+    on-item-tap: EALC27163
     empty-message: 'No key results. A theme without a measure cannot be checked: add 2 to 5.'
     trailing-text-field: actual
-- name-code: EAIC27271
+- name-code: EAIC27303
   name: Heading Save a key result
   component:
     name-code: EIC1004
     label: Save a key result
-- name-code: EAIC27272
+- name-code: EAIC27304
   name: Field Key result id
   component:
     name-code: EIC1009
     label: Key result id
     hint-text: Blank for a new key result
-    text-bind: EAIV27150
-- name-code: EAIC27273
+    text-bind: EAIV27154
+- name-code: EAIC27305
   name: Field Name
   component:
     name-code: EIC1009
     label: Name
     hint-text: What is measured
-    text-bind: EAIV27151
-- name-code: EAIC27274
+    text-bind: EAIV27155
+- name-code: EAIC27306
   name: Field Target
   component:
     name-code: EIC1009
     label: Target
     hint-text: A number
-    text-bind: EAIV27152
-- name-code: EAIC27275
+    text-bind: EAIV27156
+- name-code: EAIC27307
   name: Field Actual
   component:
     name-code: EIC1009
     label: Actual
     hint-text: A number, when someone has one
-    text-bind: EAIV27153
-- name-code: EAIC27276
+    text-bind: EAIV27157
+- name-code: EAIC27308
   name: Field Unit
   component:
     name-code: EIC1009
     label: Unit
     hint-text: clinics, %, and so on
-    text-bind: EAIV27154
-- name-code: EAIC27277
+    text-bind: EAIV27158
+- name-code: EAIC27309
   name: Field Source
   component:
     name-code: EIC1009
     label: Source
     hint-text: Where the actual comes from
-    text-bind: EAIV27155
-- name-code: EAIC27278
-  name: Field Direction
+    text-bind: EAIV27159
+- name-code: EAIC27310
+  name: Choice direction up
   component:
-    name-code: EIC1009
-    label: Direction
-    hint-text: up or down
-    text-bind: EAIV27156
-- name-code: EAIC27279
+    name-code: EIC1024
+    title: Up
+    on-tap: EALC27164
+- name-code: EAIC27311
+  name: Choice direction down
+  component:
+    name-code: EIC1024
+    title: Down
+    on-tap: EALC27165
+- name-code: EAIC27312
+  name: Choices direction
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27310
+    - EAIC27311
+- name-code: EAIC27313
   name: Button Save key result
   component:
     name-code: EIC1006
     label: Save key result
-    on-click: EALC27128
-- name-code: EAIC27280
+    on-click: EALC27160
+- name-code: EAIC27314
   name: Heading Close the quarter
   component:
     name-code: EIC1004
     label: Close the quarter
-- name-code: EAIC27281
+- name-code: EAIC27315
   name: Text Score each key result from 0 to 1, then carry, retire or raise it.
   component:
     name-code: EIC1020
     text: Score each key result from 0 to 1, then carry, retire or raise it.
     variant: body01
-- name-code: EAIC27282
+- name-code: EAIC27316
   name: Field Score
   component:
     name-code: EIC1009
     label: Score
     hint-text: 0 to 1
-    text-bind: EAIV27157
-- name-code: EAIC27283
-  name: Field Action
+    text-bind: EAIV27161
+- name-code: EAIC27317
+  name: Choice action carry
   component:
-    name-code: EIC1009
-    label: Action
-    hint-text: carry, retire or raise
-    text-bind: EAIV27158
-- name-code: EAIC27284
+    name-code: EIC1024
+    title: Carry
+    on-tap: EALC27166
+- name-code: EAIC27318
+  name: Choice action retire
+  component:
+    name-code: EIC1024
+    title: Retire
+    on-tap: EALC27167
+- name-code: EAIC27319
+  name: Choice action raise
+  component:
+    name-code: EIC1024
+    title: Raise
+    on-tap: EALC27168
+- name-code: EAIC27320
+  name: Choices action
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27317
+    - EAIC27318
+    - EAIC27319
+- name-code: EAIC27321
   name: Field Raise to
   component:
     name-code: EIC1009
     label: Raise to
     hint-text: The new target, when raising
-    text-bind: EAIV27159
-- name-code: EAIC27285
+    text-bind: EAIV27163
+- name-code: EAIC27322
   name: Button Close key result
   component:
     name-code: EIC1008
     label: Close key result
-    on-click: EALC27129
-- name-code: EAIC27286
+    on-click: EALC27161
+- name-code: EAIC27323
+  name: Heading Strengths
+  component:
+    name-code: EIC1004
+    label: Strengths
+- name-code: EAIC27324
+  name: Pick swot strengths
+  component:
+    name-code: EIC1026
+    source: EAIV27164.eamvt27315
+    title-field: statement
+    subtitle-field: label
+    on-item-tap: EALC27172
+    empty-message: No entries yet.
+    trailing-text-field: votes
+- name-code: EAIC27325
+  name: Heading Weaknesses
+  component:
+    name-code: EIC1004
+    label: Weaknesses
+- name-code: EAIC27326
+  name: Pick swot weaknesses
+  component:
+    name-code: EIC1026
+    source: EAIV27164.eamvt27316
+    title-field: statement
+    subtitle-field: label
+    on-item-tap: EALC27173
+    empty-message: No entries yet.
+    trailing-text-field: votes
+- name-code: EAIC27327
+  name: Heading Opportunities
+  component:
+    name-code: EIC1004
+    label: Opportunities
+- name-code: EAIC27328
+  name: Pick swot opportunities
+  component:
+    name-code: EIC1026
+    source: EAIV27164.eamvt27317
+    title-field: statement
+    subtitle-field: label
+    on-item-tap: EALC27174
+    empty-message: No entries yet.
+    trailing-text-field: votes
+- name-code: EAIC27329
+  name: Heading Threats
+  component:
+    name-code: EIC1004
+    label: Threats
+- name-code: EAIC27330
+  name: Pick swot threats
+  component:
+    name-code: EIC1026
+    source: EAIV27164.eamvt27318
+    title-field: statement
+    subtitle-field: label
+    on-item-tap: EALC27175
+    empty-message: No entries yet.
+    trailing-text-field: votes
+- name-code: EAIC27331
   name: Heading SWOT
   component:
     name-code: EIC1004
     label: SWOT
-- name-code: EAIC27287
+- name-code: EAIC27332
   name: Metric Votes left
   component:
     name-code: EIC1031
-    value: EAIV27160.eamvt27321
+    value: EAIV27164.eamvt27321
     label: Votes left
     status: neutral
-- name-code: EAIC27288
+- name-code: EAIC27333
   name: SWOT Error Text
   component:
     name-code: EIC1020
-    text: EAIV27162
+    text: EAIV27166
     variant: body01
     color: on-surface-subtle
-- name-code: EAIC27289
-  name: Strengths
+- name-code: EAIC27334
+  name: Button Reload
   component:
-    name-code: EIC1026
-    source: EAIV27160.eamvt27315
-    title-field: statement
-    subtitle-field: label
-    empty-message: No entries yet.
-    trailing-text-field: votes
-- name-code: EAIC27290
-  name: Weaknesses
-  component:
-    name-code: EIC1026
-    source: EAIV27160.eamvt27316
-    title-field: statement
-    subtitle-field: label
-    empty-message: No entries yet.
-    trailing-text-field: votes
-- name-code: EAIC27291
-  name: Opportunities
-  component:
-    name-code: EIC1026
-    source: EAIV27160.eamvt27317
-    title-field: statement
-    subtitle-field: label
-    empty-message: No entries yet.
-    trailing-text-field: votes
-- name-code: EAIC27292
-  name: Threats
-  component:
-    name-code: EIC1026
-    source: EAIV27160.eamvt27318
-    title-field: statement
-    subtitle-field: label
-    empty-message: No entries yet.
-    trailing-text-field: votes
-- name-code: EAIC27293
+    name-code: EIC1008
+    label: Reload
+    on-click: EALC27169
+- name-code: EAIC27335
   name: Heading TOWS strategies
   component:
     name-code: EIC1004
     label: TOWS strategies
-- name-code: EAIC27294
+- name-code: EAIC27336
   name: TOWS strategies
   component:
     name-code: EIC1026
-    source: EAIV27160.eamvt27319
+    source: EAIV27164.eamvt27319
     title-field: text
     subtitle-field: kind
     empty-message: No strategies until there are entries in both quadrants.
-- name-code: EAIC27295
+- name-code: EAIC27337
   name: Heading Add an entry
   component:
     name-code: EIC1004
     label: Add an entry
-- name-code: EAIC27296
-  name: Field Quadrant
+- name-code: EAIC27338
+  name: Choice swot quadrant strengths
   component:
-    name-code: EIC1009
-    label: Quadrant
-    hint-text: strengths, weaknesses, opportunities or threats
-    text-bind: EAIV27163
-- name-code: EAIC27297
+    name-code: EIC1024
+    title: Strengths
+    on-tap: EALC27176
+- name-code: EAIC27339
+  name: Choice swot quadrant weaknesses
+  component:
+    name-code: EIC1024
+    title: Weaknesses
+    on-tap: EALC27177
+- name-code: EAIC27340
+  name: Choice swot quadrant opportunities
+  component:
+    name-code: EIC1024
+    title: Opportunities
+    on-tap: EALC27178
+- name-code: EAIC27341
+  name: Choice swot quadrant threats
+  component:
+    name-code: EIC1024
+    title: Threats
+    on-tap: EALC27179
+- name-code: EAIC27342
+  name: Choices swot quadrant
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27338
+    - EAIC27339
+    - EAIC27340
+    - EAIC27341
+- name-code: EAIC27343
   name: Field Statement
   component:
     name-code: EIC1009
     label: Statement
     hint-text: Up to 280 characters
-    text-bind: EAIV27164
-- name-code: EAIC27298
+    text-bind: EAIV27168
+- name-code: EAIC27344
   name: Field Source
   component:
     name-code: EIC1009
     label: Source
     hint-text: Leave blank and the entry shows as no source
-    text-bind: EAIV27165
-- name-code: EAIC27299
-  name: Field Label
+    text-bind: EAIV27169
+- name-code: EAIC27345
+  name: Choice swot label Vision
   component:
-    name-code: EIC1009
-    label: Label
-    hint-text: Vision until evidence is named
-    text-bind: EAIV27166
-- name-code: EAIC27300
+    name-code: EIC1024
+    title: Vision
+    on-tap: EALC27180
+- name-code: EAIC27346
+  name: Choice swot label Designed
+  component:
+    name-code: EIC1024
+    title: Designed
+    on-tap: EALC27181
+- name-code: EAIC27347
+  name: Choice swot label Simulated
+  component:
+    name-code: EIC1024
+    title: Simulated
+    on-tap: EALC27182
+- name-code: EAIC27348
+  name: Choice swot label Experimentally tested
+  component:
+    name-code: EIC1024
+    title: Experimentally tested
+    on-tap: EALC27183
+- name-code: EAIC27349
+  name: Choice swot label Human tested
+  component:
+    name-code: EIC1024
+    title: Human tested
+    on-tap: EALC27184
+- name-code: EAIC27350
+  name: Choice swot label Customer validated
+  component:
+    name-code: EIC1024
+    title: Customer validated
+    on-tap: EALC27185
+- name-code: EAIC27351
+  name: Choice swot label Customer accepted
+  component:
+    name-code: EIC1024
+    title: Customer accepted
+    on-tap: EALC27186
+- name-code: EAIC27352
+  name: Choice swot label Operational
+  component:
+    name-code: EIC1024
+    title: Operational
+    on-tap: EALC27187
+- name-code: EAIC27353
+  name: Choices swot label
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27345
+    - EAIC27346
+    - EAIC27347
+    - EAIC27348
+    - EAIC27349
+    - EAIC27350
+    - EAIC27351
+    - EAIC27352
+- name-code: EAIC27354
   name: Button Add entry
   component:
     name-code: EIC1006
     label: Add entry
-    on-click: EALC27131
-- name-code: EAIC27301
+    on-click: EALC27170
+- name-code: EAIC27355
   name: Heading Vote
   component:
     name-code: EIC1004
     label: Vote
-- name-code: EAIC27302
+- name-code: EAIC27356
   name: Field Entry id
   component:
     name-code: EIC1009
     label: Entry id
-    hint-text: The entry you vote for
-    text-bind: EAIV27167
-- name-code: EAIC27303
+    hint-text: Tap an entry above, or type its id
+    text-bind: EAIV27171
+- name-code: EAIC27357
   name: Button Vote
   component:
     name-code: EIC1008
     label: Vote
-    on-click: EALC27132
-- name-code: EAIC27304
+    on-click: EALC27171
+- name-code: EAIC27358
   name: Heading Competitors
   component:
     name-code: EIC1004
     label: Competitors
-- name-code: EAIC27305
+- name-code: EAIC27359
   name: Notice No deal data
   component:
     name-code: EIC1033
     kind: info
     title: No deal data
     body: Connect your CRM to see deals won and lost against each competitor.
-- name-code: EAIC27306
+- name-code: EAIC27360
   name: Competitor Error Text
   component:
     name-code: EIC1020
-    text: EAIV27170
+    text: EAIV27174
     variant: body01
     color: on-surface-subtle
-- name-code: EAIC27307
+- name-code: EAIC27361
+  name: Button Reload
+  component:
+    name-code: EIC1008
+    label: Reload
+    on-click: EALC27188
+- name-code: EAIC27362
   name: Comparison
   component:
     name-code: EIC1032
-    source: EAIV27169.eamvt27325
+    source: EAIV27173.eamvt27325
     columns:
     - Competitor
     - Kind
@@ -1846,165 +2210,284 @@
     - momentum
     - won
     - lost
-- name-code: EAIC27308
+- name-code: EAIC27363
+  name: Pick competitor
+  component:
+    name-code: EIC1026
+    source: EAIV27173.eamvt27325
+    title-field: name
+    subtitle-field: momentum
+    on-item-tap: EALC27194
+    empty-message: No competitors yet.
+    trailing-text-field: price
+- name-code: EAIC27364
   name: Heading Add a competitor
   component:
     name-code: EIC1004
     label: Add a competitor
-- name-code: EAIC27309
+- name-code: EAIC27365
   name: Field Name
   component:
     name-code: EIC1009
     label: Name
     hint-text: Up to 120 characters
-    text-bind: EAIV27172
-- name-code: EAIC27310
-  name: Field Kind
+    text-bind: EAIV27176
+- name-code: EAIC27366
+  name: Choice kind direct
   component:
-    name-code: EIC1009
-    label: Kind
-    hint-text: direct, indirect or substitute
-    text-bind: EAIV27173
-- name-code: EAIC27311
+    name-code: EIC1024
+    title: Direct
+    on-tap: EALC27195
+- name-code: EAIC27367
+  name: Choice kind indirect
+  component:
+    name-code: EIC1024
+    title: Indirect
+    on-tap: EALC27196
+- name-code: EAIC27368
+  name: Choice kind substitute
+  component:
+    name-code: EIC1024
+    title: Substitute
+    on-tap: EALC27197
+- name-code: EAIC27369
+  name: Choices kind
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27366
+    - EAIC27367
+    - EAIC27368
+- name-code: EAIC27370
   name: Field Price
   component:
     name-code: EIC1009
     label: Price
     hint-text: What they charge
-    text-bind: EAIV27174
-- name-code: EAIC27312
+    text-bind: EAIV27178
+- name-code: EAIC27371
   name: Field Strength
   component:
     name-code: EIC1009
     label: Strength
     hint-text: Where they are good
-    text-bind: EAIV27175
-- name-code: EAIC27313
+    text-bind: EAIV27179
+- name-code: EAIC27372
   name: Field Weakness
   component:
     name-code: EIC1009
     label: Weakness
     hint-text: Where they are weak
-    text-bind: EAIV27176
-- name-code: EAIC27314
-  name: Field Momentum
+    text-bind: EAIV27180
+- name-code: EAIC27373
+  name: Choice momentum up
   component:
-    name-code: EIC1009
-    label: Momentum
-    hint-text: up, flat or down
-    text-bind: EAIV27177
-- name-code: EAIC27315
+    name-code: EIC1024
+    title: Rising
+    on-tap: EALC27198
+- name-code: EAIC27374
+  name: Choice momentum flat
+  component:
+    name-code: EIC1024
+    title: Flat
+    on-tap: EALC27199
+- name-code: EAIC27375
+  name: Choice momentum down
+  component:
+    name-code: EIC1024
+    title: Falling
+    on-tap: EALC27200
+- name-code: EAIC27376
+  name: Choices momentum
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27373
+    - EAIC27374
+    - EAIC27375
+- name-code: EAIC27377
   name: Field X
   component:
     name-code: EIC1009
     label: X
     hint-text: Position from 0 to 10
-    text-bind: EAIV27178
-- name-code: EAIC27316
+    text-bind: EAIV27182
+- name-code: EAIC27378
   name: Field Y
   component:
     name-code: EIC1009
     label: Y
     hint-text: Position from 0 to 10
-    text-bind: EAIV27179
-- name-code: EAIC27317
+    text-bind: EAIV27183
+- name-code: EAIC27379
   name: Button Add competitor
   component:
     name-code: EIC1006
     label: Add competitor
-    on-click: EALC27134
-- name-code: EAIC27318
+    on-click: EALC27189
+- name-code: EAIC27380
   name: Heading Change a profile
   component:
     name-code: EIC1004
     label: Change a profile
-- name-code: EAIC27319
+- name-code: EAIC27381
   name: Field Competitor id
   component:
     name-code: EIC1009
     label: Competitor id
-    hint-text: The competitor's id
-    text-bind: EAIV27171
-- name-code: EAIC27320
+    hint-text: Tap a competitor above, or type its id
+    text-bind: EAIV27175
+- name-code: EAIC27382
   name: Button Save profile
   component:
     name-code: EIC1008
     label: Save profile
-    on-click: EALC27135
-- name-code: EAIC27321
+    on-click: EALC27190
+- name-code: EAIC27383
   name: Heading Record a deal
   component:
     name-code: EIC1004
     label: Record a deal
-- name-code: EAIC27322
-  name: Field Outcome
+- name-code: EAIC27384
+  name: Choice outcome won
   component:
-    name-code: EIC1009
-    label: Outcome
-    hint-text: won or lost
-    text-bind: EAIV27180
-- name-code: EAIC27323
+    name-code: EIC1024
+    title: Won
+    on-tap: EALC27201
+- name-code: EAIC27385
+  name: Choice outcome lost
+  component:
+    name-code: EIC1024
+    title: Lost
+    on-tap: EALC27202
+- name-code: EAIC27386
+  name: Choices outcome
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27384
+    - EAIC27385
+- name-code: EAIC27387
   name: Field Deal
   component:
     name-code: EIC1009
     label: Deal
     hint-text: The deal's name
-    text-bind: EAIV27181
-- name-code: EAIC27324
+    text-bind: EAIV27185
+- name-code: EAIC27388
   name: Button Record deal
   component:
     name-code: EIC1008
     label: Record deal
-    on-click: EALC27136
-- name-code: EAIC27325
+    on-click: EALC27191
+- name-code: EAIC27389
   name: Heading Proposed changes
   component:
     name-code: EIC1004
     label: Proposed changes
-- name-code: EAIC27326
-  name: Field Proposal field
+- name-code: EAIC27390
+  name: Choice proposal field kind
   component:
-    name-code: EIC1009
-    label: Proposal field
-    hint-text: kind, price, strength, weakness, momentum, x or y
-    text-bind: EAIV27182
-- name-code: EAIC27327
+    name-code: EIC1024
+    title: Kind
+    on-tap: EALC27203
+- name-code: EAIC27391
+  name: Choice proposal field price
+  component:
+    name-code: EIC1024
+    title: Price
+    on-tap: EALC27204
+- name-code: EAIC27392
+  name: Choice proposal field strength
+  component:
+    name-code: EIC1024
+    title: Strength
+    on-tap: EALC27205
+- name-code: EAIC27393
+  name: Choice proposal field weakness
+  component:
+    name-code: EIC1024
+    title: Weakness
+    on-tap: EALC27206
+- name-code: EAIC27394
+  name: Choice proposal field momentum
+  component:
+    name-code: EIC1024
+    title: Momentum
+    on-tap: EALC27207
+- name-code: EAIC27395
+  name: Choice proposal field x
+  component:
+    name-code: EIC1024
+    title: X
+    on-tap: EALC27208
+- name-code: EAIC27396
+  name: Choice proposal field y
+  component:
+    name-code: EIC1024
+    title: Y
+    on-tap: EALC27209
+- name-code: EAIC27397
+  name: Choices proposal field
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27390
+    - EAIC27391
+    - EAIC27392
+    - EAIC27393
+    - EAIC27394
+    - EAIC27395
+    - EAIC27396
+- name-code: EAIC27398
   name: Field Proposed value
   component:
     name-code: EIC1009
     label: Proposed value
     hint-text: The new value
-    text-bind: EAIV27183
-- name-code: EAIC27328
+    text-bind: EAIV27187
+- name-code: EAIC27399
   name: Field Source
   component:
     name-code: EIC1009
     label: Source
     hint-text: Where the change was found
-    text-bind: EAIV27184
-- name-code: EAIC27329
+    text-bind: EAIV27188
+- name-code: EAIC27400
   name: Button Propose change
   component:
     name-code: EIC1008
     label: Propose change
-    on-click: EALC27137
-- name-code: EAIC27330
+    on-click: EALC27192
+- name-code: EAIC27401
   name: Field Proposal id
   component:
     name-code: EIC1009
     label: Proposal id
     hint-text: The proposal to decide
-    text-bind: EAIV27185
-- name-code: EAIC27331
-  name: Field Decision
+    text-bind: EAIV27189
+- name-code: EAIC27402
+  name: Choice decision accept
   component:
-    name-code: EIC1009
-    label: Decision
-    hint-text: accept or reject
-    text-bind: EAIV27186
-- name-code: EAIC27332
+    name-code: EIC1024
+    title: Accept
+    on-tap: EALC27210
+- name-code: EAIC27403
+  name: Choice decision reject
+  component:
+    name-code: EIC1024
+    title: Reject
+    on-tap: EALC27211
+- name-code: EAIC27404
+  name: Choices decision
+  component:
+    name-code: EIC1026
+    children-components:
+    - EAIC27402
+    - EAIC27403
+- name-code: EAIC27405
   name: Button Decide proposal
   component:
     name-code: EIC1008
     label: Decide proposal
-    on-click: EALC27138
+    on-click: EALC27193
