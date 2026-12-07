@@ -1,1 +1,135 @@
-[]
+# Sign-in, contract v2 (8 Dec 2026): the identity operator's doors, each named by its
+# EAMC31nnn code. Served by the identity operator (epn-operators-private operators/identity/v1).
+# Requests and answers carry property name-codes (EAMVT31nnn), as every mesh contract does.
+
+- name-code: EAMC31001
+  name: Enrol Passkey Begin
+  operator: identity.passkey.enrol.begin
+  mode: action
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31001
+    expects: EAMV31001
+    returns: EAMV31002
+
+- name-code: EAMC31002
+  name: Enrol Passkey Finish
+  operator: identity.passkey.enrol.finish
+  mode: action
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31002
+    expects: EAMV31003
+    returns: EAMV31004
+
+- name-code: EAMC31003
+  name: Sign In Passkey Begin
+  operator: identity.passkey.signin.begin
+  mode: action
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31003
+    expects: EAMV31005
+    returns: EAMV31006
+
+- name-code: EAMC31004
+  name: Sign In Passkey Finish
+  operator: identity.passkey.signin.finish
+  mode: action
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31004
+    expects: EAMV31007
+    returns: EAMV31008
+
+- name-code: EAMC31005
+  name: Pair Begin
+  operator: identity.pair.begin
+  mode: action
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31005
+    expects: EAMV31009
+    returns: EAMV31010
+
+- name-code: EAMC31006
+  name: Pair Approve
+  operator: identity.pair.approve
+  mode: action
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31006
+    expects: EAMV31011
+    returns: EAMV31012
+
+- name-code: EAMC31007
+  name: Pair Status
+  operator: identity.pair.status
+  mode: read_only
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31007
+    expects: EAMV31013
+    returns: EAMV31014
+
+- name-code: EAMC31008
+  name: Account Record
+  operator: identity.record.get
+  mode: read_only
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31008
+    expects: EAMV31015
+    returns: EAMV31016
+
+- name-code: EAMC31009
+  name: Step-Up Begin
+  operator: identity.stepup.begin
+  mode: action
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31009
+    expects: EAMV31017
+    returns: EAMV31018
+
+- name-code: EAMC31010
+  name: Revoke
+  operator: identity.revoke
+  mode: action
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31010
+    expects: EAMV31019
+    returns: EAMV31020
+
+- name-code: EAMC31011
+  name: Link Begin
+  operator: identity.link.begin
+  mode: action
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31011
+    expects: EAMV31021
+    returns: EAMV31022
+
+- name-code: EAMC31012
+  name: Link Finish
+  operator: identity.link.finish
+  mode: action
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31012
+    expects: EAMV31023
+    returns: EAMV31024

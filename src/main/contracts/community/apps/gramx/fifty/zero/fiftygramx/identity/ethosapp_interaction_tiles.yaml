@@ -1,7 +1,9 @@
-# The sign-in tile other eApps place (`uses: {app: fiftygramx/identity, tile: EAIT31001}`).
+# Sign-in tiles (contract v2). EAIT31001 is the tile other eApps place (uses: fiftygramx/identity EAIT31001):
+# its meaning is unchanged: sign in, shown until the person is signed in.
+
 - name-code: EAIT31001
   name: Sign In
-  about: Sign in, shown until the person is signed in
+  about: "Sign in, shown until the person is signed in"
   conditions:
   - name-code: EAIV31001.signed_in
     not: true
@@ -12,9 +14,42 @@
     - EAIC31002
     - EAIC31003
 
+
+- name-code: EAIT31005
+  name: Passkey
+  about: "Sign in with a passkey (shown when this device offers passkeys)"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    not: true
+  - name-code: EAIV31001.passkey
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31011
+    - EAIC31012
+
+
+- name-code: EAIT31004
+  name: Pair
+  about: "Sign in from another device: scan this code with a signed-in device"
+  conditions:
+  - name-code: EAIV31050
+    value: yes
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31014
+    - EAIC31015
+    - EAIC31016
+    - EAIC31017
+    - EAIC31018
+    - EAIC31019
+
+
 - name-code: EAIT31002
   name: Signed In
-  about: Who is signed in, and signing out
+  about: "Who is signed in, rung, refresh, and signing out"
   conditions:
   - name-code: EAIV31001.signed_in
     value: true
@@ -23,12 +58,14 @@
     children-components:
     - EAIC31004
     - EAIC31005
+    - EAIC31010
+    - EAIC31009
     - EAIC31006
 
-# Which company the app works in, for a signed-in person with more than one.
+
 - name-code: EAIT31003
   name: Companies
-  about: Choose the company to work in
+  about: "Choose the company to work in"
   conditions:
   - name-code: EAIV31001.signed_in
     value: true
@@ -37,3 +74,45 @@
     children-components:
     - EAIC31007
     - EAIC31008
+
+
+- name-code: EAIT31006
+  name: Devices And Passkeys
+  about: "The devices and passkeys on the person; add a passkey here"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31020
+    - EAIC31013
+    - EAIC31021
+
+
+- name-code: EAIT31007
+  name: Linked Accounts
+  about: "Accounts linked to the person"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31022
+    - EAIC31023
+    - EAIC31024
+
+
+- name-code: EAIT31008
+  name: Approve New Device
+  about: "Approve a device that is asking to sign in (scan its code)"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31025
+    - EAIC31026
+

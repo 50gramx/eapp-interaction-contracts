@@ -1,5 +1,5 @@
 # The person using this app, from the engine's person.state stream:
-# {signed_in, uid, name, email, photo, rung, proofs, providers, supported, why}.
+# {signed_in, uid, name, email, photo, rung, proofs, providers, passkey, supported, why}.
 # Other eApps read it through a tile's `uses: gives:`.
 - name-code: EAIV31001
   name: Person
@@ -16,3 +16,222 @@
   name: Sign-in Answer
   type: ELVT1021
   default: {}
+
+- name-code: EAIV31010
+  name: Enrol Passkey Begin Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31011
+  name: Enrol Passkey Begin Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31012
+  name: Enrol Passkey Finish Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31013
+  name: Enrol Passkey Finish Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31014
+  name: Sign In Passkey Begin Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31015
+  name: Sign In Passkey Begin Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31016
+  name: Sign In Passkey Finish Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31017
+  name: Sign In Passkey Finish Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31018
+  name: Pair Begin Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31019
+  name: Pair Begin Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31020
+  name: Pair Approve Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31021
+  name: Pair Approve Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31022
+  name: Pair Status Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31023
+  name: Pair Status Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31024
+  name: Account Record Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31025
+  name: Account Record Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31026
+  name: Step-Up Begin Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31027
+  name: Step-Up Begin Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31028
+  name: Revoke Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31029
+  name: Revoke Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31030
+  name: Link Begin Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31031
+  name: Link Begin Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31032
+  name: Link Finish Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31033
+  name: Link Finish Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31050
+  name: Pairing Open
+  type: ELVT1007
+  default: 'no'
+
+- name-code: EAIV31051
+  name: Passkey Assertion
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV31052
+  name: Step-Up Assertion
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV31053
+  name: Enrol Credential
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV31054
+  name: Options Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31055
+  name: Challenge Id
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31056
+  name: Response Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31057
+  name: Session Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31058
+  name: Device Label
+  type: ELVT1007
+  default: 'This device'
+
+- name-code: EAIV31059
+  name: Pair State
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31060
+  name: Kind Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31061
+  name: Provider Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31062
+  name: Nonce Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31063
+  name: Link Credential
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV31064
+  name: Error Text
+  type: ELVT1007
+  default: ''

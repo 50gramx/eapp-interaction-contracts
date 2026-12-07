@@ -55,3 +55,130 @@
     title-field: name
     trailing-text-field: mark
     on-item-tap: EALC31003
+
+- name-code: EAIC31009
+  name: Refresh Account
+  component:
+    name-code: EIC1008
+    label: Refresh
+    on-click: EALC31009
+
+- name-code: EAIC31010
+  name: Rung And Proofs
+  component:
+    name-code: EIC1020
+    text: EAIV31001.rung
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC31011
+  name: Sign In With Passkey
+  component:
+    name-code: EIC1006
+    label: Sign in with a passkey
+    on-click: EALC31004
+
+- name-code: EAIC31012
+  name: Sign In From Another Device
+  component:
+    name-code: EIC1008
+    label: Sign in from another device
+    on-click: EALC31006
+
+- name-code: EAIC31013
+  name: Add Passkey
+  component:
+    name-code: EIC1006
+    label: Add a passkey to this device
+    on-click: EALC31005
+
+- name-code: EAIC31014
+  name: Pairing Heading
+  component:
+    name-code: EIC1004
+    label: Sign in from another device
+
+- name-code: EAIC31015
+  name: Pairing QR
+  component:
+    name-code: EIC1027
+    data: EAIV31019.eamvt31021
+    size: 220
+
+- name-code: EAIC31016
+  name: Pairing Expiry
+  component:
+    name-code: EIC1020
+    text: EAIV31019.eamvt31022
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC31017
+  name: Waiting For Approval
+  component:
+    name-code: EIC1038
+    label: Waiting for your other device
+    status: active
+
+- name-code: EAIC31018
+  name: Check Pairing
+  component:
+    name-code: EIC1008
+    label: I have approved it
+    on-click: EALC31008
+
+- name-code: EAIC31019
+  name: Cancel Pairing
+  component:
+    name-code: EIC1008
+    label: Cancel
+    on-click: EALC31007
+
+- name-code: EAIC31020
+  name: Devices Heading
+  component:
+    name-code: EIC1004
+    label: Devices and passkeys
+
+- name-code: EAIC31021
+  name: Devices List
+  component:
+    name-code: EIC1026
+    source: EAIV31025.eamvt31037
+    title-field: name
+    trailing-text-field: kind
+    on-item-tap: EALC31010
+
+- name-code: EAIC31022
+  name: Linked Heading
+  component:
+    name-code: EIC1004
+    label: Linked accounts
+
+- name-code: EAIC31023
+  name: Linked List
+  component:
+    name-code: EIC1026
+    source: EAIV31025.eamvt31038
+    title-field: provider
+    trailing-text-field: state
+
+- name-code: EAIC31024
+  name: Link Google
+  component:
+    name-code: EIC1006
+    label: Link a Google account
+    on-click: EALC31011
+
+- name-code: EAIC31025
+  name: Approve Heading
+  component:
+    name-code: EIC1004
+    label: Approve a new device
+
+- name-code: EAIC31026
+  name: Approve Button
+  component:
+    name-code: EIC1006
+    label: Approve with this device's biometric
+    on-click: EALC31012

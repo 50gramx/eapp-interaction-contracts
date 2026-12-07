@@ -1,7 +1,7 @@
 name-code: identity
 name: Sign-in
 org: fiftygramx
-version: 1.0.0
+version: 2.0.0
 about: Who you are across 50GRAMx apps. Any app can place its sign-in tile; the app only learns that it is you.
 icon: person
 platform: core

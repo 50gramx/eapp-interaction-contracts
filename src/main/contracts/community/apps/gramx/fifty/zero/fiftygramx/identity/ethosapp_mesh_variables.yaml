@@ -1,1 +1,398 @@
-[]
+# Sign-in messages (contract v2). Every property carries its name-code (EAMVT31nnn); `name` is
+# the operator's own name for the same field. Requests are built by code, answers read by code.
+
+# EAMV31001 - Enrol Passkey Begin Request
+- name-code: EAMV31001
+  name: Enrol Passkey Begin Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31001
+      name: label
+      type: ELVT1007
+      default: ''
+
+# EAMV31002 - Enrol Passkey Begin Answer
+- name-code: EAMV31002
+  name: Enrol Passkey Begin Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31002
+      name: challenge_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31003
+      name: options
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31004
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31003 - Enrol Passkey Finish Request
+- name-code: EAMV31003
+  name: Enrol Passkey Finish Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31005
+      name: challenge_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31006
+      name: response
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31007
+      name: label
+      type: ELVT1007
+      default: ''
+
+# EAMV31004 - Enrol Passkey Finish Answer
+- name-code: EAMV31004
+  name: Enrol Passkey Finish Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31008
+      name: passkey_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31009
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31005 - Sign In Passkey Begin Request
+- name-code: EAMV31005
+  name: Sign In Passkey Begin Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31010
+      name: hint
+      type: ELVT1007
+      default: ''
+
+# EAMV31006 - Sign In Passkey Begin Answer
+- name-code: EAMV31006
+  name: Sign In Passkey Begin Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31011
+      name: challenge_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31012
+      name: options
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31013
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31007 - Sign In Passkey Finish Request
+- name-code: EAMV31007
+  name: Sign In Passkey Finish Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31014
+      name: challenge_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31015
+      name: response
+      type: ELVT1007
+      default: ''
+
+# EAMV31008 - Sign In Passkey Finish Answer
+- name-code: EAMV31008
+  name: Sign In Passkey Finish Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31016
+      name: session
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31017
+      name: rung
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31018
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31009 - Pair Begin Request
+- name-code: EAMV31009
+  name: Pair Begin Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31019
+      name: label
+      type: ELVT1007
+      default: ''
+
+# EAMV31010 - Pair Begin Answer
+- name-code: EAMV31010
+  name: Pair Begin Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31020
+      name: pair_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31021
+      name: code
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31022
+      name: expires_at
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31023
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31011 - Pair Approve Request
+- name-code: EAMV31011
+  name: Pair Approve Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31024
+      name: code
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31025
+      name: response
+      type: ELVT1007
+      default: ''
+
+# EAMV31012 - Pair Approve Answer
+- name-code: EAMV31012
+  name: Pair Approve Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31026
+      name: device_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31027
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31013 - Pair Status Request
+- name-code: EAMV31013
+  name: Pair Status Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31028
+      name: pair_id
+      type: ELVT1007
+      default: ''
+
+# EAMV31014 - Pair Status Answer
+- name-code: EAMV31014
+  name: Pair Status Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31029
+      name: state
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31030
+      name: session
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31031
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31015 - Account Record Request
+- name-code: EAMV31015
+  name: Account Record Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31032
+      name: person
+      type: ELVT1007
+      default: ''
+
+# EAMV31016 - Account Record Answer
+- name-code: EAMV31016
+  name: Account Record Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31033
+      name: name
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31034
+      name: email
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31035
+      name: rung
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31036
+      name: proofs
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31037
+      name: devices
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT31038
+      name: linked
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT31039
+      name: companies
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT31040
+      name: record_version
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31041
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31017 - Step-Up Begin Request
+- name-code: EAMV31017
+  name: Step-Up Begin Request
+  type: ELVT1021
+  modelled: true
+  properties: []
+
+# EAMV31018 - Step-Up Begin Answer
+- name-code: EAMV31018
+  name: Step-Up Begin Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31042
+      name: challenge_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31043
+      name: options
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31044
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31019 - Revoke Request
+- name-code: EAMV31019
+  name: Revoke Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31045
+      name: kind
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31046
+      name: id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31047
+      name: challenge_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31048
+      name: response
+      type: ELVT1007
+      default: ''
+
+# EAMV31020 - Revoke Answer
+- name-code: EAMV31020
+  name: Revoke Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31049
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31021 - Link Begin Request
+- name-code: EAMV31021
+  name: Link Begin Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31050
+      name: provider
+      type: ELVT1007
+      default: ''
+
+# EAMV31022 - Link Begin Answer
+- name-code: EAMV31022
+  name: Link Begin Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31051
+      name: link_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31052
+      name: nonce
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31053
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31023 - Link Finish Request
+- name-code: EAMV31023
+  name: Link Finish Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31054
+      name: link_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31055
+      name: credential
+      type: ELVT1007
+      default: ''
+
+# EAMV31024 - Link Finish Answer
+- name-code: EAMV31024
+  name: Link Finish Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31056
+      name: linked_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31057
+      name: error
+      type: ELVT1007
+      default: ''
