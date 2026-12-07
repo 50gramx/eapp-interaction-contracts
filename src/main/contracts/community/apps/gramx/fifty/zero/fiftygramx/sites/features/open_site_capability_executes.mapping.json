@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "sites_open_site_capability_executes",
+  "app": "sites",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Site capability executes",
+  "capability": "EALC65011",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV65014"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV65014 is populated",
+    "state": "EAIV65014 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sites eApp is open": "EALC65011",
+    "When capability EALC65011 (Open Site) is invoked": "EALC65011",
+    "Then EAIV65014 (Selected Site) is not empty": "EAIV65014"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC65011"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV65014"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "sites_set_monthly_cap_capability_executes",
+  "app": "sites",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Set Monthly Cap capability executes",
+  "capability": "EALC65013",
+  "inputs": {
+    "EAIV65014": "test-value",
+    "EAIV65017": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV65013",
+      "EAIV65017"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV65013 is populated; EAIV65017 is populated",
+    "state": "EAIV65013 populated, EAIV65017 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV65014 (Selected Site) is set to \"test-value\"": "EAIV65014",
+    "And EAIV65017 (Monthly Cap Text) is set to \"hello from scenario test\"": "EAIV65017",
+    "When capability EALC65013 (Set Monthly Cap) is invoked": "EALC65013",
+    "Then EAIV65013 (Site) is not empty": "EAIV65013",
+    "Then EAIV65017 (Monthly Cap Text) is not empty": "EAIV65017"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV65014",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV65017",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC65013"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV65013"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV65017"
+    }
+  ]
+}
