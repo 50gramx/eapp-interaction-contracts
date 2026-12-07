@@ -467,3 +467,282 @@
     name-code: EIC1006
     label: Done, open my themes
     on-click: EALC27075
+
+# Release 1, the rest (7 Dec 2026).
+- name-code: EAIC27110
+  name: Breadcrumb
+  component:
+    name-code: EIC1026
+    source: EAIV27054.parents
+    title-field: title
+    trailing-text-field: level
+    on-item-tap: EALC27010
+    empty-message: At the top of the ladder.
+
+- name-code: EAIC27111
+  name: Change Error
+  component:
+    name-code: EIC1020
+    text: EAIV27075.error
+    variant: body01
+    color: negative
+
+- name-code: EAIC27112
+  name: Edit Header
+  component:
+    name-code: EIC1004
+    label: Edit
+
+- name-code: EAIC27113
+  name: Edit Title Field
+  component:
+    name-code: EIC1009
+    label: Title
+    text-bind: EAIV27056
+
+- name-code: EAIC27114
+  name: Edit Description Field
+  component:
+    name-code: EIC1009
+    label: Description
+    text-bind: EAIV27057
+
+- name-code: EAIC27115
+  name: Edit Estimate Field
+  component:
+    name-code: EIC1009
+    label: Estimate
+    text-bind: EAIV27058
+
+- name-code: EAIC27116
+  name: Save Button
+  component:
+    name-code: EIC1006
+    label: Save
+    on-click: EALC27080
+
+- name-code: EAIC27117
+  name: Move Header
+  component:
+    name-code: EIC1004
+    label: Move it to
+
+- name-code: EAIC27118
+  name: Move List
+  component:
+    name-code: EIC1026
+    source: EAIV27054.move_to
+    title-field: title
+    trailing-text-field: level
+    on-item-tap: EALC27081
+    empty-message: Nowhere else it can go (work started, or no other place on the ladder fits).
+
+- name-code: EAIC27119
+  name: Cancel Reason Field
+  component:
+    name-code: EIC1009
+    label: Why cancel it?
+    hint-text: The reason is kept with it
+    text-bind: EAIV27059
+
+- name-code: EAIC27120
+  name: Cancel Button
+  component:
+    name-code: EIC1008
+    label: Cancel this
+    on-click: EALC27082
+
+- name-code: EAIC27121
+  name: Cost Header
+  component:
+    name-code: EIC1004
+    label: What it cost
+
+- name-code: EAIC27122
+  name: Cost Total
+  component:
+    name-code: EIC1031
+    value: EAIV27054.cost.total
+    label: Total (INR)
+    status: neutral
+
+- name-code: EAIC27123
+  name: Cost Credited
+  component:
+    name-code: EIC1031
+    value: EAIV27054.cost.credited
+    label: On your machines
+    status: positive
+
+- name-code: EAIC27124
+  name: Cost Paid
+  component:
+    name-code: EIC1031
+    value: EAIV27054.cost.paid
+    label: Paid to others
+    status: primary
+
+- name-code: EAIC27125
+  name: Cost Row
+  component:
+    name-code: EIC1012
+    children-components:
+    - EAIC27122
+    - EAIC27123
+    - EAIC27124
+
+- name-code: EAIC27126
+  name: Receipts Table
+  component:
+    name-code: EIC1032
+    source: EAIV27054.cost.receipts
+    columns: [Story, Where, Seconds, Amount]
+    fields: [story_id, where, seconds, amount]
+    empty-message: Nothing has run for it yet, so it has cost nothing.
+
+- name-code: EAIC27127
+  name: Owner Header
+  component:
+    name-code: EIC1004
+    label: Who owns it
+
+- name-code: EAIC27128
+  name: Why Field
+  component:
+    name-code: EIC1009
+    label: Why the owner changes
+    text-bind: EAIV27071
+
+- name-code: EAIC27129
+  name: Give To Me Button
+  component:
+    name-code: EIC1006
+    label: Give it to me
+    on-click: EALC27083
+
+- name-code: EAIC27130
+  name: Operator Field
+  component:
+    name-code: EIC1009
+    label: Or an operator
+    hint-text: For example fiftygramx.coder
+    text-bind: EAIV27070
+
+- name-code: EAIC27131
+  name: Give To Operator Button
+  component:
+    name-code: EIC1008
+    label: Give it to this operator
+    on-click: EALC27084
+
+- name-code: EAIC27132
+  name: Re-plan Error
+  component:
+    name-code: EIC1020
+    text: EAIV27072.error
+    variant: body01
+    color: negative
+
+- name-code: EAIC27133
+  name: Board Button
+  component:
+    name-code: EIC1006
+    label: Open the board
+    on-click: EALC27085
+
+- name-code: EAIC27134
+  name: Board Sentence
+  component:
+    name-code: EIC1020
+    text: EAIV27064.tell_user
+    variant: body01
+
+- name-code: EAIC27135
+  name: Board Table
+  component:
+    name-code: EIC1032
+    source: EAIV27064.rows
+    columns: [Status, Story, Owner, Estimate, Work may start]
+    fields: [status, title, owner, estimate, gate_open]
+    empty-message: No stories in this sprint yet.
+
+- name-code: EAIC27136
+  name: Capacity Header
+  component:
+    name-code: EIC1004
+    label: Capacity
+
+- name-code: EAIC27137
+  name: Capacity Table
+  component:
+    name-code: EIC1032
+    source: EAIV27065.owners
+    columns: [Owner, Kind, Estimate, Capacity, Over]
+    fields: [owner, owner_kind, estimate, capacity, over]
+    empty-message: Nobody owns a story here yet.
+
+- name-code: EAIC27138
+  name: Capacity Note
+  component:
+    name-code: EIC1020
+    text: A sprint's own estimate is what each owner can take in it; 0 means not set.
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC27139
+  name: Board Error
+  component:
+    name-code: EIC1020
+    text: EAIV27064.error
+    variant: body01
+    color: negative
+
+- name-code: EAIC27140
+  name: Proposals Header
+  component:
+    name-code: EIC1004
+    label: Owners Evo proposed
+
+- name-code: EAIC27141
+  name: Proposals List
+  component:
+    name-code: EIC1026
+    source: EAIV27074.proposals
+    title-field: title
+    subtitle-field: why
+    trailing-text-field: owner
+    on-item-tap: EALC27086
+    empty-message: No proposals waiting. Ask Evo to plan this epic.
+
+- name-code: EAIC27142
+  name: Proposals Note
+  component:
+    name-code: EIC1020
+    text: Tap a proposal to accept it; the story is then committed to that owner.
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC27150
+  name: My Work Header
+  component:
+    name-code: EIC1004
+    label: My work
+
+- name-code: EAIC27151
+  name: My Work List
+  component:
+    name-code: EIC1026
+    source: EAIV27068.items
+    title-field: title
+    subtitle-field: status
+    trailing-text-field: sprint_title
+    on-item-tap: EALC27010
+    empty-message: Nothing is yours yet. A story becomes yours when it is given to you.
+
+- name-code: EAIC27152
+  name: My Work Error
+  component:
+    name-code: EIC1020
+    text: EAIV27068.error
+    variant: body01
+    color: negative

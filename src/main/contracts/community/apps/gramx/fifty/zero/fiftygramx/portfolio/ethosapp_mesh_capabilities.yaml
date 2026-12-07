@@ -6,14 +6,9 @@
 # argument and answer names (a shipped contract is the identity: no renaming
 # at the door, internal/eappbundle/codec.go), so properties carry `name` only.
 #
-# SERVED NOW: EAMC27001-27006. NOT SERVED YET: EAMC27010-27019, the backend
-# work of release 1 (epn-daemon backlog R7; gaps in
-# operators/portfolio/v1/design/11_BACKEND_READINESS.md). No page calls an
-# unserved capability. When the operator serves them, this file moves into the
-# bundle's eapp/ folder and the pages that need them are added.
-#
-# One change the served ones need first (R7-1): portfolio.item.list answers a
-# bare list; a contract answer is a message, so it must answer {"items": [...]}.
+# ALL SERVED (7 Dec 2026): EAMC27001-27006 since 6 Dec, EAMC27010-27019 by
+# the operator's v4 (src/release1.go; 133 @built scenarios). This file and the
+# messages are copied into the bundle's eapp/ folder with descriptors.binpb.
 
 # ── served ──────────────────────────────────────────────────────────────────
 
@@ -89,7 +84,7 @@
     expects: EAMV27011
     returns: EAMV27012
 
-# ── not served yet (R7) ─────────────────────────────────────────────────────
+# ── served since v4 (R7, 7 Dec 2026) ─────────────────────────────────────────────────────
 
 # EAMC27010 - Item: one item with its parents (for the breadcrumb), children and cost so far.
 - name-code: EAMC27010

@@ -72,6 +72,37 @@
       command: set
       target: EAIV27045
       value: {}
+    - command: set
+      target: EAIV27053
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27053
+      key: id
+      value: EAIV27010
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: set
+        target: EAIV27054
+        value: {}
+      capability: EAMC27010
+      request: EAIV27053
+      assign-to: EAIV27054
+    - command: set
+      target: EAIV27056
+      value: EAIV27054.item.title
+    - command: set
+      target: EAIV27057
+      value: EAIV27054.item.description
+    - command: set
+      target: EAIV27058
+      value: EAIV27054.item.estimate
+    - command: set
+      target: EAIV27059
+      value: ''
+    - command: set
+      target: EAIV27071
+      value: ''
     - command: open-page
       page: EAIP27002
       title: EAIV27011.rollup.title
@@ -87,6 +118,37 @@
     - *id005
     - *id006
     - *id007
+    - command: set
+      target: EAIV27053
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27053
+      key: id
+      value: EAIV27010
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: set
+        target: EAIV27054
+        value: {}
+      capability: EAMC27010
+      request: EAIV27053
+      assign-to: EAIV27054
+    - command: set
+      target: EAIV27056
+      value: EAIV27054.item.title
+    - command: set
+      target: EAIV27057
+      value: EAIV27054.item.description
+    - command: set
+      target: EAIV27058
+      value: EAIV27054.item.estimate
+    - command: set
+      target: EAIV27059
+      value: ''
+    - command: set
+      target: EAIV27071
+      value: ''
 
 - name-code: EALC27020
   name: New Theme
@@ -145,6 +207,22 @@
       capability: EAMC27005
       request: EAIV27040
       assign-to: EAIV27041
+    - command: set
+      target: EAIV27073
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27073
+      key: epic
+      value: EAIV27010
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: set
+        target: EAIV27074
+        value: {}
+      capability: EAMC27014
+      request: EAIV27073
+      assign-to: EAIV27074
     - command: open-page
       page: EAIP27004
       title: Plan this epic
@@ -758,3 +836,303 @@
     - command: close-page
     - command: call
       capability: EALC27001
+
+# Release 1, the rest (7 Dec 2026). Every change names the revision the
+# person saw (EAIV27054.revision); a stale one comes back as Change Answer's
+# error, shown on the item. Each reloads the item after.
+- name-code: EALC27080
+  name: Save Edit
+  context:
+    steps:
+    - command: set
+      target: EAIV27055
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27055
+      key: id
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27055
+      key: base_revision
+      value: EAIV27054.revision
+    - command: set-map-value
+      target-map: EAIV27055
+      key: title
+      value: EAIV27056
+    - command: set-map-value
+      target-map: EAIV27055
+      key: description
+      value: EAIV27057
+    - command: set-map-value
+      target-map: EAIV27055
+      key: estimate
+      value: EAIV27058
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27011
+      request: EAIV27055
+      assign-to: EAIV27075
+    - command: call
+      capability: EALC27011
+
+- name-code: EALC27081
+  name: Move Here
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: confirm
+      title: Move it here?
+      message: It moves with everything inside it. A story moved to another sprint is planned again there.
+      confirm-label: Move
+    - command: set
+      target: EAIV27061
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27061
+      key: id
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27061
+      key: to
+      value: id
+    - command: set-map-value
+      target-map: EAIV27061
+      key: base_revision
+      value: EAIV27054.revision
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27012
+      request: EAIV27061
+      assign-to: EAIV27075
+    - command: call
+      capability: EALC27011
+
+- name-code: EALC27082
+  name: Cancel Item
+  context:
+    steps:
+    - command: confirm
+      title: Cancel this?
+      message: Everything inside it that is not done is cancelled too, and stops counting. The reason is kept.
+      confirm-label: Cancel it
+    - command: set
+      target: EAIV27060
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27060
+      key: id
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27060
+      key: reason
+      value: EAIV27059
+    - command: set-map-value
+      target-map: EAIV27060
+      key: base_revision
+      value: EAIV27054.revision
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27013
+      request: EAIV27060
+      assign-to: EAIV27075
+    - command: call
+      capability: EALC27011
+
+- name-code: EALC27083
+  name: Give It To Me
+  context:
+    steps:
+    - command: set
+      target: EAIV27069
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27069
+      key: story
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27069
+      key: owner_kind
+      value: person
+    - command: set-map-value
+      target-map: EAIV27069
+      key: owner
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27069
+      key: by
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27069
+      key: why
+      value: EAIV27071
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27015
+      request: EAIV27069
+      assign-to: EAIV27072
+    - command: call
+      capability: EALC27011
+
+- name-code: EALC27084
+  name: Give To Operator
+  context:
+    steps:
+    - command: set
+      target: EAIV27069
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27069
+      key: story
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27069
+      key: owner_kind
+      value: operator
+    - command: set-map-value
+      target-map: EAIV27069
+      key: owner
+      value: EAIV27070
+    - command: set-map-value
+      target-map: EAIV27069
+      key: by
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27069
+      key: why
+      value: EAIV27071
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27015
+      request: EAIV27069
+      assign-to: EAIV27072
+    - command: call
+      capability: EALC27011
+
+- name-code: EALC27086
+  name: Accept Proposal
+  context:
+    expects:
+    - story_id: ELVT1007
+    - owner_kind: ELVT1007
+    - owner: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27069
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27069
+      key: story
+      value: story_id
+    - command: set-map-value
+      target-map: EAIV27069
+      key: owner_kind
+      value: owner_kind
+    - command: set-map-value
+      target-map: EAIV27069
+      key: owner
+      value: owner
+    - command: set-map-value
+      target-map: EAIV27069
+      key: by
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27069
+      key: why
+      value: Accepted Evo's proposal
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27015
+      request: EAIV27069
+      assign-to: EAIV27072
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27014
+      request: EAIV27073
+      assign-to: EAIV27074
+
+- name-code: EALC27085
+  name: Open Board
+  context:
+    steps:
+    - command: set
+      target: EAIV27063
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27063
+      key: sprint
+      value: EAIV27010
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27017
+      request: EAIV27063
+      assign-to: EAIV27064
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: set
+        target: EAIV27065
+        value: {}
+      capability: EAMC27016
+      request: EAIV27063
+      assign-to: EAIV27065
+    - command: open-page
+      page: EAIP27006
+      title: EAIV27011.rollup.title
+
+- name-code: EALC27090
+  name: Load My Work
+  context:
+    steps:
+    - command: set
+      target: EAIV27067
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27067
+      key: who
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27067
+      key: with_agents
+      value: true
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: set
+        target: EAIV27068
+        value: {}
+      capability: EAMC27019
+      request: EAIV27067
+      assign-to: EAIV27068

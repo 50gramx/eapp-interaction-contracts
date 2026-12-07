@@ -1,4 +1,4 @@
-# Portfolio, release 1: four pages. Themes is the way in; an item page opens
+# Portfolio, release 1: seven pages (board and my work since 7 Dec 2026). Themes is the way in; an item page opens
 # for any level and drills down the ladder.
 - name-code: EAIP27001
   name: Portfolio
@@ -21,11 +21,18 @@
   composition:
     name-code: EIC1005
     children-components:
+    - EAIT27040
     - EAIT27002
     - EAIT27003
     - EAIT27004
+    - EAIT27046
     - EAIT27005
+    - EAIT27045
     - EAIT27006
+    - EAIT27044
+    - EAIT27041
+    - EAIT27042
+    - EAIT27043
 
 - name-code: EAIP27003
   name: New Item
@@ -49,6 +56,7 @@
     name-code: EIC1005
     children-components:
     - EAIT27030
+    - EAIT27032
     - EAIT27031
 
 - name-code: EAIP27005
@@ -57,3 +65,24 @@
     name-code: EIC1005
     children-components:
     - EAIT27062
+
+- name-code: EAIP27006
+  name: Board
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27050
+    - EAIT27051
+
+- name-code: EAIP27007
+  name: My Work
+  navigation:
+    heading: My work
+    label: My work
+    order: 20
+  on-appear: EALC27090
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27060
+    - EAIT27052

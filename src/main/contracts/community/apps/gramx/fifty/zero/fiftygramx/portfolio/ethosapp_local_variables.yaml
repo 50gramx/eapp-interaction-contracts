@@ -135,3 +135,125 @@
   name: Needs Setup
   type: ELVT1007
   default: 'no'
+
+# Release 1, the rest (7 Dec 2026): one item in full, editing, moving,
+# cancelling, owners, the board, cost, my work.
+- name-code: EAIV27053
+  name: Item Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27054
+  name: Item Detail
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27055
+  name: Edit Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27056
+  name: Edit Title
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27057
+  name: Edit Description
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27058
+  name: Edit Estimate
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27059
+  name: Cancel Reason
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27060
+  name: Cancel Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27061
+  name: Move Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27063
+  name: Board Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27064
+  name: Board
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27065
+  name: Capacity
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27067
+  name: My Work Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27068
+  name: My Work
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27069
+  name: Re-plan Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27070
+  name: Operator To Give To
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27071
+  name: Why The Owner Changes
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27072
+  name: Re-plan Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27073
+  name: Proposals Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27074
+  name: Proposals
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27075
+  name: Change Answer
+  type: ELVT1021
+  modelled: true
+  default: {}

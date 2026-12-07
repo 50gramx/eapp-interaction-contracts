@@ -25,6 +25,9 @@
     - name: items
       type: ELVT1018
       default: []
+    - name: error
+      type: ELVT1007
+      default: ""
 
 # EAMV27003 - New Item Request: a parent one level up (portfolio and solution may be skipped); estimate in the company unit.
 - name-code: EAMV27003
@@ -217,7 +220,7 @@
       type: ELVT1007
       default: ""
 
-# EAMV27021 - Item Detail: item, parents (breadcrumb, theme first), children, revision, cost so far (R7).
+# EAMV27021 - Item Detail: item, parents (breadcrumb, theme first), children, revision, cost so far, move_to: [{id, level, title}] where it may move (R7).
 - name-code: EAMV27021
   name: Item Detail
   type: ELVT1021
@@ -238,6 +241,9 @@
     - name: cost
       type: ELVT1034
       default: {}
+    - name: move_to
+      type: ELVT1018
+      default: []
     - name: error
       type: ELVT1007
       default: ""
@@ -362,8 +368,11 @@
     - name: over
       type: ELVT1002
       default: false
+    - name: error
+      type: ELVT1007
+      default: ""
 
-# EAMV27029 - Board: columns: [{status, stories: [{id, title, owner, estimate, cost, gate_open}]}] (R7).
+# EAMV27029 - Board: columns: [{status, stories: [{id, title, status, owner, estimate, cost, gate_open}]}], and the same stories as rows for a table (R7).
 - name-code: EAMV27029
   name: Board
   type: ELVT1021
@@ -375,7 +384,13 @@
     - name: columns
       type: ELVT1018
       default: []
+    - name: rows
+      type: ELVT1018
+      default: []
     - name: tell_user
+      type: ELVT1007
+      default: ""
+    - name: error
       type: ELVT1007
       default: ""
 
@@ -403,6 +418,9 @@
     - name: receipts
       type: ELVT1018
       default: []
+    - name: error
+      type: ELVT1007
+      default: ""
 
 # EAMV27031 - My Work Request: who: the person; with_agents: include their agents (R7).
 - name-code: EAMV27031

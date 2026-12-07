@@ -244,3 +244,124 @@
   uses:
     app: fiftygramx/identity
     tile: EAIT31003
+
+# Release 1, the rest (7 Dec 2026).
+- name-code: EAIT27040
+  name: Where It Sits
+  about: The ladder above it, theme first
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27110
+
+- name-code: EAIT27041
+  name: Edit
+  about: Title, description and estimate
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27112
+    - EAIC27113
+    - EAIC27114
+    - EAIC27115
+    - EAIC27116
+    - EAIC27111
+
+- name-code: EAIT27042
+  name: Move
+  about: Another place on the ladder
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27117
+    - EAIC27118
+
+- name-code: EAIT27043
+  name: Cancel
+  about: With a reason that is kept
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27119
+    - EAIC27120
+
+- name-code: EAIT27044
+  name: Cost
+  about: From the receipts of the runs that served it
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27121
+    - EAIC27125
+    - EAIC27126
+
+- name-code: EAIT27045
+  name: Owner
+  about: Give the story to a person or an operator
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27127
+    - EAIC27128
+    - EAIC27129
+    - EAIC27130
+    - EAIC27131
+    - EAIC27132
+
+- name-code: EAIT27046
+  name: Board Way In
+  conditions:
+  - name-code: EAIV27017
+    value: sprint
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27133
+
+- name-code: EAIT27050
+  name: Board
+  about: The sprint's stories by status
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27134
+    - EAIC27139
+    - EAIC27135
+
+- name-code: EAIT27051
+  name: Capacity
+  about: Each owner's estimates against capacity
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27136
+    - EAIC27137
+    - EAIC27138
+    - EAIC27065
+
+- name-code: EAIT27032
+  name: Proposals
+  about: Evo's proposed owners, kept until accepted
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27140
+    - EAIC27142
+    - EAIC27141
+    - EAIC27132
+
+- name-code: EAIT27052
+  name: My Work
+  about: What you own, open first
+  conditions:
+  - name-code: EAIV27050.signed_in
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27150
+    - EAIC27152
+    - EAIC27151
