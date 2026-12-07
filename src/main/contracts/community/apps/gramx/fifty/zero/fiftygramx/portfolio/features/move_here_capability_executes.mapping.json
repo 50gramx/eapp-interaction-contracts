@@ -8,7 +8,7 @@
   "capability": "EALC27081",
   "inputs": {
     "EAIV27010": "test-value",
-    "EAIV27054.revision": "test-value"
+    "EAIV27054.eamvt27047": "test-value"
   },
   "expected": {
     "outputs": [
@@ -24,7 +24,7 @@
   },
   "textToCodeMapping": {
     "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
-    "And EAIV27054.revision (EAIV27054.revision) is set to \"test-value\"": "EAIV27054",
+    "And EAIV27054.eamvt27047 (EAIV27054.eamvt27047) is set to \"test-value\"": "EAIV27054",
     "When capability EALC27081 (Move Here) is invoked": "EALC27081",
     "Then EAIV27075 (Change Answer) is not empty": "EAIV27075"
   },
@@ -36,7 +36,7 @@
     },
     {
       "type": "given",
-      "variable": "EAIV27054.revision",
+      "variable": "EAIV27054.eamvt27047",
       "value": "test-value"
     },
     {

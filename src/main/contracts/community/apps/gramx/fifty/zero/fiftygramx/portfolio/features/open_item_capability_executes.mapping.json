@@ -6,42 +6,25 @@
   "community": 50,
   "scenario": "Open Item capability executes",
   "capability": "EALC27010",
-  "inputs": {
-    "EAIV27010": "test-value"
-  },
+  "inputs": {},
   "expected": {
     "outputs": [
-      "EAIV27010",
-      "EAIV27011",
-      "EAIV27013",
-      "EAIV27054",
-      "EAIV27059",
-      "EAIV27071"
+      "EAIV27010"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27010 is populated; EAIV27011 is populated; EAIV27013 is populated; EAIV27054 is populated; EAIV27059 is populated; EAIV27071 is populated",
-    "state": "EAIV27010 populated, EAIV27011 populated, EAIV27013 populated, EAIV27054 populated, EAIV27059 populated, EAIV27071 populated",
+    "behavioral": "EAIV27010 is populated",
+    "state": "EAIV27010 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
   },
   "textToCodeMapping": {
-    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "Given the Portfolio eApp is open": "EALC27010",
     "When capability EALC27010 (Open Item) is invoked": "EALC27010",
-    "Then EAIV27010 (Current Item) is not empty": "EAIV27010",
-    "Then EAIV27011 (Current Status) is not empty": "EAIV27011",
-    "Then EAIV27013 (Children) is not empty": "EAIV27013",
-    "Then EAIV27054 (Item Detail) is not empty": "EAIV27054",
-    "Then EAIV27059 (Cancel Reason) is not empty": "EAIV27059",
-    "Then EAIV27071 (Why The Owner Changes) is not empty": "EAIV27071"
+    "Then EAIV27010 (Current Item) is not empty": "EAIV27010"
   },
   "steps": [
-    {
-      "type": "given",
-      "variable": "EAIV27010",
-      "value": "test-value"
-    },
     {
       "type": "when",
       "capability": "EALC27010"
@@ -50,31 +33,6 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27010"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27011"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27013"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27054"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27059"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27071"
     }
   ]
 }

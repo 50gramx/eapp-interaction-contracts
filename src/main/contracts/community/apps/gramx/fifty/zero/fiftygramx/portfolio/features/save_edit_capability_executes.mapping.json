@@ -8,7 +8,7 @@
   "capability": "EALC27080",
   "inputs": {
     "EAIV27010": "test-value",
-    "EAIV27054.revision": "test-value",
+    "EAIV27054.eamvt27047": "test-value",
     "EAIV27056": "test-value",
     "EAIV27057": "test-value",
     "EAIV27058": "test-value"
@@ -27,7 +27,7 @@
   },
   "textToCodeMapping": {
     "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
-    "And EAIV27054.revision (EAIV27054.revision) is set to \"test-value\"": "EAIV27054",
+    "And EAIV27054.eamvt27047 (EAIV27054.eamvt27047) is set to \"test-value\"": "EAIV27054",
     "And EAIV27056 (Edit Title) is set to \"test-value\"": "EAIV27056",
     "And EAIV27057 (Edit Description) is set to \"test-value\"": "EAIV27057",
     "And EAIV27058 (Edit Estimate) is set to \"test-value\"": "EAIV27058",
@@ -42,7 +42,7 @@
     },
     {
       "type": "given",
-      "variable": "EAIV27054.revision",
+      "variable": "EAIV27054.eamvt27047",
       "value": "test-value"
     },
     {
