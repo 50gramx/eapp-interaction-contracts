@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_accept_picked_proposal_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Accept Picked Proposal capability executes",
+  "capability": "EALC27088",
+  "inputs": {
+    "EAIV27077.p_story": "test-value",
+    "EAIV27077.p_kind": "test-value",
+    "EAIV27077.p_owner": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27072",
+      "EAIV27074"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27072 is populated; EAIV27074 is populated",
+    "state": "EAIV27072 populated, EAIV27074 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27077.p_story (EAIV27077.p_story) is set to \"test-value\"": "EAIV27077.p_story",
+    "And EAIV27077.p_kind (EAIV27077.p_kind) is set to \"test-value\"": "EAIV27077",
+    "And EAIV27077.p_owner (EAIV27077.p_owner) is set to \"test-value\"": "EAIV27077",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27088 (Accept Picked Proposal) is invoked": "EALC27088",
+    "Then EAIV27072 (Re-plan Answer) is not empty": "EAIV27072",
+    "Then EAIV27074 (Proposals) is not empty": "EAIV27074"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27077.p_story",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27077.p_kind",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27077.p_owner",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27088"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27072"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27074"
+    }
+  ]
+}
