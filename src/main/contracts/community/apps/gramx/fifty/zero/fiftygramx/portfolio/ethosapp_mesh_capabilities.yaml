@@ -318,3 +318,134 @@
   mode: action
   scope: gramx
   mesh: {context: discover, method: EAMC27038, expects: EAMV27060, returns: EAMV27059}
+
+# Release 5, strategy documents (8 Dec 2026): vision, canvas, key results, SWOT, competitors.
+# One request (EAMV27061) and one answer (EAMV27062) for every door; see ethosapp_mesh_variables.yaml.
+
+# EAMC27039 - Vision Get (R5, 8 Dec 2026)
+- name-code: EAMC27039
+  name: Vision Get
+  operator: portfolio.vision.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27039, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27040 - Vision Set (R5, 8 Dec 2026)
+- name-code: EAMC27040
+  name: Vision Set
+  operator: portfolio.vision.set
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27040, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27041 - Canvas Get (R5, 8 Dec 2026)
+- name-code: EAMC27041
+  name: Canvas Get
+  operator: portfolio.canvas.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27041, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27042 - Canvas Set (R5, 8 Dec 2026)
+- name-code: EAMC27042
+  name: Canvas Set
+  operator: portfolio.canvas.set
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27042, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27043 - Canvas Copy (R5, 8 Dec 2026)
+- name-code: EAMC27043
+  name: Canvas Copy
+  operator: portfolio.canvas.copy
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27043, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27044 - Theme Key Result Set (R5, 8 Dec 2026)
+- name-code: EAMC27044
+  name: Theme Key Result Set
+  operator: portfolio.theme.kr.set
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27044, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27045 - Theme Key Result Close (R5, 8 Dec 2026)
+- name-code: EAMC27045
+  name: Theme Key Result Close
+  operator: portfolio.theme.kr.close
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27045, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27046 - SWOT List (R5, 8 Dec 2026)
+- name-code: EAMC27046
+  name: SWOT List
+  operator: portfolio.swot.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27046, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27047 - SWOT Add (R5, 8 Dec 2026)
+- name-code: EAMC27047
+  name: SWOT Add
+  operator: portfolio.swot.add
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27047, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27048 - SWOT Vote (R5, 8 Dec 2026)
+- name-code: EAMC27048
+  name: SWOT Vote
+  operator: portfolio.swot.vote
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27048, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27049 - Competitor List (R5, 8 Dec 2026)
+- name-code: EAMC27049
+  name: Competitor List
+  operator: portfolio.competitor.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27049, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27050 - Competitor Add (R5, 8 Dec 2026)
+- name-code: EAMC27050
+  name: Competitor Add
+  operator: portfolio.competitor.add
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27050, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27051 - Competitor Set (R5, 8 Dec 2026)
+- name-code: EAMC27051
+  name: Competitor Set
+  operator: portfolio.competitor.set
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27051, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27052 - Competitor Deal (R5, 8 Dec 2026)
+- name-code: EAMC27052
+  name: Competitor Deal
+  operator: portfolio.competitor.deal
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27052, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27053 - Competitor Propose (R5, 8 Dec 2026)
+- name-code: EAMC27053
+  name: Competitor Propose
+  operator: portfolio.competitor.propose
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27053, expects: EAMV27061, returns: EAMV27062}
+
+# EAMC27054 - Competitor Accept (R5, 8 Dec 2026)
+- name-code: EAMC27054
+  name: Competitor Accept
+  operator: portfolio.competitor.accept
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27054, expects: EAMV27061, returns: EAMV27062}

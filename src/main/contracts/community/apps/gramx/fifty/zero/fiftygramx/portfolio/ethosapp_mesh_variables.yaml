@@ -1129,3 +1129,172 @@
       name: by
       type: ELVT1007
       default: ""
+
+# Release 5, strategy documents (R2, 8 Dec 2026): one request and one answer for the
+# sixteen doors of EAMC27039-27054. The door says which fields it reads (the operator
+# names them); the answer's body is the operator's own result, its error the refusal.
+# EAMV27061 - Strategy Request: the fields a strategy door reads (vision, canvas, key results, SWOT, competitors)
+- name-code: EAMV27061
+  name: Strategy Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27188
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27189
+      name: section
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27190
+      name: text
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27191
+      name: label
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27192
+      name: owner
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27193
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27194
+      name: base_revision
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27195
+      name: box
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27196
+      name: side
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27197
+      name: epic
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27198
+      name: theme
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27199
+      name: kr
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27200
+      name: name
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27201
+      name: target
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27202
+      name: actual
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27203
+      name: unit
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27204
+      name: source
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27205
+      name: direction
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27206
+      name: action
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27207
+      name: score
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27208
+      name: quadrant
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27209
+      name: statement
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27210
+      name: entry
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27211
+      name: outcome
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27212
+      name: deal
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27213
+      name: kind
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27214
+      name: price
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27215
+      name: strength
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27216
+      name: weakness
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27217
+      name: momentum
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27218
+      name: x
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27219
+      name: y
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27220
+      name: field
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27221
+      name: value
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27222
+      name: proposal
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27223
+      name: decision
+      type: ELVT1007
+      default: ""
+
+# EAMV27062 - Strategy Answer: body (the operator's result as a map); error when refused (R5, 8 Dec 2026)
+- name-code: EAMV27062
+  name: Strategy Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27224
+      name: body
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT27225
+      name: error
+      type: ELVT1007
+      default: ""
