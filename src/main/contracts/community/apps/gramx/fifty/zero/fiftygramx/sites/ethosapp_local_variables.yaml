@@ -1,1 +1,70 @@
-[]
+# Sites, release 1: what the pages hold. Requests are maps keyed by property
+# name-code (EAMVT...), answers are read by lowercased code.
+
+- name-code: EAIV65010
+  name: Sites Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV65011
+  name: Sites
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV65012
+  name: Site Request
+  type: ELVT1021
+  modelled: true
+  default:
+    EAMVT9020: ""
+
+- name-code: EAIV65013
+  name: Site
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV65014
+  name: Selected Site
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV65015
+  name: Domain Text
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV65016
+  name: Domain Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV65017
+  name: Monthly Cap Text
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV65018
+  name: Cap Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV65019
+  name: Action Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV65020
+  name: Sites Error
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV65021
+  name: Sites Loading
+  type: ELVT1007
+  default: "no"

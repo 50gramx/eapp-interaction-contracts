@@ -62,3 +62,205 @@
     name-code: EIC1008
     label: How it works and what it costs
     on-click: EALC65002
+
+# Sites, release 1: the parts of My Sites and of one site. Design-kit parts only
+# (EIC1020 text, EIC1026 list, EIC1006 button, EIC1009 text field); see the
+# operator's design/13_RENDERING_AND_DESIGN_KIT.md.
+
+- name-code: EAIC65040
+  name: Sites Summary
+  component:
+    name-code: EIC1020
+    text: EAIV65011.eamvt9019
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC65041
+  name: Sites List
+  component:
+    name-code: EIC1026
+    source: EAIV65011.eamvt9018
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC65011
+    empty-message: No sites yet. A site is a folder of files you publish from one of your grams.
+
+- name-code: EAIC65043
+  name: Sites Error
+  component:
+    name-code: EIC1020
+    text: EAIV65020
+    variant: caption01
+    color: negative
+
+- name-code: EAIC65044
+  name: Refresh Sites Button
+  component:
+    name-code: EIC1006
+    label: Refresh
+    on-click: EALC65010
+
+- name-code: EAIC65050
+  name: Site Title
+  component:
+    name-code: EIC1020
+    text: EAIV65013.eamvt9021
+    variant: heading03
+
+- name-code: EAIC65051
+  name: Site Status
+  component:
+    name-code: EIC1020
+    text: EAIV65013.eamvt9034
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC65052
+  name: Site Publish Line
+  component:
+    name-code: EIC1020
+    text: EAIV65013.eamvt9031
+    variant: body01
+
+- name-code: EAIC65053
+  name: Site Addresses
+  component:
+    name-code: EIC1026
+    source: EAIV65013.eamvt9023
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+- name-code: EAIC65054
+  name: Site Domains
+  component:
+    name-code: EIC1026
+    source: EAIV65013.eamvt9024
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC65015
+    empty-message: No names yet. Point a domain you own at the site, then add it here.
+
+- name-code: EAIC65055
+  name: Domain Field
+  component:
+    name-code: EIC1009
+    hint-text: shop.example.com
+    text-bind: EAIV65015
+    on-submit: EALC65014
+
+- name-code: EAIC65056
+  name: Add Domain Button
+  component:
+    name-code: EIC1006
+    label: Add domain
+    on-click: EALC65014
+
+- name-code: EAIC65058
+  name: Site Versions
+  component:
+    name-code: EIC1026
+    source: EAIV65013.eamvt9036
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    empty-message: No versions yet. Publish a build from one of your grams to make the first.
+
+- name-code: EAIC65059
+  name: Roll Back Button
+  component:
+    name-code: EIC1006
+    label: Go back one version
+    on-click: EALC65016
+
+- name-code: EAIC65060
+  name: Site Holders
+  component:
+    name-code: EIC1026
+    source: EAIV65013.eamvt9026
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+- name-code: EAIC65061
+  name: Site Edges
+  component:
+    name-code: EIC1026
+    source: EAIV65013.eamvt9027
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+- name-code: EAIC65062
+  name: Site Usage
+  component:
+    name-code: EIC1026
+    source: EAIV65013.eamvt9035
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+- name-code: EAIC65063
+  name: Monthly Cap Field
+  component:
+    name-code: EIC1009
+    hint-text: Monthly limit in GB (0 for none)
+    text-bind: EAIV65017
+    on-submit: EALC65013
+
+- name-code: EAIC65064
+  name: Pause Button
+  component:
+    name-code: EIC1006
+    label: Pause site
+    on-click: EALC65017
+
+- name-code: EAIC65065
+  name: Resume Button
+  component:
+    name-code: EIC1006
+    label: Resume site
+    on-click: EALC65018
+
+- name-code: EAIC65066
+  name: New Token Button
+  component:
+    name-code: EIC1006
+    label: New deploy token
+    on-click: EALC65019
+
+- name-code: EAIC65067
+  name: Deploy Tokens
+  component:
+    name-code: EIC1026
+    source: EAIV65013.eamvt9038
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    empty-message: No deploy tokens. A token lets a CI job publish a build.
+
+- name-code: EAIC65068
+  name: Site Notice
+  component:
+    name-code: EIC1020
+    text: EAIV65013.eamvt9040
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC65069
+  name: Site Error
+  component:
+    name-code: EIC1020
+    text: EAIV65020
+    variant: caption01
+    color: negative
+
+# The front door's way in to My Sites (added 8 Dec 2026; the Start tile keeps its two parts).
+- name-code: EAIC65030
+  name: See My Sites Button
+  component:
+    name-code: EIC1006
+    label: See my sites
+    on-click: EALC65022

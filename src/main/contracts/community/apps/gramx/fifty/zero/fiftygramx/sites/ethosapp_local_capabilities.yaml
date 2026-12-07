@@ -1,3 +1,219 @@
+# Sites, release 1: what each action does. Every mesh-invoke has error-to and
+# on-error, so a refused or unreachable gram shows its error on the page.
+
+# Load every site across the person's grams (list, then the gram's answer).
+- name-code: EALC65010
+  name: Load Sites
+  context:
+    steps:
+    - command: set
+      target: EAIV65021
+      value: 'yes'
+    - command: set
+      target: EAIV65020
+      value: ''
+    - command: mesh-invoke
+      capability: EAMC9003
+      request: EAIV65010
+      assign-to: EAIV65011
+      error-to: EAIV65020
+      on-error:
+      - command: set
+        target: EAIV65021
+        value: 'no'
+      - command: return
+    - command: set
+      target: EAIV65021
+      value: 'no'
+
+# Open one site from the list: its versions, domains, holders and usage.
+- name-code: EALC65011
+  name: Open Site
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV65014
+      value: id
+    - command: call
+      capability: EALC65012
+    - command: open-page
+      page: EAIP65003
+      title: EAIV65013.eamvt9021
+
+# Read one site again (after any change).
+- name-code: EALC65012
+  name: Reload Site
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV65012
+      key: EAMVT9020
+      value: EAIV65014
+    - command: mesh-invoke
+      capability: EAMC9004
+      request: EAIV65012
+      assign-to: EAIV65013
+      error-to: EAIV65020
+      on-error:
+      - command: return
+
+# Open the Sites page from the front door: load the list, then show it.
+- name-code: EALC65022
+  name: Open My Sites
+  context:
+    steps:
+    - command: call
+      capability: EALC65010
+    - command: open-page
+      page: EAIP65002
+
+# Set the monthly cap in GB (0 means no cap).
+- name-code: EALC65013
+  name: Set Monthly Cap
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV65018
+      key: EAMVT9032
+      value: EAIV65014
+    - command: set-map-value
+      target-map: EAIV65018
+      key: EAMVT9033
+      value: EAIV65017
+    - command: mesh-invoke
+      capability: EAMC9008
+      request: EAIV65018
+      assign-to: EAIV65013
+      error-to: EAIV65020
+      on-error:
+      - command: return
+    - command: set
+      target: EAIV65017
+      value: ''
+
+# Add a domain the person owns to the site.
+- name-code: EALC65014
+  name: Add Domain
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV65016
+      key: EAMVT9029
+      value: EAIV65014
+    - command: set-map-value
+      target-map: EAIV65016
+      key: EAMVT9030
+      value: EAIV65015
+    - command: mesh-invoke
+      capability: EAMC9005
+      request: EAIV65016
+      assign-to: EAIV65013
+      error-to: EAIV65020
+      on-error:
+      - command: return
+    - command: set
+      target: EAIV65015
+      value: ''
+
+# Remove a domain (tap it in the list). The domain is the expected input.
+- name-code: EALC65015
+  name: Remove Domain
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set-map-value
+      target-map: EAIV65016
+      key: EAMVT9029
+      value: EAIV65014
+    - command: set-map-value
+      target-map: EAIV65016
+      key: EAMVT9030
+      value: id
+    - command: mesh-invoke
+      capability: EAMC9006
+      request: EAIV65016
+      assign-to: EAIV65013
+      error-to: EAIV65020
+      on-error:
+      - command: return
+
+# Go back one version: the gram's one-step rollback.
+- name-code: EALC65016
+  name: Roll Back One Version
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV65012
+      key: EAMVT9020
+      value: EAIV65014
+    - command: mesh-invoke
+      capability: EAMC9009
+      request: EAIV65012
+      assign-to: EAIV65013
+      error-to: EAIV65020
+      on-error:
+      - command: return
+
+# Pause the site (the owner's own pause) or resume it.
+- name-code: EALC65017
+  name: Pause Site
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV65019
+      key: EAMVT9042
+      value: EAIV65014
+    - command: set-map-value
+      target-map: EAIV65019
+      key: EAMVT9043
+      value: pause
+    - command: mesh-invoke
+      capability: EAMC9010
+      request: EAIV65019
+      assign-to: EAIV65013
+      error-to: EAIV65020
+      on-error:
+      - command: return
+
+- name-code: EALC65018
+  name: Resume Site
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV65019
+      key: EAMVT9042
+      value: EAIV65014
+    - command: set-map-value
+      target-map: EAIV65019
+      key: EAMVT9043
+      value: resume
+    - command: mesh-invoke
+      capability: EAMC9010
+      request: EAIV65019
+      assign-to: EAIV65013
+      error-to: EAIV65020
+      on-error:
+      - command: return
+
+# Make a new deploy token for CI. The gram shows it once, in the site's tokens.
+- name-code: EALC65019
+  name: New Deploy Token
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV65012
+      key: EAMVT9020
+      value: EAIV65014
+    - command: mesh-invoke
+      capability: EAMC9007
+      request: EAIV65012
+      assign-to: EAIV65013
+      error-to: EAIV65020
+      on-error:
+      - command: return
 - name-code: EALC65001
   name: Ask Evo
   context:

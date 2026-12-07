@@ -10,3 +10,24 @@
     - EAIT65001
     - EAIT65002
     - EAIT65003
+
+# Sites, release 1: My sites (the list) and one site (versions, domains, holders,
+# usage, controls). The front door's Sites page above stays as it is.
+- name-code: EAIP65002
+  name: My Sites
+  on-appear: EALC65010
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT65010
+
+- name-code: EAIP65003
+  name: Site
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT65011
+    - EAIT65012
+    - EAIT65013
+    - EAIT65014
+    - EAIT65015

@@ -1,1 +1,98 @@
-[]
+# Sites, release 1 (8 Dec 2026): the mesh doors the Sites eApp calls.
+#
+# The gram serves these codes today under epn/epn_deployments (EAMC9003-9010,
+# epn-daemon internal/grpc/net_sites_doors.go and sitesBackend.Act). This eApp
+# calls the same codes with the same messages: no new range, no second handler.
+# A new EAMC range would only duplicate those doors. Each capability names the
+# operator capability that answers it (`operator:`), in operators/sites/v1.
+#
+# Mode: read_only | action (a change to the site; reversible) | destructive.
+# Scope: network = every gram the person runs (the door relay reaches them).
+
+- name-code: EAMC9003
+  name: List Sites
+  operator: sites.list
+  mode: read_only
+  scope: network
+  mesh:
+    context: discover
+    method: EAMC9003
+    expects: EAMV9005
+    returns: EAMV9006
+
+- name-code: EAMC9004
+  name: Open Site
+  operator: sites.open
+  mode: read_only
+  scope: network
+  mesh:
+    context: discover
+    method: EAMC9004
+    expects: EAMV9007
+    returns: EAMV9008
+
+- name-code: EAMC9005
+  name: Add Domain
+  operator: sites.domain.add
+  mode: action
+  scope: network
+  mesh:
+    context: discover
+    method: EAMC9005
+    expects: EAMV9009
+    returns: EAMV9008
+
+- name-code: EAMC9006
+  name: Remove Domain
+  operator: sites.domain.remove
+  mode: destructive
+  scope: network
+  mesh:
+    context: discover
+    method: EAMC9006
+    expects: EAMV9009
+    returns: EAMV9008
+
+- name-code: EAMC9007
+  name: New Deploy Token
+  operator: sites.token.new
+  mode: action
+  scope: network
+  mesh:
+    context: discover
+    method: EAMC9007
+    expects: EAMV9007
+    returns: EAMV9008
+
+- name-code: EAMC9008
+  name: Set Site Cap
+  operator: sites.cap.set
+  mode: action
+  scope: network
+  mesh:
+    context: discover
+    method: EAMC9008
+    expects: EAMV9010
+    returns: EAMV9008
+
+- name-code: EAMC9009
+  name: Roll Back Site
+  operator: sites.rollback
+  mode: action
+  scope: network
+  mesh:
+    context: discover
+    method: EAMC9009
+    expects: EAMV9007
+    returns: EAMV9008
+
+- name-code: EAMC9010
+  name: Site Action
+  operator: sites.act
+  mode: action
+  scope: network
+  mesh:
+    context: discover
+    method: EAMC9010
+    expects: EAMV9011
+    returns: EAMV9008

@@ -26,3 +26,70 @@
     children-components:
     - EAIC65020
     - EAIC65021
+    - EAIC65030
+
+# Sites, release 1: the tiles of My Sites and of one site.
+- name-code: EAIT65010
+  name: My Sites List
+  about: Every site on the person's grams, with where it stands
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC65040
+    - EAIC65041
+    - EAIC65043
+    - EAIC65044
+
+- name-code: EAIT65011
+  name: Site Header
+  about: The site's name, its status and its last publish
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC65050
+    - EAIC65051
+    - EAIC65052
+    - EAIC65068
+    - EAIC65069
+
+- name-code: EAIT65012
+  name: Addresses And Domains
+  about: Where the site answers, and the names pointed at it
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC65053
+    - EAIC65054
+    - EAIC65055
+    - EAIC65056
+
+- name-code: EAIT65013
+  name: Versions
+  about: Each build kept, newest first; going back is one step
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC65058
+    - EAIC65059
+
+- name-code: EAIT65014
+  name: Holders And Usage
+  about: Which grams keep the site, the edges that serve it, and this week's traffic
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC65060
+    - EAIC65061
+    - EAIC65062
+
+- name-code: EAIT65015
+  name: Controls
+  about: Monthly limit, pause and resume, and deploy tokens for CI
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC65063
+    - EAIC65064
+    - EAIC65065
+    - EAIC65066
+    - EAIC65067
