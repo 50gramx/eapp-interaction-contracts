@@ -811,3 +811,7 @@
   name: Competitor Decision
   type: ELVT1007
   default: ''
+- name-code: EAIV27191
+  name: Save Refused
+  type: ELVT1007
+  default: ''

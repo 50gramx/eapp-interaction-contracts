@@ -246,6 +246,20 @@
     tile: EAIT31003
 
 # Release 1, the rest (7 Dec 2026).
+# A save that was refused (edited against an older revision, or the gram could not take it): the reason as it was said, and Reload.
+- name-code: EAIT27100
+  name: Save Notice
+  about: An edit was not saved
+  conditions:
+  - name-code: EAIV27191
+    not: ''
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27406
+    - EAIC27407
+    - EAIC27408
+
 - name-code: EAIT27040
   name: Where It Sits
   about: The ladder above it, theme first

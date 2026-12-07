@@ -21,6 +21,7 @@
   composition:
     name-code: EIC1005
     children-components:
+    - EAIT27100
     - EAIT27040
     - EAIT27002
     - EAIT27003

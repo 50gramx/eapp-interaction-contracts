@@ -2491,3 +2491,23 @@
     name-code: EIC1008
     label: Decide proposal
     on-click: EALC27193
+- name-code: EAIC27406
+  name: Save Notice Callout
+  component:
+    name-code: EIC1033
+    kind: warning
+    title: Your change was not saved
+    body: The item changed while you were editing, or the gram could not take the change. Reload to see the latest, then make the change again.
+- name-code: EAIC27407
+  name: Save Notice Reason
+  component:
+    name-code: EIC1020
+    text: EAIV27191
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC27408
+  name: Button Reload Save
+  component:
+    name-code: EIC1008
+    label: Reload
+    on-click: EALC27011

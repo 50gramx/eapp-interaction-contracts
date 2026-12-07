@@ -38,6 +38,9 @@
   name: Reload Item
   context:
     steps:
+    - command: set
+      target: EAIV27191
+      value: ''
     - command: set-map-value
       target-map: EAIV27032
       key: EAMVT27021
@@ -786,6 +789,9 @@
   context:
     steps:
     - command: set
+      target: EAIV27191
+      value: ''
+    - command: set
       target: EAIV27055
       value: {}
     - command: set-map-value
@@ -809,10 +815,8 @@
       key: EAMVT27055
       value: EAIV27058
     - command: mesh-invoke
-      error-to: EAIV27046
+      error-to: EAIV27191
       on-error:
-      - command: notify
-        text: EAIV27046
       - command: return
       capability: EAMC27011
       request: EAIV27055
