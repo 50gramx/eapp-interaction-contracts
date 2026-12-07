@@ -180,3 +180,16 @@
     name-code: EIC1005
     children-components:
     - EAIT27093
+
+# Release 4 (settings): the Settings page.
+- name-code: EAIP27016
+  name: Settings
+  navigation:
+    heading: Settings
+    label: Settings
+    order: 21
+  on-appear: EALC27121
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27094

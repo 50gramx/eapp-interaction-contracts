@@ -1080,3 +1080,52 @@
       name: error
       type: ELVT1007
       default: ""
+
+# EAMV27058 - Settings Request: gramx: the gramx whose settings are read (R4, 8 Dec 2026)
+- name-code: EAMV27058
+  name: Settings Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27181
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+# EAMV27059 - Settings Answer: settings (name, wip_limit, revision as text); error when refused (R4, 8 Dec 2026)
+- name-code: EAMV27059
+  name: Settings Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27182
+      name: settings
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT27183
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27060 - Settings Set Request: name, wip_limit (a whole number 1 to 50), base_revision (the revision edited), by (R4, 8 Dec 2026)
+- name-code: EAMV27060
+  name: Settings Set Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27184
+      name: name
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27185
+      name: wip_limit
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27186
+      name: base_revision
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27187
+      name: by
+      type: ELVT1007
+      default: ""

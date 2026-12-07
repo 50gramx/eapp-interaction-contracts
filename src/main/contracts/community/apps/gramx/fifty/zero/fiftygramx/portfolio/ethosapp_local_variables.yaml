@@ -528,3 +528,33 @@
   name: Comment Next Page
   type: ELVT1007
   default: '1'
+
+# Release 4 (settings): what the Settings page holds.
+
+- name-code: EAIV27125
+  name: Settings Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+- name-code: EAIV27126
+  name: Settings Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+- name-code: EAIV27127
+  name: Settings Save Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+- name-code: EAIV27128
+  name: Settings Name
+  type: ELVT1007
+  default: ''
+- name-code: EAIV27129
+  name: Settings Wip Limit
+  type: ELVT1007
+  default: ''
+- name-code: EAIV27130
+  name: Settings Revision
+  type: ELVT1007
+  default: ''

@@ -1750,3 +1750,64 @@
       assign-to: EAIV27117
     - command: call
       capability: EALC27115
+
+- name-code: EALC27121
+  name: Load Settings
+  context:
+    steps:
+    - command: set
+      target: EAIV27125
+      value: {}
+    - command: mesh-invoke
+      error-to: EAIV27121
+      on-error:
+        - command: notify
+          text: EAIV27121
+        - command: return
+      capability: EAMC27037
+      request: EAIV27125
+      assign-to: EAIV27126
+    - command: set
+      target: EAIV27128
+      value: EAIV27126.eamvt27182.name
+    - command: set
+      target: EAIV27129
+      value: EAIV27126.eamvt27182.wip_limit
+    - command: set
+      target: EAIV27130
+      value: EAIV27126.eamvt27182.revision
+
+- name-code: EALC27122
+  name: Save Settings
+  context:
+    steps:
+    - command: set
+      target: EAIV27127
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27127
+      key: EAMVT27184
+      value: EAIV27128
+    - command: set-map-value
+      target-map: EAIV27127
+      key: EAMVT27185
+      value: EAIV27129
+    - command: set-map-value
+      target-map: EAIV27127
+      key: EAMVT27186
+      value: EAIV27130
+    - command: set-map-value
+      target-map: EAIV27127
+      key: EAMVT27187
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27121
+      on-error:
+        - command: notify
+          text: EAIV27121
+        - command: return
+      capability: EAMC27038
+      request: EAIV27127
+      assign-to: EAIV27126
+    - command: call
+      capability: EALC27121

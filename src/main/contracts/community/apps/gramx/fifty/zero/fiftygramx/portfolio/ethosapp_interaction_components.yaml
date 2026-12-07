@@ -1325,3 +1325,42 @@
     name-code: EIC1008
     label: Show older comments
     on-click: EALC27120
+
+# Release 4 (settings): components. Design-kit parts only.
+
+- name-code: EAIC27236
+  name: Settings Heading
+  component:
+    name-code: EIC1004
+    label: Settings
+
+- name-code: EAIC27237
+  name: Company Name Field
+  component:
+    name-code: EIC1009
+    label: Company name
+    hint-text: What your company is called
+    text-bind: EAIV27128
+
+- name-code: EAIC27238
+  name: Implementing Limit Field
+  component:
+    name-code: EIC1009
+    label: Implementing limit
+    hint-text: A whole number from 1 to 50
+    text-bind: EAIV27129
+
+- name-code: EAIC27239
+  name: Settings Save Button
+  component:
+    name-code: EIC1006
+    label: Save
+    on-click: EALC27122
+
+- name-code: EAIC27240
+  name: Implementing Note
+  component:
+    name-code: EIC1020
+    text: How many stories can be in Implementing at once. Going over it still works, with a reason.
+    variant: body01
+    color: on-surface-subtle
