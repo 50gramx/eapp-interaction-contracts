@@ -174,6 +174,10 @@
       type: ELVT1007
       default: ''
     - name-code: EAMVT31025
+      name: challenge_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31026
       name: response
       type: ELVT1007
       default: ''
@@ -184,11 +188,11 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT31026
+    - name-code: EAMVT31027
       name: device_id
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31027
+    - name-code: EAMVT31028
       name: error
       type: ELVT1007
       default: ''
@@ -199,7 +203,7 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT31028
+    - name-code: EAMVT31029
       name: pair_id
       type: ELVT1007
       default: ''
@@ -210,15 +214,15 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT31029
+    - name-code: EAMVT31030
       name: state
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31030
+    - name-code: EAMVT31031
       name: session
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31031
+    - name-code: EAMVT31032
       name: error
       type: ELVT1007
       default: ''
@@ -229,7 +233,7 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT31032
+    - name-code: EAMVT31033
       name: person
       type: ELVT1007
       default: ''
@@ -240,39 +244,39 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT31033
+    - name-code: EAMVT31034
       name: name
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31034
+    - name-code: EAMVT31035
       name: email
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31035
+    - name-code: EAMVT31036
       name: rung
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31036
+    - name-code: EAMVT31037
       name: proofs
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31037
+    - name-code: EAMVT31038
       name: devices
       type: ELVT1018
       default: []
-    - name-code: EAMVT31038
+    - name-code: EAMVT31039
       name: linked
       type: ELVT1018
       default: []
-    - name-code: EAMVT31039
+    - name-code: EAMVT31040
       name: companies
       type: ELVT1018
       default: []
-    - name-code: EAMVT31040
+    - name-code: EAMVT31041
       name: record_version
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31041
+    - name-code: EAMVT31042
       name: error
       type: ELVT1007
       default: ''
@@ -290,15 +294,15 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT31042
+    - name-code: EAMVT31043
       name: challenge_id
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31043
+    - name-code: EAMVT31044
       name: options
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31044
+    - name-code: EAMVT31045
       name: error
       type: ELVT1007
       default: ''
@@ -309,19 +313,19 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT31045
+    - name-code: EAMVT31046
       name: kind
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31046
+    - name-code: EAMVT31047
       name: id
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31047
+    - name-code: EAMVT31048
       name: challenge_id
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31048
+    - name-code: EAMVT31049
       name: response
       type: ELVT1007
       default: ''
@@ -332,7 +336,7 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT31049
+    - name-code: EAMVT31050
       name: error
       type: ELVT1007
       default: ''
@@ -343,7 +347,7 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT31050
+    - name-code: EAMVT31051
       name: provider
       type: ELVT1007
       default: ''
@@ -354,15 +358,15 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT31051
+    - name-code: EAMVT31052
       name: link_id
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31052
+    - name-code: EAMVT31053
       name: nonce
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31053
+    - name-code: EAMVT31054
       name: error
       type: ELVT1007
       default: ''
@@ -373,11 +377,11 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT31054
+    - name-code: EAMVT31055
       name: link_id
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31055
+    - name-code: EAMVT31056
       name: credential
       type: ELVT1007
       default: ''
@@ -388,11 +392,11 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT31056
+    - name-code: EAMVT31057
       name: linked_id
       type: ELVT1007
       default: ''
-    - name-code: EAMVT31057
+    - name-code: EAMVT31058
       name: error
       type: ELVT1007
       default: ''

@@ -144,7 +144,7 @@
   name: Devices List
   component:
     name-code: EIC1026
-    source: EAIV31025.eamvt31037
+    source: EAIV31025.eamvt31038
     title-field: name
     trailing-text-field: kind
     on-item-tap: EALC31010
@@ -159,7 +159,7 @@
   name: Linked List
   component:
     name-code: EIC1026
-    source: EAIV31025.eamvt31038
+    source: EAIV31025.eamvt31039
     title-field: provider
     trailing-text-field: state
 
