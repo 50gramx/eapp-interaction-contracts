@@ -252,3 +252,17 @@
     name-code: EIC1005
     children-components:
     - EAIT27099
+
+# Release 6 (solution documents): the solution vision page.
+- name-code: "EAIP27022"
+  name: "Solution vision"
+  navigation:
+    heading: "Solution vision"
+    label: "Solution vision"
+    order: 28
+  on-appear: "EALC27212"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIT27101"
+

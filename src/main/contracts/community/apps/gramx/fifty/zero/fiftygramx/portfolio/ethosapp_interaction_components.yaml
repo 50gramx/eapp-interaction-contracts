@@ -2526,3 +2526,251 @@
     name-code: EIC1008
     label: Reload
     on-click: EALC27011
+
+# Release 6, solution vision screen.
+- name-code: "EAIC27411"
+  name: "Heading Solution vision"
+  component:
+    name-code: "EIC1004"
+    label: "Solution vision"
+
+- name-code: "EAIC27412"
+  name: "Text Solution vision intro"
+  component:
+    name-code: "EIC1020"
+    text: "Pick a solution, then change one section at a time. Each section names its owner and how it is known."
+    variant: "body01"
+
+- name-code: "EAIC27413"
+  name: "Pick solution"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27193.eamvtEAMVT27429"
+    title-field: "title"
+    on-item-tap: "EALC27213"
+    empty-message: "No solutions yet. Make a solution on the portfolio map."
+
+- name-code: "EAIC27414"
+  name: "Solution Error Text"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27195"
+    variant: "body01"
+    color: "on-surface-subtle"
+
+- name-code: "EAIC27415"
+  name: "Solution vision sections"
+  component:
+    name-code: "EIC1032"
+    source: "EAIV27194.eamvtEAMVT27426.eamvtEAMVT27435"
+    columns:
+      - "Section"
+      - "Words"
+      - "Owner"
+      - "Label"
+    fields:
+      - "key"
+      - "text"
+      - "owner"
+      - "label"
+
+- name-code: "EAIC27416"
+  name: "Heading Change a section"
+  component:
+    name-code: "EIC1004"
+    label: "Change a section"
+
+- name-code: "EAIC27417"
+  name: "Text Section being changed"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27199"
+    variant: "body01"
+    color: "on-surface-subtle"
+
+- name-code: "EAIC27418"
+  name: "Choice solution section context"
+  component:
+    name-code: "EIC1024"
+    title: "Solution context"
+    on-tap: "EALC27215"
+
+- name-code: "EAIC27419"
+  name: "Choice solution section overview"
+  component:
+    name-code: "EIC1024"
+    title: "Overview"
+    on-tap: "EALC27216"
+
+- name-code: "EAIC27420"
+  name: "Choice solution section scope"
+  component:
+    name-code: "EIC1024"
+    title: "Scope"
+    on-tap: "EALC27217"
+
+- name-code: "EAIC27421"
+  name: "Choice solution section interdeps"
+  component:
+    name-code: "EIC1024"
+    title: "Dependencies"
+    on-tap: "EALC27218"
+
+- name-code: "EAIC27422"
+  name: "Choice solution section alignment"
+  component:
+    name-code: "EIC1024"
+    title: "Fit with the portfolio vision and themes"
+    on-tap: "EALC27219"
+
+- name-code: "EAIC27423"
+  name: "Choice solution section architecture"
+  component:
+    name-code: "EIC1024"
+    title: "Architecture"
+    on-tap: "EALC27220"
+
+- name-code: "EAIC27424"
+  name: "Choice solution section features"
+  component:
+    name-code: "EIC1024"
+    title: "Key features"
+    on-tap: "EALC27221"
+
+- name-code: "EAIC27425"
+  name: "Choice solution section personas"
+  component:
+    name-code: "EIC1024"
+    title: "Who it serves"
+    on-tap: "EALC27222"
+
+- name-code: "EAIC27426"
+  name: "Choice solution section benefits"
+  component:
+    name-code: "EIC1024"
+    title: "Business benefits"
+    on-tap: "EALC27223"
+
+- name-code: "EAIC27427"
+  name: "Choices solution section"
+  component:
+    name-code: "EIC1026"
+    children-components:
+      - "EAIC27418"
+      - "EAIC27419"
+      - "EAIC27420"
+      - "EAIC27421"
+      - "EAIC27422"
+      - "EAIC27423"
+      - "EAIC27424"
+      - "EAIC27425"
+      - "EAIC27426"
+
+- name-code: "EAIC27428"
+  name: "Field Solution words"
+  component:
+    name-code: "EIC1009"
+    label: "Words"
+    hint-text: "Up to 2000 characters"
+    text-bind: "EAIV27200"
+
+- name-code: "EAIC27429"
+  name: "Field Solution owner"
+  component:
+    name-code: "EIC1009"
+    label: "Owner"
+    hint-text: "Who owns this section"
+    text-bind: "EAIV27201"
+
+- name-code: "EAIC27430"
+  name: "Choice solution label Vision"
+  component:
+    name-code: "EIC1024"
+    title: "Vision"
+    on-tap: "EALC27224"
+
+- name-code: "EAIC27431"
+  name: "Choice solution label Designed"
+  component:
+    name-code: "EIC1024"
+    title: "Designed"
+    on-tap: "EALC27225"
+
+- name-code: "EAIC27432"
+  name: "Choice solution label Simulated"
+  component:
+    name-code: "EIC1024"
+    title: "Simulated"
+    on-tap: "EALC27226"
+
+- name-code: "EAIC27433"
+  name: "Choice solution label Experimentally tested"
+  component:
+    name-code: "EIC1024"
+    title: "Experimentally tested"
+    on-tap: "EALC27227"
+
+- name-code: "EAIC27434"
+  name: "Choice solution label Human tested"
+  component:
+    name-code: "EIC1024"
+    title: "Human tested"
+    on-tap: "EALC27228"
+
+- name-code: "EAIC27435"
+  name: "Choice solution label Customer validated"
+  component:
+    name-code: "EIC1024"
+    title: "Customer validated"
+    on-tap: "EALC27229"
+
+- name-code: "EAIC27436"
+  name: "Choice solution label Customer accepted"
+  component:
+    name-code: "EIC1024"
+    title: "Customer accepted"
+    on-tap: "EALC27230"
+
+- name-code: "EAIC27437"
+  name: "Choice solution label Operational"
+  component:
+    name-code: "EIC1024"
+    title: "Operational"
+    on-tap: "EALC27231"
+
+- name-code: "EAIC27438"
+  name: "Choices solution label"
+  component:
+    name-code: "EIC1026"
+    children-components:
+      - "EAIC27430"
+      - "EAIC27431"
+      - "EAIC27432"
+      - "EAIC27433"
+      - "EAIC27434"
+      - "EAIC27435"
+      - "EAIC27436"
+      - "EAIC27437"
+
+- name-code: "EAIC27439"
+  name: "Button Save section"
+  component:
+    name-code: "EIC1006"
+    label: "Save section"
+    on-click: "EALC27232"
+
+- name-code: "EAIC27440"
+  name: "Save Notice Text"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27196"
+    variant: "body01"
+    color: "on-surface-subtle"
+
+- name-code: "EAIC27441"
+  name: "Button Reload"
+  component:
+    name-code: "EIC1008"
+    label: "Reload"
+    on-click: "EALC27214"
+

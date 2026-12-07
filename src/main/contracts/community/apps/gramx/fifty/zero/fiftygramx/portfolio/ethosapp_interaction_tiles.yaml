@@ -783,3 +783,25 @@
     - EAIC27401
     - EAIC27404
     - EAIC27405
+
+# Release 6, solution vision tile.
+- name-code: "EAIT27101"
+  name: "Solution vision"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIC27411"
+      - "EAIC27412"
+      - "EAIC27413"
+      - "EAIC27414"
+      - "EAIC27415"
+      - "EAIC27416"
+      - "EAIC27417"
+      - "EAIC27427"
+      - "EAIC27428"
+      - "EAIC27429"
+      - "EAIC27438"
+      - "EAIC27439"
+      - "EAIC27440"
+      - "EAIC27441"
+

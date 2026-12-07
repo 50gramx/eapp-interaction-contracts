@@ -2984,3 +2984,252 @@
     - command: set
       target: EAIV27190
       value: reject
+
+# Release 6, solution vision screen: load, pick and save.
+- name-code: "EALC27212"
+  name: "Open Solution Vision"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27192"
+        value: {}
+      - command: "mesh-invoke"
+        error-to: "EAIV27195"
+        on-error:
+          - command: "notify"
+            text: "EAIV27195"
+          - command: "return"
+        capability: "EAMC27060"
+        request: "EAIV27192"
+        assign-to: "EAIV27193"
+      - command: "set"
+        target: "EAIV27195"
+        value: "EAIV27193.eamvtEAMVT27430"
+
+- name-code: "EALC27213"
+  name: "Pick solution"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27198"
+        value: "id"
+  expects:
+    - id: "ELVT1007"
+
+- name-code: "EALC27214"
+  name: "Load Solution Vision"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27192"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27192"
+        key: "eamvtEAMVT27417"
+        value: "EAIV27198"
+      - command: "set-map-value"
+        target-map: "EAIV27192"
+        key: "eamvtEAMVT27418"
+        value: "EAIV27050.uid"
+      - command: "mesh-invoke"
+        error-to: "EAIV27195"
+        on-error:
+          - command: "notify"
+            text: "EAIV27195"
+          - command: "return"
+        capability: "EAMC27058"
+        request: "EAIV27192"
+        assign-to: "EAIV27194"
+      - command: "set"
+        target: "EAIV27195"
+        value: "EAIV27194.eamvtEAMVT27427"
+      - command: "set"
+        target: "EAIV27203"
+        value: "EAIV27194.eamvtEAMVT27426.eamvtEAMVT27434"
+
+- name-code: "EALC27215"
+  name: "Pick solution section context"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27199"
+        value: "context"
+
+- name-code: "EALC27216"
+  name: "Pick solution section overview"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27199"
+        value: "overview"
+
+- name-code: "EALC27217"
+  name: "Pick solution section scope"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27199"
+        value: "scope"
+
+- name-code: "EALC27218"
+  name: "Pick solution section interdeps"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27199"
+        value: "interdeps"
+
+- name-code: "EALC27219"
+  name: "Pick solution section alignment"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27199"
+        value: "alignment"
+
+- name-code: "EALC27220"
+  name: "Pick solution section architecture"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27199"
+        value: "architecture"
+
+- name-code: "EALC27221"
+  name: "Pick solution section features"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27199"
+        value: "features"
+
+- name-code: "EALC27222"
+  name: "Pick solution section personas"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27199"
+        value: "personas"
+
+- name-code: "EALC27223"
+  name: "Pick solution section benefits"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27199"
+        value: "benefits"
+
+- name-code: "EALC27224"
+  name: "Pick solution label Vision"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27202"
+        value: "Vision"
+
+- name-code: "EALC27225"
+  name: "Pick solution label Designed"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27202"
+        value: "Designed"
+
+- name-code: "EALC27226"
+  name: "Pick solution label Simulated"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27202"
+        value: "Simulated"
+
+- name-code: "EALC27227"
+  name: "Pick solution label Experimentally tested"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27202"
+        value: "Experimentally tested"
+
+- name-code: "EALC27228"
+  name: "Pick solution label Human tested"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27202"
+        value: "Human tested"
+
+- name-code: "EALC27229"
+  name: "Pick solution label Customer validated"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27202"
+        value: "Customer validated"
+
+- name-code: "EALC27230"
+  name: "Pick solution label Customer accepted"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27202"
+        value: "Customer accepted"
+
+- name-code: "EALC27231"
+  name: "Pick solution label Operational"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27202"
+        value: "Operational"
+
+- name-code: "EALC27232"
+  name: "Save Solution Vision Section"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27192"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27192"
+        key: "eamvtEAMVT27419"
+        value: "EAIV27198"
+      - command: "set-map-value"
+        target-map: "EAIV27192"
+        key: "eamvtEAMVT27420"
+        value: "EAIV27199"
+      - command: "set-map-value"
+        target-map: "EAIV27192"
+        key: "eamvtEAMVT27421"
+        value: "EAIV27200"
+      - command: "set-map-value"
+        target-map: "EAIV27192"
+        key: "eamvtEAMVT27422"
+        value: "EAIV27202"
+      - command: "set-map-value"
+        target-map: "EAIV27192"
+        key: "eamvtEAMVT27423"
+        value: "EAIV27201"
+      - command: "set-map-value"
+        target-map: "EAIV27192"
+        key: "eamvtEAMVT27424"
+        value: "EAIV27050.uid"
+      - command: "set-map-value"
+        target-map: "EAIV27192"
+        key: "eamvtEAMVT27425"
+        value: "EAIV27203"
+      - command: "mesh-invoke"
+        error-to: "EAIV27196"
+        on-error:
+          - command: "notify"
+            text: "EAIV27196"
+          - command: "return"
+        capability: "EAMC27059"
+        request: "EAIV27192"
+        assign-to: "EAIV27197"
+      - command: "set"
+        target: "EAIV27196"
+        value: "EAIV27197.eamvtEAMVT27427"
+      - command: "call"
+        capability: "EALC27214"
+

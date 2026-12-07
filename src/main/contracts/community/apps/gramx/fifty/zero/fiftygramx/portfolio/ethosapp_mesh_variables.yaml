@@ -2022,3 +2022,133 @@
   - name-code: EAMVT27415
     name: error
     type: ELVT1007
+
+# Release 6, solution documents (8 Dec 2026): the solution vision (typed).
+- name-code: "EAMV27107"
+  name: "Solution Vision Get Request"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27417"
+      name: "solution"
+      type: "ELVT1007"
+    - name-code: "EAMVT27418"
+      name: "by"
+      type: "ELVT1007"
+
+- name-code: "EAMV27108"
+  name: "Solution Vision Set Request"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27419"
+      name: "solution"
+      type: "ELVT1007"
+    - name-code: "EAMVT27420"
+      name: "section"
+      type: "ELVT1007"
+    - name-code: "EAMVT27421"
+      name: "text"
+      type: "ELVT1007"
+    - name-code: "EAMVT27422"
+      name: "label"
+      type: "ELVT1007"
+    - name-code: "EAMVT27423"
+      name: "owner"
+      type: "ELVT1007"
+    - name-code: "EAMVT27424"
+      name: "by"
+      type: "ELVT1007"
+    - name-code: "EAMVT27425"
+      name: "base_revision"
+      type: "ELVT1007"
+
+- name-code: "EAMV27109"
+  name: "Solution Vision Answer"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27426"
+      name: "vision"
+      type: "EAMV27112"
+    - name-code: "EAMVT27427"
+      name: "error"
+      type: "ELVT1007"
+
+- name-code: "EAMV27110"
+  name: "Solution List Request"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27428"
+      name: "by"
+      type: "ELVT1007"
+
+- name-code: "EAMV27111"
+  name: "Solution List Answer"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27429"
+      name: "solutions"
+      type: "EAMV27114"
+      repeated: true
+    - name-code: "EAMVT27430"
+      name: "error"
+      type: "ELVT1007"
+
+- name-code: "EAMV27112"
+  name: "Solution Vision View"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27431"
+      name: "id"
+      type: "ELVT1007"
+    - name-code: "EAMVT27432"
+      name: "solution"
+      type: "ELVT1007"
+    - name-code: "EAMVT27433"
+      name: "title"
+      type: "ELVT1007"
+    - name-code: "EAMVT27434"
+      name: "revision"
+      type: "ELVT1007"
+    - name-code: "EAMVT27435"
+      name: "sections"
+      type: "EAMV27113"
+      repeated: true
+
+- name-code: "EAMV27113"
+  name: "Solution Section"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27436"
+      name: "key"
+      type: "ELVT1007"
+    - name-code: "EAMVT27437"
+      name: "text"
+      type: "ELVT1007"
+    - name-code: "EAMVT27438"
+      name: "owner"
+      type: "ELVT1007"
+    - name-code: "EAMVT27439"
+      name: "label"
+      type: "ELVT1007"
+    - name-code: "EAMVT27440"
+      name: "edited_by"
+      type: "ELVT1007"
+
+- name-code: "EAMV27114"
+  name: "Solution Row"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27441"
+      name: "id"
+      type: "ELVT1007"
+    - name-code: "EAMVT27442"
+      name: "title"
+      type: "ELVT1007"
+

@@ -484,3 +484,38 @@
     method: EAMC27057
     expects: EAMV27102
     returns: EAMV27106
+
+# Release 6, solution documents (8 Dec 2026): the solution vision doors.
+- name-code: "EAMC27058"
+  name: "Solution Vision Get"
+  operator: "portfolio.solution.vision.get"
+  mode: "read_only"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27058"
+    expects: "EAMV27107"
+    returns: "EAMV27109"
+
+- name-code: "EAMC27059"
+  name: "Solution Vision Set"
+  operator: "portfolio.solution.vision.set"
+  mode: "action"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27059"
+    expects: "EAMV27108"
+    returns: "EAMV27109"
+
+- name-code: "EAMC27060"
+  name: "Solution List"
+  operator: "portfolio.solution.list"
+  mode: "read_only"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27060"
+    expects: "EAMV27110"
+    returns: "EAMV27111"
+

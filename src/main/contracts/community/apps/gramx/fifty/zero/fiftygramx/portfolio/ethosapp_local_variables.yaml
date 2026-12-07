@@ -815,3 +815,69 @@
   name: Save Refused
   type: ELVT1007
   default: ''
+
+# Release 6, solution vision screen: requests, answers and picked values.
+- name-code: "EAIV27192"
+  name: "Solution Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+
+- name-code: "EAIV27193"
+  name: "Solution List"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+
+- name-code: "EAIV27194"
+  name: "Solution Vision"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+
+- name-code: "EAIV27195"
+  name: "Solution Error"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27196"
+  name: "Solution Save Error"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27197"
+  name: "Solution Saved"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+
+- name-code: "EAIV27198"
+  name: "Solution Id"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27199"
+  name: "Solution Section Key"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27200"
+  name: "Solution Words"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27201"
+  name: "Solution Owner"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27202"
+  name: "Solution Label"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27203"
+  name: "Solution Revision"
+  type: "ELVT1007"
+  default: ""
+
