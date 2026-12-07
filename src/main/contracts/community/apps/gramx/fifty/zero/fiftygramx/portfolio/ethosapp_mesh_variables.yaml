@@ -526,3 +526,332 @@
       name: with_agents
       type: ELVT1002
       default: false
+
+# EAMV27032 - Kanban Request: gramx: the gramx whose epics the Kanban shows (empty: all of the gramx's). (R2, 8 Dec 2026)
+- name-code: EAMV27032
+  name: Kanban Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27090
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+# EAMV27033 - Kanban: columns: funnel, reviewing, analysing, ready, implementing, done; each {flow, epics: [{id, title, flow, wsjf, case_state, revision, decision}], count, and for implementing wip_limit and over}. (R2, 8 Dec 2026)
+- name-code: EAMV27033
+  name: Kanban
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27091
+      name: columns
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT27092
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27034 - Flow Request: epic and to (funnel, reviewing, analysing or ready); base_revision as the epic was seen (D120.6). (R2, 8 Dec 2026)
+- name-code: EAMV27034
+  name: Flow Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27093
+      name: epic
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27094
+      name: to
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27095
+      name: base_revision
+      type: ELVT1007
+      default: ""
+
+# EAMV27035 - Decision Request: A go or no-go on an epic in Ready: decision (go or no_go), by (who decides), reason (required), base_revision. (R2, 8 Dec 2026)
+- name-code: EAMV27035
+  name: Decision Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27096
+      name: epic
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27097
+      name: decision
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27098
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27099
+      name: reason
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27100
+      name: base_revision
+      type: ELVT1007
+      default: ""
+
+# EAMV27036 - Epic Answer: epic: its Kanban card; decision: who decided, why, and whether go went over the WIP limit. (R2, 8 Dec 2026)
+- name-code: EAMV27036
+  name: Epic Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27101
+      name: epic
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT27102
+      name: decision
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT27103
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27037 - Case Request: epic: the epic whose business case is read. (R2, 8 Dec 2026)
+- name-code: EAMV27037
+  name: Case Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27104
+      name: epic
+      type: ELVT1007
+      default: ""
+
+# EAMV27038 - Case Update Request: The business case: problem, hypothesis, indicators, cost_estimate, mvp; evidence: [{claim, as_of YYYY-MM-DD}]; value, urgency, risk, size (numbers as text; WSJF = (value+urgency+risk)/size); proposed_by when an agent drafted it. (R2, 8 Dec 2026)
+- name-code: EAMV27038
+  name: Case Update Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27105
+      name: epic
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27106
+      name: base_revision
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27107
+      name: problem
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27108
+      name: hypothesis
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27109
+      name: indicators
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27110
+      name: cost_estimate
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27111
+      name: mvp
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27112
+      name: evidence
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT27113
+      name: value
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27114
+      name: urgency
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27115
+      name: risk
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27116
+      name: size
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27117
+      name: proposed_by
+      type: ELVT1007
+      default: ""
+
+# EAMV27039 - Case Answer: case: the business case with each evidence item's stale flag (older than 90 days), WSJF and the state: none, draft, proposed or approved. (R2, 8 Dec 2026)
+- name-code: EAMV27039
+  name: Case Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27118
+      name: case
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT27119
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27040 - Release Request: release: the release id. (R2, 8 Dec 2026)
+- name-code: EAMV27040
+  name: Release Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27120
+      name: release
+      type: ELVT1007
+      default: ""
+
+# EAMV27041 - Releases Request: gramx: the gramx whose releases are listed. (R2, 8 Dec 2026)
+- name-code: EAMV27041
+  name: Releases Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27121
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+# EAMV27042 - Releases: releases: each {id, title, date, state (planned, go, no_go, scope_changed, rolled_back), decider, stories, checklist, decision, notes, notes_proposed, revision}. (R2, 8 Dec 2026)
+- name-code: EAMV27042
+  name: Releases
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27122
+      name: releases
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT27123
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27043 - Release Write Request: Create a release (no release id) from done stories, or change one. stories: story ids; checklist: [{text, kind: person or agent}]; decider: the one person who decides; notes with notes_proposed when an agent drafted them. (R2, 8 Dec 2026)
+- name-code: EAMV27043
+  name: Release Write Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27124
+      name: release
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27125
+      name: base_revision
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27126
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27127
+      name: date
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27128
+      name: stories
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT27129
+      name: checklist
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT27130
+      name: decider
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27131
+      name: notes
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27132
+      name: notes_proposed
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT27133
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+# EAMV27044 - Release Decision Request: decision: go, no_go or rollback; by: the decider; reason: required for no_go and rollback. (R2, 8 Dec 2026)
+- name-code: EAMV27044
+  name: Release Decision Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27134
+      name: release
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27135
+      name: decision
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27136
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27137
+      name: reason
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27138
+      name: base_revision
+      type: ELVT1007
+      default: ""
+
+# EAMV27045 - Release Check Request: Tick one checklist item (item: its id): by a person for a person item, by the operator that checked it for an agent item. (R2, 8 Dec 2026)
+- name-code: EAMV27045
+  name: Release Check Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27139
+      name: release
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27140
+      name: item
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27141
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27142
+      name: done
+      type: ELVT1002
+      default: false
+
+# EAMV27046 - Release Answer: release: the release; scope: its stories with title and status; error when refused. (R2, 8 Dec 2026)
+- name-code: EAMV27046
+  name: Release Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27143
+      name: release
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT27144
+      name: scope
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT27145
+      name: error
+      type: ELVT1007
+      default: ""

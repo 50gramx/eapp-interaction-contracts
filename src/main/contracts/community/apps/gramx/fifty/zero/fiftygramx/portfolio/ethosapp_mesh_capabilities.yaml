@@ -166,3 +166,83 @@
   mode: read_only
   scope: gramx
   mesh: {context: discover, method: EAMC27019, expects: EAMV27031, returns: EAMV27002}
+
+# EAMC27020 - Kanban: The Portfolio Kanban: epics by column, highest WSJF first, Implementing with its WIP limit (LP-5). (R2, 8 Dec 2026)
+- name-code: EAMC27020
+  name: Kanban
+  operator: portfolio.kanban.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27020, expects: EAMV27032, returns: EAMV27033}
+
+# EAMC27021 - Epic Flow: Move an epic between funnel, reviewing, analysing and Ready (LP-5). (R2, 8 Dec 2026)
+- name-code: EAMC27021
+  name: Epic Flow
+  operator: portfolio.epic.flow
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27021, expects: EAMV27034, returns: EAMV27036}
+
+# EAMC27022 - Epic Decision: Go or no-go on an epic in Ready: who decided and why; go over the WIP limit still goes, with the reason (LP-5). (R2, 8 Dec 2026)
+- name-code: EAMC27022
+  name: Epic Decision
+  operator: portfolio.epic.decide
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27022, expects: EAMV27035, returns: EAMV27036}
+
+# EAMC27023 - Business Case: An epic's business case with evidence flagged when older than 90 days (LP-5). (R2, 8 Dec 2026)
+- name-code: EAMC27023
+  name: Business Case
+  operator: portfolio.case.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27023, expects: EAMV27037, returns: EAMV27039}
+
+# EAMC27024 - Business Case Update: Write an epic's business case; an agent's draft is proposed until a person decides (LP-5). (R2, 8 Dec 2026)
+- name-code: EAMC27024
+  name: Business Case Update
+  operator: portfolio.case.update
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27024, expects: EAMV27038, returns: EAMV27039}
+
+# EAMC27025 - Releases: The gramx's releases (LP-9). (R2, 8 Dec 2026)
+- name-code: EAMC27025
+  name: Releases
+  operator: portfolio.release.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27025, expects: EAMV27041, returns: EAMV27042}
+
+# EAMC27026 - Release: One release with its scope and checklist (LP-9). (R2, 8 Dec 2026)
+- name-code: EAMC27026
+  name: Release
+  operator: portfolio.release.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27026, expects: EAMV27040, returns: EAMV27046}
+
+# EAMC27027 - Release Write: Make a release from done stories, or change its scope; a go release changed is scope_changed (LP-9). (R2, 8 Dec 2026)
+- name-code: EAMC27027
+  name: Release Write
+  operator: portfolio.release.write
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27027, expects: EAMV27043, returns: EAMV27046}
+
+# EAMC27028 - Release Decision: Go, no-go or rollback by the named decider; go needs the checklist complete; rollback reopens the stories (LP-9). (R2, 8 Dec 2026)
+- name-code: EAMC27028
+  name: Release Decision
+  operator: portfolio.release.decide
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27028, expects: EAMV27044, returns: EAMV27046}
+
+# EAMC27029 - Release Checklist: Tick one checklist item: a person for a person item, an operator for an agent item (LP-9). (R2, 8 Dec 2026)
+- name-code: EAMC27029
+  name: Release Checklist
+  operator: portfolio.release.check
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27029, expects: EAMV27045, returns: EAMV27046}
