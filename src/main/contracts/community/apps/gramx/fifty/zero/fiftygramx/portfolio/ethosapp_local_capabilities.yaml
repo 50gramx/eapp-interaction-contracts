@@ -1476,3 +1476,233 @@
       assign-to: EAIV27095
     - command: call
       capability: EALC27101
+
+# Release 3 screens: local capabilities. Requests are keyed by EAMVT codes; answers are read by eamvt.
+
+- name-code: EALC27110
+  name: Load Comments
+  context:
+    steps:
+    - command: set
+      target: EAIV27108
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27108
+      key: EAMVT27152
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27108
+      key: EAMVT27155
+      value: '1'
+    - command: mesh-invoke
+      error-to: EAIV27121
+      on-error:
+        - command: notify
+          text: EAIV27121
+        - command: return
+      capability: EAMC27031
+      request: EAIV27108
+      assign-to: EAIV27110
+
+- name-code: EALC27111
+  name: Post Comment
+  context:
+    steps:
+    - command: set
+      target: EAIV27108
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27108
+      key: EAMVT27146
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27108
+      key: EAMVT27147
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27108
+      key: EAMVT27148
+      value: EAIV27109
+    - command: mesh-invoke
+      error-to: EAIV27121
+      on-error:
+        - command: notify
+          text: EAIV27121
+        - command: return
+      capability: EAMC27030
+      request: EAIV27108
+      assign-to: EAIV27110
+    - command: set
+      target: EAIV27109
+      value: ''
+    - command: call
+      capability: EALC27110
+
+- name-code: EALC27112
+  name: Load Inbox
+  context:
+    steps:
+    - command: set
+      target: EAIV27112
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27112
+      key: EAMVT27160
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27112
+      key: EAMVT27161
+      value: EAIV27111
+    - command: mesh-invoke
+      error-to: EAIV27121
+      on-error:
+        - command: notify
+          text: EAIV27121
+        - command: return
+      capability: EAMC27032
+      request: EAIV27112
+      assign-to: EAIV27113
+
+- name-code: EALC27113
+  name: Inbox All
+  context:
+    steps:
+    - command: set
+      target: EAIV27111
+      value: all
+    - command: call
+      capability: EALC27112
+
+- name-code: EALC27114
+  name: Inbox Mentions
+  context:
+    steps:
+    - command: set
+      target: EAIV27111
+      value: mentions
+    - command: call
+      capability: EALC27112
+
+- name-code: EALC27115
+  name: Load Shares
+  context:
+    steps:
+    - command: set
+      target: EAIV27122
+      value: {}
+    - command: mesh-invoke
+      error-to: EAIV27121
+      on-error:
+        - command: notify
+          text: EAIV27121
+        - command: return
+      capability: EAMC27034
+      request: EAIV27122
+      assign-to: EAIV27117
+
+- name-code: EALC27116
+  name: Share Without Cost
+  context:
+    steps:
+    - command: set
+      target: EAIV27116
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27116
+      key: EAMVT27165
+      value: roadmap
+    - command: set-map-value
+      target-map: EAIV27116
+      key: EAMVT27166
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27116
+      key: EAMVT27167
+      value: EAIV27114
+    - command: set-map-value
+      target-map: EAIV27116
+      key: EAMVT27168
+      value: EAIV27115
+    - command: set-map-value
+      target-map: EAIV27116
+      key: EAMVT27169
+      value: 'false'
+    - command: set-map-value
+      target-map: EAIV27116
+      key: EAMVT27170
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27121
+      on-error:
+        - command: notify
+          text: EAIV27121
+        - command: return
+      capability: EAMC27033
+      request: EAIV27116
+      assign-to: EAIV27117
+    - command: call
+      capability: EALC27115
+
+- name-code: EALC27117
+  name: Share With Cost
+  context:
+    steps:
+    - command: set
+      target: EAIV27116
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27116
+      key: EAMVT27165
+      value: roadmap
+    - command: set-map-value
+      target-map: EAIV27116
+      key: EAMVT27166
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27116
+      key: EAMVT27167
+      value: EAIV27114
+    - command: set-map-value
+      target-map: EAIV27116
+      key: EAMVT27168
+      value: EAIV27115
+    - command: set-map-value
+      target-map: EAIV27116
+      key: EAMVT27169
+      value: 'true'
+    - command: set-map-value
+      target-map: EAIV27116
+      key: EAMVT27170
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27121
+      on-error:
+        - command: notify
+          text: EAIV27121
+        - command: return
+      capability: EAMC27033
+      request: EAIV27116
+      assign-to: EAIV27117
+    - command: call
+      capability: EALC27115
+
+- name-code: EALC27118
+  name: Show Shared With Me
+  context:
+    steps:
+    - command: set
+      target: EAIV27119
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27119
+      key: EAMVT27178
+      value: EAIV27118
+    - command: mesh-invoke
+      error-to: EAIV27121
+      on-error:
+        - command: notify
+          text: EAIV27121
+        - command: return
+      capability: EAMC27036
+      request: EAIV27119
+      assign-to: EAIV27120

@@ -863,3 +863,220 @@
       name: error
       type: ELVT1007
       default: ""
+
+# EAMV27047 - Comment Add Request: item, by (the author), body; internal and guest are "true" or "false"; a guest also gives email (R3, 8 Dec 2026)
+- name-code: EAMV27047
+  name: Comment Add Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27146
+      name: item
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27147
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27148
+      name: body
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27149
+      name: internal
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27150
+      name: guest
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27151
+      name: email
+      type: ELVT1007
+      default: ""
+
+# EAMV27048 - Comment List Request: item; a guest gives guest "true" and email; page from 1, fifty to a page (R3, 8 Dec 2026)
+- name-code: EAMV27048
+  name: Comment List Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27152
+      name: item
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27153
+      name: guest
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27154
+      name: email
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27155
+      name: page
+      type: ELVT1007
+      default: ""
+
+# EAMV27049 - Comment Answer: comment (the one added), comments (newest first), meta (count, total, page, more); error when refused (R3, 8 Dec 2026)
+- name-code: EAMV27049
+  name: Comment Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27156
+      name: comment
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT27157
+      name: comments
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT27158
+      name: meta
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT27159
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27050 - Inbox Request: by: the person; section: all or mentions (R3, 8 Dec 2026)
+- name-code: EAMV27050
+  name: Inbox Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27160
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27161
+      name: section
+      type: ELVT1007
+      default: ""
+
+# EAMV27051 - Inbox Answer: groups (by item, newest first), meta (count, section); error when refused (R3, 8 Dec 2026)
+- name-code: EAMV27051
+  name: Inbox Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27162
+      name: groups
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT27163
+      name: meta
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT27164
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27052 - Share Create Request: scope: roadmap, release or sprint; target: the item; audience: an email; expires: YYYY-MM-DD; cost_visible "true" to show cost; by: the sharer (R3, 8 Dec 2026)
+- name-code: EAMV27052
+  name: Share Create Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27165
+      name: scope
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27166
+      name: target
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27167
+      name: audience
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27168
+      name: expires
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27169
+      name: cost_visible
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27170
+      name: by
+      type: ELVT1007
+      default: ""
+
+# EAMV27053 - Share List Request: gramx: the gramx whose shares are listed (R3, 8 Dec 2026)
+- name-code: EAMV27053
+  name: Share List Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27171
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+# EAMV27054 - Share Revoke Request: id: the share; by: who stops it; reason: optional (R3, 8 Dec 2026)
+- name-code: EAMV27054
+  name: Share Revoke Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27172
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27173
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT27174
+      name: reason
+      type: ELVT1007
+      default: ""
+
+# EAMV27055 - Share Answer: share (one share), shares (a list); error when refused (R3, 8 Dec 2026)
+- name-code: EAMV27055
+  name: Share Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27175
+      name: share
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT27176
+      name: shares
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT27177
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27056 - Guest Home Request: guest: the guest's email (R3, 8 Dec 2026)
+- name-code: EAMV27056
+  name: Guest Home Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27178
+      name: guest
+      type: ELVT1007
+      default: ""
+
+# EAMV27057 - Guest Home Answer: shared (live shares to this guest; cost_shown and cost only where the firm showed it); error when refused (R3, 8 Dec 2026)
+- name-code: EAMV27057
+  name: Guest Home Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27179
+      name: shared
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT27180
+      name: error
+      type: ELVT1007
+      default: ""

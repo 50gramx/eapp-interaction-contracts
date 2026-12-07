@@ -246,3 +246,59 @@
   mode: action
   scope: gramx
   mesh: {context: discover, method: EAMC27029, expects: EAMV27045, returns: EAMV27046}
+
+# EAMC27030 - Comment Add: a comment on an item; a guest only on what was shared, never internal (R3, 8 Dec 2026)
+- name-code: EAMC27030
+  name: Comment Add
+  operator: portfolio.comment.add
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27030, expects: EAMV27047, returns: EAMV27049}
+
+# EAMC27031 - Comment List: an item's comments, newest first, fifty to a page (R3, 8 Dec 2026)
+- name-code: EAMC27031
+  name: Comment List
+  operator: portfolio.comment.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27031, expects: EAMV27048, returns: EAMV27049}
+
+# EAMC27032 - Inbox: mentions and comments on my items, grouped by item (R3, 8 Dec 2026)
+- name-code: EAMC27032
+  name: Inbox
+  operator: portfolio.inbox.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27032, expects: EAMV27050, returns: EAMV27051}
+
+# EAMC27033 - Share Create: share a roadmap, release or sprint with an email; cost off unless shown (R3, 8 Dec 2026)
+- name-code: EAMC27033
+  name: Share Create
+  operator: portfolio.share.create
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27033, expects: EAMV27052, returns: EAMV27055}
+
+# EAMC27034 - Share List: the gramx's shares, revoked ones included (R3, 8 Dec 2026)
+- name-code: EAMC27034
+  name: Share List
+  operator: portfolio.share.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27034, expects: EAMV27053, returns: EAMV27055}
+
+# EAMC27035 - Share Revoke: stop a share; recorded, not deleted (R3, 8 Dec 2026)
+- name-code: EAMC27035
+  name: Share Revoke
+  operator: portfolio.share.revoke
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27035, expects: EAMV27054, returns: EAMV27055}
+
+# EAMC27036 - Guest Home: what was shared with this guest, live shares only (R3, 8 Dec 2026)
+- name-code: EAMC27036
+  name: Guest Home
+  operator: portfolio.guest.home
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27036, expects: EAMV27056, returns: EAMV27057}

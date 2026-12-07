@@ -33,6 +33,9 @@
     - EAIT27041
     - EAIT27042
     - EAIT27043
+    - EAIT27088
+    - EAIT27091
+    - EAIT27092
 
 - name-code: EAIP27003
   name: New Item
@@ -152,3 +155,28 @@
     name-code: EIC1005
     children-components:
     - EAIT27087
+
+# Release 3 (talk and share): the inbox and what is shared with you. Activity and sharing sit on the item page.
+- name-code: EAIP27014
+  name: Inbox
+  navigation:
+    heading: Notifications
+    label: Notifications
+    order: 18
+  on-appear: EALC27112
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27089
+    - EAIT27090
+
+- name-code: EAIP27015
+  name: Shared with you
+  navigation:
+    heading: Shared with you
+    label: Shared with you
+    order: 19
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27093

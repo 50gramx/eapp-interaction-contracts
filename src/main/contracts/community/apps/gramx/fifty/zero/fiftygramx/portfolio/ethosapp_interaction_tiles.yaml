@@ -557,3 +557,66 @@
     - EAIC27210
     - EAIC27211
     - EAIC27212
+
+# Release 3 (talk and share): tiles. The Activity, Share and Shares tiles sit on the item page.
+
+- name-code: EAIT27088
+  name: Activity
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27213
+    - EAIC27214
+    - EAIC27215
+    - EAIC27216
+    - EAIC27217
+    - EAIC27218
+
+- name-code: EAIT27089
+  name: Inbox Head
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27219
+    - EAIC27220
+    - EAIC27221
+    - EAIC27218
+
+- name-code: EAIT27090
+  name: Inbox List
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27222
+
+- name-code: EAIT27091
+  name: Share This Item
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27223
+    - EAIC27224
+    - EAIC27225
+    - EAIC27226
+    - EAIC27227
+    - EAIC27228
+    - EAIC27229
+    - EAIC27218
+
+- name-code: EAIT27092
+  name: Shares List
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27230
+
+- name-code: EAIT27093
+  name: Shared With Me
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27231
+    - EAIC27232
+    - EAIC27233
+    - EAIC27234
+    - EAIC27218

@@ -1151,3 +1151,169 @@
     name-code: EIC1006
     label: Create
     on-click: EALC27104
+
+# Release 3 (talk and share): components. Parts from the design kit only (carbon_composer.dart).
+
+- name-code: EAIC27213
+  name: Activity Heading
+  component:
+    name-code: EIC1004
+    label: Activity
+
+- name-code: EAIC27214
+  name: Show Comments Button
+  component:
+    name-code: EIC1008
+    label: Show comments
+    on-click: EALC27110
+
+- name-code: EAIC27215
+  name: Comment List
+  component:
+    name-code: EIC1026
+    source: EAIV27110.eamvt27157
+    title-field: body
+    subtitle-field: by
+    empty-message: 'No comments yet. Start the thread: say what is true today.'
+
+- name-code: EAIC27216
+  name: Comment Field
+  component:
+    name-code: EIC1009
+    label: Comment
+    hint-text: 'Comment, or @mention a person or agent'
+    text-bind: EAIV27109
+
+- name-code: EAIC27217
+  name: Post Comment Button
+  component:
+    name-code: EIC1006
+    label: Comment
+    on-click: EALC27111
+
+- name-code: EAIC27218
+  name: Talk Error
+  component:
+    name-code: EIC1020
+    text: EAIV27121
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC27219
+  name: Inbox Heading
+  component:
+    name-code: EIC1004
+    label: Notifications
+
+- name-code: EAIC27220
+  name: Inbox All Button
+  component:
+    name-code: EIC1008
+    label: All
+    on-click: EALC27113
+
+- name-code: EAIC27221
+  name: Inbox Mentions Button
+  component:
+    name-code: EIC1008
+    label: Mentions
+    on-click: EALC27114
+
+- name-code: EAIC27222
+  name: Inbox List
+  component:
+    name-code: EIC1026
+    source: EAIV27113.eamvt27162
+    title-field: title
+    subtitle-field: level
+    empty-message: 'You are all caught up. New mentions, agent results and approvals show here.'
+
+- name-code: EAIC27223
+  name: Share Heading
+  component:
+    name-code: EIC1004
+    label: Share this item
+
+- name-code: EAIC27224
+  name: Share Audience Field
+  component:
+    name-code: EIC1009
+    label: Who can see
+    hint-text: 'Their email'
+    text-bind: EAIV27114
+
+- name-code: EAIC27225
+  name: Share Expires Field
+  component:
+    name-code: EIC1009
+    label: Expires
+    hint-text: 'YYYY-MM-DD, optional'
+    text-bind: EAIV27115
+
+- name-code: EAIC27226
+  name: Share Button
+  component:
+    name-code: EIC1006
+    label: Share, cost off
+    on-click: EALC27116
+
+- name-code: EAIC27227
+  name: Share With Cost Button
+  component:
+    name-code: EIC1008
+    label: Share with cost
+    on-click: EALC27117
+
+- name-code: EAIC27228
+  name: Share Note
+  component:
+    name-code: EIC1020
+    text: 'Cost is off unless you turn it on.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC27229
+  name: Load Shares Button
+  component:
+    name-code: EIC1008
+    label: Show shares
+    on-click: EALC27115
+
+- name-code: EAIC27230
+  name: Shares List
+  component:
+    name-code: EIC1026
+    source: EAIV27117.eamvt27176
+    title-field: title
+    subtitle-field: audience
+    empty-message: 'Nothing is shared from here yet.'
+
+- name-code: EAIC27231
+  name: Shared Heading
+  component:
+    name-code: EIC1004
+    label: Shared with you
+
+- name-code: EAIC27232
+  name: Guest Email Field
+  component:
+    name-code: EIC1009
+    label: Your email
+    hint-text: 'The email they shared with'
+    text-bind: EAIV27118
+
+- name-code: EAIC27233
+  name: Show Shared Button
+  component:
+    name-code: EIC1006
+    label: Show
+    on-click: EALC27118
+
+- name-code: EAIC27234
+  name: Shared List
+  component:
+    name-code: EIC1026
+    source: EAIV27120.eamvt27179
+    title-field: title
+    subtitle-field: scope
+    empty-message: 'Nothing is shared with you yet.'

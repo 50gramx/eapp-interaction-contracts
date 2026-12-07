@@ -433,3 +433,89 @@
   name: Release Check Item
   type: ELVT1007
   default: ''
+
+# Release 3 (talk and share): what the Activity, Inbox and Sharing parts hold.
+
+- name-code: EAIV27108
+  name: Comment Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27109
+  name: Comment Draft
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27110
+  name: Comment Thread
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27111
+  name: Inbox Section
+  type: ELVT1007
+  default: 'all'
+
+- name-code: EAIV27112
+  name: Inbox Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27113
+  name: Inbox Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27114
+  name: Share Audience
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27115
+  name: Share Expires
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27116
+  name: Share Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27117
+  name: Share Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27118
+  name: Guest Email
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27119
+  name: Guest Home Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27120
+  name: Guest Home Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27121
+  name: Talk Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27122
+  name: Share List Request
+  type: ELVT1021
+  modelled: true
+  default: {}
