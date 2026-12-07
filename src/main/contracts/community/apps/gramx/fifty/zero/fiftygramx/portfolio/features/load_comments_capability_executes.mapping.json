@@ -7,7 +7,8 @@
   "scenario": "Load Comments capability executes",
   "capability": "EALC27110",
   "inputs": {
-    "EAIV27010": "test-value"
+    "EAIV27010": "test-value",
+    "EAIV27124": "test-value"
   },
   "expected": {
     "outputs": [
@@ -23,6 +24,7 @@
   },
   "textToCodeMapping": {
     "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27124 (Comment Next Page) is set to \"test-value\"": "EAIV27124",
     "When capability EALC27110 (Load Comments) is invoked": "EALC27110",
     "Then EAIV27110 (Comment Thread) is not empty": "EAIV27110"
   },
@@ -30,6 +32,11 @@
     {
       "type": "given",
       "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27124",
       "value": "test-value"
     },
     {
