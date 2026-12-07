@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_settings_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Settings capability executes",
+  "capability": "EALC27122",
+  "inputs": {
+    "EAIV27128": "test-value",
+    "EAIV27129": "test-value",
+    "EAIV27130": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27126"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27126 is populated",
+    "state": "EAIV27126 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27128 (Settings Name) is set to \"test-value\"": "EAIV27128",
+    "And EAIV27129 (Settings Wip Limit) is set to \"test-value\"": "EAIV27129",
+    "And EAIV27130 (Settings Revision) is set to \"test-value\"": "EAIV27130",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27122 (Save Settings) is invoked": "EALC27122",
+    "Then EAIV27126 (Settings Answer) is not empty": "EAIV27126"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27128",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27129",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27130",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27122"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27126"
+    }
+  ]
+}
