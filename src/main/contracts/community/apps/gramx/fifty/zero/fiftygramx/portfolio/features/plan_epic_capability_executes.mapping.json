@@ -11,12 +11,13 @@
   },
   "expected": {
     "outputs": [
-      "EAIV27041"
+      "EAIV27041",
+      "EAIV27074"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27041 is populated",
-    "state": "EAIV27041 populated",
+    "behavioral": "EAIV27041 is populated; EAIV27074 is populated",
+    "state": "EAIV27041 populated, EAIV27074 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -24,7 +25,8 @@
   "textToCodeMapping": {
     "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
     "When capability EALC27030 (Plan Epic) is invoked": "EALC27030",
-    "Then EAIV27041 (Plan Answer) is not empty": "EAIV27041"
+    "Then EAIV27041 (Plan Answer) is not empty": "EAIV27041",
+    "Then EAIV27074 (Proposals) is not empty": "EAIV27074"
   },
   "steps": [
     {
@@ -40,6 +42,11 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27041"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27074"
     }
   ]
 }

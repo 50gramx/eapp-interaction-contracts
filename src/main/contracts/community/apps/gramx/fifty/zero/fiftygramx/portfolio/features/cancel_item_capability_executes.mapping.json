@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_cancel_item_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Cancel Item capability executes",
+  "capability": "EALC27082",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27059": "test-value",
+    "EAIV27054.revision": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27075"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27075 is populated",
+    "state": "EAIV27075 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27059 (Cancel Reason) is set to \"test-value\"": "EAIV27059",
+    "And EAIV27054.revision (EAIV27054.revision) is set to \"test-value\"": "EAIV27054",
+    "When capability EALC27082 (Cancel Item) is invoked": "EALC27082",
+    "Then EAIV27075 (Change Answer) is not empty": "EAIV27075"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27059",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27054.revision",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27082"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27075"
+    }
+  ]
+}

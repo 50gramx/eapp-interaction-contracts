@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_edit_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Edit capability executes",
+  "capability": "EALC27080",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27054.revision": "test-value",
+    "EAIV27056": "test-value",
+    "EAIV27057": "test-value",
+    "EAIV27058": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27075"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27075 is populated",
+    "state": "EAIV27075 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27054.revision (EAIV27054.revision) is set to \"test-value\"": "EAIV27054",
+    "And EAIV27056 (Edit Title) is set to \"test-value\"": "EAIV27056",
+    "And EAIV27057 (Edit Description) is set to \"test-value\"": "EAIV27057",
+    "And EAIV27058 (Edit Estimate) is set to \"test-value\"": "EAIV27058",
+    "When capability EALC27080 (Save Edit) is invoked": "EALC27080",
+    "Then EAIV27075 (Change Answer) is not empty": "EAIV27075"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27054.revision",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27056",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27057",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27058",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27080"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27075"
+    }
+  ]
+}
