@@ -319,8 +319,8 @@
   scope: gramx
   mesh: {context: discover, method: EAMC27038, expects: EAMV27060, returns: EAMV27059}
 
-# Release 5, strategy documents (8 Dec 2026): vision, canvas, key results, SWOT, competitors.
-# One request (EAMV27061) and one answer (EAMV27062) for every door; see ethosapp_mesh_variables.yaml.
+# Release 5, strategy documents (8 Dec 2026): typed messages per door. Each door's request is
+# its own message (EAMV27084-27099) and its answer is its document's message (EAMV27077-27083).
 
 # EAMC27039 - Vision Get (R5, 8 Dec 2026)
 - name-code: EAMC27039
@@ -328,7 +328,7 @@
   operator: portfolio.vision.get
   mode: read_only
   scope: gramx
-  mesh: {context: discover, method: EAMC27039, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27039, expects: EAMV27084, returns: EAMV27077}
 
 # EAMC27040 - Vision Set (R5, 8 Dec 2026)
 - name-code: EAMC27040
@@ -336,7 +336,7 @@
   operator: portfolio.vision.set
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27040, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27040, expects: EAMV27085, returns: EAMV27077}
 
 # EAMC27041 - Canvas Get (R5, 8 Dec 2026)
 - name-code: EAMC27041
@@ -344,7 +344,7 @@
   operator: portfolio.canvas.get
   mode: read_only
   scope: gramx
-  mesh: {context: discover, method: EAMC27041, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27041, expects: EAMV27086, returns: EAMV27078}
 
 # EAMC27042 - Canvas Set (R5, 8 Dec 2026)
 - name-code: EAMC27042
@@ -352,7 +352,7 @@
   operator: portfolio.canvas.set
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27042, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27042, expects: EAMV27087, returns: EAMV27078}
 
 # EAMC27043 - Canvas Copy (R5, 8 Dec 2026)
 - name-code: EAMC27043
@@ -360,7 +360,7 @@
   operator: portfolio.canvas.copy
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27043, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27043, expects: EAMV27088, returns: EAMV27078}
 
 # EAMC27044 - Theme Key Result Set (R5, 8 Dec 2026)
 - name-code: EAMC27044
@@ -368,7 +368,7 @@
   operator: portfolio.theme.kr.set
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27044, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27044, expects: EAMV27089, returns: EAMV27079}
 
 # EAMC27045 - Theme Key Result Close (R5, 8 Dec 2026)
 - name-code: EAMC27045
@@ -376,7 +376,7 @@
   operator: portfolio.theme.kr.close
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27045, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27045, expects: EAMV27090, returns: EAMV27079}
 
 # EAMC27046 - SWOT List (R5, 8 Dec 2026)
 - name-code: EAMC27046
@@ -384,7 +384,7 @@
   operator: portfolio.swot.list
   mode: read_only
   scope: gramx
-  mesh: {context: discover, method: EAMC27046, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27046, expects: EAMV27091, returns: EAMV27080}
 
 # EAMC27047 - SWOT Add (R5, 8 Dec 2026)
 - name-code: EAMC27047
@@ -392,7 +392,7 @@
   operator: portfolio.swot.add
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27047, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27047, expects: EAMV27092, returns: EAMV27081}
 
 # EAMC27048 - SWOT Vote (R5, 8 Dec 2026)
 - name-code: EAMC27048
@@ -400,7 +400,7 @@
   operator: portfolio.swot.vote
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27048, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27048, expects: EAMV27093, returns: EAMV27081}
 
 # EAMC27049 - Competitor List (R5, 8 Dec 2026)
 - name-code: EAMC27049
@@ -408,7 +408,7 @@
   operator: portfolio.competitor.list
   mode: read_only
   scope: gramx
-  mesh: {context: discover, method: EAMC27049, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27049, expects: EAMV27094, returns: EAMV27082}
 
 # EAMC27050 - Competitor Add (R5, 8 Dec 2026)
 - name-code: EAMC27050
@@ -416,7 +416,7 @@
   operator: portfolio.competitor.add
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27050, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27050, expects: EAMV27095, returns: EAMV27083}
 
 # EAMC27051 - Competitor Set (R5, 8 Dec 2026)
 - name-code: EAMC27051
@@ -424,7 +424,7 @@
   operator: portfolio.competitor.set
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27051, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27051, expects: EAMV27096, returns: EAMV27083}
 
 # EAMC27052 - Competitor Deal (R5, 8 Dec 2026)
 - name-code: EAMC27052
@@ -432,7 +432,7 @@
   operator: portfolio.competitor.deal
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27052, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27052, expects: EAMV27097, returns: EAMV27083}
 
 # EAMC27053 - Competitor Propose (R5, 8 Dec 2026)
 - name-code: EAMC27053
@@ -440,7 +440,7 @@
   operator: portfolio.competitor.propose
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27053, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27053, expects: EAMV27098, returns: EAMV27083}
 
 # EAMC27054 - Competitor Accept (R5, 8 Dec 2026)
 - name-code: EAMC27054
@@ -448,4 +448,4 @@
   operator: portfolio.competitor.accept
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27054, expects: EAMV27061, returns: EAMV27062}
+  mesh: {context: discover, method: EAMC27054, expects: EAMV27099, returns: EAMV27083}

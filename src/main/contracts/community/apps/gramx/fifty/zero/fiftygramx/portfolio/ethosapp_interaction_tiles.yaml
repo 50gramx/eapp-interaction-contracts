@@ -635,3 +635,122 @@
     - EAIC27240
     - EAIC27239
     - EAIC27218
+
+# Release 5 (strategy documents): generated screens, see the R5 commit.
+- name-code: EAIT27095
+  name: Portfolio vision
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27241
+    - EAIC27242
+    - EAIC27243
+    - EAIC27244
+    - EAIC27245
+    - EAIC27246
+    - EAIC27247
+    - EAIC27248
+    - EAIC27249
+    - EAIC27250
+    - EAIC27251
+    - EAIC27252
+- name-code: EAIT27096
+  name: Portfolio canvas
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27253
+    - EAIC27254
+    - EAIC27255
+    - EAIC27256
+    - EAIC27257
+    - EAIC27258
+    - EAIC27259
+    - EAIC27260
+    - EAIC27261
+    - EAIC27262
+    - EAIC27263
+    - EAIC27264
+- name-code: EAIT27097
+  name: Strategic themes
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27265
+    - EAIC27266
+    - EAIC27267
+    - EAIC27268
+    - EAIC27269
+    - EAIC27270
+    - EAIC27271
+    - EAIC27272
+    - EAIC27273
+    - EAIC27274
+    - EAIC27275
+    - EAIC27276
+    - EAIC27277
+    - EAIC27278
+    - EAIC27279
+    - EAIC27280
+    - EAIC27281
+    - EAIC27282
+    - EAIC27283
+    - EAIC27284
+    - EAIC27285
+- name-code: EAIT27098
+  name: SWOT
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27286
+    - EAIC27287
+    - EAIC27288
+    - EAIC27289
+    - EAIC27290
+    - EAIC27291
+    - EAIC27292
+    - EAIC27293
+    - EAIC27294
+    - EAIC27295
+    - EAIC27296
+    - EAIC27297
+    - EAIC27298
+    - EAIC27299
+    - EAIC27300
+    - EAIC27301
+    - EAIC27302
+    - EAIC27303
+- name-code: EAIT27099
+  name: Competitors
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27304
+    - EAIC27305
+    - EAIC27306
+    - EAIC27307
+    - EAIC27308
+    - EAIC27309
+    - EAIC27310
+    - EAIC27311
+    - EAIC27312
+    - EAIC27313
+    - EAIC27314
+    - EAIC27315
+    - EAIC27316
+    - EAIC27317
+    - EAIC27318
+    - EAIC27319
+    - EAIC27320
+    - EAIC27321
+    - EAIC27322
+    - EAIC27323
+    - EAIC27324
+    - EAIC27325
+    - EAIC27326
+    - EAIC27327
+    - EAIC27328
+    - EAIC27329
+    - EAIC27330
+    - EAIC27331
+    - EAIC27332

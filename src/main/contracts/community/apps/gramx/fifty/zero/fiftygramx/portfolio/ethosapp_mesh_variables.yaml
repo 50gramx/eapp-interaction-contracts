@@ -1130,171 +1130,806 @@
       type: ELVT1007
       default: ""
 
-# Release 5, strategy documents (R2, 8 Dec 2026): one request and one answer for the
-# sixteen doors of EAMC27039-27054. The door says which fields it reads (the operator
-# names them); the answer's body is the operator's own result, its error the refusal.
-# EAMV27061 - Strategy Request: the fields a strategy door reads (vision, canvas, key results, SWOT, competitors)
-- name-code: EAMV27061
-  name: Strategy Request
+# EAMV27063 - Vision Section (R5 typed, 8 Dec 2026)
+- name-code: EAMV27063
+  name: Vision Section
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT27188
-      name: id
+    - name-code: EAMVT27226
+      name: key
       type: ELVT1007
-      default: ""
-    - name-code: EAMVT27189
-      name: section
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27190
+    - name-code: EAMVT27227
       name: text
       type: ELVT1007
-      default: ""
-    - name-code: EAMVT27191
-      name: label
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27192
+    - name-code: EAMVT27228
       name: owner
       type: ELVT1007
-      default: ""
-    - name-code: EAMVT27193
-      name: by
+    - name-code: EAMVT27229
+      name: label
       type: ELVT1007
-      default: ""
-    - name-code: EAMVT27194
-      name: base_revision
+    - name-code: EAMVT27230
+      name: edited_by
       type: ELVT1007
-      default: ""
-    - name-code: EAMVT27195
-      name: box
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27196
-      name: side
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27197
-      name: epic
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27198
-      name: theme
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27199
-      name: kr
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27200
-      name: name
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27201
-      name: target
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27202
-      name: actual
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27203
-      name: unit
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27204
-      name: source
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27205
-      name: direction
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27206
-      name: action
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27207
-      name: score
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27208
-      name: quadrant
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27209
-      name: statement
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27210
-      name: entry
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27211
-      name: outcome
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27212
-      name: deal
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27213
-      name: kind
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27214
-      name: price
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27215
-      name: strength
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27216
-      name: weakness
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27217
-      name: momentum
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27218
-      name: x
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27219
-      name: y
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27220
-      name: field
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27221
-      name: value
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27222
-      name: proposal
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT27223
-      name: decision
-      type: ELVT1007
-      default: ""
 
-# EAMV27062 - Strategy Answer: body (the operator's result as a map); error when refused (R5, 8 Dec 2026)
-- name-code: EAMV27062
-  name: Strategy Answer
+# EAMV27064 - Vision Key Result (R5 typed, 8 Dec 2026)
+- name-code: EAMV27064
+  name: Vision Key Result
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT27224
-      name: body
-      type: ELVT1034
-      default: {}
-    - name-code: EAMVT27225
+    - name-code: EAMVT27231
+      name: theme
+      type: ELVT1007
+    - name-code: EAMVT27232
+      name: theme_title
+      type: ELVT1007
+    - name-code: EAMVT27233
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT27234
+      name: name
+      type: ELVT1007
+
+# EAMV27065 - Vision View (R5 typed, 8 Dec 2026)
+- name-code: EAMV27065
+  name: Vision View
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27235
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT27236
+      name: revision
+      type: ELVT1007
+    - name-code: EAMVT27237
+      name: sections
+      type: EAMV27063
+      repeated: true
+    - name-code: EAMVT27238
+      name: key_results
+      type: EAMV27064
+      repeated: true
+
+# EAMV27066 - Canvas Box (R5 typed, 8 Dec 2026)
+- name-code: EAMV27066
+  name: Canvas Box
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27239
+      name: key
+      type: ELVT1007
+    - name-code: EAMVT27240
+      name: now
+      type: ELVT1007
+    - name-code: EAMVT27241
+      name: future
+      type: ELVT1007
+    - name-code: EAMVT27242
+      name: epic
+      type: ELVT1007
+    - name-code: EAMVT27243
+      name: gap
+      type: ELVT1002
+    - name-code: EAMVT27244
+      name: needs_epic
+      type: ELVT1002
+    - name-code: EAMVT27245
+      name: edited_by
+      type: ELVT1007
+
+# EAMV27067 - Canvas View (R5 typed, 8 Dec 2026)
+- name-code: EAMV27067
+  name: Canvas View
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27246
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT27247
+      name: revision
+      type: ELVT1007
+    - name-code: EAMVT27248
+      name: state
+      type: ELVT1007
+    - name-code: EAMVT27249
+      name: boxes
+      type: EAMV27066
+      repeated: true
+    - name-code: EAMVT27250
+      name: gaps
+      type: ELVT1007
+    - name-code: EAMVT27251
+      name: gaps_without_epic
+      type: ELVT1007
+
+# EAMV27068 - Key Result Row (R5 typed, 8 Dec 2026)
+- name-code: EAMV27068
+  name: Key Result Row
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27252
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT27253
+      name: name
+      type: ELVT1007
+    - name-code: EAMVT27254
+      name: target
+      type: ELVT1007
+    - name-code: EAMVT27255
+      name: actual
+      type: ELVT1007
+    - name-code: EAMVT27256
+      name: unit
+      type: ELVT1007
+    - name-code: EAMVT27257
+      name: source
+      type: ELVT1007
+    - name-code: EAMVT27258
+      name: direction
+      type: ELVT1007
+    - name-code: EAMVT27259
+      name: status
+      type: ELVT1007
+    - name-code: EAMVT27260
+      name: retired
+      type: ELVT1002
+
+# EAMV27069 - Theme Ask (R5 typed, 8 Dec 2026)
+- name-code: EAMV27069
+  name: Theme Ask
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27261
+      name: kr
+      type: ELVT1007
+    - name-code: EAMVT27262
+      name: question
+      type: ELVT1007
+
+# EAMV27070 - Theme View (R5 typed, 8 Dec 2026)
+- name-code: EAMV27070
+  name: Theme View
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27263
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT27264
+      name: title
+      type: ELVT1007
+    - name-code: EAMVT27265
+      name: status
+      type: ELVT1007
+    - name-code: EAMVT27266
+      name: revision
+      type: ELVT1007
+    - name-code: EAMVT27267
+      name: key_results
+      type: EAMV27068
+      repeated: true
+    - name-code: EAMVT27268
+      name: asks
+      type: EAMV27069
+      repeated: true
+
+# EAMV27071 - SWOT Entry (R5 typed, 8 Dec 2026)
+- name-code: EAMV27071
+  name: SWOT Entry
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27269
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT27270
+      name: quadrant
+      type: ELVT1007
+    - name-code: EAMVT27271
+      name: statement
+      type: ELVT1007
+    - name-code: EAMVT27272
+      name: label
+      type: ELVT1007
+    - name-code: EAMVT27273
+      name: source
+      type: ELVT1007
+    - name-code: EAMVT27274
+      name: by
+      type: ELVT1007
+    - name-code: EAMVT27275
+      name: votes
+      type: ELVT1007
+    - name-code: EAMVT27276
+      name: voted_by_me
+      type: ELVT1002
+    - name-code: EAMVT27277
+      name: unsupported
+      type: ELVT1002
+
+# EAMV27072 - TOWS Pair (R5 typed, 8 Dec 2026)
+- name-code: EAMV27072
+  name: TOWS Pair
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27278
+      name: a
+      type: ELVT1007
+    - name-code: EAMVT27279
+      name: b
+      type: ELVT1007
+
+# EAMV27073 - TOWS Strategy (R5 typed, 8 Dec 2026)
+- name-code: EAMV27073
+  name: TOWS Strategy
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27280
+      name: kind
+      type: ELVT1007
+    - name-code: EAMVT27281
+      name: text
+      type: ELVT1007
+    - name-code: EAMVT27282
+      name: needs_epic
+      type: ELVT1002
+    - name-code: EAMVT27283
+      name: pairs
+      type: EAMV27072
+      repeated: true
+
+# EAMV27074 - Price Point (R5 typed, 8 Dec 2026)
+- name-code: EAMV27074
+  name: Price Point
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27284
+      name: price
+      type: ELVT1007
+    - name-code: EAMVT27285
+      name: at
+      type: ELVT1007
+
+# EAMV27075 - Competitor Proposal (R5 typed, 8 Dec 2026)
+- name-code: EAMV27075
+  name: Competitor Proposal
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27286
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT27287
+      name: field
+      type: ELVT1007
+    - name-code: EAMVT27288
+      name: value
+      type: ELVT1007
+    - name-code: EAMVT27289
+      name: source
+      type: ELVT1007
+    - name-code: EAMVT27290
+      name: captured_at
+      type: ELVT1007
+    - name-code: EAMVT27291
+      name: state
+      type: ELVT1007
+    - name-code: EAMVT27292
+      name: decided_by
+      type: ELVT1007
+
+# EAMV27076 - Competitor Row (R5 typed, 8 Dec 2026)
+- name-code: EAMV27076
+  name: Competitor Row
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27293
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT27294
+      name: name
+      type: ELVT1007
+    - name-code: EAMVT27295
+      name: kind
+      type: ELVT1007
+    - name-code: EAMVT27296
+      name: price
+      type: ELVT1007
+    - name-code: EAMVT27297
+      name: strength
+      type: ELVT1007
+    - name-code: EAMVT27298
+      name: weakness
+      type: ELVT1007
+    - name-code: EAMVT27299
+      name: momentum
+      type: ELVT1007
+    - name-code: EAMVT27300
+      name: won
+      type: ELVT1007
+    - name-code: EAMVT27301
+      name: lost
+      type: ELVT1007
+    - name-code: EAMVT27302
+      name: x
+      type: ELVT1007
+    - name-code: EAMVT27303
+      name: y
+      type: ELVT1007
+    - name-code: EAMVT27304
+      name: revision
+      type: ELVT1007
+    - name-code: EAMVT27305
+      name: stale
+      type: ELVT1002
+    - name-code: EAMVT27306
+      name: no_deal_data
+      type: ELVT1002
+    - name-code: EAMVT27307
+      name: pricing
+      type: EAMV27074
+      repeated: true
+    - name-code: EAMVT27308
+      name: proposals
+      type: EAMV27075
+      repeated: true
+
+# EAMV27077 - Vision Answer (R5 typed, 8 Dec 2026)
+- name-code: EAMV27077
+  name: Vision Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27309
+      name: vision
+      type: EAMV27065
+    - name-code: EAMVT27310
       name: error
       type: ELVT1007
-      default: ""
+
+# EAMV27078 - Canvas Answer (R5 typed, 8 Dec 2026)
+- name-code: EAMV27078
+  name: Canvas Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27311
+      name: canvas
+      type: EAMV27067
+    - name-code: EAMVT27312
+      name: error
+      type: ELVT1007
+
+# EAMV27079 - Theme Answer (R5 typed, 8 Dec 2026)
+- name-code: EAMV27079
+  name: Theme Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27313
+      name: theme
+      type: EAMV27070
+    - name-code: EAMVT27314
+      name: error
+      type: ELVT1007
+
+# EAMV27080 - SWOT List Answer (R5 typed, 8 Dec 2026)
+- name-code: EAMV27080
+  name: SWOT List Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27315
+      name: strengths
+      type: EAMV27071
+      repeated: true
+    - name-code: EAMVT27316
+      name: weaknesses
+      type: EAMV27071
+      repeated: true
+    - name-code: EAMVT27317
+      name: opportunities
+      type: EAMV27071
+      repeated: true
+    - name-code: EAMVT27318
+      name: threats
+      type: EAMV27071
+      repeated: true
+    - name-code: EAMVT27319
+      name: tows
+      type: EAMV27073
+      repeated: true
+    - name-code: EAMVT27320
+      name: votes_each
+      type: ELVT1007
+    - name-code: EAMVT27321
+      name: votes_left
+      type: ELVT1007
+    - name-code: EAMVT27322
+      name: error
+      type: ELVT1007
+
+# EAMV27081 - SWOT Entry Answer (R5 typed, 8 Dec 2026)
+- name-code: EAMV27081
+  name: SWOT Entry Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27323
+      name: entry
+      type: EAMV27071
+    - name-code: EAMVT27324
+      name: error
+      type: ELVT1007
+
+# EAMV27082 - Competitor List Answer (R5 typed, 8 Dec 2026)
+- name-code: EAMV27082
+  name: Competitor List Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27325
+      name: competitors
+      type: EAMV27076
+      repeated: true
+    - name-code: EAMVT27326
+      name: crm
+      type: ELVT1007
+    - name-code: EAMVT27327
+      name: error
+      type: ELVT1007
+
+# EAMV27083 - Competitor Answer (R5 typed, 8 Dec 2026)
+- name-code: EAMV27083
+  name: Competitor Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27328
+      name: competitor
+      type: EAMV27076
+    - name-code: EAMVT27329
+      name: error
+      type: ELVT1007
+
+# EAMV27084 - Vision Get Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27084
+  name: Vision Get Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27330
+      name: by
+      type: ELVT1007
+
+# EAMV27085 - Vision Set Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27085
+  name: Vision Set Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27331
+      name: section
+      type: ELVT1007
+    - name-code: EAMVT27332
+      name: text
+      type: ELVT1007
+    - name-code: EAMVT27333
+      name: label
+      type: ELVT1007
+    - name-code: EAMVT27334
+      name: owner
+      type: ELVT1007
+    - name-code: EAMVT27335
+      name: by
+      type: ELVT1007
+    - name-code: EAMVT27336
+      name: base_revision
+      type: ELVT1007
+
+# EAMV27086 - Canvas Get Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27086
+  name: Canvas Get Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27337
+      name: by
+      type: ELVT1007
+
+# EAMV27087 - Canvas Set Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27087
+  name: Canvas Set Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27338
+      name: box
+      type: ELVT1007
+    - name-code: EAMVT27339
+      name: side
+      type: ELVT1007
+    - name-code: EAMVT27340
+      name: text
+      type: ELVT1007
+    - name-code: EAMVT27341
+      name: epic
+      type: ELVT1007
+    - name-code: EAMVT27342
+      name: by
+      type: ELVT1007
+    - name-code: EAMVT27343
+      name: base_revision
+      type: ELVT1007
+
+# EAMV27088 - Canvas Copy Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27088
+  name: Canvas Copy Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27344
+      name: by
+      type: ELVT1007
+    - name-code: EAMVT27345
+      name: base_revision
+      type: ELVT1007
+
+# EAMV27089 - Theme Key Result Set Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27089
+  name: Theme Key Result Set Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27346
+      name: theme
+      type: ELVT1007
+    - name-code: EAMVT27347
+      name: kr
+      type: ELVT1007
+    - name-code: EAMVT27348
+      name: name
+      type: ELVT1007
+    - name-code: EAMVT27349
+      name: target
+      type: ELVT1007
+    - name-code: EAMVT27350
+      name: actual
+      type: ELVT1007
+    - name-code: EAMVT27351
+      name: unit
+      type: ELVT1007
+    - name-code: EAMVT27352
+      name: source
+      type: ELVT1007
+    - name-code: EAMVT27353
+      name: direction
+      type: ELVT1007
+    - name-code: EAMVT27354
+      name: by
+      type: ELVT1007
+    - name-code: EAMVT27355
+      name: base_revision
+      type: ELVT1007
+
+# EAMV27090 - Theme Key Result Close Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27090
+  name: Theme Key Result Close Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27356
+      name: theme
+      type: ELVT1007
+    - name-code: EAMVT27357
+      name: kr
+      type: ELVT1007
+    - name-code: EAMVT27358
+      name: action
+      type: ELVT1007
+    - name-code: EAMVT27359
+      name: score
+      type: ELVT1007
+    - name-code: EAMVT27360
+      name: target
+      type: ELVT1007
+    - name-code: EAMVT27361
+      name: by
+      type: ELVT1007
+    - name-code: EAMVT27362
+      name: base_revision
+      type: ELVT1007
+
+# EAMV27091 - SWOT List Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27091
+  name: SWOT List Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27363
+      name: by
+      type: ELVT1007
+
+# EAMV27092 - SWOT Add Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27092
+  name: SWOT Add Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27364
+      name: quadrant
+      type: ELVT1007
+    - name-code: EAMVT27365
+      name: statement
+      type: ELVT1007
+    - name-code: EAMVT27366
+      name: source
+      type: ELVT1007
+    - name-code: EAMVT27367
+      name: label
+      type: ELVT1007
+    - name-code: EAMVT27368
+      name: by
+      type: ELVT1007
+
+# EAMV27093 - SWOT Vote Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27093
+  name: SWOT Vote Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27369
+      name: entry
+      type: ELVT1007
+    - name-code: EAMVT27370
+      name: by
+      type: ELVT1007
+
+# EAMV27094 - Competitor List Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27094
+  name: Competitor List Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27371
+      name: by
+      type: ELVT1007
+
+# EAMV27095 - Competitor Add Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27095
+  name: Competitor Add Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27372
+      name: name
+      type: ELVT1007
+    - name-code: EAMVT27373
+      name: kind
+      type: ELVT1007
+    - name-code: EAMVT27374
+      name: price
+      type: ELVT1007
+    - name-code: EAMVT27375
+      name: strength
+      type: ELVT1007
+    - name-code: EAMVT27376
+      name: weakness
+      type: ELVT1007
+    - name-code: EAMVT27377
+      name: momentum
+      type: ELVT1007
+    - name-code: EAMVT27378
+      name: x
+      type: ELVT1007
+    - name-code: EAMVT27379
+      name: y
+      type: ELVT1007
+    - name-code: EAMVT27380
+      name: by
+      type: ELVT1007
+
+# EAMV27096 - Competitor Set Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27096
+  name: Competitor Set Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27381
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT27382
+      name: kind
+      type: ELVT1007
+    - name-code: EAMVT27383
+      name: price
+      type: ELVT1007
+    - name-code: EAMVT27384
+      name: strength
+      type: ELVT1007
+    - name-code: EAMVT27385
+      name: weakness
+      type: ELVT1007
+    - name-code: EAMVT27386
+      name: momentum
+      type: ELVT1007
+    - name-code: EAMVT27387
+      name: x
+      type: ELVT1007
+    - name-code: EAMVT27388
+      name: y
+      type: ELVT1007
+    - name-code: EAMVT27389
+      name: by
+      type: ELVT1007
+    - name-code: EAMVT27390
+      name: base_revision
+      type: ELVT1007
+
+# EAMV27097 - Competitor Deal Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27097
+  name: Competitor Deal Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27391
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT27392
+      name: outcome
+      type: ELVT1007
+    - name-code: EAMVT27393
+      name: deal
+      type: ELVT1007
+    - name-code: EAMVT27394
+      name: by
+      type: ELVT1007
+
+# EAMV27098 - Competitor Propose Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27098
+  name: Competitor Propose Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27395
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT27396
+      name: field
+      type: ELVT1007
+    - name-code: EAMVT27397
+      name: value
+      type: ELVT1007
+    - name-code: EAMVT27398
+      name: source
+      type: ELVT1007
+
+# EAMV27099 - Competitor Accept Request (R5 typed, 8 Dec 2026)
+- name-code: EAMV27099
+  name: Competitor Accept Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT27399
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT27400
+      name: proposal
+      type: ELVT1007
+    - name-code: EAMVT27401
+      name: decision
+      type: ELVT1007
+    - name-code: EAMVT27402
+      name: by
+      type: ELVT1007

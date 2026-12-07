@@ -1811,3 +1811,601 @@
       assign-to: EAIV27126
     - command: call
       capability: EALC27121
+
+# Release 5 (strategy documents): generated screens, see the R5 commit.
+- name-code: EALC27123
+  name: Load Vision
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: mesh-invoke
+      error-to: EAIV27133
+      on-error:
+      - command: notify
+        text: EAIV27133
+      - command: return
+      capability: EAMC27039
+      request: EAIV27131
+      assign-to: EAIV27132
+    - command: set
+      target: EAIV27133
+      value: EAIV27132.eamvt27310
+    - command: set
+      target: EAIV27138
+      value: EAIV27132.eamvt27309.eamvt27236
+- name-code: EALC27124
+  name: Save Vision Section
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27335
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27331
+      value: EAIV27134
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27332
+      value: EAIV27135
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27334
+      value: EAIV27136
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27333
+      value: EAIV27137
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27336
+      value: EAIV27138
+    - command: mesh-invoke
+      error-to: EAIV27133
+      on-error:
+      - command: notify
+        text: EAIV27133
+      - command: return
+      capability: EAMC27040
+      request: EAIV27131
+      assign-to: EAIV27132
+    - command: set
+      target: EAIV27133
+      value: EAIV27132.eamvt27310
+    - command: call
+      capability: EALC27123
+- name-code: EALC27125
+  name: Load Canvas
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: mesh-invoke
+      error-to: EAIV27140
+      on-error:
+      - command: notify
+        text: EAIV27140
+      - command: return
+      capability: EAMC27041
+      request: EAIV27131
+      assign-to: EAIV27139
+    - command: set
+      target: EAIV27140
+      value: EAIV27139.eamvt27312
+    - command: set
+      target: EAIV27141
+      value: EAIV27139.eamvt27311.eamvt27247
+- name-code: EALC27126
+  name: Save Canvas Box
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27342
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27338
+      value: EAIV27142
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27339
+      value: EAIV27143
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27340
+      value: EAIV27144
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27341
+      value: EAIV27145
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27343
+      value: EAIV27141
+    - command: mesh-invoke
+      error-to: EAIV27140
+      on-error:
+      - command: notify
+        text: EAIV27140
+      - command: return
+      capability: EAMC27042
+      request: EAIV27131
+      assign-to: EAIV27139
+    - command: set
+      target: EAIV27140
+      value: EAIV27139.eamvt27312
+    - command: call
+      capability: EALC27125
+- name-code: EALC27127
+  name: Start The Future State
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27344
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27345
+      value: EAIV27141
+    - command: mesh-invoke
+      error-to: EAIV27140
+      on-error:
+      - command: notify
+        text: EAIV27140
+      - command: return
+      capability: EAMC27043
+      request: EAIV27131
+      assign-to: EAIV27139
+    - command: set
+      target: EAIV27140
+      value: EAIV27139.eamvt27312
+    - command: call
+      capability: EALC27125
+- name-code: EALC27128
+  name: Save Key Result
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27354
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27346
+      value: EAIV27148
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27347
+      value: EAIV27150
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27348
+      value: EAIV27151
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27349
+      value: EAIV27152
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27350
+      value: EAIV27153
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27351
+      value: EAIV27154
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27352
+      value: EAIV27155
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27353
+      value: EAIV27156
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27355
+      value: EAIV27149
+    - command: mesh-invoke
+      error-to: EAIV27147
+      on-error:
+      - command: notify
+        text: EAIV27147
+      - command: return
+      capability: EAMC27044
+      request: EAIV27131
+      assign-to: EAIV27146
+    - command: set
+      target: EAIV27147
+      value: EAIV27146.eamvt27314
+    - command: set
+      target: EAIV27149
+      value: EAIV27146.eamvt27313.eamvt27266
+- name-code: EALC27129
+  name: Close Key Result
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27361
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27356
+      value: EAIV27148
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27357
+      value: EAIV27150
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27358
+      value: EAIV27158
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27359
+      value: EAIV27157
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27360
+      value: EAIV27159
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27362
+      value: EAIV27149
+    - command: mesh-invoke
+      error-to: EAIV27147
+      on-error:
+      - command: notify
+        text: EAIV27147
+      - command: return
+      capability: EAMC27045
+      request: EAIV27131
+      assign-to: EAIV27146
+    - command: set
+      target: EAIV27147
+      value: EAIV27146.eamvt27314
+    - command: set
+      target: EAIV27149
+      value: EAIV27146.eamvt27313.eamvt27266
+- name-code: EALC27130
+  name: Load SWOT
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: mesh-invoke
+      error-to: EAIV27162
+      on-error:
+      - command: notify
+        text: EAIV27162
+      - command: return
+      capability: EAMC27046
+      request: EAIV27131
+      assign-to: EAIV27160
+    - command: set
+      target: EAIV27162
+      value: EAIV27160.eamvt27322
+- name-code: EALC27131
+  name: Add SWOT Entry
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27368
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27364
+      value: EAIV27163
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27365
+      value: EAIV27164
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27366
+      value: EAIV27165
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27367
+      value: EAIV27166
+    - command: mesh-invoke
+      error-to: EAIV27162
+      on-error:
+      - command: notify
+        text: EAIV27162
+      - command: return
+      capability: EAMC27047
+      request: EAIV27131
+      assign-to: EAIV27161
+    - command: set
+      target: EAIV27162
+      value: EAIV27161.eamvt27324
+    - command: call
+      capability: EALC27130
+- name-code: EALC27132
+  name: Vote SWOT Entry
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27370
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27369
+      value: EAIV27167
+    - command: mesh-invoke
+      error-to: EAIV27162
+      on-error:
+      - command: notify
+        text: EAIV27162
+      - command: return
+      capability: EAMC27048
+      request: EAIV27131
+      assign-to: EAIV27161
+    - command: set
+      target: EAIV27162
+      value: EAIV27161.eamvt27324
+    - command: call
+      capability: EALC27130
+- name-code: EALC27133
+  name: Load Competitors
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: mesh-invoke
+      error-to: EAIV27170
+      on-error:
+      - command: notify
+        text: EAIV27170
+      - command: return
+      capability: EAMC27049
+      request: EAIV27131
+      assign-to: EAIV27169
+    - command: set
+      target: EAIV27170
+      value: EAIV27169.eamvt27327
+- name-code: EALC27134
+  name: Add Competitor
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27380
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27372
+      value: EAIV27172
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27373
+      value: EAIV27173
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27374
+      value: EAIV27174
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27375
+      value: EAIV27175
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27376
+      value: EAIV27176
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27377
+      value: EAIV27177
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27378
+      value: EAIV27178
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27379
+      value: EAIV27179
+    - command: mesh-invoke
+      error-to: EAIV27170
+      on-error:
+      - command: notify
+        text: EAIV27170
+      - command: return
+      capability: EAMC27050
+      request: EAIV27131
+      assign-to: EAIV27168
+    - command: set
+      target: EAIV27170
+      value: EAIV27168.eamvt27329
+    - command: call
+      capability: EALC27133
+- name-code: EALC27135
+  name: Save Competitor Profile
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27389
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27381
+      value: EAIV27171
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27383
+      value: EAIV27174
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27384
+      value: EAIV27175
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27385
+      value: EAIV27176
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27386
+      value: EAIV27177
+    - command: mesh-invoke
+      error-to: EAIV27170
+      on-error:
+      - command: notify
+        text: EAIV27170
+      - command: return
+      capability: EAMC27051
+      request: EAIV27131
+      assign-to: EAIV27168
+    - command: set
+      target: EAIV27170
+      value: EAIV27168.eamvt27329
+    - command: call
+      capability: EALC27133
+- name-code: EALC27136
+  name: Record Deal
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27394
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27391
+      value: EAIV27171
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27392
+      value: EAIV27180
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27393
+      value: EAIV27181
+    - command: mesh-invoke
+      error-to: EAIV27170
+      on-error:
+      - command: notify
+        text: EAIV27170
+      - command: return
+      capability: EAMC27052
+      request: EAIV27131
+      assign-to: EAIV27168
+    - command: set
+      target: EAIV27170
+      value: EAIV27168.eamvt27329
+    - command: call
+      capability: EALC27133
+- name-code: EALC27137
+  name: Propose Competitor Change
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27395
+      value: EAIV27171
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27396
+      value: EAIV27182
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27397
+      value: EAIV27183
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27398
+      value: EAIV27184
+    - command: mesh-invoke
+      error-to: EAIV27170
+      on-error:
+      - command: notify
+        text: EAIV27170
+      - command: return
+      capability: EAMC27053
+      request: EAIV27131
+      assign-to: EAIV27168
+    - command: set
+      target: EAIV27170
+      value: EAIV27168.eamvt27329
+    - command: call
+      capability: EALC27133
+- name-code: EALC27138
+  name: Decide Competitor Proposal
+  context:
+    steps:
+    - command: set
+      target: EAIV27131
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27402
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27399
+      value: EAIV27171
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27400
+      value: EAIV27185
+    - command: set-map-value
+      target-map: EAIV27131
+      key: EAMVT27401
+      value: EAIV27186
+    - command: mesh-invoke
+      error-to: EAIV27170
+      on-error:
+      - command: notify
+        text: EAIV27170
+      - command: return
+      capability: EAMC27054
+      request: EAIV27131
+      assign-to: EAIV27168
+    - command: set
+      target: EAIV27170
+      value: EAIV27168.eamvt27329
+    - command: call
+      capability: EALC27133
