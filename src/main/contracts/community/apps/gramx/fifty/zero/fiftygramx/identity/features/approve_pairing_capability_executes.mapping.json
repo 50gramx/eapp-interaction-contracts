@@ -7,6 +7,7 @@
   "scenario": "Approve Pairing capability executes",
   "capability": "EALC31012",
   "inputs": {
+    "EAIV31055": "test-value",
     "EAIV31056": "hello from scenario test"
   },
   "expected": {
@@ -24,13 +25,19 @@
     "experience": "n/a"
   },
   "textToCodeMapping": {
-    "Given EAIV31056 (Response Text) is set to \"hello from scenario test\"": "EAIV31056",
+    "Given EAIV31055 (Challenge Id) is set to \"test-value\"": "EAIV31055",
+    "And EAIV31056 (Response Text) is set to \"hello from scenario test\"": "EAIV31056",
     "When capability EALC31012 (Approve Pairing) is invoked": "EALC31012",
     "Then EAIV31027 (Step-Up Begin Answer) is not empty": "EAIV31027",
     "Then EAIV31052 (Step-Up Assertion) is not empty": "EAIV31052",
     "Then EAIV31021 (Pair Approve Answer) is not empty": "EAIV31021"
   },
   "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV31055",
+      "value": "test-value"
+    },
     {
       "type": "given",
       "variable": "EAIV31056",
