@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_comments_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Comments capability executes",
+  "capability": "EALC27110",
+  "inputs": {
+    "EAIV27010": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27110"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27110 is populated",
+    "state": "EAIV27110 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "When capability EALC27110 (Load Comments) is invoked": "EALC27110",
+    "Then EAIV27110 (Comment Thread) is not empty": "EAIV27110"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27110"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27110"
+    }
+  ]
+}

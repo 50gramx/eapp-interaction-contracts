@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_show_shared_with_me_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Show Shared With Me capability executes",
+  "capability": "EALC27118",
+  "inputs": {
+    "EAIV27118": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27120"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27120 is populated",
+    "state": "EAIV27120 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27118 (Guest Email) is set to \"test-value\"": "EAIV27118",
+    "When capability EALC27118 (Show Shared With Me) is invoked": "EALC27118",
+    "Then EAIV27120 (Guest Home Answer) is not empty": "EAIV27120"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27118",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27118"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27120"
+    }
+  ]
+}
