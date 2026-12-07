@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_approve_pairing_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Approve Pairing capability executes",
+  "capability": "EALC31012",
+  "inputs": {
+    "EAIV31056": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31027",
+      "EAIV31052",
+      "EAIV31021"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31027 is populated; EAIV31052 is populated; EAIV31021 is populated",
+    "state": "EAIV31027 populated, EAIV31052 populated, EAIV31021 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV31056 (Response Text) is set to \"hello from scenario test\"": "EAIV31056",
+    "When capability EALC31012 (Approve Pairing) is invoked": "EALC31012",
+    "Then EAIV31027 (Step-Up Begin Answer) is not empty": "EAIV31027",
+    "Then EAIV31052 (Step-Up Assertion) is not empty": "EAIV31052",
+    "Then EAIV31021 (Pair Approve Answer) is not empty": "EAIV31021"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV31056",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31012"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31027"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31052"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31021"
+    }
+  ]
+}

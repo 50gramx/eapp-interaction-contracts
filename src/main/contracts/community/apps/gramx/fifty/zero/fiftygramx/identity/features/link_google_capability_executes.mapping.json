@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_link_google_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Link Google capability executes",
+  "capability": "EALC31011",
+  "inputs": {
+    "EAIV31061": "hello from scenario test",
+    "EAIV31055": "test-value",
+    "EAIV31056": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31061",
+      "EAIV31031",
+      "EAIV31063",
+      "EAIV31033"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31061 is populated; EAIV31031 is populated; EAIV31063 is populated; EAIV31033 is populated",
+    "state": "EAIV31061 populated, EAIV31031 populated, EAIV31063 populated, EAIV31033 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV31061 (Provider Text) is set to \"hello from scenario test\"": "EAIV31061",
+    "And EAIV31055 (Challenge Id) is set to \"test-value\"": "EAIV31055",
+    "And EAIV31056 (Response Text) is set to \"hello from scenario test\"": "EAIV31056",
+    "When capability EALC31011 (Link Google) is invoked": "EALC31011",
+    "Then EAIV31061 (Provider Text) is not empty": "EAIV31061",
+    "Then EAIV31031 (Link Begin Answer) is not empty": "EAIV31031",
+    "Then EAIV31063 (Link Credential) is not empty": "EAIV31063",
+    "Then EAIV31033 (Link Finish Answer) is not empty": "EAIV31033"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV31061",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31055",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31056",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31011"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31061"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31031"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31063"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31033"
+    }
+  ]
+}

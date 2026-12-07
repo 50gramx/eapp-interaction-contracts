@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_start_pairing_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Start Pairing capability executes",
+  "capability": "EALC31006",
+  "inputs": {
+    "EAIV31058": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31019",
+      "EAIV31050"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31019 is populated; EAIV31050 is populated",
+    "state": "EAIV31019 populated, EAIV31050 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV31058 (Device Label) is set to \"test-value\"": "EAIV31058",
+    "When capability EALC31006 (Start Pairing) is invoked": "EALC31006",
+    "Then EAIV31019 (Pair Begin Answer) is not empty": "EAIV31019",
+    "Then EAIV31050 (Pairing Open) is not empty": "EAIV31050"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV31058",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31006"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31019"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31050"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_check_pairing_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Check Pairing capability executes",
+  "capability": "EALC31008",
+  "inputs": {
+    "EAIV31055": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31023"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31023 is populated",
+    "state": "EAIV31023 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV31055 (Challenge Id) is set to \"test-value\"": "EAIV31055",
+    "When capability EALC31008 (Check Pairing) is invoked": "EALC31008",
+    "Then EAIV31023 (Pair Status Answer) is not empty": "EAIV31023"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV31055",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31008"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31023"
+    }
+  ]
+}

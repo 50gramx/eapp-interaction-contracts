@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_revoke_device_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Revoke Device capability executes",
+  "capability": "EALC31010",
+  "inputs": {
+    "EAIV31060": "hello from scenario test",
+    "EAIV31055": "test-value",
+    "EAIV31056": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31060",
+      "EAIV31027",
+      "EAIV31052",
+      "EAIV31029"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31060 is populated; EAIV31027 is populated; EAIV31052 is populated; EAIV31029 is populated",
+    "state": "EAIV31060 populated, EAIV31027 populated, EAIV31052 populated, EAIV31029 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV31060 (Kind Text) is set to \"hello from scenario test\"": "EAIV31060",
+    "And EAIV31055 (Challenge Id) is set to \"test-value\"": "EAIV31055",
+    "And EAIV31056 (Response Text) is set to \"hello from scenario test\"": "EAIV31056",
+    "When capability EALC31010 (Revoke Device) is invoked": "EALC31010",
+    "Then EAIV31060 (Kind Text) is not empty": "EAIV31060",
+    "Then EAIV31027 (Step-Up Begin Answer) is not empty": "EAIV31027",
+    "Then EAIV31052 (Step-Up Assertion) is not empty": "EAIV31052",
+    "Then EAIV31029 (Revoke Answer) is not empty": "EAIV31029"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV31060",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31055",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31056",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31010"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31060"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31027"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31052"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31029"
+    }
+  ]
+}

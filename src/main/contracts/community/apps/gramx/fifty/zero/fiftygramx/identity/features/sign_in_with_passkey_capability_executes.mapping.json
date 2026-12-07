@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_sign_in_with_passkey_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Sign In With Passkey capability executes",
+  "capability": "EALC31004",
+  "inputs": {
+    "EAIV31055": "test-value",
+    "EAIV31056": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31015",
+      "EAIV31051",
+      "EAIV31017",
+      "EAIV31003"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31015 is populated; EAIV31051 is populated; EAIV31017 is populated; EAIV31003 is populated",
+    "state": "EAIV31015 populated, EAIV31051 populated, EAIV31017 populated, EAIV31003 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV31055 (Challenge Id) is set to \"test-value\"": "EAIV31055",
+    "And EAIV31056 (Response Text) is set to \"hello from scenario test\"": "EAIV31056",
+    "When capability EALC31004 (Sign In With Passkey) is invoked": "EALC31004",
+    "Then EAIV31015 (Sign In Passkey Begin Answer) is not empty": "EAIV31015",
+    "Then EAIV31051 (Passkey Assertion) is not empty": "EAIV31051",
+    "Then EAIV31017 (Sign In Passkey Finish Answer) is not empty": "EAIV31017",
+    "Then EAIV31003 (Sign-in Answer) is not empty": "EAIV31003"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV31055",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31056",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31004"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31015"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31051"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31017"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31003"
+    }
+  ]
+}

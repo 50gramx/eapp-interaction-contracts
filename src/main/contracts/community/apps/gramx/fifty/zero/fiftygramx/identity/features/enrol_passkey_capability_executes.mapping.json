@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_enrol_passkey_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Enrol Passkey capability executes",
+  "capability": "EALC31005",
+  "inputs": {
+    "EAIV31058": "test-value",
+    "EAIV31055": "test-value",
+    "EAIV31056": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31011",
+      "EAIV31053",
+      "EAIV31013"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31011 is populated; EAIV31053 is populated; EAIV31013 is populated",
+    "state": "EAIV31011 populated, EAIV31053 populated, EAIV31013 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV31058 (Device Label) is set to \"test-value\"": "EAIV31058",
+    "And EAIV31055 (Challenge Id) is set to \"test-value\"": "EAIV31055",
+    "And EAIV31056 (Response Text) is set to \"hello from scenario test\"": "EAIV31056",
+    "When capability EALC31005 (Enrol Passkey) is invoked": "EALC31005",
+    "Then EAIV31011 (Enrol Passkey Begin Answer) is not empty": "EAIV31011",
+    "Then EAIV31053 (Enrol Credential) is not empty": "EAIV31053",
+    "Then EAIV31013 (Enrol Passkey Finish Answer) is not empty": "EAIV31013"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV31058",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31055",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31056",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31005"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31011"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31053"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31013"
+    }
+  ]
+}

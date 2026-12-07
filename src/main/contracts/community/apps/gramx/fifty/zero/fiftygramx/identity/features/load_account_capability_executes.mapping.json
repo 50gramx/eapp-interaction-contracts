@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_load_account_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Account capability executes",
+  "capability": "EALC31009",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31025"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31025 is populated",
+    "state": "EAIV31025 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31009",
+    "When capability EALC31009 (Load Account) is invoked": "EALC31009",
+    "Then EAIV31025 (Account Record Answer) is not empty": "EAIV31025"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31009"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31025"
+    }
+  ]
+}
