@@ -1,14 +1,16 @@
 # Portfolio, release 1: what each action does (all 16 doors served since v4, 7 Dec 2026).
 #
-# TWO ENGINE RULES THESE ACTIONS WORK AROUND (eapp-flow-bob, found 7 Dec 2026):
-# 1. In an action that receives a tapped row's fields (expects), a
-#    set-map-value `key:` that equals a field name resolves to that field's
-#    VALUE (key: id became "theme-1a2b", so the request had no id: "id is
-#    required"). So a tapped action only stashes the fields under other keys
-#    and `call`s an inner action, which runs with no fields in scope.
-# 2. `set` reads a copied string containing + - * / as arithmetic, and ids
-#    carry "-". So an id is set from a map by path (EAIV27076.picked), which
-#    is copied as it is.
+# HOW A TAPPED ROW REACHES A REQUEST (eapp-flow-bob, 7 Dec 2026):
+# a tapped row's fields arrive as the action's parameters (expects), and a
+# set-map-value `key:` is resolved like a value (variable, then parameter,
+# then literal) -- on purpose, so a key can be computed. Contracts avoid a
+# collision by keying on field codes (EAMVTnnnn), which no row field is
+# named. Portfolio's request fields carry the operator's own names (id,
+# story, owner) because the gram maps proto field names to operator inputs,
+# so `key: id` in an action that also received `id` became the id itself
+# ("id is required"). So a tapped action stashes its fields under keys no
+# row has (picked, p_story...) and `call`s an inner action, which runs
+# with only what it is given.
 - name-code: EALC27001
   name: Load Themes
   context:
@@ -145,7 +147,7 @@
       value: EAIV27017
     - command: set
       target: EAIV27024
-      value: EAIV27032.id
+      value: EAIV27010
     - command: set
       target: EAIV27031
       value: {}
