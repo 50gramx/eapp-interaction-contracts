@@ -805,3 +805,30 @@
       - "EAIC27440"
       - "EAIC27441"
 
+
+# Release 6, solution context tile.
+- name-code: "EAIT27102"
+  name: "Solution context"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIC27442"
+      - "EAIC27443"
+      - "EAIC27444"
+      - "EAIC27445"
+      - "EAIC27446"
+      - "EAIC27447"
+      - "EAIC27448"
+      - "EAIC27449"
+      - "EAIC27475"
+      - "EAIC27455"
+      - "EAIC27456"
+      - "EAIC27465"
+      - "EAIC27466"
+      - "EAIC27467"
+      - "EAIC27468"
+      - "EAIC27469"
+      - "EAIC27470"
+      - "EAIC27473"
+      - "EAIC27474"
+

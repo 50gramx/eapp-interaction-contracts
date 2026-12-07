@@ -2152,3 +2152,118 @@
       name: "title"
       type: "ELVT1007"
 
+
+# Release 6, solution context (8 Dec 2026): typed messages.
+- name-code: "EAMV27115"
+  name: "Solution Context Get Request"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27443"
+      name: "solution"
+      type: "ELVT1007"
+    - name-code: "EAMVT27444"
+      name: "by"
+      type: "ELVT1007"
+
+- name-code: "EAMV27116"
+  name: "Solution Context Set Request"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27445"
+      name: "solution"
+      type: "ELVT1007"
+    - name-code: "EAMVT27446"
+      name: "section"
+      type: "ELVT1007"
+    - name-code: "EAMVT27447"
+      name: "text"
+      type: "ELVT1007"
+    - name-code: "EAMVT27448"
+      name: "label"
+      type: "ELVT1007"
+    - name-code: "EAMVT27449"
+      name: "owner"
+      type: "ELVT1007"
+    - name-code: "EAMVT27450"
+      name: "by"
+      type: "ELVT1007"
+    - name-code: "EAMVT27451"
+      name: "base_revision"
+      type: "ELVT1007"
+
+- name-code: "EAMV27117"
+  name: "Solution Context Answer"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27452"
+      name: "context"
+      type: "EAMV27118"
+    - name-code: "EAMVT27453"
+      name: "error"
+      type: "ELVT1007"
+
+- name-code: "EAMV27118"
+  name: "Solution Context View"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27454"
+      name: "id"
+      type: "ELVT1007"
+    - name-code: "EAMVT27455"
+      name: "solution"
+      type: "ELVT1007"
+    - name-code: "EAMVT27456"
+      name: "title"
+      type: "ELVT1007"
+    - name-code: "EAMVT27457"
+      name: "revision"
+      type: "ELVT1007"
+    - name-code: "EAMVT27458"
+      name: "sections"
+      type: "EAMV27113"
+      repeated: true
+    - name-code: "EAMVT27459"
+      name: "constraints"
+      type: "EAMV27119"
+      repeated: true
+
+- name-code: "EAMV27119"
+  name: "Solution Constraint"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27460"
+      name: "id"
+      type: "ELVT1007"
+    - name-code: "EAMVT27461"
+      name: "text"
+      type: "ELVT1007"
+    - name-code: "EAMVT27462"
+      name: "kind"
+      type: "ELVT1007"
+
+- name-code: "EAMV27120"
+  name: "Solution Constraint Request"
+  type: "ELVT1021"
+  modelled: true
+  properties:
+    - name-code: "EAMVT27463"
+      name: "solution"
+      type: "ELVT1007"
+    - name-code: "EAMVT27464"
+      name: "text"
+      type: "ELVT1007"
+    - name-code: "EAMVT27465"
+      name: "kind"
+      type: "ELVT1007"
+    - name-code: "EAMVT27466"
+      name: "by"
+      type: "ELVT1007"
+    - name-code: "EAMVT27467"
+      name: "base_revision"
+      type: "ELVT1007"
+

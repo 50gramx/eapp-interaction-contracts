@@ -266,3 +266,17 @@
     children-components:
       - "EAIT27101"
 
+
+# Release 6 (solution documents): the solution context page.
+- name-code: "EAIP27023"
+  name: "Solution context"
+  navigation:
+    heading: "Solution context"
+    label: "Solution context"
+    order: 29
+  on-appear: "EALC27212"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIT27102"
+

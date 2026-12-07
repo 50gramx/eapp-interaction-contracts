@@ -2774,3 +2774,274 @@
     label: "Reload"
     on-click: "EALC27214"
 
+
+# Release 6, solution context screen.
+- name-code: "EAIC27442"
+  name: "Heading Solution context"
+  component:
+    name-code: "EIC1004"
+    label: "Solution context"
+
+- name-code: "EAIC27443"
+  name: "Text Solution context intro"
+  component:
+    name-code: "EIC1020"
+    text: "Who the solution serves, where it runs, what it must keep to, and what is fixed or negotiable."
+    variant: "body01"
+
+- name-code: "EAIC27444"
+  name: "Pick solution for context"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27193.eamvt27429"
+    title-field: "title"
+    on-item-tap: "EALC27233"
+    empty-message: "No solutions yet. Make a solution on the portfolio map."
+
+- name-code: "EAIC27445"
+  name: "Solution Context Error Text"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27205"
+    variant: "body01"
+    color: "on-surface-subtle"
+
+- name-code: "EAIC27446"
+  name: "Solution context sections"
+  component:
+    name-code: "EIC1032"
+    source: "EAIV27204.eamvtEAMVT27452.eamvtEAMVT27458"
+    columns:
+      - "Section"
+      - "Words"
+      - "Owner"
+      - "Label"
+    fields:
+      - "key"
+      - "text"
+      - "owner"
+      - "label"
+
+- name-code: "EAIC27447"
+  name: "Solution constraints"
+  component:
+    name-code: "EIC1032"
+    source: "EAIV27204.eamvtEAMVT27452.eamvtEAMVT27459"
+    columns:
+      - "Constraint"
+      - "Kind"
+    fields:
+      - "text"
+      - "kind"
+
+- name-code: "EAIC27448"
+  name: "Heading Change a section"
+  component:
+    name-code: "EIC1004"
+    label: "Change a section"
+
+- name-code: "EAIC27449"
+  name: "Text Context section being changed"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27208"
+    variant: "body01"
+    color: "on-surface-subtle"
+
+- name-code: "EAIC27475"
+  name: "Choices context section"
+  component:
+    name-code: "EIC1026"
+    children-components:
+      - "EAIC27450"
+      - "EAIC27451"
+      - "EAIC27452"
+      - "EAIC27453"
+      - "EAIC27454"
+
+- name-code: "EAIC27450"
+  name: "Choice context section customers"
+  component:
+    name-code: "EIC1024"
+    title: "Customers"
+    on-tap: "EALC27235"
+
+- name-code: "EAIC27451"
+  name: "Choice context section environment"
+  component:
+    name-code: "EIC1024"
+    title: "Where it runs"
+    on-tap: "EALC27236"
+
+- name-code: "EAIC27452"
+  name: "Choice context section interfaces"
+  component:
+    name-code: "EIC1024"
+    title: "Systems it talks to"
+    on-tap: "EALC27237"
+
+- name-code: "EAIC27453"
+  name: "Choice context section regulation"
+  component:
+    name-code: "EIC1024"
+    title: "Rules it must follow"
+    on-tap: "EALC27238"
+
+- name-code: "EAIC27454"
+  name: "Choice context section deployment"
+  component:
+    name-code: "EIC1024"
+    title: "Where it is deployed"
+    on-tap: "EALC27239"
+
+- name-code: "EAIC27455"
+  name: "Field Context words"
+  component:
+    name-code: "EIC1009"
+    label: "Words"
+    hint-text: "Up to 2000 characters"
+    text-bind: "EAIV27209"
+
+- name-code: "EAIC27456"
+  name: "Field Context owner"
+  component:
+    name-code: "EIC1009"
+    label: "Owner"
+    hint-text: "Who owns this section"
+    text-bind: "EAIV27210"
+
+- name-code: "EAIC27457"
+  name: "Choice context label Vision"
+  component:
+    name-code: "EIC1024"
+    title: "Vision"
+    on-tap: "EALC27240"
+
+- name-code: "EAIC27458"
+  name: "Choice context label Designed"
+  component:
+    name-code: "EIC1024"
+    title: "Designed"
+    on-tap: "EALC27241"
+
+- name-code: "EAIC27459"
+  name: "Choice context label Simulated"
+  component:
+    name-code: "EIC1024"
+    title: "Simulated"
+    on-tap: "EALC27242"
+
+- name-code: "EAIC27460"
+  name: "Choice context label Experimentally tested"
+  component:
+    name-code: "EIC1024"
+    title: "Experimentally tested"
+    on-tap: "EALC27243"
+
+- name-code: "EAIC27461"
+  name: "Choice context label Human tested"
+  component:
+    name-code: "EIC1024"
+    title: "Human tested"
+    on-tap: "EALC27244"
+
+- name-code: "EAIC27462"
+  name: "Choice context label Customer validated"
+  component:
+    name-code: "EIC1024"
+    title: "Customer validated"
+    on-tap: "EALC27245"
+
+- name-code: "EAIC27463"
+  name: "Choice context label Customer accepted"
+  component:
+    name-code: "EIC1024"
+    title: "Customer accepted"
+    on-tap: "EALC27246"
+
+- name-code: "EAIC27464"
+  name: "Choice context label Operational"
+  component:
+    name-code: "EIC1024"
+    title: "Operational"
+    on-tap: "EALC27247"
+
+- name-code: "EAIC27465"
+  name: "Choices context label"
+  component:
+    name-code: "EIC1026"
+    children-components:
+      - "EAIC27457"
+      - "EAIC27458"
+      - "EAIC27459"
+      - "EAIC27460"
+      - "EAIC27461"
+      - "EAIC27462"
+      - "EAIC27463"
+      - "EAIC27464"
+
+- name-code: "EAIC27466"
+  name: "Button Save context section"
+  component:
+    name-code: "EIC1006"
+    label: "Save section"
+    on-click: "EALC27248"
+
+- name-code: "EAIC27467"
+  name: "Context save notice"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27206"
+    variant: "body01"
+    color: "on-surface-subtle"
+
+- name-code: "EAIC27468"
+  name: "Button Reload context"
+  component:
+    name-code: "EIC1008"
+    label: "Reload"
+    on-click: "EALC27234"
+
+- name-code: "EAIC27469"
+  name: "Heading Add a constraint"
+  component:
+    name-code: "EIC1004"
+    label: "Add a constraint"
+
+- name-code: "EAIC27470"
+  name: "Field Constraint text"
+  component:
+    name-code: "EIC1009"
+    label: "Constraint"
+    hint-text: "Up to 280 characters"
+    text-bind: "EAIV27214"
+
+- name: "Choice constraint kind fixed"
+  name-code: "EAIC27471"
+  component:
+    name-code: "EIC1024"
+    title: "Fixed"
+    on-tap: "EALC27249"
+
+- name: "Choice constraint kind negotiable"
+  name-code: "EAIC27472"
+  component:
+    name-code: "EIC1024"
+    title: "Negotiable"
+    on-tap: "EALC27250"
+
+- name-code: "EAIC27473"
+  name: "Choices constraint kind"
+  component:
+    name-code: "EIC1026"
+    children-components:
+      - "EAIC27471"
+      - "EAIC27472"
+
+- name-code: "EAIC27474"
+  name: "Button Add constraint"
+  component:
+    name-code: "EIC1006"
+    label: "Add constraint"
+    on-click: "EALC27251"
+

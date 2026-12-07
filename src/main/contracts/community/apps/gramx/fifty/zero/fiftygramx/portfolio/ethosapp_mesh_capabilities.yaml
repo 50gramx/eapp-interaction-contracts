@@ -519,3 +519,38 @@
     expects: "EAMV27110"
     returns: "EAMV27111"
 
+
+# Release 6, solution context doors.
+- name-code: "EAMC27061"
+  name: "Solution Context Get"
+  operator: "portfolio.solution.context.get"
+  mode: "read_only"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27061"
+    expects: "EAMV27115"
+    returns: "EAMV27117"
+
+- name-code: "EAMC27062"
+  name: "Solution Context Set"
+  operator: "portfolio.solution.context.set"
+  mode: "action"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27062"
+    expects: "EAMV27116"
+    returns: "EAMV27117"
+
+- name-code: "EAMC27063"
+  name: "Solution Constraint Add"
+  operator: "portfolio.solution.context.constraint.add"
+  mode: "action"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27063"
+    expects: "EAMV27120"
+    returns: "EAMV27117"
+

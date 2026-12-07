@@ -881,3 +881,62 @@
   type: "ELVT1007"
   default: ""
 
+
+# Release 6, solution context screen.
+- name-code: "EAIV27204"
+  name: "Solution Context"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+
+- name-code: "EAIV27205"
+  name: "Solution Context Error"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27206"
+  name: "Solution Context Save Error"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27207"
+  name: "Solution Context Saved"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+
+- name-code: "EAIV27208"
+  name: "Solution Context Section Key"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27209"
+  name: "Solution Context Words"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27210"
+  name: "Solution Context Owner"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27211"
+  name: "Solution Context Label"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27212"
+  name: "Solution Context Revision"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27213"
+  name: "Solution Constraint Kind"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27214"
+  name: "Solution Constraint Text"
+  type: "ELVT1007"
+  default: ""
+
