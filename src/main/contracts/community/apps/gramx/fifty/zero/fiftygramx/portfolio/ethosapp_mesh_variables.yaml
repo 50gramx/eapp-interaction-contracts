@@ -1933,3 +1933,88 @@
     - name-code: EAMVT27402
       name: by
       type: ELVT1007
+
+# Release 5 pickers (8 Dec 2026): read doors for the theme and epic pickers.
+
+- name-code: EAMV27100
+  name: Theme View Request
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT27403
+    name: id
+    type: ELVT1007
+
+- name-code: EAMV27101
+  name: Strategy Themes Request
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT27404
+    name: by
+    type: ELVT1007
+
+- name-code: EAMV27102
+  name: Strategy Epics Request
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT27405
+    name: by
+    type: ELVT1007
+
+- name-code: EAMV27103
+  name: Theme Brief
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT27406
+    name: id
+    type: ELVT1007
+  - name-code: EAMVT27407
+    name: title
+    type: ELVT1007
+  - name-code: EAMVT27408
+    name: status
+    type: ELVT1007
+
+- name-code: EAMV27104
+  name: Theme List Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT27409
+    name: themes
+    type: EAMV27103
+    repeated: true
+  - name-code: EAMVT27410
+    name: error
+    type: ELVT1007
+
+- name-code: EAMV27105
+  name: Epic Brief
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT27411
+    name: id
+    type: ELVT1007
+  - name-code: EAMVT27412
+    name: title
+    type: ELVT1007
+  - name-code: EAMVT27413
+    name: status
+    type: ELVT1007
+
+- name-code: EAMV27106
+  name: Epic List Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT27414
+    name: epics
+    type: EAMV27105
+    repeated: true
+  - name-code: EAMVT27415
+    name: error
+    type: ELVT1007

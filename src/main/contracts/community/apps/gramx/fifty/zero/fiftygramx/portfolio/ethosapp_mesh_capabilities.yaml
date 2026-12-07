@@ -449,3 +449,38 @@
   mode: action
   scope: gramx
   mesh: {context: discover, method: EAMC27054, expects: EAMV27099, returns: EAMV27083}
+
+# Release 5 pickers (8 Dec 2026): read doors (EAMC27055-27057).
+
+- name-code: EAMC27055
+  name: Theme View
+  operator: portfolio.theme.view
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27055
+    expects: EAMV27100
+    returns: EAMV27079
+
+- name-code: EAMC27056
+  name: Strategy Themes
+  operator: portfolio.strategy.themes
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27056
+    expects: EAMV27101
+    returns: EAMV27104
+
+- name-code: EAMC27057
+  name: Strategy Epics
+  operator: portfolio.strategy.epics
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27057
+    expects: EAMV27102
+    returns: EAMV27106
