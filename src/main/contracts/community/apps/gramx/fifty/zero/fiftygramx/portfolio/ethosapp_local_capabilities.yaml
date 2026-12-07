@@ -1493,7 +1493,7 @@
     - command: set-map-value
       target-map: EAIV27108
       key: EAMVT27155
-      value: '1'
+      value: EAIV27124
     - command: mesh-invoke
       error-to: EAIV27121
       on-error:
@@ -1535,6 +1535,9 @@
     - command: set
       target: EAIV27109
       value: ''
+    - command: set
+      target: EAIV27124
+      value: '1'
     - command: call
       capability: EALC27110
 
@@ -1706,3 +1709,44 @@
       capability: EAMC27036
       request: EAIV27119
       assign-to: EAIV27120
+
+- name-code: EALC27120
+  name: Show Older Comments
+  context:
+    steps:
+    - command: set
+      target: EAIV27124
+      value: EAIV27110.eamvt27158.next
+    - command: call
+      capability: EALC27110
+
+- name-code: EALC27119
+  name: Stop Sharing
+  context:
+    steps:
+    - command: confirm
+      title: Stop sharing this?
+      message: The link will show that it is no longer shared. Nothing is deleted, and the guest loses access now.
+      confirm-label: Stop sharing
+    - command: set
+      target: EAIV27123
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27123
+      key: EAMVT27172
+      value: id
+    - command: set-map-value
+      target-map: EAIV27123
+      key: EAMVT27173
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27121
+      on-error:
+        - command: notify
+          text: EAIV27121
+        - command: return
+      capability: EAMC27035
+      request: EAIV27123
+      assign-to: EAIV27117
+    - command: call
+      capability: EALC27115

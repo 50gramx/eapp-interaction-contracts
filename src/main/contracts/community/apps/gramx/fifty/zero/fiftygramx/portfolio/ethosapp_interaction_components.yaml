@@ -1286,6 +1286,7 @@
     source: EAIV27117.eamvt27176
     title-field: title
     subtitle-field: audience
+    on-item-tap: EALC27119
     empty-message: 'Nothing is shared from here yet.'
 
 - name-code: EAIC27231
@@ -1317,3 +1318,10 @@
     title-field: title
     subtitle-field: scope
     empty-message: 'Nothing is shared with you yet.'
+
+- name-code: EAIC27235
+  name: Show Older Comments Button
+  component:
+    name-code: EIC1008
+    label: Show older comments
+    on-click: EALC27120

@@ -519,3 +519,12 @@
   type: ELVT1021
   modelled: true
   default: {}
+- name-code: EAIV27123
+  name: Revoke Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+- name-code: EAIV27124
+  name: Comment Next Page
+  type: ELVT1007
+  default: '1'
