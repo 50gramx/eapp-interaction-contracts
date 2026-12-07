@@ -1,16 +1,8 @@
-# Portfolio, release 1: what each action does (all 16 doors served since v4, 7 Dec 2026).
-#
-# HOW A TAPPED ROW REACHES A REQUEST (eapp-flow-bob, 7 Dec 2026):
-# a tapped row's fields arrive as the action's parameters (expects), and a
-# set-map-value `key:` is resolved like a value (variable, then parameter,
-# then literal) -- on purpose, so a key can be computed. Contracts avoid a
-# collision by keying on field codes (EAMVTnnnn), which no row field is
-# named. Portfolio's request fields carry the operator's own names (id,
-# story, owner) because the gram maps proto field names to operator inputs,
-# so `key: id` in an action that also received `id` became the id itself
-# ("id is required"). So a tapped action stashes its fields under keys no
-# row has (picked, p_story...) and `call`s an inner action, which runs
-# with only what it is given.
+# Portfolio, release 1: what each action does (all 16 doors served since v4).
+# Requests are built by property name-code (key: EAMVT27nnn) and answers read
+# by the lowercased code (EAIV27054.eamvt27nnn), as every mesh contract does;
+# a tapped row's fields (id, story_id...) arrive as the action's parameters
+# and never share a name with a code.
 - name-code: EALC27001
   name: Load Themes
   context:
@@ -35,31 +27,22 @@
     - id: ELVT1007
     steps:
     - command: set
-      target: EAIV27076
-      value: {}
-    - command: set-map-value
-      target-map: EAIV27076
-      key: picked
-      value: id
-    - command: set
       target: EAIV27010
-      value: EAIV27076.picked
+      value: id
     - command: call
       capability: EALC27011
     - command: open-page
       page: EAIP27002
-      title: EAIV27011.rollup.title
+      title: EAIV27011.eamvt27023.title
 - name-code: EALC27011
   name: Reload Item
   context:
     steps:
-    - &id001
-      command: set-map-value
+    - command: set-map-value
       target-map: EAIV27032
-      key: id
+      key: EAMVT27021
       value: EAIV27010
-    - &id002
-      command: mesh-invoke
+    - command: mesh-invoke
       error-to: EAIV27046
       on-error:
       - command: notify
@@ -68,13 +51,12 @@
       capability: EAMC27003
       request: EAIV27032
       assign-to: EAIV27011
-    - &id003
-      command: set
+    - command: set
       target: EAIV27017
-      value: EAIV27011.rollup.level
+      value: EAIV27011.eamvt27023.level
     - command: set-map-value
       target-map: EAIV27033
-      key: parent
+      key: EAMVT27002
       value: EAIV27010
     - command: mesh-invoke
       error-to: EAIV27046
@@ -96,7 +78,7 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27053
-      key: id
+      key: EAMVT27043
       value: EAIV27010
     - command: mesh-invoke
       error-to: EAIV27046
@@ -109,13 +91,13 @@
       assign-to: EAIV27054
     - command: set
       target: EAIV27056
-      value: EAIV27054.item.title
+      value: EAIV27054.eamvt27044.title
     - command: set
       target: EAIV27057
-      value: EAIV27054.item.description
+      value: EAIV27054.eamvt27044.description
     - command: set
       target: EAIV27058
-      value: EAIV27054.item.estimate
+      value: EAIV27054.eamvt27044.estimate
     - command: set
       target: EAIV27059
       value: ''
@@ -165,7 +147,7 @@
     steps:
     - command: set-map-value
       target-map: EAIV27040
-      key: epic
+      key: EAMVT27029
       value: EAIV27010
     - command: mesh-invoke
       error-to: EAIV27046
@@ -181,7 +163,7 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27073
-      key: epic
+      key: EAMVT27063
       value: EAIV27010
     - command: mesh-invoke
       error-to: EAIV27046
@@ -205,7 +187,7 @@
       confirm-label: Commit
     - command: set-map-value
       target-map: EAIV27042
-      key: sprint
+      key: EAMVT27039
       value: EAIV27010
     - command: mesh-invoke
       error-to: EAIV27046
@@ -216,16 +198,29 @@
       capability: EAMC27006
       request: EAIV27042
       assign-to: EAIV27043
-    - *id001
-    - *id002
-    - *id003
+    - command: set-map-value
+      target-map: EAIV27032
+      key: EAMVT27021
+      value: EAIV27010
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27003
+      request: EAIV27032
+      assign-to: EAIV27011
+    - command: set
+      target: EAIV27017
+      value: EAIV27011.eamvt27023.level
 - name-code: EALC27050
   name: Check Gate
   context:
     steps:
     - command: set-map-value
       target-map: EAIV27044
-      key: story
+      key: EAMVT27026
       value: EAIV27010
     - command: mesh-invoke
       error-to: EAIV27046
@@ -245,23 +240,23 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27030
-      key: level
+      key: EAMVT27006
       value: theme
     - command: set-map-value
       target-map: EAIV27030
-      key: title
+      key: EAMVT27007
       value: EAIV27020
     - command: set-map-value
       target-map: EAIV27030
-      key: description
+      key: EAMVT27009
       value: EAIV27021
     - command: set-map-value
       target-map: EAIV27030
-      key: estimate
+      key: EAMVT27010
       value: EAIV27022
     - command: set-map-value
       target-map: EAIV27030
-      key: parent
+      key: EAMVT27008
       value: EAIV27024
     - command: mesh-invoke
       error-to: EAIV27046
@@ -308,23 +303,23 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27030
-      key: level
+      key: EAMVT27006
       value: portfolio
     - command: set-map-value
       target-map: EAIV27030
-      key: title
+      key: EAMVT27007
       value: EAIV27020
     - command: set-map-value
       target-map: EAIV27030
-      key: description
+      key: EAMVT27009
       value: EAIV27021
     - command: set-map-value
       target-map: EAIV27030
-      key: estimate
+      key: EAMVT27010
       value: EAIV27022
     - command: set-map-value
       target-map: EAIV27030
-      key: parent
+      key: EAMVT27008
       value: EAIV27024
     - command: mesh-invoke
       error-to: EAIV27046
@@ -371,23 +366,23 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27030
-      key: level
+      key: EAMVT27006
       value: solution
     - command: set-map-value
       target-map: EAIV27030
-      key: title
+      key: EAMVT27007
       value: EAIV27020
     - command: set-map-value
       target-map: EAIV27030
-      key: description
+      key: EAMVT27009
       value: EAIV27021
     - command: set-map-value
       target-map: EAIV27030
-      key: estimate
+      key: EAMVT27010
       value: EAIV27022
     - command: set-map-value
       target-map: EAIV27030
-      key: parent
+      key: EAMVT27008
       value: EAIV27024
     - command: mesh-invoke
       error-to: EAIV27046
@@ -434,23 +429,23 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27030
-      key: level
+      key: EAMVT27006
       value: product
     - command: set-map-value
       target-map: EAIV27030
-      key: title
+      key: EAMVT27007
       value: EAIV27020
     - command: set-map-value
       target-map: EAIV27030
-      key: description
+      key: EAMVT27009
       value: EAIV27021
     - command: set-map-value
       target-map: EAIV27030
-      key: estimate
+      key: EAMVT27010
       value: EAIV27022
     - command: set-map-value
       target-map: EAIV27030
-      key: parent
+      key: EAMVT27008
       value: EAIV27024
     - command: mesh-invoke
       error-to: EAIV27046
@@ -497,23 +492,23 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27030
-      key: level
+      key: EAMVT27006
       value: epic
     - command: set-map-value
       target-map: EAIV27030
-      key: title
+      key: EAMVT27007
       value: EAIV27020
     - command: set-map-value
       target-map: EAIV27030
-      key: description
+      key: EAMVT27009
       value: EAIV27021
     - command: set-map-value
       target-map: EAIV27030
-      key: estimate
+      key: EAMVT27010
       value: EAIV27022
     - command: set-map-value
       target-map: EAIV27030
-      key: parent
+      key: EAMVT27008
       value: EAIV27024
     - command: mesh-invoke
       error-to: EAIV27046
@@ -560,23 +555,23 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27030
-      key: level
+      key: EAMVT27006
       value: pi
     - command: set-map-value
       target-map: EAIV27030
-      key: title
+      key: EAMVT27007
       value: EAIV27020
     - command: set-map-value
       target-map: EAIV27030
-      key: description
+      key: EAMVT27009
       value: EAIV27021
     - command: set-map-value
       target-map: EAIV27030
-      key: estimate
+      key: EAMVT27010
       value: EAIV27022
     - command: set-map-value
       target-map: EAIV27030
-      key: parent
+      key: EAMVT27008
       value: EAIV27024
     - command: mesh-invoke
       error-to: EAIV27046
@@ -623,23 +618,23 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27030
-      key: level
+      key: EAMVT27006
       value: sprint
     - command: set-map-value
       target-map: EAIV27030
-      key: title
+      key: EAMVT27007
       value: EAIV27020
     - command: set-map-value
       target-map: EAIV27030
-      key: description
+      key: EAMVT27009
       value: EAIV27021
     - command: set-map-value
       target-map: EAIV27030
-      key: estimate
+      key: EAMVT27010
       value: EAIV27022
     - command: set-map-value
       target-map: EAIV27030
-      key: parent
+      key: EAMVT27008
       value: EAIV27024
     - command: mesh-invoke
       error-to: EAIV27046
@@ -686,23 +681,23 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27030
-      key: level
+      key: EAMVT27006
       value: story
     - command: set-map-value
       target-map: EAIV27030
-      key: title
+      key: EAMVT27007
       value: EAIV27020
     - command: set-map-value
       target-map: EAIV27030
-      key: description
+      key: EAMVT27009
       value: EAIV27021
     - command: set-map-value
       target-map: EAIV27030
-      key: estimate
+      key: EAMVT27010
       value: EAIV27022
     - command: set-map-value
       target-map: EAIV27030
-      key: parent
+      key: EAMVT27008
       value: EAIV27024
     - command: mesh-invoke
       error-to: EAIV27046
@@ -795,23 +790,23 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27055
-      key: id
+      key: EAMVT27051
       value: EAIV27010
     - command: set-map-value
       target-map: EAIV27055
-      key: base_revision
-      value: EAIV27054.revision
+      key: EAMVT27052
+      value: EAIV27054.eamvt27047
     - command: set-map-value
       target-map: EAIV27055
-      key: title
+      key: EAMVT27053
       value: EAIV27056
     - command: set-map-value
       target-map: EAIV27055
-      key: description
+      key: EAMVT27054
       value: EAIV27057
     - command: set-map-value
       target-map: EAIV27055
-      key: estimate
+      key: EAMVT27055
       value: EAIV27058
     - command: mesh-invoke
       error-to: EAIV27046
@@ -835,14 +830,31 @@
       message: It moves with everything inside it. A story moved to another sprint is planned again there.
       confirm-label: Move
     - command: set
-      target: EAIV27076
+      target: EAIV27061
       value: {}
     - command: set-map-value
-      target-map: EAIV27076
-      key: picked
+      target-map: EAIV27061
+      key: EAMVT27057
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27061
+      key: EAMVT27058
       value: id
+    - command: set-map-value
+      target-map: EAIV27061
+      key: EAMVT27059
+      value: EAIV27054.eamvt27047
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27012
+      request: EAIV27061
+      assign-to: EAIV27075
     - command: call
-      capability: EALC27087
+      capability: EALC27011
 - name-code: EALC27082
   name: Cancel Item
   context:
@@ -856,16 +868,16 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27060
-      key: id
+      key: EAMVT27060
       value: EAIV27010
     - command: set-map-value
       target-map: EAIV27060
-      key: reason
+      key: EAMVT27061
       value: EAIV27059
     - command: set-map-value
       target-map: EAIV27060
-      key: base_revision
-      value: EAIV27054.revision
+      key: EAMVT27062
+      value: EAIV27054.eamvt27047
     - command: mesh-invoke
       error-to: EAIV27046
       on-error:
@@ -886,23 +898,23 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27069
-      key: story
+      key: EAMVT27067
       value: EAIV27010
     - command: set-map-value
       target-map: EAIV27069
-      key: owner_kind
+      key: EAMVT27068
       value: person
     - command: set-map-value
       target-map: EAIV27069
-      key: owner
+      key: EAMVT27069
       value: EAIV27050.uid
     - command: set-map-value
       target-map: EAIV27069
-      key: by
+      key: EAMVT27070
       value: EAIV27050.uid
     - command: set-map-value
       target-map: EAIV27069
-      key: why
+      key: EAMVT27071
       value: EAIV27071
     - command: mesh-invoke
       error-to: EAIV27046
@@ -924,23 +936,23 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27069
-      key: story
+      key: EAMVT27067
       value: EAIV27010
     - command: set-map-value
       target-map: EAIV27069
-      key: owner_kind
+      key: EAMVT27068
       value: operator
     - command: set-map-value
       target-map: EAIV27069
-      key: owner
+      key: EAMVT27069
       value: EAIV27070
     - command: set-map-value
       target-map: EAIV27069
-      key: by
+      key: EAMVT27070
       value: EAIV27050.uid
     - command: set-map-value
       target-map: EAIV27069
-      key: why
+      key: EAMVT27071
       value: EAIV27071
     - command: mesh-invoke
       error-to: EAIV27046
@@ -962,22 +974,46 @@
     - owner: ELVT1007
     steps:
     - command: set
-      target: EAIV27077
+      target: EAIV27069
       value: {}
     - command: set-map-value
-      target-map: EAIV27077
-      key: p_story
+      target-map: EAIV27069
+      key: EAMVT27067
       value: story_id
     - command: set-map-value
-      target-map: EAIV27077
-      key: p_kind
+      target-map: EAIV27069
+      key: EAMVT27068
       value: owner_kind
     - command: set-map-value
-      target-map: EAIV27077
-      key: p_owner
+      target-map: EAIV27069
+      key: EAMVT27069
       value: owner
-    - command: call
-      capability: EALC27088
+    - command: set-map-value
+      target-map: EAIV27069
+      key: EAMVT27070
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27069
+      key: EAMVT27071
+      value: Accepted Evo's proposal
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27015
+      request: EAIV27069
+      assign-to: EAIV27072
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27014
+      request: EAIV27073
+      assign-to: EAIV27074
 - name-code: EALC27085
   name: Open Board
   context:
@@ -987,7 +1023,7 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27063
-      key: sprint
+      key: EAMVT27039
       value: EAIV27010
     - command: mesh-invoke
       error-to: EAIV27046
@@ -1009,7 +1045,7 @@
       assign-to: EAIV27065
     - command: open-page
       page: EAIP27006
-      title: EAIV27011.rollup.title
+      title: EAIV27011.eamvt27023.title
 - name-code: EALC27090
   name: Load My Work
   context:
@@ -1019,11 +1055,11 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27067
-      key: who
+      key: EAMVT27088
       value: EAIV27050.uid
     - command: set-map-value
       target-map: EAIV27067
-      key: with_agents
+      key: EAMVT27089
       value: true
     - command: mesh-invoke
       error-to: EAIV27046
@@ -1034,78 +1070,3 @@
       capability: EAMC27019
       request: EAIV27067
       assign-to: EAIV27068
-- name-code: EALC27087
-  name: Move To Picked
-  context:
-    steps:
-    - command: set
-      target: EAIV27061
-      value: {}
-    - command: set-map-value
-      target-map: EAIV27061
-      key: id
-      value: EAIV27010
-    - command: set-map-value
-      target-map: EAIV27061
-      key: to
-      value: EAIV27076.picked
-    - command: set-map-value
-      target-map: EAIV27061
-      key: base_revision
-      value: EAIV27054.revision
-    - command: mesh-invoke
-      error-to: EAIV27046
-      on-error:
-      - command: notify
-        text: EAIV27046
-      - command: return
-      capability: EAMC27012
-      request: EAIV27061
-      assign-to: EAIV27075
-    - command: call
-      capability: EALC27011
-- name-code: EALC27088
-  name: Accept Picked Proposal
-  context:
-    steps:
-    - command: set
-      target: EAIV27069
-      value: {}
-    - command: set-map-value
-      target-map: EAIV27069
-      key: story
-      value: EAIV27077.p_story
-    - command: set-map-value
-      target-map: EAIV27069
-      key: owner_kind
-      value: EAIV27077.p_kind
-    - command: set-map-value
-      target-map: EAIV27069
-      key: owner
-      value: EAIV27077.p_owner
-    - command: set-map-value
-      target-map: EAIV27069
-      key: by
-      value: EAIV27050.uid
-    - command: set-map-value
-      target-map: EAIV27069
-      key: why
-      value: Accepted Evo's proposal
-    - command: mesh-invoke
-      error-to: EAIV27046
-      on-error:
-      - command: notify
-        text: EAIV27046
-      - command: return
-      capability: EAMC27015
-      request: EAIV27069
-      assign-to: EAIV27072
-    - command: mesh-invoke
-      error-to: EAIV27046
-      on-error:
-      - command: notify
-        text: EAIV27046
-      - command: return
-      capability: EAMC27014
-      request: EAIV27073
-      assign-to: EAIV27074

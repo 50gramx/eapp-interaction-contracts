@@ -1,4 +1,7 @@
-# Portfolio messages. Property names are the operator's own (see the capabilities file).
+# Portfolio messages. Every property carries its name-code (EAMVT27nnn): the proto
+# field is the code, as every mesh contract (EAPP_MESH_CONTRACTS_COMPLETE_GUIDE,
+# "Property Name-Codes"). `name` is the operator's own input/result name; the
+# operator's bundle descriptor carries those names on the same field numbers.
 
 # EAMV27001 - Items Request: level (theme, portfolio, solution, product, epic, pi, sprint, story), or parent: its children.
 - name-code: EAMV27001
@@ -6,13 +9,16 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: level
+    - name-code: EAMVT27001
+      name: level
       type: ELVT1007
       default: ""
-    - name: parent
+    - name-code: EAMVT27002
+      name: parent
       type: ELVT1007
       default: ""
-    - name: gramx
+    - name-code: EAMVT27003
+      name: gramx
       type: ELVT1007
       default: ""
 
@@ -22,10 +28,12 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: items
+    - name-code: EAMVT27004
+      name: items
       type: ELVT1018
       default: []
-    - name: error
+    - name-code: EAMVT27005
+      name: error
       type: ELVT1007
       default: ""
 
@@ -35,31 +43,40 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: level
+    - name-code: EAMVT27006
+      name: level
       type: ELVT1007
       default: ""
-    - name: title
+    - name-code: EAMVT27007
+      name: title
       type: ELVT1007
       default: ""
-    - name: parent
+    - name-code: EAMVT27008
+      name: parent
       type: ELVT1007
       default: ""
-    - name: description
+    - name-code: EAMVT27009
+      name: description
       type: ELVT1007
       default: ""
-    - name: estimate
+    - name-code: EAMVT27010
+      name: estimate
       type: ELVT1007
       default: ""
-    - name: gramx
+    - name-code: EAMVT27011
+      name: gramx
       type: ELVT1007
       default: ""
-    - name: vision
+    - name-code: EAMVT27012
+      name: vision
       type: ELVT1007
       default: ""
-    - name: roadmap
+    - name-code: EAMVT27013
+      name: roadmap
       type: ELVT1007
       default: ""
-    - name: sprint_goal
+    - name-code: EAMVT27014
+      name: sprint_goal
       type: ELVT1007
       default: ""
 
@@ -69,22 +86,28 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: id
+    - name-code: EAMVT27015
+      name: id
       type: ELVT1007
       default: ""
-    - name: level
+    - name-code: EAMVT27016
+      name: level
       type: ELVT1007
       default: ""
-    - name: parent_id
+    - name-code: EAMVT27017
+      name: parent_id
       type: ELVT1007
       default: ""
-    - name: title
+    - name-code: EAMVT27018
+      name: title
       type: ELVT1007
       default: ""
-    - name: status
+    - name-code: EAMVT27019
+      name: status
       type: ELVT1007
       default: ""
-    - name: error
+    - name-code: EAMVT27020
+      name: error
       type: ELVT1007
       default: ""
 
@@ -94,10 +117,12 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: id
+    - name-code: EAMVT27021
+      name: id
       type: ELVT1007
       default: ""
-    - name: runs
+    - name-code: EAMVT27022
+      name: runs
       type: ELVT1007
       default: ""
 
@@ -107,13 +132,16 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: rollup
+    - name-code: EAMVT27023
+      name: rollup
       type: ELVT1034
       default: {}
-    - name: tell_user
+    - name-code: EAMVT27024
+      name: tell_user
       type: ELVT1007
       default: ""
-    - name: error
+    - name-code: EAMVT27025
+      name: error
       type: ELVT1007
       default: ""
 
@@ -123,7 +151,8 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: story
+    - name-code: EAMVT27026
+      name: story
       type: ELVT1007
       default: ""
 
@@ -133,10 +162,12 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: open
+    - name-code: EAMVT27027
+      name: open
       type: ELVT1002
       default: false
-    - name: why
+    - name-code: EAMVT27028
+      name: why
       type: ELVT1007
       default: ""
 
@@ -146,10 +177,12 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: epic
+    - name-code: EAMVT27029
+      name: epic
       type: ELVT1007
       default: ""
-    - name: owners
+    - name-code: EAMVT27030
+      name: owners
       type: ELVT1007
       default: ""
 
@@ -159,28 +192,36 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: epic_id
+    - name-code: EAMVT27031
+      name: epic_id
       type: ELVT1007
       default: ""
-    - name: status
+    - name-code: EAMVT27032
+      name: status
       type: ELVT1007
       default: ""
-    - name: needs_owners
+    - name-code: EAMVT27033
+      name: needs_owners
       type: ELVT1018
       default: []
-    - name: committed
+    - name-code: EAMVT27034
+      name: committed
       type: ELVT1018
       default: []
-    - name: unowned
+    - name-code: EAMVT27035
+      name: unowned
       type: ELVT1018
       default: []
-    - name: already_committed
+    - name-code: EAMVT27036
+      name: already_committed
       type: ELVT1006
       default: 0
-    - name: next
+    - name-code: EAMVT27037
+      name: next
       type: ELVT1007
       default: ""
-    - name: error
+    - name-code: EAMVT27038
+      name: error
       type: ELVT1007
       default: ""
 
@@ -190,7 +231,8 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: sprint
+    - name-code: EAMVT27039
+      name: sprint
       type: ELVT1007
       default: ""
 
@@ -200,13 +242,16 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: sprint
+    - name-code: EAMVT27040
+      name: sprint
       type: ELVT1007
       default: ""
-    - name: status
+    - name-code: EAMVT27041
+      name: status
       type: ELVT1007
       default: ""
-    - name: error
+    - name-code: EAMVT27042
+      name: error
       type: ELVT1007
       default: ""
 
@@ -216,7 +261,8 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: id
+    - name-code: EAMVT27043
+      name: id
       type: ELVT1007
       default: ""
 
@@ -226,25 +272,32 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: item
+    - name-code: EAMVT27044
+      name: item
       type: ELVT1034
       default: {}
-    - name: parents
+    - name-code: EAMVT27045
+      name: parents
       type: ELVT1018
       default: []
-    - name: children
+    - name-code: EAMVT27046
+      name: children
       type: ELVT1018
       default: []
-    - name: revision
+    - name-code: EAMVT27047
+      name: revision
       type: ELVT1007
       default: ""
-    - name: cost
+    - name-code: EAMVT27048
+      name: cost
       type: ELVT1034
       default: {}
-    - name: move_to
+    - name-code: EAMVT27049
+      name: move_to
       type: ELVT1018
       default: []
-    - name: error
+    - name-code: EAMVT27050
+      name: error
       type: ELVT1007
       default: ""
 
@@ -254,22 +307,28 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: id
+    - name-code: EAMVT27051
+      name: id
       type: ELVT1007
       default: ""
-    - name: base_revision
+    - name-code: EAMVT27052
+      name: base_revision
       type: ELVT1007
       default: ""
-    - name: title
+    - name-code: EAMVT27053
+      name: title
       type: ELVT1007
       default: ""
-    - name: description
+    - name-code: EAMVT27054
+      name: description
       type: ELVT1007
       default: ""
-    - name: estimate
+    - name-code: EAMVT27055
+      name: estimate
       type: ELVT1007
       default: ""
-    - name: acceptance
+    - name-code: EAMVT27056
+      name: acceptance
       type: ELVT1018
       default: []
 
@@ -279,13 +338,16 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: id
+    - name-code: EAMVT27057
+      name: id
       type: ELVT1007
       default: ""
-    - name: to
+    - name-code: EAMVT27058
+      name: to
       type: ELVT1007
       default: ""
-    - name: base_revision
+    - name-code: EAMVT27059
+      name: base_revision
       type: ELVT1007
       default: ""
 
@@ -295,13 +357,16 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: id
+    - name-code: EAMVT27060
+      name: id
       type: ELVT1007
       default: ""
-    - name: reason
+    - name-code: EAMVT27061
+      name: reason
       type: ELVT1007
       default: ""
-    - name: base_revision
+    - name-code: EAMVT27062
+      name: base_revision
       type: ELVT1007
       default: ""
 
@@ -311,10 +376,12 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: epic
+    - name-code: EAMVT27063
+      name: epic
       type: ELVT1007
       default: ""
-    - name: proposals
+    - name-code: EAMVT27064
+      name: proposals
       type: ELVT1018
       default: []
 
@@ -324,10 +391,12 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: proposals
+    - name-code: EAMVT27065
+      name: proposals
       type: ELVT1018
       default: []
-    - name: error
+    - name-code: EAMVT27066
+      name: error
       type: ELVT1007
       default: ""
 
@@ -337,19 +406,24 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: story
+    - name-code: EAMVT27067
+      name: story
       type: ELVT1007
       default: ""
-    - name: owner_kind
+    - name-code: EAMVT27068
+      name: owner_kind
       type: ELVT1007
       default: ""
-    - name: owner
+    - name-code: EAMVT27069
+      name: owner
       type: ELVT1007
       default: ""
-    - name: by
+    - name-code: EAMVT27070
+      name: by
       type: ELVT1007
       default: ""
-    - name: why
+    - name-code: EAMVT27071
+      name: why
       type: ELVT1007
       default: ""
 
@@ -359,16 +433,20 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: sprint
+    - name-code: EAMVT27072
+      name: sprint
       type: ELVT1007
       default: ""
-    - name: owners
+    - name-code: EAMVT27073
+      name: owners
       type: ELVT1018
       default: []
-    - name: over
+    - name-code: EAMVT27074
+      name: over
       type: ELVT1002
       default: false
-    - name: error
+    - name-code: EAMVT27075
+      name: error
       type: ELVT1007
       default: ""
 
@@ -378,19 +456,24 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: sprint
+    - name-code: EAMVT27076
+      name: sprint
       type: ELVT1007
       default: ""
-    - name: columns
+    - name-code: EAMVT27077
+      name: columns
       type: ELVT1018
       default: []
-    - name: rows
+    - name-code: EAMVT27078
+      name: rows
       type: ELVT1018
       default: []
-    - name: tell_user
+    - name-code: EAMVT27079
+      name: tell_user
       type: ELVT1007
       default: ""
-    - name: error
+    - name-code: EAMVT27080
+      name: error
       type: ELVT1007
       default: ""
 
@@ -400,25 +483,32 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: id
+    - name-code: EAMVT27081
+      name: id
       type: ELVT1007
       default: ""
-    - name: currency
+    - name-code: EAMVT27082
+      name: currency
       type: ELVT1007
       default: ""
-    - name: total
+    - name-code: EAMVT27083
+      name: total
       type: ELVT1007
       default: ""
-    - name: credited
+    - name-code: EAMVT27084
+      name: credited
       type: ELVT1007
       default: ""
-    - name: paid
+    - name-code: EAMVT27085
+      name: paid
       type: ELVT1007
       default: ""
-    - name: receipts
+    - name-code: EAMVT27086
+      name: receipts
       type: ELVT1018
       default: []
-    - name: error
+    - name-code: EAMVT27087
+      name: error
       type: ELVT1007
       default: ""
 
@@ -428,9 +518,11 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name: who
+    - name-code: EAMVT27088
+      name: who
       type: ELVT1007
       default: ""
-    - name: with_agents
+    - name-code: EAMVT27089
+      name: with_agents
       type: ELVT1002
       default: false

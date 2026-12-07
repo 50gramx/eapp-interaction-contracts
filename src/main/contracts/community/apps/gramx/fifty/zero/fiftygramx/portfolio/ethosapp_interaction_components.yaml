@@ -19,7 +19,7 @@
   name: Themes List
   component:
     name-code: EIC1026
-    source: EAIV27002.items
+    source: EAIV27002.eamvt27004
     title-field: title
     subtitle-field: status
     trailing-text-field: level
@@ -37,7 +37,7 @@
   name: Item Level
   component:
     name-code: EIC1020
-    text: EAIV27011.rollup.level
+    text: EAIV27011.eamvt27023.level
     variant: label01
     color: on-surface-subtle
 
@@ -45,21 +45,21 @@
   name: Item Title
   component:
     name-code: EIC1020
-    text: EAIV27011.rollup.title
+    text: EAIV27011.eamvt27023.title
     variant: heading03
 
 - name-code: EAIC27012
   name: Item Sentence
   component:
     name-code: EIC1020
-    text: EAIV27011.tell_user
+    text: EAIV27011.eamvt27024
     variant: body01
 
 - name-code: EAIC27013
   name: Stories Metric
   component:
     name-code: EIC1031
-    value: EAIV27011.rollup.stories
+    value: EAIV27011.eamvt27023.stories
     label: Stories
     status: neutral
 
@@ -67,7 +67,7 @@
   name: Done Metric
   component:
     name-code: EIC1031
-    value: EAIV27011.rollup.done
+    value: EAIV27011.eamvt27023.done
     label: Done
     status: positive
 
@@ -75,7 +75,7 @@
   name: In Progress Metric
   component:
     name-code: EIC1031
-    value: EAIV27011.rollup.in_progress
+    value: EAIV27011.eamvt27023.in_progress
     label: In progress
     status: primary
 
@@ -83,7 +83,7 @@
   name: Blocked Metric
   component:
     name-code: EIC1031
-    value: EAIV27011.rollup.blocked
+    value: EAIV27011.eamvt27023.blocked
     label: Blocked
     status: negative
 
@@ -101,7 +101,7 @@
   name: Item Error
   component:
     name-code: EIC1020
-    text: EAIV27011.error
+    text: EAIV27011.eamvt27025
     variant: body01
     color: negative
 
@@ -115,7 +115,7 @@
   name: Children List
   component:
     name-code: EIC1026
-    source: EAIV27013.items
+    source: EAIV27013.eamvt27004
     title-field: title
     subtitle-field: status
     trailing-text-field: level
@@ -155,14 +155,14 @@
   name: Commit Result
   component:
     name-code: EIC1020
-    text: EAIV27043.status
+    text: EAIV27043.eamvt27041
     variant: body01
 
 - name-code: EAIC27042
   name: Commit Error
   component:
     name-code: EIC1020
-    text: EAIV27043.error
+    text: EAIV27043.eamvt27042
     variant: body01
     color: negative
 
@@ -177,7 +177,7 @@
   name: Gate Open
   component:
     name-code: EIC1031
-    value: EAIV27045.open
+    value: EAIV27045.eamvt27027
     label: Work may start
     status: neutral
 
@@ -185,7 +185,7 @@
   name: Gate Why
   component:
     name-code: EIC1020
-    text: EAIV27045.why
+    text: EAIV27045.eamvt27028
     variant: body01
 
 - name-code: EAIC27060
@@ -216,14 +216,14 @@
   name: Created Title
   component:
     name-code: EIC1020
-    text: EAIV27031.title
+    text: EAIV27031.eamvt27018
     variant: heading01
 
 - name-code: EAIC27064
   name: Created Error
   component:
     name-code: EIC1020
-    text: EAIV27031.error
+    text: EAIV27031.eamvt27020
     variant: body01
     color: negative
 
@@ -294,7 +294,7 @@
   name: Plan Status
   component:
     name-code: EIC1020
-    text: EAIV27041.status
+    text: EAIV27041.eamvt27032
     variant: label01
     color: on-surface-subtle
 
@@ -302,14 +302,14 @@
   name: Plan Next
   component:
     name-code: EIC1020
-    text: EAIV27041.next
+    text: EAIV27041.eamvt27037
     variant: body01
 
 - name-code: EAIC27082
   name: Plan Error
   component:
     name-code: EIC1020
-    text: EAIV27041.error
+    text: EAIV27041.eamvt27038
     variant: body01
     color: negative
 
@@ -323,7 +323,7 @@
   name: Needs Owners Table
   component:
     name-code: EIC1032
-    source: EAIV27041.needs_owners
+    source: EAIV27041.eamvt27033
     columns:
     - Story
     - Sprint
@@ -344,7 +344,7 @@
   name: Committed Table
   component:
     name-code: EIC1032
-    source: EAIV27041.committed
+    source: EAIV27041.eamvt27034
     columns:
     - Story
     - Owner
@@ -365,7 +365,7 @@
   name: Unowned Table
   component:
     name-code: EIC1032
-    source: EAIV27041.unowned
+    source: EAIV27041.eamvt27035
     columns:
     - Story
     - Title
@@ -473,7 +473,7 @@
   name: Breadcrumb
   component:
     name-code: EIC1026
-    source: EAIV27054.parents
+    source: EAIV27054.eamvt27045
     title-field: title
     trailing-text-field: level
     on-item-tap: EALC27010
@@ -483,7 +483,7 @@
   name: Change Error
   component:
     name-code: EIC1020
-    text: EAIV27075.error
+    text: EAIV27075.eamvt27050
     variant: body01
     color: negative
 
@@ -531,7 +531,7 @@
   name: Move List
   component:
     name-code: EIC1026
-    source: EAIV27054.move_to
+    source: EAIV27054.eamvt27049
     title-field: title
     trailing-text-field: level
     on-item-tap: EALC27081
@@ -562,7 +562,7 @@
   name: Cost Total
   component:
     name-code: EIC1031
-    value: EAIV27054.cost.total
+    value: EAIV27054.eamvt27048.total
     label: Total (INR)
     status: neutral
 
@@ -570,7 +570,7 @@
   name: Cost Credited
   component:
     name-code: EIC1031
-    value: EAIV27054.cost.credited
+    value: EAIV27054.eamvt27048.credited
     label: On your machines
     status: positive
 
@@ -578,7 +578,7 @@
   name: Cost Paid
   component:
     name-code: EIC1031
-    value: EAIV27054.cost.paid
+    value: EAIV27054.eamvt27048.paid
     label: Paid to others
     status: primary
 
@@ -595,7 +595,7 @@
   name: Receipts Table
   component:
     name-code: EIC1032
-    source: EAIV27054.cost.receipts
+    source: EAIV27054.eamvt27048.receipts
     columns: [Story, Where, Seconds, Amount]
     fields: [story_id, where, seconds, amount]
     empty-message: Nothing has run for it yet, so it has cost nothing.
@@ -639,7 +639,7 @@
   name: Re-plan Error
   component:
     name-code: EIC1020
-    text: EAIV27072.error
+    text: EAIV27072.eamvt27038
     variant: body01
     color: negative
 
@@ -654,14 +654,14 @@
   name: Board Sentence
   component:
     name-code: EIC1020
-    text: EAIV27064.tell_user
+    text: EAIV27064.eamvt27079
     variant: body01
 
 - name-code: EAIC27135
   name: Board Table
   component:
     name-code: EIC1032
-    source: EAIV27064.rows
+    source: EAIV27064.eamvt27078
     columns: [Status, Story, Owner, Estimate, Work may start]
     fields: [status, title, owner, estimate, gate_open]
     empty-message: No stories in this sprint yet.
@@ -676,7 +676,7 @@
   name: Capacity Table
   component:
     name-code: EIC1032
-    source: EAIV27065.owners
+    source: EAIV27065.eamvt27073
     columns: [Owner, Kind, Estimate, Capacity, Over]
     fields: [owner, owner_kind, estimate, capacity, over]
     empty-message: Nobody owns a story here yet.
@@ -693,7 +693,7 @@
   name: Board Error
   component:
     name-code: EIC1020
-    text: EAIV27064.error
+    text: EAIV27064.eamvt27080
     variant: body01
     color: negative
 
@@ -707,7 +707,7 @@
   name: Proposals List
   component:
     name-code: EIC1026
-    source: EAIV27074.proposals
+    source: EAIV27074.eamvt27065
     title-field: title
     subtitle-field: why
     trailing-text-field: owner
@@ -732,7 +732,7 @@
   name: My Work List
   component:
     name-code: EIC1026
-    source: EAIV27068.items
+    source: EAIV27068.eamvt27004
     title-field: title
     subtitle-field: status
     trailing-text-field: sprint_title
@@ -743,6 +743,6 @@
   name: My Work Error
   component:
     name-code: EIC1020
-    text: EAIV27068.error
+    text: EAIV27068.eamvt27005
     variant: body01
     color: negative

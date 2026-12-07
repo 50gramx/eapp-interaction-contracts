@@ -5,7 +5,7 @@
   type: ELVT1021
   modelled: true
   default:
-    level: theme
+    EAMVT27001: theme
 
 - name-code: EAIV27002
   name: Themes
@@ -256,16 +256,4 @@
   name: Change Answer
   type: ELVT1021
   modelled: true
-  default: {}
-
-# A tapped row's fields, kept under keys that are not field names (see the
-# capabilities file's header).
-- name-code: EAIV27076
-  name: Picked Row
-  type: ELVT1021
-  default: {}
-
-- name-code: EAIV27077
-  name: Picked Proposal
-  type: ELVT1021
   default: {}
