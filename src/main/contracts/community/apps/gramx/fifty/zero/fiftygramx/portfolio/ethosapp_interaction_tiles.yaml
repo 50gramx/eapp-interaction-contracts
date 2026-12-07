@@ -365,3 +365,195 @@
     - EAIC27150
     - EAIC27152
     - EAIC27151
+
+# Release 2 screens: tiles.
+
+- name-code: EAIT27070
+  name: Kanban Over Limit
+  about: Implementing over its limit
+  conditions:
+  - name-code: EAIV27076.eamvt27147
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27161
+
+- name-code: EAIT27071
+  name: Kanban Cards
+  about: Epics by flow, highest WSJF first
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27162
+
+- name-code: EAIT27072
+  name: Decision Head
+  about: The epic and its state
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27163
+    - EAIC27164
+    - EAIC27165
+    - EAIC27166
+
+- name-code: EAIT27073
+  name: Decision Form
+  about: Go or no-go with a reason
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27167
+    - EAIC27168
+    - EAIC27169
+    - EAIC27171
+    - EAIC27170
+
+- name-code: EAIT27074
+  name: Case Head
+  about: The business case
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27172
+    - EAIC27173
+
+- name-code: EAIT27075
+  name: Case Proposed
+  about: An agent drafted this
+  conditions:
+  - name-code: EAIV27079.eamvt27118.state
+    value: proposed
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27174
+
+- name-code: EAIT27076
+  name: Case Fields
+  about: Problem, hypothesis, WSJF inputs
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27175
+    - EAIC27176
+    - EAIC27177
+    - EAIC27178
+    - EAIC27179
+    - EAIC27180
+    - EAIC27181
+
+- name-code: EAIT27077
+  name: Case Evidence
+  about: Evidence dated to the day
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27182
+    - EAIC27183
+
+- name-code: EAIT27078
+  name: Case Actions
+  about: Save or submit
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27184
+    - EAIC27185
+    - EAIC27186
+
+- name-code: EAIT27079
+  name: Releases Head
+  about: Releases
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27187
+    - EAIC27188
+
+- name-code: EAIT27080
+  name: Releases List
+  about: Each release and its state
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27189
+    - EAIC27190
+
+- name-code: EAIT27081
+  name: Release Head
+  about: The release
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27191
+    - EAIC27192
+    - EAIC27193
+    - EAIC27194
+
+- name-code: EAIT27082
+  name: Release Scope
+  about: Stories in the release
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27195
+    - EAIC27196
+
+- name-code: EAIT27083
+  name: Release Checklist
+  about: Ticked by people and agents
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27197
+    - EAIC27198
+    - EAIC27199
+
+- name-code: EAIT27084
+  name: Notes Proposed
+  about: Notes an agent drafted
+  conditions:
+  - name-code: EAIV27095.eamvt27143.notes_proposed
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27200
+
+- name-code: EAIT27085
+  name: Release Decision
+  about: Go, no-go or roll back
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27201
+    - EAIC27202
+    - EAIC27203
+    - EAIC27204
+
+- name-code: EAIT27086
+  name: Scope Changed
+  about: Confirm go again
+  conditions:
+  - name-code: EAIV27095.eamvt27143.state
+    value: scope_changed
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27205
+
+- name-code: EAIT27087
+  name: New Release Form
+  about: A release from done stories
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27206
+    - EAIC27207
+    - EAIC27208
+    - EAIC27209
+    - EAIC27210
+    - EAIC27211
+    - EAIC27212

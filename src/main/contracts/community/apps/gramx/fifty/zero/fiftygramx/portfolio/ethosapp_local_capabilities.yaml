@@ -1070,3 +1070,409 @@
       capability: EAMC27019
       request: EAIV27067
       assign-to: EAIV27068
+
+# Release 2 screens: local capabilities. Requests are keyed by EAMVT codes; answers are read by eamvt.
+
+- name-code: EALC27091
+  name: Load Kanban
+  context:
+    steps:
+    - command: set
+      target: EAIV27077
+      value: {}
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+        - command: notify
+          text: EAIV27046
+        - command: return
+      capability: EAMC27020
+      request: EAIV27077
+      assign-to: EAIV27076
+
+- name-code: EALC27092
+  name: Open Epic
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27078
+      value: id
+    - command: call
+      capability: EALC27093
+    - command: open-page
+      page: EAIP27009
+      title: 'Go / no-go'
+
+- name-code: EALC27093
+  name: Load Business Case
+  context:
+    steps:
+    - command: set
+      target: EAIV27080
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27080
+      key: EAMVT27104
+      value: EAIV27078
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+        - command: notify
+          text: EAIV27046
+        - command: return
+      capability: EAMC27023
+      request: EAIV27080
+      assign-to: EAIV27079
+    - command: set
+      target: EAIV27086
+      value: EAIV27079.eamvt27118.problem
+    - command: set
+      target: EAIV27087
+      value: EAIV27079.eamvt27118.hypothesis
+    - command: set
+      target: EAIV27088
+      value: EAIV27079.eamvt27118.value
+    - command: set
+      target: EAIV27089
+      value: EAIV27079.eamvt27118.urgency
+    - command: set
+      target: EAIV27090
+      value: EAIV27079.eamvt27118.risk
+    - command: set
+      target: EAIV27091
+      value: EAIV27079.eamvt27118.size
+
+- name-code: EALC27094
+  name: Decide Epic
+  context:
+    steps:
+    - command: set
+      target: EAIV27081
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27081
+      key: EAMVT27096
+      value: EAIV27078
+    - command: set-map-value
+      target-map: EAIV27081
+      key: EAMVT27097
+      value: EAIV27082
+    - command: set-map-value
+      target-map: EAIV27081
+      key: EAMVT27098
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27081
+      key: EAMVT27099
+      value: EAIV27083
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+        - command: notify
+          text: EAIV27046
+        - command: return
+      capability: EAMC27022
+      request: EAIV27081
+      assign-to: EAIV27084
+    - command: call
+      capability: EALC27093
+    - command: call
+      capability: EALC27091
+
+- name-code: EALC27095
+  name: Go
+  context:
+    steps:
+    - command: set
+      target: EAIV27082
+      value: go
+    - command: call
+      capability: EALC27094
+
+- name-code: EALC27096
+  name: No-go
+  context:
+    steps:
+    - command: set
+      target: EAIV27082
+      value: no_go
+    - command: call
+      capability: EALC27094
+
+- name-code: EALC27097
+  name: Go or no-go here
+  context:
+    steps:
+    - command: call
+      capability: EALC27093
+    - command: open-page
+      page: EAIP27009
+      title: 'Go / no-go'
+
+- name-code: EALC27098
+  name: Business case here
+  context:
+    steps:
+    - command: call
+      capability: EALC27093
+    - command: open-page
+      page: EAIP27010
+      title: 'Business case'
+
+- name-code: EALC27099
+  name: Save Business Case
+  context:
+    steps:
+    - command: set
+      target: EAIV27085
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27085
+      key: EAMVT27105
+      value: EAIV27078
+    - command: set-map-value
+      target-map: EAIV27085
+      key: EAMVT27107
+      value: EAIV27086
+    - command: set-map-value
+      target-map: EAIV27085
+      key: EAMVT27108
+      value: EAIV27087
+    - command: set-map-value
+      target-map: EAIV27085
+      key: EAMVT27113
+      value: EAIV27088
+    - command: set-map-value
+      target-map: EAIV27085
+      key: EAMVT27114
+      value: EAIV27089
+    - command: set-map-value
+      target-map: EAIV27085
+      key: EAMVT27115
+      value: EAIV27090
+    - command: set-map-value
+      target-map: EAIV27085
+      key: EAMVT27116
+      value: EAIV27091
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+        - command: notify
+          text: EAIV27046
+        - command: return
+      capability: EAMC27024
+      request: EAIV27085
+      assign-to: EAIV27079
+    - command: call
+      capability: EALC27093
+
+- name-code: EALC27100
+  name: Load Releases
+  context:
+    steps:
+    - command: set
+      target: EAIV27093
+      value: {}
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+        - command: notify
+          text: EAIV27046
+        - command: return
+      capability: EAMC27025
+      request: EAIV27093
+      assign-to: EAIV27092
+
+- name-code: EALC27101
+  name: Load Release
+  context:
+    steps:
+    - command: set
+      target: EAIV27096
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27096
+      key: EAMVT27120
+      value: EAIV27094
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+        - command: notify
+          text: EAIV27046
+        - command: return
+      capability: EAMC27026
+      request: EAIV27096
+      assign-to: EAIV27095
+
+- name-code: EALC27102
+  name: Open Release
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27094
+      value: id
+    - command: call
+      capability: EALC27101
+    - command: open-page
+      page: EAIP27012
+      title: Release
+
+- name-code: EALC27103
+  name: New Release
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27013
+      title: 'New release'
+
+- name-code: EALC27104
+  name: Create Release
+  context:
+    steps:
+    - command: set
+      target: EAIV27097
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27097
+      key: EAMVT27126
+      value: EAIV27098
+    - command: set-map-value
+      target-map: EAIV27097
+      key: EAMVT27127
+      value: EAIV27099
+    - command: set-map-value
+      target-map: EAIV27097
+      key: EAMVT27128
+      value: EAIV27100
+    - command: set-map-value
+      target-map: EAIV27097
+      key: EAMVT27129
+      value: EAIV27101
+    - command: set-map-value
+      target-map: EAIV27097
+      key: EAMVT27130
+      value: EAIV27102
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+        - command: notify
+          text: EAIV27046
+        - command: return
+      capability: EAMC27027
+      request: EAIV27097
+      assign-to: EAIV27095
+    - command: set
+      target: EAIV27094
+      value: EAIV27095.eamvt27143.id
+    - command: open-page
+      page: EAIP27012
+      title: Release
+
+- name-code: EALC27105
+  name: Decide Release
+  context:
+    steps:
+    - command: set
+      target: EAIV27103
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27103
+      key: EAMVT27134
+      value: EAIV27094
+    - command: set-map-value
+      target-map: EAIV27103
+      key: EAMVT27135
+      value: EAIV27104
+    - command: set-map-value
+      target-map: EAIV27103
+      key: EAMVT27136
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27103
+      key: EAMVT27137
+      value: EAIV27105
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+        - command: notify
+          text: EAIV27046
+        - command: return
+      capability: EAMC27028
+      request: EAIV27103
+      assign-to: EAIV27095
+    - command: call
+      capability: EALC27101
+
+- name-code: EALC27106
+  name: Release go
+  context:
+    steps:
+    - command: set
+      target: EAIV27104
+      value: go
+    - command: call
+      capability: EALC27105
+
+- name-code: EALC27107
+  name: Release no-go
+  context:
+    steps:
+    - command: set
+      target: EAIV27104
+      value: no_go
+    - command: call
+      capability: EALC27105
+
+- name-code: EALC27108
+  name: Roll back
+  context:
+    steps:
+    - command: set
+      target: EAIV27104
+      value: rollback
+    - command: call
+      capability: EALC27105
+
+- name-code: EALC27109
+  name: Tick checklist item
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27107
+      value: id
+    - command: set
+      target: EAIV27106
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27106
+      key: EAMVT27139
+      value: EAIV27094
+    - command: set-map-value
+      target-map: EAIV27106
+      key: EAMVT27140
+      value: EAIV27107
+    - command: set-map-value
+      target-map: EAIV27106
+      key: EAMVT27141
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27106
+      key: EAMVT27142
+      value: true
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+        - command: notify
+          text: EAIV27046
+        - command: return
+      capability: EAMC27029
+      request: EAIV27106
+      assign-to: EAIV27095
+    - command: call
+      capability: EALC27101

@@ -257,3 +257,179 @@
   type: ELVT1021
   modelled: true
   default: {}
+
+# Release 2 screens (8 Dec 2026): the Kanban, go or no-go, business case, releases.
+
+- name-code: EAIV27076
+  name: Kanban Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27077
+  name: Kanban Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27078
+  name: Epic Id
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27079
+  name: Case Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27080
+  name: Case Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27081
+  name: Decide Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27082
+  name: Decision
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27083
+  name: Reason
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27084
+  name: Decide Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27085
+  name: Case Update Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27086
+  name: Case Problem
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27087
+  name: Case Hypothesis
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27088
+  name: Case Value
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27089
+  name: Case Urgency
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27090
+  name: Case Risk
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27091
+  name: Case Size
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27092
+  name: Releases Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27093
+  name: Releases Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27094
+  name: Release Id
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27095
+  name: Release Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27096
+  name: Release Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27097
+  name: Release Write Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27098
+  name: Release Title
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27099
+  name: Release Date
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27100
+  name: Release Stories
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27101
+  name: Release Checklist
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27102
+  name: Release Decider
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27103
+  name: Release Decide Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27104
+  name: Release Decision
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27105
+  name: Release Reason
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27106
+  name: Release Check Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27107
+  name: Release Check Item
+  type: ELVT1007
+  default: ''

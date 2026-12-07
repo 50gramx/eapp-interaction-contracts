@@ -746,3 +746,408 @@
     text: EAIV27068.eamvt27005
     variant: body01
     color: negative
+
+# Release 2 screens: components (Kanban, go or no-go, business case, releases).
+
+- name-code: EAIC27160
+  name: Kanban Header
+  component:
+    name-code: EIC1004
+    label: 'Portfolio Kanban'
+
+- name-code: EAIC27161
+  name: WIP Notice
+  component:
+    name-code: EIC1033
+    kind: warning
+    title: 'Implementing is over its limit'
+    body: 'Go is allowed only with a reason, and the column shows over limit.'
+
+- name-code: EAIC27162
+  name: Kanban Cards
+  component:
+    name-code: EIC1026
+    source: EAIV27076.eamvt27146
+    title-field: title
+    subtitle-field: flow
+    trailing-text-field: wsjf
+    on-item-tap: EALC27092
+    empty-message: 'No epics yet.'
+
+- name-code: EAIC27163
+  name: Go or No-go Header
+  component:
+    name-code: EIC1004
+    label: 'Go / no-go'
+
+- name-code: EAIC27164
+  name: Decision Epic Title
+  component:
+    name-code: EIC1020
+    text: EAIV27079.eamvt27118.title
+    variant: heading03
+
+- name-code: EAIC27165
+  name: Decision Epic State
+  component:
+    name-code: EIC1020
+    text: EAIV27079.eamvt27118.state
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC27166
+  name: Decision Record
+  component:
+    name-code: EIC1020
+    text: EAIV27079.eamvt27118.decision.reason
+    variant: body01
+
+- name-code: EAIC27167
+  name: Reason Field
+  component:
+    name-code: EIC1009
+    label: 'Reason (recorded)'
+    hint-text: ''
+    text-bind: EAIV27083
+
+- name-code: EAIC27168
+  name: Go Button
+  component:
+    name-code: EIC1006
+    label: Go
+    on-click: EALC27095
+
+- name-code: EAIC27169
+  name: No-go Button
+  component:
+    name-code: EIC1006
+    label: No-go
+    on-click: EALC27096
+
+- name-code: EAIC27170
+  name: Business Case Button
+  component:
+    name-code: EIC1006
+    label: 'Business case'
+    on-click: EALC27098
+
+- name-code: EAIC27171
+  name: Decide Error
+  component:
+    name-code: EIC1020
+    text: EAIV27084.eamvt27103
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC27172
+  name: Business Case Header
+  component:
+    name-code: EIC1004
+    label: 'Business case'
+
+- name-code: EAIC27173
+  name: Case State
+  component:
+    name-code: EIC1020
+    text: EAIV27079.eamvt27118.state
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC27174
+  name: Proposed Badge
+  component:
+    name-code: EIC1020
+    text: proposed
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC27175
+  name: Problem Field
+  component:
+    name-code: EIC1009
+    label: Problem
+    hint-text: ''
+    text-bind: EAIV27086
+
+- name-code: EAIC27176
+  name: Hypothesis Field
+  component:
+    name-code: EIC1009
+    label: 'Outcome hypothesis'
+    hint-text: ''
+    text-bind: EAIV27087
+
+- name-code: EAIC27177
+  name: Value Field
+  component:
+    name-code: EIC1009
+    label: Value
+    hint-text: ''
+    text-bind: EAIV27088
+
+- name-code: EAIC27178
+  name: Urgency Field
+  component:
+    name-code: EIC1009
+    label: Urgency
+    hint-text: ''
+    text-bind: EAIV27089
+
+- name-code: EAIC27179
+  name: Risk Field
+  component:
+    name-code: EIC1009
+    label: Risk
+    hint-text: ''
+    text-bind: EAIV27090
+
+- name-code: EAIC27180
+  name: Size Field
+  component:
+    name-code: EIC1009
+    label: Size
+    hint-text: ''
+    text-bind: EAIV27091
+
+- name-code: EAIC27181
+  name: WSJF Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27079.eamvt27118.wsjf
+    label: WSJF
+    status: neutral
+
+- name-code: EAIC27182
+  name: Evidence Header
+  component:
+    name-code: EIC1004
+    label: Evidence
+
+- name-code: EAIC27183
+  name: Evidence List
+  component:
+    name-code: EIC1026
+    source: EAIV27079.eamvt27118.evidence
+    title-field: claim
+    subtitle-field: as_of
+    trailing-text-field: marker
+    empty-message: 'No evidence yet.'
+
+- name-code: EAIC27184
+  name: Save Case Button
+  component:
+    name-code: EIC1006
+    label: Save
+    on-click: EALC27099
+
+- name-code: EAIC27185
+  name: Submit Case Button
+  component:
+    name-code: EIC1006
+    label: 'Submit for go / no-go'
+    on-click: EALC27097
+
+- name-code: EAIC27186
+  name: Go Record
+  component:
+    name-code: EIC1020
+    text: EAIV27079.eamvt27118.decision.by
+    variant: body01
+
+- name-code: EAIC27187
+  name: Releases Header
+  component:
+    name-code: EIC1004
+    label: Releases
+
+- name-code: EAIC27188
+  name: New Release Button
+  component:
+    name-code: EIC1006
+    label: 'New release'
+    on-click: EALC27103
+
+- name-code: EAIC27189
+  name: Releases List
+  component:
+    name-code: EIC1026
+    source: EAIV27092.eamvt27122
+    title-field: title
+    subtitle-field: state
+    trailing-text-field: date
+    on-item-tap: EALC27102
+    empty-message: 'No releases yet'
+
+- name-code: EAIC27190
+  name: Releases Empty
+  component:
+    name-code: EIC1020
+    text: 'Group done stories into a release with a checklist and a go / no-go.'
+    variant: body01
+
+- name-code: EAIC27191
+  name: Release Title
+  component:
+    name-code: EIC1020
+    text: EAIV27095.eamvt27143.title
+    variant: heading03
+
+- name-code: EAIC27192
+  name: Release State
+  component:
+    name-code: EIC1020
+    text: EAIV27095.eamvt27143.state
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC27193
+  name: Release Date
+  component:
+    name-code: EIC1020
+    text: EAIV27095.eamvt27143.date
+    variant: body01
+
+- name-code: EAIC27194
+  name: Release Decider Note
+  component:
+    name-code: EIC1020
+    text: 'The release train engineer decides.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC27195
+  name: Scope Header
+  component:
+    name-code: EIC1004
+    label: Scope
+
+- name-code: EAIC27196
+  name: Scope List
+  component:
+    name-code: EIC1026
+    source: EAIV27095.eamvt27144
+    title-field: title
+    subtitle-field: status
+    empty-message: 'No stories in this release.'
+
+- name-code: EAIC27197
+  name: Checklist Header
+  component:
+    name-code: EIC1004
+    label: 'Readiness checklist'
+
+- name-code: EAIC27198
+  name: Checklist List
+  component:
+    name-code: EIC1026
+    source: EAIV27095.eamvt27143.checklist
+    title-field: text
+    subtitle-field: kind
+    trailing-text-field: by
+    on-item-tap: EALC27109
+    empty-message: 'Agents prepare the checklist.'
+
+- name-code: EAIC27199
+  name: Release Notes
+  component:
+    name-code: EIC1020
+    text: EAIV27095.eamvt27143.notes
+    variant: body01
+
+- name-code: EAIC27200
+  name: Notes Proposed Badge
+  component:
+    name-code: EIC1020
+    text: proposed
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC27201
+  name: Release Reason Field
+  component:
+    name-code: EIC1009
+    label: 'Reason (recorded)'
+    hint-text: ''
+    text-bind: EAIV27105
+
+- name-code: EAIC27202
+  name: Release Go Button
+  component:
+    name-code: EIC1006
+    label: Go
+    on-click: EALC27106
+
+- name-code: EAIC27203
+  name: Release No-go Button
+  component:
+    name-code: EIC1006
+    label: No-go
+    on-click: EALC27107
+
+- name-code: EAIC27204
+  name: Roll Back Button
+  component:
+    name-code: EIC1006
+    label: 'Roll back'
+    on-click: EALC27108
+
+- name-code: EAIC27205
+  name: Scope Changed Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: 'The scope changed after go.'
+    body: 'Confirm go again.'
+
+- name-code: EAIC27206
+  name: New Release Header
+  component:
+    name-code: EIC1004
+    label: 'New release'
+
+- name-code: EAIC27207
+  name: Release Title Field
+  component:
+    name-code: EIC1009
+    label: Title
+    hint-text: ''
+    text-bind: EAIV27098
+
+- name-code: EAIC27208
+  name: Release Date Field
+  component:
+    name-code: EIC1009
+    label: Date
+    hint-text: ''
+    text-bind: EAIV27099
+
+- name-code: EAIC27209
+  name: Release Stories Field
+  component:
+    name-code: EIC1009
+    label: 'Done stories (ids, comma separated)'
+    hint-text: ''
+    text-bind: EAIV27100
+
+- name-code: EAIC27210
+  name: Release Checklist Field
+  component:
+    name-code: EIC1009
+    label: 'Checklist (JSON list of text and kind)'
+    hint-text: ''
+    text-bind: EAIV27101
+
+- name-code: EAIC27211
+  name: Release Decider Field
+  component:
+    name-code: EIC1009
+    label: Decider
+    hint-text: ''
+    text-bind: EAIV27102
+
+- name-code: EAIC27212
+  name: Create Release Button
+  component:
+    name-code: EIC1006
+    label: Create
+    on-click: EALC27104

@@ -86,3 +86,69 @@
     children-components:
     - EAIT27060
     - EAIT27052
+
+# Release 2 screens: pages.
+
+- name-code: EAIP27008
+  name: Kanban
+  navigation:
+    heading: 'Portfolio Kanban'
+    label: Kanban
+    order: 15
+  on-appear: EALC27091
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27070
+    - EAIT27071
+
+- name-code: EAIP27009
+  name: Go or no-go
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27072
+    - EAIT27073
+
+- name-code: EAIP27010
+  name: Business case
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27074
+    - EAIT27075
+    - EAIT27076
+    - EAIT27077
+    - EAIT27078
+
+- name-code: EAIP27011
+  name: Releases
+  navigation:
+    heading: Releases
+    label: Releases
+    order: 17
+  on-appear: EALC27100
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27079
+    - EAIT27080
+
+- name-code: EAIP27012
+  name: Release
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27081
+    - EAIT27082
+    - EAIT27086
+    - EAIT27083
+    - EAIT27084
+    - EAIT27085
+
+- name-code: EAIP27013
+  name: New Release
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27087
