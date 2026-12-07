@@ -477,7 +477,7 @@
       type: ELVT1007
       default: ""
 
-# EAMV27030 - Cost: total, credited (own machines), paid, receipts [{story_id, where, seconds, amount, receipt_id}] in rupees (R7).
+# EAMV27030 - Cost: total, credited (own machines), paid, receipts [{story_id, where, seconds, amount, receipt_id}] in rupees (R7); operators: one row per owner that ran a story, {operator_id, owner_kind, title, stories, currency, total, credited, paid} (operator_id "" = a person). The rows add up to the total.
 - name-code: EAMV27030
   name: Cost
   type: ELVT1021
@@ -511,6 +511,10 @@
       name: error
       type: ELVT1007
       default: ""
+    - name-code: EAMVT27416
+      name: operators
+      type: ELVT1018
+      default: []
 
 # EAMV27031 - My Work Request: who: the person; with_agents: include their agents (R7).
 - name-code: EAMV27031

@@ -307,6 +307,8 @@
     children-components:
     - EAIC27121
     - EAIC27125
+    - EAIC27409
+    - EAIC27410
     - EAIC27126
 
 - name-code: EAIT27045

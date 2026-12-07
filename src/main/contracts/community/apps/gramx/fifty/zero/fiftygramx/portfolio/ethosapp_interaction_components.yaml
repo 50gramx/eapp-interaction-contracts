@@ -591,6 +591,21 @@
     - EAIC27123
     - EAIC27124
 
+- name-code: EAIC27409
+  name: Operators Header
+  component:
+    name-code: EIC1004
+    label: Who ran it
+
+- name-code: EAIC27410
+  name: Operators Table
+  component:
+    name-code: EIC1032
+    source: EAIV27054.eamvt27048.operators
+    columns: [Operator, Stories, Total (INR), Paid]
+    fields: [title, stories, total, paid]
+    empty-message: No operator has run a story here yet.
+
 - name-code: EAIC27126
   name: Receipts Table
   component:
