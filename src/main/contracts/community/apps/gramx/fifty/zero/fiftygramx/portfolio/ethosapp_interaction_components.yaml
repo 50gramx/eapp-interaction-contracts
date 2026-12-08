@@ -3325,7 +3325,7 @@
   name: "Text Product Vision intro"
   component:
     name-code: "EIC1020"
-    text: "PROPOSED: Pick a product, then change one section at a time. Positioning is written as one statement."
+    text: "Pick a product, then change one section at a time. Positioning is written as one statement."
     variant: "body01"
 - name-code: "EAIC27511"
   name: "Pick Product"
