@@ -398,6 +398,15 @@
     variant: body01
     color: on-surface-subtle
 
+- name-code: EAIC27666
+  name: Setup Companies
+  component:
+    name-code: EIC1026
+    source: EAIV27050.companies
+    title-field: name
+    trailing-text-field: mark
+    on-item-tap: EALC27355
+
 - name-code: EAIC27092
   name: Setup Button
   component:

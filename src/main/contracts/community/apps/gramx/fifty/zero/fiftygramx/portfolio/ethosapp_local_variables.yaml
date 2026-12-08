@@ -182,6 +182,16 @@
   modelled: true
   default: {}
 
+- name-code: EAIV27062
+  name: Set Up Answer
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27066
+  name: Set Up Company Error
+  type: ELVT1007
+  default: ''
+
 - name-code: EAIV27061
   name: Move Request
   type: ELVT1021

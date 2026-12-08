@@ -777,6 +777,32 @@
       handler: browser.navigate
       params:
         url: https://50gramx.com/pricing
+# Work in one of the person's companies (the list under Set Up): the gram
+# switches the key, then Themes load again, where Portfolio may be set up.
+- name-code: EALC27355
+  name: Work In Company
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: platform-invoke
+      handler: person.work-in
+      params:
+        gramx: id
+      assign-to: EAIV27062
+    - command: get-map-value
+      target-map: EAIV27062
+      key: error
+      assign-to: EAIV27066
+    - command: if
+      condition: [EAIV27066, not-equals, '']
+      then:
+        - command: notify
+          text: EAIV27066
+      else:
+        - command: call
+          capability: EALC27001
+
 - name-code: EALC27075
   name: Try Again
   context:

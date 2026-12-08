@@ -216,6 +216,7 @@
     children-components:
     - EAIC27090
     - EAIC27091
+    - EAIC27666
     - EAIC27092
 
 - name-code: EAIT27062
