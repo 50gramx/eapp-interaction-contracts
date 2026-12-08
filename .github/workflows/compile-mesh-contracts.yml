@@ -10,6 +10,10 @@ on:
       - 'src/main/contracts/**/ethosapp_local_variables.yaml'
       - 'src/main/contracts/**/ethosapp_local_capabilities.yaml'
       - 'src/main/contracts/**/ethosapp.yaml'
+      # Page, tile and component changes also re-run the eApp scenarios (eapp-editor contract_eapp).
+      - 'src/main/contracts/**/ethosapp_interaction_pages.yaml'
+      - 'src/main/contracts/**/ethosapp_interaction_tiles.yaml'
+      - 'src/main/contracts/**/ethosapp_interaction_components.yaml'
   workflow_dispatch:
 
 permissions:
