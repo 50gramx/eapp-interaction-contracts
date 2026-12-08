@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_approve_typed_code_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Approve Typed Code capability executes",
+  "capability": "EALC31014",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31066"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31066 is populated",
+    "state": "EAIV31066 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31014",
+    "When capability EALC31014 (Approve Typed Code) is invoked": "EALC31014",
+    "Then EAIV31066 (Pair Code) is not empty": "EAIV31066"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31014"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31066"
+    }
+  ]
+}

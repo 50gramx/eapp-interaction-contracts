@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_scan_pairing_code_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Scan Pairing Code capability executes",
+  "capability": "EALC31013",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31065",
+      "EAIV31067"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31065 is populated; EAIV31067 is populated",
+    "state": "EAIV31065 populated, EAIV31067 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31013",
+    "When capability EALC31013 (Scan Pairing Code) is invoked": "EALC31013",
+    "Then EAIV31065 (Scan Answer) is not empty": "EAIV31065",
+    "Then EAIV31067 (Typed Pair Code) is not empty": "EAIV31067"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31013"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31065"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31067"
+    }
+  ]
+}
