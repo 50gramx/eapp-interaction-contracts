@@ -6573,3 +6573,18 @@
     label: "Reload"
     on-click: "EALC27498"
 
+
+# Persona count on the product vision screen (release 19, portfolio v24): the count is in the view.
+- name-code: "EAIC27988"
+  name: "Personas count label"
+  component:
+    name-code: "EIC1020"
+    text: "Personas who use this product"
+    variant: "body01"
+    color: "on-surface-subtle"
+- name-code: "EAIC27989"
+  name: "Personas count"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27235.eamvtEAMVT27560.eamvtEAMVT28099"
+    variant: "body01"

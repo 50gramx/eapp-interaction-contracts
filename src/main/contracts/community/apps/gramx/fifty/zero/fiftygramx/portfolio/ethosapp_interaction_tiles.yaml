@@ -881,6 +881,8 @@
     children-components:
       - "EAIC27509"
       - "EAIC27510"
+      - "EAIC27988"
+      - "EAIC27989"
       - "EAIC27511"
       - "EAIC27512"
       - "EAIC27513"
