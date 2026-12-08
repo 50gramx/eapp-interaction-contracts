@@ -940,3 +940,97 @@
   type: "ELVT1007"
   default: ""
 
+
+# Release 6, solution intent screen.
+- name-code: "EAIV27215"
+  name: "Solution Intent"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+
+- name-code: "EAIV27216"
+  name: "Solution Intent Error"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27217"
+  name: "Solution Intent Save Error"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27218"
+  name: "Solution Intent Saved"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+
+- name-code: "EAIV27219"
+  name: "Solution Intent Revision"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27220"
+  name: "Solution Question Text"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27221"
+  name: "Solution Question Id"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27222"
+  name: "Solution Decision Text"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27223"
+  name: "Solution Requirement Id"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27224"
+  name: "Solution Requirement Name"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27225"
+  name: "Solution Requirement Measure"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27226"
+  name: "Solution Requirement Direction"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27227"
+  name: "Solution Requirement Target"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27228"
+  name: "Solution Requirement Current"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27229"
+  name: "Solution Requirement Test"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27230"
+  name: "Solution Compliance Id"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27231"
+  name: "Solution Compliance Name"
+  type: "ELVT1007"
+  default: ""
+
+- name-code: "EAIV27232"
+  name: "Solution Compliance Evidence"
+  type: "ELVT1007"
+  default: ""
+

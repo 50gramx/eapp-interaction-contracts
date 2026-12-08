@@ -280,3 +280,17 @@
     children-components:
       - "EAIT27102"
 
+
+# Release 6 (solution documents): the solution intent page.
+- name-code: "EAIP27024"
+  name: "Solution intent"
+  navigation:
+    heading: "Solution intent"
+    label: "Solution intent"
+    order: 30
+  on-appear: "EALC27212"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIT27103"
+

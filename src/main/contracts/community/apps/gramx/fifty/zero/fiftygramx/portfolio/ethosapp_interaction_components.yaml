@@ -3045,3 +3045,272 @@
     label: "Add constraint"
     on-click: "EALC27251"
 
+
+# Release 6, solution intent screen.
+- name-code: "EAIC27476"
+  name: "Heading Solution intent"
+  component:
+    name-code: "EIC1004"
+    label: "Solution intent"
+
+- name-code: "EAIC27477"
+  name: "Text Solution intent intro"
+  component:
+    name-code: "EIC1020"
+    text: "Decided and still being explored, the nonfunctional requirements with their measured values, and compliance with its evidence."
+    variant: "body01"
+
+- name-code: "EAIC27478"
+  name: "Pick solution for intent"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27193.eamvt27429"
+    title-field: "title"
+    on-item-tap: "EALC27252"
+    empty-message: "No solutions yet. Make a solution on the portfolio map."
+
+- name-code: "EAIC27479"
+  name: "Solution Intent Error Text"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27216"
+    variant: "body01"
+    color: "on-surface-subtle"
+
+- name-code: "EAIC27480"
+  name: "Solution decided"
+  component:
+    name-code: "EIC1032"
+    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27501"
+    columns:
+      - "Decided"
+      - "Decision"
+      - "By"
+    fields:
+      - "text"
+      - "decision"
+      - "decided_by"
+
+- name-code: "EAIC27481"
+  name: "Solution still being explored"
+  component:
+    name-code: "EIC1032"
+    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27502"
+    columns:
+      - "Open question"
+    fields:
+      - "text"
+
+- name-code: "EAIC27482"
+  name: "Heading Ask a question"
+  component:
+    name-code: "EIC1004"
+    label: "Ask a question"
+
+- name-code: "EAIC27483"
+  name: "Field Question text"
+  component:
+    name-code: "EIC1009"
+    label: "Question"
+    hint-text: "Up to 280 characters"
+    text-bind: "EAIV27220"
+
+- name-code: "EAIC27484"
+  name: "Button Add question"
+  component:
+    name-code: "EIC1006"
+    label: "Add question"
+    on-click: "EALC27254"
+
+- name-code: "EAIC27485"
+  name: "Heading Decide an open question"
+  component:
+    name-code: "EIC1004"
+    label: "Decide an open question"
+
+- name-code: "EAIC27486"
+  name: "Pick open question list"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27502"
+    title-field: "text"
+    on-item-tap: "EALC27255"
+    empty-message: "No open questions."
+
+- name-code: "EAIC27487"
+  name: "Field Decision text"
+  component:
+    name-code: "EIC1009"
+    label: "Decision"
+    hint-text: "What was decided, and why"
+    text-bind: "EAIV27222"
+
+- name-code: "EAIC27488"
+  name: "Button Record decision"
+  component:
+    name-code: "EIC1006"
+    label: "Record decision"
+    on-click: "EALC27256"
+
+- name-code: "EAIC27489"
+  name: "Heading Requirements"
+  component:
+    name-code: "EIC1004"
+    label: "Nonfunctional requirements"
+
+- name-code: "EAIC27490"
+  name: "Solution requirements"
+  component:
+    name-code: "EIC1032"
+    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27503"
+    columns:
+      - "Requirement"
+      - "Target"
+      - "Now"
+      - "Status"
+    fields:
+      - "name"
+      - "target"
+      - "current"
+      - "status"
+
+- name-code: "EAIC27491"
+  name: "Pick requirement list"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27503"
+    title-field: "name"
+    on-item-tap: "EALC27259"
+    empty-message: "No requirements yet."
+
+- name-code: "EAIC27492"
+  name: "Field Requirement name"
+  component:
+    name-code: "EIC1009"
+    label: "Requirement"
+    text-bind: "EAIV27224"
+
+- name-code: "EAIC27493"
+  name: "Field Requirement measure"
+  component:
+    name-code: "EIC1009"
+    label: "Measure"
+    hint-text: "For example: percent uptime"
+    text-bind: "EAIV27225"
+
+- name-code: "EAIC27494"
+  name: "Choice requirement direction up"
+  component:
+    name-code: "EIC1024"
+    title: "Higher is better"
+    on-tap: "EALC27257"
+
+- name-code: "EAIC27495"
+  name: "Choice requirement direction down"
+  component:
+    name-code: "EIC1024"
+    title: "Lower is better"
+    on-tap: "EALC27258"
+
+- name-code: "EAIC27496"
+  name: "Choices requirement direction"
+  component:
+    name-code: "EIC1026"
+    children-components:
+      - "EAIC27494"
+      - "EAIC27495"
+
+- name-code: "EAIC27497"
+  name: "Field Requirement target"
+  component:
+    name-code: "EIC1009"
+    label: "Target"
+    hint-text: "A number"
+    text-bind: "EAIV27227"
+
+- name-code: "EAIC27498"
+  name: "Field Requirement current"
+  component:
+    name-code: "EIC1009"
+    label: "Now"
+    hint-text: "A number, or empty until measured"
+    text-bind: "EAIV27228"
+
+- name-code: "EAIC27499"
+  name: "Field Requirement test"
+  component:
+    name-code: "EIC1009"
+    label: "How it is tested"
+    text-bind: "EAIV27229"
+
+- name-code: "EAIC27500"
+  name: "Button Save requirement"
+  component:
+    name-code: "EIC1006"
+    label: "Save requirement"
+    on-click: "EALC27260"
+
+- name-code: "EAIC27501"
+  name: "Heading Compliance"
+  component:
+    name-code: "EIC1004"
+    label: "Compliance"
+
+- name-code: "EAIC27502"
+  name: "Solution compliance"
+  component:
+    name-code: "EIC1032"
+    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27504"
+    columns:
+      - "Item"
+      - "Status"
+    fields:
+      - "name"
+      - "status"
+
+- name-code: "EAIC27503"
+  name: "Pick compliance list"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27504"
+    title-field: "name"
+    on-item-tap: "EALC27261"
+    empty-message: "No compliance items yet."
+
+- name-code: "EAIC27504"
+  name: "Field Compliance name"
+  component:
+    name-code: "EIC1009"
+    label: "Compliance item"
+    text-bind: "EAIV27231"
+
+- name-code: "EAIC27505"
+  name: "Field Compliance evidence"
+  component:
+    name-code: "EIC1009"
+    label: "Evidence"
+    hint-text: "A record id or a link"
+    text-bind: "EAIV27232"
+
+- name-code: "EAIC27506"
+  name: "Button Save compliance"
+  component:
+    name-code: "EIC1006"
+    label: "Save compliance item"
+    on-click: "EALC27262"
+
+- name-code: "EAIC27507"
+  name: "Solution intent save notice"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27217"
+    variant: "body01"
+    color: "on-surface-subtle"
+
+- name-code: "EAIC27508"
+  name: "Button Reload intent"
+  component:
+    name-code: "EIC1008"
+    label: "Reload"
+    on-click: "EALC27253"
+

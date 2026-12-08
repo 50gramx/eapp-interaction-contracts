@@ -554,3 +554,60 @@
     expects: "EAMV27120"
     returns: "EAMV27117"
 
+
+# Release 6, solution intent doors.
+- name-code: "EAMC27064"
+  name: "Solution Intent Get"
+  operator: "portfolio.solution.intent.get"
+  mode: "read_only"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27064"
+    expects: "EAMV27121"
+    returns: "EAMV27126"
+
+- name-code: "EAMC27065"
+  name: "Solution Question Add"
+  operator: "portfolio.solution.intent.question.add"
+  mode: "action"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27065"
+    expects: "EAMV27122"
+    returns: "EAMV27126"
+
+- name-code: "EAMC27066"
+  name: "Solution Decide"
+  operator: "portfolio.solution.intent.question.decide"
+  mode: "action"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27066"
+    expects: "EAMV27123"
+    returns: "EAMV27126"
+
+- name-code: "EAMC27067"
+  name: "Solution Requirement Set"
+  operator: "portfolio.solution.intent.requirement.set"
+  mode: "action"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27067"
+    expects: "EAMV27124"
+    returns: "EAMV27126"
+
+- name-code: "EAMC27068"
+  name: "Solution Compliance Set"
+  operator: "portfolio.solution.intent.compliance.set"
+  mode: "action"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27068"
+    expects: "EAMV27125"
+    returns: "EAMV27126"
+
