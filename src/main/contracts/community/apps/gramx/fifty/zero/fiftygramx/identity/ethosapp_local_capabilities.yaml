@@ -489,8 +489,6 @@
 - name-code: EALC31012
   name: Approve Pairing
   context:
-    expects:
-    - code: ELVT1007
     steps:
     - command: mesh-invoke
       error-to: EAIV31002
@@ -538,7 +536,7 @@
     - command: set-map-value
       target-map: EAIV31020
       key: EAMVT31024
-      value: code
+      value: EAIV31066
     - command: set-map-value
       target-map: EAIV31020
       key: EAMVT31025
@@ -547,6 +545,10 @@
       target-map: EAIV31020
       key: EAMVT31026
       value: EAIV31056
+    - command: set-map-value
+      target-map: EAIV31020
+      key: EAMVT31060
+      value: EAIV31067
     - command: mesh-invoke
       error-to: EAIV31002
       on-error:
@@ -594,3 +596,44 @@
       then:
         - command: notify
           text: EAIV31002
+
+- name-code: EALC31013
+  name: Scan Pairing Code
+  context:
+    steps:
+    - command: platform-invoke
+      handler: person.scan
+      assign-to: EAIV31065
+    - command: get-map-value
+      target-map: EAIV31065
+      key: error
+      assign-to: EAIV31002
+    - command: if
+      condition: [EAIV31002, equals, cancelled]
+      then:
+        - command: return
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
+        - command: notify
+          text: EAIV31002
+        - command: return
+    - command: get-map-value
+      target-map: EAIV31065
+      key: code
+      assign-to: EAIV31066
+    - command: set
+      target: EAIV31067
+      value: ''
+    - command: call
+      capability: EALC31012
+
+- name-code: EALC31014
+  name: Approve Typed Code
+  context:
+    steps:
+    - command: set
+      target: EAIV31066
+      value: ''
+    - command: call
+      capability: EALC31012

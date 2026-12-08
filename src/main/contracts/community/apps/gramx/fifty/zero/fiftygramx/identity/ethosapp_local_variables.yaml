@@ -235,3 +235,18 @@
   name: Error Text
   type: ELVT1007
   default: ''
+
+- name-code: EAIV31065
+  name: Scan Answer
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV31066
+  name: Pair Code
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31067
+  name: Typed Pair Code
+  type: ELVT1007
+  default: ''

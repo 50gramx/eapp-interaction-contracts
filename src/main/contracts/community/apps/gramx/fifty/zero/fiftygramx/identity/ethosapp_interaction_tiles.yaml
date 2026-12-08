@@ -41,6 +41,8 @@
     children-components:
     - EAIC31014
     - EAIC31015
+    - EAIC31030
+    - EAIC31029
     - EAIC31016
     - EAIC31017
     - EAIC31018
@@ -106,7 +108,7 @@
 
 - name-code: EAIT31008
   name: Approve New Device
-  about: "Approve a device that is asking to sign in (scan its code)"
+  about: "Approve a device that is asking to sign in (scan its code, or type the short code)"
   conditions:
   - name-code: EAIV31001.signed_in
     value: true
@@ -115,4 +117,6 @@
     children-components:
     - EAIC31025
     - EAIC31026
+    - EAIC31027
+    - EAIC31028
 

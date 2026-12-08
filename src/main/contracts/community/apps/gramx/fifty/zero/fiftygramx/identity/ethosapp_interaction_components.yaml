@@ -177,8 +177,38 @@
     label: Approve a new device
 
 - name-code: EAIC31026
-  name: Approve Button
+  name: Scan Button
   component:
     name-code: EIC1006
-    label: Approve with this device's biometric
-    on-click: EALC31012
+    label: Scan the code on the new device
+    on-click: EALC31013
+
+- name-code: EAIC31027
+  name: Typed Code Input
+  component:
+    name-code: EIC1009
+    hint-text: "Or type the short code"
+    text-bind: EAIV31067
+    on-submit: EALC31014
+
+- name-code: EAIC31028
+  name: Approve Typed Button
+  component:
+    name-code: EIC1006
+    label: Approve the typed code
+    on-click: EALC31014
+
+- name-code: EAIC31029
+  name: Short Code
+  component:
+    name-code: EIC1020
+    text: EAIV31019.eamvt31059
+    variant: title01
+
+- name-code: EAIC31030
+  name: Short Code Label
+  component:
+    name-code: EIC1020
+    text: Or type this short code on the other device
+    variant: body01
+    color: on-surface-subtle

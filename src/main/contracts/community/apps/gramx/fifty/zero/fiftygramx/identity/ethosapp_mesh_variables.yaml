@@ -162,6 +162,10 @@
       name: error
       type: ELVT1007
       default: ''
+    - name-code: EAMVT31059
+      name: short
+      type: ELVT1007
+      default: ''
 
 # EAMV31011 - Pair Approve Request
 - name-code: EAMV31011
@@ -179,6 +183,10 @@
       default: ''
     - name-code: EAMVT31026
       name: response
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31060
+      name: short
       type: ELVT1007
       default: ''
 
