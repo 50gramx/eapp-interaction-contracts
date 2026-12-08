@@ -56,6 +56,11 @@
       team-id: V9YYYP7GU9
       # The name under the icon on iPhone and iPad: the App Store record's.
       display-name: GramX
+      # The iOS OAuth client id of this bundle's Google registration (Firebase or
+      # Google Cloud, iOS app com.fiftygramx.ethosai). Founder-supplied; empty until
+      # then. With it, the iOS brand step adds the reversed client id as a URL scheme
+      # and the build defines GOOGLE_IOS_CLIENT_ID. Never invent it.
+      google-client-id: ''
     runtime:
       session-file: evo_session.json
       singleton-name: 50gramx_evo_singleton
