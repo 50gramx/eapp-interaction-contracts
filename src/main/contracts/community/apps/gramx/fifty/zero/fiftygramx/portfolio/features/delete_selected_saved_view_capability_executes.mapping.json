@@ -12,13 +12,12 @@
   },
   "expected": {
     "outputs": [
-      "EAIV27509",
-      "EAIV27515"
+      "EAIV27509"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27509 is populated; EAIV27515 is populated",
-    "state": "EAIV27509 populated, EAIV27515 populated",
+    "behavioral": "EAIV27509 is populated",
+    "state": "EAIV27509 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -27,8 +26,7 @@
     "Given EAIV27515 (Selected saved view id) is set to \"test-value\"": "EAIV27515",
     "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "When capability EALC27536 (Delete selected saved view) is invoked": "EALC27536",
-    "Then EAIV27509 (View Answer) is not empty": "EAIV27509",
-    "Then EAIV27515 (Selected saved view id) is not empty": "EAIV27515"
+    "Then EAIV27509 (View Answer) is not empty": "EAIV27509"
   },
   "steps": [
     {
@@ -49,11 +47,6 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27509"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27515"
     }
   ]
 }

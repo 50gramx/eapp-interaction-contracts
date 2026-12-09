@@ -14,13 +14,12 @@
   "expected": {
     "outputs": [
       "EAIV27110",
-      "EAIV27109",
       "EAIV27124"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27110 is populated; EAIV27109 is populated; EAIV27124 is populated",
-    "state": "EAIV27110 populated, EAIV27109 populated, EAIV27124 populated",
+    "behavioral": "EAIV27110 is populated; EAIV27124 is populated",
+    "state": "EAIV27110 populated, EAIV27124 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -31,7 +30,6 @@
     "And EAIV27109 (Comment Draft) is set to \"test-value\"": "EAIV27109",
     "When capability EALC27111 (Post Comment) is invoked": "EALC27111",
     "Then EAIV27110 (Comment Thread) is not empty": "EAIV27110",
-    "Then EAIV27109 (Comment Draft) is not empty": "EAIV27109",
     "Then EAIV27124 (Comment Next Page) is not empty": "EAIV27124"
   },
   "steps": [
@@ -58,11 +56,6 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27110"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27109"
     },
     {
       "type": "then",

@@ -2,7 +2,7 @@
 Feature: Portfolio
   # As a user, I want Save Edit to work so I can use Portfolio.
 
-  @EALC27080 @EAIV27010 @EAIV27054.eamvt27047 @EAIV27056 @EAIV27057 @EAIV27058 @EAIV27191 @EAIV27075
+  @EALC27080 @EAIV27010 @EAIV27054.eamvt27047 @EAIV27056 @EAIV27057 @EAIV27058 @EAIV27075
   Scenario: Save Edit capability executes
     Given EAIV27010 (Current Item) is set to "test-value"
     And EAIV27054.eamvt27047 (EAIV27054.eamvt27047) is set to "test-value"
@@ -10,5 +10,4 @@ Feature: Portfolio
     And EAIV27057 (Edit Description) is set to "test-value"
     And EAIV27058 (Edit Estimate) is set to "test-value"
     When capability EALC27080 (Save Edit) is invoked
-    Then EAIV27191 (Save Refused) is not empty
     Then EAIV27075 (Change Answer) is not empty

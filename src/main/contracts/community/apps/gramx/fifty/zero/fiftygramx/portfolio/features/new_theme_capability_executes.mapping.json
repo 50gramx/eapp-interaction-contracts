@@ -9,13 +9,12 @@
   "inputs": {},
   "expected": {
     "outputs": [
-      "EAIV27023",
-      "EAIV27024"
+      "EAIV27023"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27023 is populated; EAIV27024 is populated",
-    "state": "EAIV27023 populated, EAIV27024 populated",
+    "behavioral": "EAIV27023 is populated",
+    "state": "EAIV27023 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -23,8 +22,7 @@
   "textToCodeMapping": {
     "Given the Portfolio eApp is open": "EALC27020",
     "When capability EALC27020 (New Theme) is invoked": "EALC27020",
-    "Then EAIV27023 (New Parent Level) is not empty": "EAIV27023",
-    "Then EAIV27024 (New Parent) is not empty": "EAIV27024"
+    "Then EAIV27023 (New Parent Level) is not empty": "EAIV27023"
   },
   "steps": [
     {
@@ -35,11 +33,6 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27023"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27024"
     }
   ]
 }

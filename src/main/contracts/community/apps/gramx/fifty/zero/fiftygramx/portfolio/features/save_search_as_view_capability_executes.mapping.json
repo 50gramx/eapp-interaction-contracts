@@ -13,13 +13,12 @@
   },
   "expected": {
     "outputs": [
-      "EAIV27509",
-      "EAIV27514"
+      "EAIV27509"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27509 is populated; EAIV27514 is populated",
-    "state": "EAIV27509 populated, EAIV27514 populated",
+    "behavioral": "EAIV27509 is populated",
+    "state": "EAIV27509 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -29,8 +28,7 @@
     "And EAIV27514 (Saved view name) is set to \"test-value\"": "EAIV27514",
     "And EAIV27513 (Search query) is set to \"test-value\"": "EAIV27513",
     "When capability EALC27533 (Save search as view) is invoked": "EALC27533",
-    "Then EAIV27509 (View Answer) is not empty": "EAIV27509",
-    "Then EAIV27514 (Saved view name) is not empty": "EAIV27514"
+    "Then EAIV27509 (View Answer) is not empty": "EAIV27509"
   },
   "steps": [
     {
@@ -56,11 +54,6 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27509"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27514"
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_definition_of_done_section_non_functional_requirements_local_to_this_product_capabilit_7b502ea6",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Definition of Done section Non-functional requirements (local to this product) capability executes",
+  "capability": "EALC27432",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27394"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27394 is populated",
+    "state": "EAIV27394 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27432",
+    "When capability EALC27432 (Pick Definition of Done section Non-functional requirements (local to this product)) is invoked": "EALC27432",
+    "Then EAIV27394 (Definition of Done Section Key) is not empty": "EAIV27394"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27432"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27394"
+    }
+  ]
+}

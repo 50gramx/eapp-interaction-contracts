@@ -17,6 +17,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { createHash } from 'crypto';
 import yaml from 'yaml';
 
 // ─── CLI args ─────────────────────────────────────────────────────────────────
@@ -46,8 +47,13 @@ function loadYaml(filePath) {
   }
 }
 
+// Long titles (a capability's label can be a sentence) would overflow the
+// filename limit: past 100 characters the slug keeps a short hash of the whole.
 function slug(title) {
-  return title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  const s = title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  if (s.length <= 100) return s;
+  const hash = createHash('sha1').update(title).digest('hex').slice(0, 8);
+  return `${s.slice(0, 91).replace(/_+$/, '')}_${hash}`;
 }
 
 function isVarCode(s) {
@@ -62,6 +68,11 @@ function analyseSteps(steps, variables) {
   const outputLists = [];   // list-append targets
   const outputScalars = []; // assign-to targets
   const requestMaps = new Set();
+  // The last write to each variable decides whether it is an output. A write
+  // that clears a variable (set to '', {} or []) is a reset, not a result: a
+  // capability that clears its inputs after it runs must not be asserted as
+  // "is not empty" (the contract, not the test, says the form is cleared).
+  const lastWrite = {};
   let meshCode = null;
 
   for (const step of steps) {
@@ -96,9 +107,20 @@ function analyseSteps(steps, variables) {
     } else if (cmd === 'set') {
       const t = step.target;
       const v = step.value;
-      if (isVarCode(t) && typeof v === 'string' && !v.includes('.') && !isVarCode(v)) {
+      if (isVarCode(t) && isClearedValue(v)) {
+        lastWrite[t] = 'clear';
+      } else if (isVarCode(t) && typeof v === 'string' && !v.includes('.') && !isVarCode(v)) {
+        lastWrite[t] = 'output';
         if (!outputScalars.includes(t)) outputScalars.push(t);
       }
+    }
+  }
+
+  // A variable whose last write clears it is not an output of this capability.
+  for (const t of Object.keys(lastWrite)) {
+    if (lastWrite[t] === 'clear') {
+      const i = outputScalars.indexOf(t); if (i >= 0) outputScalars.splice(i, 1);
+      const j = outputLists.indexOf(t); if (j >= 0) outputLists.splice(j, 1);
     }
   }
 
@@ -110,6 +132,13 @@ function analyseSteps(steps, variables) {
   }
 
   return { inputs, outputLists, outputScalars, meshCode };
+}
+
+function isClearedValue(v) {
+  if (v === '' || v === null || v === undefined) return true;
+  if (Array.isArray(v)) return v.length === 0;
+  if (typeof v === 'object') return Object.keys(v).length === 0;
+  return false;
 }
 
 function seedValue(entry) {

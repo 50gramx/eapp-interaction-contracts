@@ -15,16 +15,13 @@
   "expected": {
     "outputs": [
       "EAIV27031",
-      "EAIV27020",
-      "EAIV27021",
-      "EAIV27022",
       "EAIV27002",
       "EAIV27013"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27031 is populated; EAIV27020 is populated; EAIV27021 is populated; EAIV27022 is populated; EAIV27002 is populated; EAIV27013 is populated",
-    "state": "EAIV27031 populated, EAIV27020 populated, EAIV27021 populated, EAIV27022 populated, EAIV27002 populated, EAIV27013 populated",
+    "behavioral": "EAIV27031 is populated; EAIV27002 is populated; EAIV27013 is populated",
+    "state": "EAIV27031 populated, EAIV27002 populated, EAIV27013 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -36,9 +33,6 @@
     "And EAIV27024 (New Parent) is set to \"test-value\"": "EAIV27024",
     "When capability EALC27066 (Create Sprint) is invoked": "EALC27066",
     "Then EAIV27031 (New Item Answer) is not empty": "EAIV27031",
-    "Then EAIV27020 (New Title) is not empty": "EAIV27020",
-    "Then EAIV27021 (New Description) is not empty": "EAIV27021",
-    "Then EAIV27022 (New Estimate) is not empty": "EAIV27022",
     "Then EAIV27002 (Themes) is not empty": "EAIV27002",
     "Then EAIV27013 (Children) is not empty": "EAIV27013"
   },
@@ -71,21 +65,6 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27031"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27020"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27021"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27022"
     },
     {
       "type": "then",
