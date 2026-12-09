@@ -9801,3 +9801,185 @@
     steps:
       - command: "open-page"
         page: "EAIP27044"
+
+# Release 24, getting in.
+- name-code: "EALC27559"
+  name: "Load company spaces"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27539"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27539"
+        key: "eamvtEAMVT28294"
+        value: EAIV27050.uid
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27155"
+        request: "EAIV27539"
+        assign-to: "EAIV27540"
+- name-code: "EALC27560"
+  name: "Create company space"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27537"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27537"
+        key: "eamvtEAMVT28283"
+        value: EAIV27050.uid
+      - command: "set-map-value"
+        target-map: "EAIV27537"
+        key: "eamvtEAMVT28284"
+        value: EAIV27545
+      - command: "set-map-value"
+        target-map: "EAIV27537"
+        key: "eamvtEAMVT28285"
+        value: EAIV27546
+      - command: "set-map-value"
+        target-map: "EAIV27537"
+        key: "eamvtEAMVT28286"
+        value: EAIV27547
+      - command: "set-map-value"
+        target-map: "EAIV27537"
+        key: "eamvtEAMVT28287"
+        value: EAIV27548
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27154"
+        request: "EAIV27537"
+        assign-to: "EAIV27538"
+      - command: "call"
+        capability: "EALC27559"
+- name-code: "EALC27561"
+  name: "Invite to company space"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27541"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27541"
+        key: "eamvtEAMVT28306"
+        value: EAIV27050.uid
+      - command: "set-map-value"
+        target-map: "EAIV27541"
+        key: "eamvtEAMVT28307"
+        value: EAIV27546
+      - command: "set-map-value"
+        target-map: "EAIV27541"
+        key: "eamvtEAMVT28308"
+        value: EAIV27550
+      - command: "set-map-value"
+        target-map: "EAIV27541"
+        key: "eamvtEAMVT28309"
+        value: EAIV27551
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27156"
+        request: "EAIV27541"
+        assign-to: "EAIV27542"
+- name-code: "EALC27562"
+  name: "Start company space with Evo"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27543"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27543"
+        key: "eamvtEAMVT28314"
+        value: EAIV27050.uid
+      - command: "set-map-value"
+        target-map: "EAIV27543"
+        key: "eamvtEAMVT28315"
+        value: EAIV27546
+      - command: "set-map-value"
+        target-map: "EAIV27543"
+        key: "eamvtEAMVT28316"
+        value: "evo"
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27157"
+        request: "EAIV27543"
+        assign-to: "EAIV27544"
+- name-code: "EALC27563"
+  name: "Start company space from Jira"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27543"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27543"
+        key: "eamvtEAMVT28314"
+        value: EAIV27050.uid
+      - command: "set-map-value"
+        target-map: "EAIV27543"
+        key: "eamvtEAMVT28315"
+        value: EAIV27546
+      - command: "set-map-value"
+        target-map: "EAIV27543"
+        key: "eamvtEAMVT28316"
+        value: "jira"
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27157"
+        request: "EAIV27543"
+        assign-to: "EAIV27544"
+- name-code: "EALC27564"
+  name: "Start company space empty"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27543"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27543"
+        key: "eamvtEAMVT28314"
+        value: EAIV27050.uid
+      - command: "set-map-value"
+        target-map: "EAIV27543"
+        key: "eamvtEAMVT28315"
+        value: EAIV27546
+      - command: "set-map-value"
+        target-map: "EAIV27543"
+        key: "eamvtEAMVT28316"
+        value: "empty"
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27157"
+        request: "EAIV27543"
+        assign-to: "EAIV27544"
+- name-code: "EALC27565"
+  name: "Open company spaces"
+  context:
+    steps:
+      - command: "open-page"
+        page: "EAIP27045"

@@ -2637,3 +2637,75 @@
   type: "ELVT1007"
   modelled: true
   default: ''
+
+# Release 24, getting in.
+- name-code: "EAIV27537"
+  name: "Space Create Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27538"
+  name: "Space Create Answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27539"
+  name: "Space List Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27540"
+  name: "Space List"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27541"
+  name: "Space Invite Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27542"
+  name: "Space Invite Answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27543"
+  name: "Space Start Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27544"
+  name: "Space Start Answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27545"
+  name: "Space Name Text"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27546"
+  name: "Space Key Text"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27547"
+  name: "Space Country Text"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27548"
+  name: "Space Team Size Text"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27550"
+  name: "Invite Contact Text"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27551"
+  name: "Invite Kind Text"
+  type: "ELVT1007"
+  modelled: true
+  default: ''

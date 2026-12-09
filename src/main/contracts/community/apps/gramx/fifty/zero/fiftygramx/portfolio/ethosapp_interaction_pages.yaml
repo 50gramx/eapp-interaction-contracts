@@ -622,3 +622,15 @@
     - "EAIT27126"
     - "EAIT27127"
     - "EAIT27128"
+
+# Release 24, getting in: company spaces, first run and invitations on one page.
+- name-code: "EAIP27045"
+  name: "Company spaces"
+  on-appear: "EALC27559"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT27130"
+    - "EAIT27131"
+    - "EAIT27132"
+    - "EAIT27133"

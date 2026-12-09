@@ -656,6 +656,7 @@
     - EAIC27239
     - EAIC27218
     - EAIC28088
+    - EAIC28113
 
 
 # Release 5 (strategy documents): generated screens and pickers.
@@ -1597,3 +1598,50 @@
     children-components:
     - "EAIC28090"
     - "EAIC28091"
+
+# Release 24, getting in.
+- name-code: "EAIT27130"
+  name: "Company spaces"
+  about: "The spaces you belong to, and the ones you guest in"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28092"
+    - "EAIC28093"
+    - "EAIC28094"
+    - "EAIC28095"
+- name-code: "EAIT27131"
+  name: "Create a company space"
+  about: "A name, a key, a country and a team size"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28096"
+    - "EAIC28097"
+    - "EAIC28098"
+    - "EAIC28099"
+    - "EAIC28100"
+    - "EAIC28101"
+- name-code: "EAIT27132"
+  name: "Bring your work in"
+  about: "Tell Evo, import from Jira, or start empty"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28102"
+    - "EAIC28103"
+    - "EAIC28104"
+    - "EAIC28105"
+    - "EAIC28106"
+- name-code: "EAIT27133"
+  name: "Invite your team"
+  about: "Teammates or guests, by email or phone"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28107"
+    - "EAIC28108"
+    - "EAIC28109"
+    - "EAIC28110"
+    - "EAIC28111"
+    - "EAIC28112"
