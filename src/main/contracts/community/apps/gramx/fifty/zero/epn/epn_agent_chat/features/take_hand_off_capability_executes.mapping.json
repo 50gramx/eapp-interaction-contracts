@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "epn_agent_chat_take_hand_off_capability_executes",
+  "app": "epn_agent_chat",
+  "org": "epn",
+  "community": 50,
+  "scenario": "Take Hand-off capability executes",
+  "capability": "EALC6039",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV6062"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV6062 is populated",
+    "state": "EAIV6062 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Evo eApp is open": "EALC6039",
+    "When capability EALC6039 (Take Hand-off) is invoked": "EALC6039",
+    "Then EAIV6062 (Hand-off) is not empty": "EAIV6062"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC6039"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV6062"
+    }
+  ]
+}
