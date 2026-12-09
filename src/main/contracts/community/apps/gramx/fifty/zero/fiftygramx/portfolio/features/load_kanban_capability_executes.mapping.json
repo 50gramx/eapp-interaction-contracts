@@ -6,7 +6,9 @@
   "community": 50,
   "scenario": "Load Kanban capability executes",
   "capability": "EALC27091",
-  "inputs": {},
+  "inputs": {
+    "EAIV27126.eamvt27182.gramx": "test-value"
+  },
   "expected": {
     "outputs": [
       "EAIV27076"
@@ -20,11 +22,16 @@
     "experience": "n/a"
   },
   "textToCodeMapping": {
-    "Given the Portfolio eApp is open": "EALC27091",
+    "Given EAIV27126.eamvt27182.gramx (EAIV27126.eamvt27182.gramx) is set to \"test-value\"": "EAIV27126.eamvt27182.gramx",
     "When capability EALC27091 (Load Kanban) is invoked": "EALC27091",
     "Then EAIV27076 (Kanban Answer) is not empty": "EAIV27076"
   },
   "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27126.eamvt27182.gramx",
+      "value": "test-value"
+    },
     {
       "type": "when",
       "capability": "EALC27091"
