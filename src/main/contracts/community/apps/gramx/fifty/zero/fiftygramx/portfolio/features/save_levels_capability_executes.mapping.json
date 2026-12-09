@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_levels_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save levels capability executes",
+  "capability": "EALC27568",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27566": "test-value",
+    "EAIV27567": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27555"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27555 is populated",
+    "state": "EAIV27555 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27566 (Settings Levels On) is set to \"test-value\"": "EAIV27566",
+    "And EAIV27567 (Settings Levels Mode) is set to \"test-value\"": "EAIV27567",
+    "When capability EALC27568 (Save levels) is invoked": "EALC27568",
+    "Then EAIV27555 (Levels Set Answer) is not empty": "EAIV27555"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27566",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27567",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27568"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27555"
+    }
+  ]
+}

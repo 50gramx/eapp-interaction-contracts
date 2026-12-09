@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_general_settings_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load general settings capability executes",
+  "capability": "EALC27566",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27552"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27552 is populated",
+    "state": "EAIV27552 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC27566 (Load general settings) is invoked": "EALC27566",
+    "Then EAIV27552 (General Answer) is not empty": "EAIV27552"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27566"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27552"
+    }
+  ]
+}

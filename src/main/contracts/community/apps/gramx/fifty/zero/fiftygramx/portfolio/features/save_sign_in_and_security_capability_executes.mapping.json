@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_sign_in_and_security_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save sign-in and security capability executes",
+  "capability": "EALC27569",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27568": "test-value",
+    "EAIV27569": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27557"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27557 is populated",
+    "state": "EAIV27557 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27568 (Settings Sign In) is set to \"test-value\"": "EAIV27568",
+    "And EAIV27569 (Settings Session Days) is set to \"test-value\"": "EAIV27569",
+    "When capability EALC27569 (Save sign-in and security) is invoked": "EALC27569",
+    "Then EAIV27557 (Security Set Answer) is not empty": "EAIV27557"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27568",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27569",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27569"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27557"
+    }
+  ]
+}

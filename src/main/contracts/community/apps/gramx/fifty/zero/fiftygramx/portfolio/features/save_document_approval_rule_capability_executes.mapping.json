@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_document_approval_rule_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save document approval rule capability executes",
+  "capability": "EALC27570",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27570": "test-value",
+    "EAIV27571": "test-value",
+    "EAIV27572": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27559"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27559 is populated",
+    "state": "EAIV27559 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27570 (Settings Document Kind) is set to \"test-value\"": "EAIV27570",
+    "And EAIV27571 (Settings Document Rule) is set to \"test-value\"": "EAIV27571",
+    "And EAIV27572 (Settings Approvers) is set to \"test-value\"": "EAIV27572",
+    "When capability EALC27570 (Save document approval rule) is invoked": "EALC27570",
+    "Then EAIV27559 (Document Set Answer) is not empty": "EAIV27559"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27570",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27571",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27572",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27570"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27559"
+    }
+  ]
+}
