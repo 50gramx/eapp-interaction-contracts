@@ -5603,6 +5603,17 @@
     - name-code: "EAMVT28241"
       name: "sprint_detail"
       type: "ELVT1007"
+    - name-code: "EAMVT28389"
+      name: "my_work"
+      type: "EAMV27328"
+      repeated: true
+    - name-code: "EAMVT28390"
+      name: "gates"
+      type: "EAMV27328"
+      repeated: true
+    - name-code: "EAMVT28391"
+      name: "sprint_counts"
+      type: "ELVT1007"
     - name-code: "EAMVT28242"
       name: "ceremony"
       type: "ELVT1007"

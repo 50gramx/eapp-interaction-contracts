@@ -629,7 +629,7 @@
   name: Owner Header
   component:
     name-code: EIC1004
-    label: Who owns it
+    label: Give it to…
 
 - name-code: EAIC27128
   name: Why Field
@@ -659,6 +659,49 @@
     name-code: EIC1008
     label: Give it to this operator
     on-click: EALC27084
+
+- name-code: EAIC28172
+  name: Give To Person Field
+  component:
+    name-code: EIC1009
+    label: Or a person
+    hint-text: For example uid-ravi
+    text-bind: EAIV27590
+
+- name-code: EAIC28173
+  name: Give To Person Button
+  component:
+    name-code: EIC1006
+    label: Give it to this person
+    on-click: EALC27594
+
+- name-code: EAIC28174
+  name: Deploy Header
+  component:
+    name-code: EIC1004
+    label: Deploy
+
+- name-code: EAIC28175
+  name: Deploy Button
+  component:
+    name-code: EIC1006
+    label: Deploy with Run
+    on-click: EALC27595
+
+- name-code: EAIC28176
+  name: Deploy Text
+  component:
+    name-code: EIC1020
+    text: EAIV27095.eamvt27143.deploy_text
+    variant: body01
+
+- name-code: EAIC28177
+  name: Deploy Error
+  component:
+    name-code: EIC1020
+    text: EAIV27095.eamvt27145
+    variant: body01
+    color: negative
 
 - name-code: EAIC27132
   name: Re-plan Error
@@ -8082,6 +8125,57 @@
     text: "EAIV27505.eamvtEAMVT28198"
     variant: "body01"
     color: "negative"
+
+# Release 26, search: the example filters fill the query box; Ask Evo opens Evo's chat.
+- name-code: "EAIC28167"
+  name: "Filter Assignee Agent"
+  component:
+    name-code: "EIC1008"
+    label: "assignee:agent"
+    on-click: "EALC27591"
+
+- name-code: "EAIC28168"
+  name: "Filter Status Blocked"
+  component:
+    name-code: "EIC1008"
+    label: "status:blocked"
+    on-click: "EALC27592"
+
+- name-code: "EAIC28169"
+  name: "Filter Epic"
+  component:
+    name-code: "EIC1008"
+    label: "epic:<key>"
+    on-click: "EALC27593"
+
+- name-code: "EAIC28165"
+  name: "Ask Evo Button"
+  component:
+    name-code: "EIC1006"
+    label: "Ask Evo"
+    on-click: "EALC27590"
+
+- name-code: "EAIC28166"
+  name: "Ask Evo Note"
+  component:
+    name-code: "EIC1020"
+    text: "Evo opens in its chat. It does not read this search yet."
+    variant: "body01"
+
+# Release 26, backlog: Plan with Evo opens Evo's chat (the backlog is not carried yet).
+- name-code: "EAIC28170"
+  name: "Plan With Evo Button"
+  component:
+    name-code: "EIC1006"
+    label: "Plan with Evo"
+    on-click: "EALC27590"
+
+- name-code: "EAIC28171"
+  name: "Plan With Evo Note"
+  component:
+    name-code: "EIC1020"
+    text: "Evo opens in its chat. It does not read this backlog yet."
+    variant: "body01"
 - name-code: "EAIC28043"
   name: "Save View Name Field"
   component:
@@ -8300,6 +8394,46 @@
     name-code: "EIC1020"
     text: "EAIV27529.eamvtEAMVT28243"
     variant: "body01"
+
+# Release 26, Home: my work today, the sprint's counts, the gates waiting on the person.
+- name-code: "EAIC28160"
+  name: "My Work Header"
+  component:
+    name-code: "EIC1004"
+    label: "My work today"
+
+- name-code: "EAIC28161"
+  name: "My Work List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27529.eamvtEAMVT28389"
+    title-field: "title"
+    subtitle-field: "detail"
+    on-item-tap: "EALC27010"
+    empty-message: "Nothing of yours is open. Stories given to you show here."
+
+- name-code: "EAIC28162"
+  name: "Sprint Counts"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27529.eamvtEAMVT28391"
+    variant: "body01"
+
+- name-code: "EAIC28163"
+  name: "Gates Header"
+  component:
+    name-code: "EIC1004"
+    label: "Gates waiting on you"
+
+- name-code: "EAIC28164"
+  name: "Gates List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27529.eamvtEAMVT28390"
+    title-field: "title"
+    subtitle-field: "detail"
+    on-item-tap: "EALC27010"
+    empty-message: "No gate is waiting on you."
 
 # Release 23, roles and Home by role.
 - name-code: "EAIC28079"

@@ -149,6 +149,7 @@
     - EAIT27083
     - EAIT27084
     - EAIT27085
+    - EAIT27161
 
 - name-code: EAIP27013
   name: New Release
@@ -609,6 +610,7 @@
     children-components:
     - "EAIT27129"
     - "EAIT27123"
+    - "EAIT27160"
     - "EAIT27124"
     - "EAIT27125"
 

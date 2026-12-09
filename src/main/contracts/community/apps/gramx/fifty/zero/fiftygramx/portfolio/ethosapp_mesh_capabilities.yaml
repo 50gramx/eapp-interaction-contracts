@@ -1584,3 +1584,15 @@
     method: "EAMC27164"
     expects: "EAMV27357"
     returns: "EAMV27358"
+
+# Release 26, release: Deploy with Run. Records the request; Run is not connected.
+- name-code: "EAMC27170"
+  name: "Release Deploy"
+  operator: "portfolio.release.deploy"
+  mode: "action"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27170"
+    expects: "EAMV27044"
+    returns: "EAMV27046"
