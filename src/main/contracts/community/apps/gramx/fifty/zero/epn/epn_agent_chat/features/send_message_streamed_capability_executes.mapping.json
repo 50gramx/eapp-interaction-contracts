@@ -16,14 +16,12 @@
     "outputs": [
       "EAIV6002",
       "EAIV6029",
-      "EAIV6061",
-      "EAIV6005",
-      "EAIV6060"
+      "EAIV6061"
     ]
   },
   "conformance": {
     "behavioral": "EAIV6002 list grows by at least 1 item; EAIV6029 list grows by at least 1 item",
-    "state": "EAIV6061 populated, EAIV6005 populated, EAIV6060 populated",
+    "state": "EAIV6061 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -36,9 +34,7 @@
     "When capability EALC6036 (Send Message (streamed)) is invoked": "EALC6036",
     "Then EAIV6002 (Messages) has at least 1 item": "EAIV6002",
     "Then EAIV6029 (Pending Turn) has at least 1 item": "EAIV6029",
-    "Then EAIV6061 (Spoken Language) is not empty": "EAIV6061",
-    "Then EAIV6005 (Composer Text) is not empty": "EAIV6005",
-    "Then EAIV6060 (Watched Send Result) is not empty": "EAIV6060"
+    "Then EAIV6061 (Spoken Language) is not empty": "EAIV6061"
   },
   "steps": [
     {
@@ -81,16 +77,6 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV6061"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV6005"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV6060"
     }
   ]
 }

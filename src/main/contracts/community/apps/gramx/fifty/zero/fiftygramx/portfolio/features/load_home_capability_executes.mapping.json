@@ -7,7 +7,8 @@
   "scenario": "Load home capability executes",
   "capability": "EALC27547",
   "inputs": {
-    "EAIV27050.uid": "test-value"
+    "EAIV27050.uid": "test-value",
+    "EAIV27576": "test-value"
   },
   "expected": {
     "outputs": [
@@ -23,6 +24,7 @@
   },
   "textToCodeMapping": {
     "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27576 (Surface Device) is set to \"test-value\"": "EAIV27576",
     "When capability EALC27547 (Load home) is invoked": "EALC27547",
     "Then EAIV27529 (Home) is not empty": "EAIV27529"
   },
@@ -30,6 +32,11 @@
     {
       "type": "given",
       "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27576",
       "value": "test-value"
     },
     {

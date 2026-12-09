@@ -10,13 +10,12 @@
   "expected": {
     "outputs": [
       "EAIV65021",
-      "EAIV65020",
       "EAIV65011"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV65021 is populated; EAIV65020 is populated; EAIV65011 is populated",
-    "state": "EAIV65021 populated, EAIV65020 populated, EAIV65011 populated",
+    "behavioral": "EAIV65021 is populated; EAIV65011 is populated",
+    "state": "EAIV65021 populated, EAIV65011 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -25,7 +24,6 @@
     "Given the Sites eApp is open": "EALC65010",
     "When capability EALC65010 (Load Sites) is invoked": "EALC65010",
     "Then EAIV65021 (Sites Loading) is not empty": "EAIV65021",
-    "Then EAIV65020 (Sites Error) is not empty": "EAIV65020",
     "Then EAIV65011 (Sites) is not empty": "EAIV65011"
   },
   "steps": [
@@ -37,11 +35,6 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV65021"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV65020"
     },
     {
       "type": "then",

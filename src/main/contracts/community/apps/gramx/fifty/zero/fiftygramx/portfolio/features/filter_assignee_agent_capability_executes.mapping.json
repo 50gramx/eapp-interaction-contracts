@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_filter_assignee_agent_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Filter assignee agent capability executes",
+  "capability": "EALC27591",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27513"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27513 is populated",
+    "state": "EAIV27513 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27591",
+    "When capability EALC27591 (Filter assignee agent) is invoked": "EALC27591",
+    "Then EAIV27513 (Search query) is not empty": "EAIV27513"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27591"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27513"
+    }
+  ]
+}

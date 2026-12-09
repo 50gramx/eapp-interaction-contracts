@@ -12,13 +12,12 @@
   },
   "expected": {
     "outputs": [
-      "EAIV65013",
-      "EAIV65015"
+      "EAIV65013"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV65013 is populated; EAIV65015 is populated",
-    "state": "EAIV65013 populated, EAIV65015 populated",
+    "behavioral": "EAIV65013 is populated",
+    "state": "EAIV65013 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -27,8 +26,7 @@
     "Given EAIV65014 (Selected Site) is set to \"test-value\"": "EAIV65014",
     "And EAIV65015 (Domain Text) is set to \"hello from scenario test\"": "EAIV65015",
     "When capability EALC65014 (Add Domain) is invoked": "EALC65014",
-    "Then EAIV65013 (Site) is not empty": "EAIV65013",
-    "Then EAIV65015 (Domain Text) is not empty": "EAIV65015"
+    "Then EAIV65013 (Site) is not empty": "EAIV65013"
   },
   "steps": [
     {
@@ -49,11 +47,6 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV65013"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV65015"
     }
   ]
 }

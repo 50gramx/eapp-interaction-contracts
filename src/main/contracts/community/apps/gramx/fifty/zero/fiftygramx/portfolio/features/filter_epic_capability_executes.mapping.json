@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_filter_epic_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Filter epic capability executes",
+  "capability": "EALC27593",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27513"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27513 is populated",
+    "state": "EAIV27513 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27593",
+    "When capability EALC27593 (Filter epic) is invoked": "EALC27593",
+    "Then EAIV27513 (Search query) is not empty": "EAIV27513"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27593"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27513"
+    }
+  ]
+}

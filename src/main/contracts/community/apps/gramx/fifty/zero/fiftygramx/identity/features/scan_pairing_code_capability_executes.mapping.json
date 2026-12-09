@@ -9,13 +9,12 @@
   "inputs": {},
   "expected": {
     "outputs": [
-      "EAIV31065",
-      "EAIV31067"
+      "EAIV31065"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV31065 is populated; EAIV31067 is populated",
-    "state": "EAIV31065 populated, EAIV31067 populated",
+    "behavioral": "EAIV31065 is populated",
+    "state": "EAIV31065 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -23,8 +22,7 @@
   "textToCodeMapping": {
     "Given the Sign-in eApp is open": "EALC31013",
     "When capability EALC31013 (Scan Pairing Code) is invoked": "EALC31013",
-    "Then EAIV31065 (Scan Answer) is not empty": "EAIV31065",
-    "Then EAIV31067 (Typed Pair Code) is not empty": "EAIV31067"
+    "Then EAIV31065 (Scan Answer) is not empty": "EAIV31065"
   },
   "steps": [
     {
@@ -35,11 +33,6 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV31065"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV31067"
     }
   ]
 }

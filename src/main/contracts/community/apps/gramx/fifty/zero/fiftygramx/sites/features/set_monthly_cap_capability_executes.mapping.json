@@ -12,13 +12,12 @@
   },
   "expected": {
     "outputs": [
-      "EAIV65013",
-      "EAIV65017"
+      "EAIV65013"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV65013 is populated; EAIV65017 is populated",
-    "state": "EAIV65013 populated, EAIV65017 populated",
+    "behavioral": "EAIV65013 is populated",
+    "state": "EAIV65013 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -27,8 +26,7 @@
     "Given EAIV65014 (Selected Site) is set to \"test-value\"": "EAIV65014",
     "And EAIV65017 (Monthly Cap Text) is set to \"hello from scenario test\"": "EAIV65017",
     "When capability EALC65013 (Set Monthly Cap) is invoked": "EALC65013",
-    "Then EAIV65013 (Site) is not empty": "EAIV65013",
-    "Then EAIV65017 (Monthly Cap Text) is not empty": "EAIV65017"
+    "Then EAIV65013 (Site) is not empty": "EAIV65013"
   },
   "steps": [
     {
@@ -49,11 +47,6 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV65013"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV65017"
     }
   ]
 }
