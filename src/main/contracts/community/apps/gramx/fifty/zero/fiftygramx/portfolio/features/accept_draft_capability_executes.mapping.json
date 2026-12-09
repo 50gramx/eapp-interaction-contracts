@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_accept_draft_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Accept Draft capability executes",
+  "capability": "EALC27673",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27667": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27664"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27664 is populated",
+    "state": "EAIV27664 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27667 (Capture Sprint) is set to \"test-value\"": "EAIV27667",
+    "When capability EALC27673 (Accept Draft) is invoked": "EALC27673",
+    "Then EAIV27664 (Draft Answer) is not empty": "EAIV27664"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27667",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27673"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27664"
+    }
+  ]
+}

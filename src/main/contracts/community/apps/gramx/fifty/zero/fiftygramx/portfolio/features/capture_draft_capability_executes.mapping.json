@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_capture_draft_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Capture Draft capability executes",
+  "capability": "EALC27671",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27666": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27664"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27664 is populated",
+    "state": "EAIV27664 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27666 (Capture Text) is set to \"hello from scenario test\"": "EAIV27666",
+    "When capability EALC27671 (Capture Draft) is invoked": "EALC27671",
+    "Then EAIV27664 (Draft Answer) is not empty": "EAIV27664"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27666",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27671"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27664"
+    }
+  ]
+}
