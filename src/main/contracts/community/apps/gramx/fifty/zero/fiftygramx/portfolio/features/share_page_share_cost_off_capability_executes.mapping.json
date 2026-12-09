@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_share_page_share_cost_off_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Share Page Share, Cost Off capability executes",
+  "capability": "EALC27603",
+  "inputs": {
+    "EAIV27502": "test-value",
+    "EAIV27503": "test-value",
+    "EAIV27521": "test-value",
+    "EAIV27549": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27580"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27580 is populated",
+    "state": "EAIV27580 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27502 (Share Page Scope) is set to \"test-value\"": "EAIV27502",
+    "And EAIV27503 (Share Page Target) is set to \"test-value\"": "EAIV27503",
+    "And EAIV27521 (Share Page Audience) is set to \"test-value\"": "EAIV27521",
+    "And EAIV27549 (Share Page Expires) is set to \"test-value\"": "EAIV27549",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27603 (Share Page Share, Cost Off) is invoked": "EALC27603",
+    "Then EAIV27580 (Share Page Answer) is not empty": "EAIV27580"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27502",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27503",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27521",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27549",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27603"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27580"
+    }
+  ]
+}
