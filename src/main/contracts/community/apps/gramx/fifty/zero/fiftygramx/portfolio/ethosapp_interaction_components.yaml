@@ -10651,3 +10651,25 @@
     text: EAIV27691
     variant: body01
     color: on-surface-subtle
+
+# Themes off (EAIT27164): the explanation and the way to turn levels on.
+- name-code: EAIC28421
+  name: Levels Off Header
+  component:
+    name-code: EIC1004
+    label: Portfolio levels are off
+
+- name-code: EAIC28422
+  name: Levels Off Body
+  component:
+    name-code: EIC1020
+    text: Turn on themes and portfolios to see every project against company goals.
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28423
+  name: Levels Off Open
+  component:
+    name-code: EIC1006
+    label: Open levels
+    on-click: EALC27572

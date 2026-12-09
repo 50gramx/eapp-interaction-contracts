@@ -240,6 +240,21 @@
 
 # Which of the person's companies Portfolio works in (identity's own tile;
 # the person reaching EAIV27050 through EAIT27060 reloads the themes).
+# Themes off: the levels setting turned themes off for this company. Says so and
+# offers to turn them on (design 04_SCREENS portfolio-map; copy map.off.*).
+- name-code: EAIT27164
+  name: Levels off
+  about: Themes are off for this company
+  conditions:
+  - name-code: EAIV27002.eamvt28559
+    value: 'no'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28421
+    - EAIC28422
+    - EAIC28423
+
 - name-code: EAIT27063
   name: Company
   conditions:
