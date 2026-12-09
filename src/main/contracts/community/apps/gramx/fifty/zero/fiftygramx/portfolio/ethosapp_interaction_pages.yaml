@@ -60,6 +60,7 @@
 
 - name-code: EAIP27004
   name: Plan Epic
+  on-appear: EALC31003
   composition:
     name-code: EIC1005
     children-components:
@@ -145,6 +146,7 @@
 
 - name-code: EAIP27012
   name: Release
+  on-appear: EALC27101
   composition:
     name-code: EIC1005
     children-components:
@@ -179,6 +181,7 @@
 
 - name-code: EAIP27015
   name: Shared with you
+  on-appear: EALC27118
   navigation:
     heading: Shared with you
     label: Shared with you
@@ -259,7 +262,7 @@
 
     order: 25
 
-  on-appear: EALC27123
+  on-appear: EALC31001
 
   composition:
 
@@ -349,7 +352,7 @@
     heading: "Solution intent"
     label: "Solution intent"
     order: 30
-  on-appear: "EALC27212"
+  on-appear: "EALC31002"
   composition:
     name-code: "EIC1005"
     children-components:
@@ -844,6 +847,7 @@
 
 - name-code: EAIP27064
   name: Problem solving
+  on-appear: EALC27655
   navigation:
     heading: Problem solving
     label: Problem solving

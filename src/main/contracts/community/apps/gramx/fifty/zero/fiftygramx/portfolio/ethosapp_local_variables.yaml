@@ -3448,3 +3448,34 @@
   name: Run Id
   type: ELVT1007
   default: ""
+
+# Portfolio 1.0.20: the first theme and the first solution are selected on open, so their detail loads without a tap.
+- name-code: EAIV31010
+  name: Themes First List
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV31011
+  name: Theme First Item
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV31012
+  name: Themes Count
+  type: ELVT1006
+  default: 0
+
+- name-code: EAIV31013
+  name: Solutions First List
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV31014
+  name: Solutions Count
+  type: ELVT1006
+  default: 0
+
+- name-code: EAIV31015
+  name: Solution First Item
+  type: ELVT1021
+  default: {}

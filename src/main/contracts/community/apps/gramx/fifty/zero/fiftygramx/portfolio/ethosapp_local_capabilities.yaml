@@ -4693,6 +4693,8 @@
       - command: "set"
         target: "EAIV27198"
         value: "id"
+      - command: "call"
+        capability: "EALC27253"
   expects:
     - id: "ELVT1007"
 
@@ -10296,6 +10298,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV31009"
+        value: ""
+      - command: "set"
         target: "EAIV31002"
         value: {}
       - command: "set-map-value"
@@ -10316,6 +10321,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV31009"
+        value: ""
+      - command: "set"
         target: "EAIV31004"
         value: {}
       - command: "set-map-value"
@@ -10335,6 +10343,9 @@
   name: "Load discussions"
   context:
     steps:
+      - command: "set"
+        target: "EAIV31009"
+        value: ""
       - command: "set"
         target: "EAIV31006"
         value: {}
@@ -12161,3 +12172,90 @@
         capability: EALC27632
       - command: call
         capability: EALC27679
+
+- name-code: EALC31001
+  name: Open Strategic Themes
+  context:
+    steps:
+      - command: call
+        capability: EALC27123
+      - command: set
+        target: EAIV31010
+        value: EAIV27132.eamvt27409
+      - command: list-length
+        source: EAIV31010
+        assign-to: EAIV31012
+      - command: if
+        condition: [EAIV31012, greater-than, 0]
+        then:
+          - command: list-get
+            source: EAIV31010
+            index: 0
+            assign-to: EAIV31011
+          - command: set
+            target: EAIV27152
+            value: EAIV31011.eamvt27406
+          - command: call
+            capability: EALC27159
+
+- name-code: EALC31002
+  name: Open Solution Intent
+  context:
+    steps:
+      - command: call
+        capability: EALC27212
+      - command: set
+        target: EAIV31013
+        value: EAIV27193.eamvt27429
+      - command: list-length
+        source: EAIV31013
+        assign-to: EAIV31014
+      - command: if
+        condition: [EAIV31014, greater-than, 0]
+        then:
+          - command: list-get
+            source: EAIV31013
+            index: 0
+            assign-to: EAIV31015
+          - command: set
+            target: EAIV27198
+            value: EAIV31015.eamvt27441
+          - command: call
+            capability: EALC27253
+
+- name-code: EALC31003
+  name: Load Plan Epic
+  context:
+    steps:
+      - command: set
+        target: EAIV27040
+        value: {}
+      - command: set-map-value
+        target-map: EAIV27040
+        key: EAMVT27029
+        value: EAIV27010
+      - command: mesh-invoke
+        error-to: EAIV27046
+        on-error:
+          - command: notify
+            text: EAIV27046
+          - command: return
+        capability: EAMC27005
+        request: EAIV27040
+        assign-to: EAIV27041
+      - command: set
+        target: EAIV27073
+        value: {}
+      - command: set-map-value
+        target-map: EAIV27073
+        key: EAMVT27063
+        value: EAIV27010
+      - command: mesh-invoke
+        error-to: EAIV27046
+        on-error:
+          - command: set
+            target: EAIV27074
+            value: {}
+        capability: EAMC27014
+        request: EAIV27073
+        assign-to: EAIV27074

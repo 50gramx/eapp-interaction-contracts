@@ -9805,7 +9805,7 @@
   name: Ceremonies List
   component:
     name-code: EIC1026
-    source: EAIV27614.eamvt28513.
+    source: EAIV27614.eamvt28513
     title-field: title
     subtitle-field: when
     on-item-tap: EALC27637
