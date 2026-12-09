@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_select_backlog_story_moves_it_to_the_top_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Select backlog story (moves it to the top) capability executes",
+  "capability": "EALC27538",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27516",
+      "EAIV27517"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27516 is populated; EAIV27517 is populated",
+    "state": "EAIV27516 populated, EAIV27517 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27538",
+    "When capability EALC27538 (Select backlog story (moves it to the top)) is invoked": "EALC27538",
+    "Then EAIV27516 (Selected item id) is not empty": "EAIV27516",
+    "Then EAIV27517 (Selected item kind) is not empty": "EAIV27517"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27538"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27516"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27517"
+    }
+  ]
+}

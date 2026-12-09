@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_commit_the_selected_sprint_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Commit the selected sprint capability executes",
+  "capability": "EALC27541",
+  "inputs": {
+    "EAIV27516": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27519"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27519 is populated",
+    "state": "EAIV27519 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27516 (Selected item id) is set to \"test-value\"": "EAIV27516",
+    "When capability EALC27541 (Commit the selected sprint) is invoked": "EALC27541",
+    "Then EAIV27519 (Sprint commit answer) is not empty": "EAIV27519"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27516",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27541"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27519"
+    }
+  ]
+}

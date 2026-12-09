@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_select_sprint_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Select sprint capability executes",
+  "capability": "EALC27540",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27516",
+      "EAIV27517"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27516 is populated; EAIV27517 is populated",
+    "state": "EAIV27516 populated, EAIV27517 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27540",
+    "When capability EALC27540 (Select sprint) is invoked": "EALC27540",
+    "Then EAIV27516 (Selected item id) is not empty": "EAIV27516",
+    "Then EAIV27517 (Selected item kind) is not empty": "EAIV27517"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27540"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27516"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27517"
+    }
+  ]
+}
