@@ -29,6 +29,7 @@
     - EAIT27046
     - EAIT27005
     - EAIT27144
+    - EAIT27147
     - EAIT27045
     - EAIT27006
     - EAIT27044
@@ -748,3 +749,24 @@
     name-code: EIC1005
     children-components:
     - EAIT27143
+
+# Release 29, runway and decisions: the Runway page and one decision record.
+- name-code: EAIP27056
+  name: Runway
+  navigation:
+    heading: Runway
+    label: Runway
+    order: 26
+  on-appear: EALC27620
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27145
+
+- name-code: EAIP27057
+  name: Decision
+  on-appear: EALC27621
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27146

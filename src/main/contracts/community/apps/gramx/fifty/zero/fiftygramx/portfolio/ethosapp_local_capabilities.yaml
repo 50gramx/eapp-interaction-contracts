@@ -10747,3 +10747,301 @@
     - command: open-page
       page: EAIP27054
       title: PI board
+
+# Release 29, runway and decisions (EALC27620-27630).
+- name-code: EALC27620
+  name: Load Runway
+  context:
+    steps:
+    - command: set
+      target: EAIV27596
+      value: {}
+    - command: mesh-invoke
+      error-to: EAIV27598
+      on-error:
+        - command: notify
+          text: EAIV27598
+        - command: return
+      capability: EAMC27177
+      request: EAIV27596
+      assign-to: EAIV27597
+    - command: call
+      capability: EALC27630
+
+- name-code: EALC27621
+  name: Load Decision
+  context:
+    steps:
+    - command: set
+      target: EAIV27596
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28475
+      value: EAIV27010
+    - command: mesh-invoke
+      error-to: EAIV27598
+      on-error:
+        - command: notify
+          text: EAIV27598
+        - command: return
+      capability: EAMC27180
+      request: EAIV27596
+      assign-to: EAIV27597
+
+- name-code: EALC27622
+  name: Open Decision
+  context:
+    steps:
+    - command: set
+      target: EAIV27010
+      value: id
+    - command: open-page
+      page: EAIP27057
+      title: Decision record
+
+- name-code: EALC27623
+  name: Propose Decision
+  context:
+    steps:
+    - command: set
+      target: EAIV27596
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28476
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28480
+      value: EAIV27599
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28481
+      value: EAIV27600
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28482
+      value: EAIV27601
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28483
+      value: EAIV27602
+    - command: mesh-invoke
+      error-to: EAIV27598
+      on-error:
+        - command: notify
+          text: EAIV27598
+        - command: return
+      capability: EAMC27178
+      request: EAIV27596
+      assign-to: EAIV27597
+    - command: call
+      capability: EALC27620
+
+- name-code: EALC27624
+  name: Mark Enabler
+  context:
+    steps:
+    - command: set
+      target: EAIV27596
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28475
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28476
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28477
+      value: 'true'
+    - command: mesh-invoke
+      error-to: EAIV27598
+      on-error:
+        - command: notify
+          text: EAIV27598
+        - command: return
+      capability: EAMC27175
+      request: EAIV27596
+      assign-to: EAIV27597
+    - command: call
+      capability: EALC27620
+
+- name-code: EALC27625
+  name: Stop Enabler
+  context:
+    steps:
+    - command: set
+      target: EAIV27596
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28475
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28476
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28477
+      value: 'false'
+    - command: mesh-invoke
+      error-to: EAIV27598
+      on-error:
+        - command: notify
+          text: EAIV27598
+        - command: return
+      capability: EAMC27175
+      request: EAIV27596
+      assign-to: EAIV27597
+    - command: call
+      capability: EALC27620
+
+- name-code: EALC27626
+  name: Add Need
+  context:
+    steps:
+    - command: set
+      target: EAIV27596
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28475
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28476
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28478
+      value: EAIV27604
+    - command: mesh-invoke
+      error-to: EAIV27598
+      on-error:
+        - command: notify
+          text: EAIV27598
+        - command: return
+      capability: EAMC27176
+      request: EAIV27596
+      assign-to: EAIV27597
+    - command: call
+      capability: EALC27620
+
+- name-code: EALC27627
+  name: Remove Need
+  context:
+    steps:
+    - command: set
+      target: EAIV27596
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28475
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28476
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28478
+      value: EAIV27604
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28479
+      value: 'true'
+    - command: mesh-invoke
+      error-to: EAIV27598
+      on-error:
+        - command: notify
+          text: EAIV27598
+        - command: return
+      capability: EAMC27176
+      request: EAIV27596
+      assign-to: EAIV27597
+    - command: call
+      capability: EALC27620
+
+- name-code: EALC27628
+  name: Accept Decision
+  context:
+    steps:
+    - command: set
+      target: EAIV27596
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28475
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28476
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28486
+      value: 'accepted'
+    - command: mesh-invoke
+      error-to: EAIV27598
+      on-error:
+        - command: notify
+          text: EAIV27598
+        - command: return
+      capability: EAMC27181
+      request: EAIV27596
+      assign-to: EAIV27597
+    - command: call
+      capability: EALC27621
+
+- name-code: EALC27629
+  name: Reject Decision
+  context:
+    steps:
+    - command: set
+      target: EAIV27596
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28475
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28476
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27596
+      key: EAMVT28486
+      value: 'rejected'
+    - command: mesh-invoke
+      error-to: EAIV27598
+      on-error:
+        - command: notify
+          text: EAIV27598
+        - command: return
+      capability: EAMC27181
+      request: EAIV27596
+      assign-to: EAIV27597
+    - command: call
+      capability: EALC27621
+
+- name-code: EALC27630
+  name: Load Decisions
+  context:
+    steps:
+    - command: set
+      target: EAIV27596
+      value: {}
+    - command: mesh-invoke
+      error-to: EAIV27598
+      on-error:
+        - command: notify
+          text: EAIV27598
+        - command: return
+      capability: EAMC27179
+      request: EAIV27596
+      assign-to: EAIV27605

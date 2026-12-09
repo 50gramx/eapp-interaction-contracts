@@ -1653,3 +1653,59 @@
   mode: read_only
   scope: gramx
   mesh: {context: discover, method: EAMC27174, expects: EAMV27371, returns: EAMV27376}
+
+# EAMC27175 - Runway Mark: release 29, runway and decisions (9 Dec 2026)
+- name-code: EAMC27175
+  name: Runway Mark
+  operator: portfolio.runway.mark
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27175, expects: EAMV27378, returns: EAMV27379}
+
+# EAMC27176 - Runway Needs: release 29, runway and decisions (9 Dec 2026)
+- name-code: EAMC27176
+  name: Runway Needs
+  operator: portfolio.runway.needs
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27176, expects: EAMV27378, returns: EAMV27379}
+
+# EAMC27177 - Runway Get: release 29, runway and decisions (9 Dec 2026)
+- name-code: EAMC27177
+  name: Runway Get
+  operator: portfolio.runway.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27177, expects: EAMV27378, returns: EAMV27379}
+
+# EAMC27178 - Decision Create: release 29, runway and decisions (9 Dec 2026)
+- name-code: EAMC27178
+  name: Decision Create
+  operator: portfolio.decision.create
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27178, expects: EAMV27378, returns: EAMV27379}
+
+# EAMC27179 - Decision List: release 29, runway and decisions (9 Dec 2026)
+- name-code: EAMC27179
+  name: Decision List
+  operator: portfolio.decision.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27179, expects: EAMV27378, returns: EAMV27379}
+
+# EAMC27180 - Decision Get: release 29, runway and decisions (9 Dec 2026)
+- name-code: EAMC27180
+  name: Decision Get
+  operator: portfolio.decision.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27180, expects: EAMV27378, returns: EAMV27379}
+
+# EAMC27181 - Decision Decide: release 29, runway and decisions (9 Dec 2026)
+- name-code: EAMC27181
+  name: Decision Decide
+  operator: portfolio.decision.decide
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27181, expects: EAMV27378, returns: EAMV27379}

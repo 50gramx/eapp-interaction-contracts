@@ -1878,3 +1878,52 @@
     name-code: EIC1005
     children-components:
     - EAIC28226
+
+# Release 29, runway and decisions.
+- name-code: EAIT27145
+  name: Runway
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28228
+    - EAIC28229
+    - EAIC28230
+    - EAIC28231
+    - EAIC28232
+    - EAIC28233
+    - EAIC28234
+    - EAIC28235
+    - EAIC28236
+    - EAIC28237
+    - EAIC28238
+    - EAIC28239
+
+- name-code: EAIT27146
+  name: Decision Record
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28240
+    - EAIC28241
+    - EAIC28242
+    - EAIC28243
+    - EAIC28244
+    - EAIC28245
+    - EAIC28246
+    - EAIC28247
+    - EAIC28248
+
+- name-code: EAIT27147
+  name: Runway Actions
+  conditions:
+  - name-code: EAIV27017
+    value: epic
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28249
+    - EAIC28250
+    - EAIC28251
+    - EAIC28252
+    - EAIC28253
+    - EAIC28254

@@ -3002,3 +3002,52 @@
   name: Vote Score
   type: ELVT1007
   default: ''
+
+# Release 29, runway and decisions: requests and answers (maps keyed by the operator's field names) and the forms.
+- name-code: EAIV27596
+  name: Runway Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27597
+  name: Runway Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27598
+  name: Runway Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27599
+  name: Decision Title
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27600
+  name: Decision Context
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27601
+  name: Decision Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27602
+  name: Decision Consequences
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27604
+  name: Need Enabler
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27605
+  name: Decisions Answer
+  type: ELVT1021
+  modelled: true
+  default: {}

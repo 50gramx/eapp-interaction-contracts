@@ -9360,3 +9360,207 @@
     name-code: EIC1006
     label: PI board
     on-click: EALC27619
+
+# Release 29, runway and decisions: the Runway page (EAIP27056), the decision record (EAIP27057) and the runway actions on an epic.
+- name-code: EAIC28228
+  name: Runway Heading
+  component:
+    name-code: EIC1004
+    label: Runway
+
+- name-code: EAIC28229
+  name: Runway Note
+  component:
+    name-code: EIC1020
+    text: EAIV27597.eamvt28491
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28230
+  name: Runway Timeline
+  component:
+    name-code: EIC1026
+    source: EAIV27597.eamvt28488
+    title-field: title
+    subtitle-field: pi
+    on-item-tap: EALC27010
+    empty-message: 'No enablers or features planned yet.'
+
+- name-code: EAIC28231
+  name: Runway Error Text
+  component:
+    name-code: EIC1020
+    text: EAIV27598
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28232
+  name: Decisions Heading
+  component:
+    name-code: EIC1004
+    label: Decisions
+
+- name-code: EAIC28233
+  name: Decisions List
+  component:
+    name-code: EIC1026
+    source: EAIV27605.eamvt28489
+    title-field: title
+    subtitle-field: status
+    on-item-tap: EALC27622
+    empty-message: 'No decisions recorded yet.'
+
+- name-code: EAIC28234
+  name: New Decision Heading
+  component:
+    name-code: EIC1004
+    label: New decision
+
+- name-code: EAIC28235
+  name: Decision Title Field
+  component:
+    name-code: EIC1009
+    label: Title
+    hint-text: 'What is decided'
+    text-bind: EAIV27599
+
+- name-code: EAIC28236
+  name: Decision Context Field
+  component:
+    name-code: EIC1009
+    label: Context
+    hint-text: 'Why now'
+    text-bind: EAIV27600
+
+- name-code: EAIC28237
+  name: Decision Text Field
+  component:
+    name-code: EIC1009
+    label: Decision
+    hint-text: 'The decision itself'
+    text-bind: EAIV27601
+
+- name-code: EAIC28238
+  name: Decision Consequences Field
+  component:
+    name-code: EIC1009
+    label: Consequences
+    hint-text: 'What follows'
+    text-bind: EAIV27602
+
+- name-code: EAIC28239
+  name: Propose Decision Button
+  component:
+    name-code: EIC1006
+    label: Propose decision
+    on-click: EALC27623
+
+- name-code: EAIC28240
+  name: Decision Record Heading
+  component:
+    name-code: EIC1004
+    label: Decision record
+
+- name-code: EAIC28241
+  name: Decision Record Title
+  component:
+    name-code: EIC1020
+    text: EAIV27597.eamvt28490.title
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC28242
+  name: Decision Record Status
+  component:
+    name-code: EIC1020
+    text: EAIV27597.eamvt28490.status
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28243
+  name: Decision Record Context
+  component:
+    name-code: EIC1020
+    text: EAIV27597.eamvt28490.context
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28244
+  name: Decision Record Decision
+  component:
+    name-code: EIC1020
+    text: EAIV27597.eamvt28490.decision
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28245
+  name: Decision Record Consequences
+  component:
+    name-code: EIC1020
+    text: EAIV27597.eamvt28490.consequences
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28246
+  name: Accept Decision Button
+  component:
+    name-code: EIC1006
+    label: Accept
+    on-click: EALC27628
+
+- name-code: EAIC28247
+  name: Reject Decision Button
+  component:
+    name-code: EIC1008
+    label: Reject
+    on-click: EALC27629
+
+- name-code: EAIC28248
+  name: Decision Error Text
+  component:
+    name-code: EIC1020
+    text: EAIV27598
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28249
+  name: Runway Actions Heading
+  component:
+    name-code: EIC1004
+    label: Runway
+
+- name-code: EAIC28250
+  name: Mark Enabler Button
+  component:
+    name-code: EIC1006
+    label: Mark as enabler
+    on-click: EALC27624
+
+- name-code: EAIC28251
+  name: Stop Enabler Button
+  component:
+    name-code: EIC1008
+    label: Stop being an enabler
+    on-click: EALC27625
+
+- name-code: EAIC28252
+  name: Need Enabler Field
+  component:
+    name-code: EIC1009
+    label: Needs enabler
+    hint-text: 'The enabler epic id'
+    text-bind: EAIV27604
+
+- name-code: EAIC28253
+  name: Add Need Button
+  component:
+    name-code: EIC1008
+    label: Add need
+    on-click: EALC27626
+
+- name-code: EAIC28254
+  name: Remove Need Button
+  component:
+    name-code: EIC1008
+    label: Remove need
+    on-click: EALC27627
