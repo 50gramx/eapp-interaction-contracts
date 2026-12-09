@@ -12956,3 +12956,227 @@
     - command: open-page
       page: EAIP27064
       title: Problem solving
+
+# Board: move a story. Pick the story (its row on the board), then a column; the reason is
+# read from the reason field. The operator decides what is allowed and says why when it is not.
+- name-code: EALC31100
+  name: Pick Story To Move
+  context:
+    expects:
+    - id: ELVT1007
+    - title: ELVT1007
+    steps:
+    - command: set
+      target: EAIV31102
+      value: id
+    - command: set
+      target: EAIV31103
+      value: title
+    - command: set
+      target: EAIV31105
+      value: ""
+
+- name-code: EALC31101
+  name: Move To To Do
+  context:
+    steps:
+    - command: set
+      target: EAIV31100
+      value: {}
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28573
+      value: EAIV31102
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28574
+      value: to_do
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28575
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28576
+      value: EAIV31104
+    - command: mesh-invoke
+      error-to: EAIV31105
+      on-error:
+      - command: notify
+        text: EAIV31105
+      - command: return
+      capability: EAMC27210
+      request: EAIV31100
+      assign-to: EAIV31101
+    - command: get-map-value
+      target-map: EAIV31101
+      key: tell_user
+      assign-to: EAIV31105
+    - command: notify
+      text: EAIV31105
+    - command: call
+      capability: EALC27085
+
+- name-code: EALC31102
+  name: Move To In Progress
+  context:
+    steps:
+    - command: set
+      target: EAIV31100
+      value: {}
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28573
+      value: EAIV31102
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28574
+      value: in_progress
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28575
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28576
+      value: EAIV31104
+    - command: mesh-invoke
+      error-to: EAIV31105
+      on-error:
+      - command: notify
+        text: EAIV31105
+      - command: return
+      capability: EAMC27210
+      request: EAIV31100
+      assign-to: EAIV31101
+    - command: get-map-value
+      target-map: EAIV31101
+      key: tell_user
+      assign-to: EAIV31105
+    - command: notify
+      text: EAIV31105
+    - command: call
+      capability: EALC27085
+
+- name-code: EALC31103
+  name: Move To In Review
+  context:
+    steps:
+    - command: set
+      target: EAIV31100
+      value: {}
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28573
+      value: EAIV31102
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28574
+      value: in_review
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28575
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28576
+      value: EAIV31104
+    - command: mesh-invoke
+      error-to: EAIV31105
+      on-error:
+      - command: notify
+        text: EAIV31105
+      - command: return
+      capability: EAMC27210
+      request: EAIV31100
+      assign-to: EAIV31101
+    - command: get-map-value
+      target-map: EAIV31101
+      key: tell_user
+      assign-to: EAIV31105
+    - command: notify
+      text: EAIV31105
+    - command: call
+      capability: EALC27085
+
+- name-code: EALC31104
+  name: Move To Blocked
+  context:
+    steps:
+    - command: set
+      target: EAIV31100
+      value: {}
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28573
+      value: EAIV31102
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28574
+      value: blocked
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28575
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28576
+      value: EAIV31104
+    - command: mesh-invoke
+      error-to: EAIV31105
+      on-error:
+      - command: notify
+        text: EAIV31105
+      - command: return
+      capability: EAMC27210
+      request: EAIV31100
+      assign-to: EAIV31101
+    - command: get-map-value
+      target-map: EAIV31101
+      key: tell_user
+      assign-to: EAIV31105
+    - command: notify
+      text: EAIV31105
+    - command: call
+      capability: EALC27085
+
+- name-code: EALC31105
+  name: Move To Done
+  context:
+    steps:
+    - command: set
+      target: EAIV31100
+      value: {}
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28573
+      value: EAIV31102
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28574
+      value: done
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28575
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28576
+      value: EAIV31104
+    - command: mesh-invoke
+      error-to: EAIV31105
+      on-error:
+      - command: notify
+        text: EAIV31105
+      - command: return
+      capability: EAMC27210
+      request: EAIV31100
+      assign-to: EAIV31101
+    - command: get-map-value
+      target-map: EAIV31101
+      key: tell_user
+      assign-to: EAIV31105
+    - command: notify
+      text: EAIV31105
+    - command: call
+      capability: EALC27085

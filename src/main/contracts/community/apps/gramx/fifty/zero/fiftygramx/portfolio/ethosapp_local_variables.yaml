@@ -3574,3 +3574,36 @@
   name: Owner Claim Answer
   type: ELVT1021
   default: {}
+
+# Board: move a story (release 35 board moves, boardmove.go; EAMC27210)
+- name-code: EAIV31100
+  name: Move Story Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31101
+  name: Move Story Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31102
+  name: Story To Move
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31103
+  name: Moving
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31104
+  name: Move Reason
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31105
+  name: Move Message
+  type: ELVT1007
+  default: ''

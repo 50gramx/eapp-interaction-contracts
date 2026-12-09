@@ -1925,3 +1925,11 @@
   mode: action
   scope: gramx
   mesh: {context: discover, method: EAMC27206, expects: EAMV27388, returns: EAMV27389}
+
+# EAMC27210 - Story Move: a person moves a story to a board column; an agent never accepts one (boardmove.go).
+- name-code: EAMC27210
+  name: Story Move
+  operator: portfolio.story.move
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27210, expects: EAMV27394, returns: EAMV27395}

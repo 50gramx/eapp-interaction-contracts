@@ -87,6 +87,7 @@
     children-components:
     - EAIT27050
     - EAIT27051
+    - EAIT31100
 
 - name-code: EAIP27007
   name: My Work

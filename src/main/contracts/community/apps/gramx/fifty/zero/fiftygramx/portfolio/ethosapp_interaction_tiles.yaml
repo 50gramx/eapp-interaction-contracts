@@ -2195,3 +2195,20 @@
     - EAIC28452
     - EAIC28453
     - EAIC28454
+
+# Board: move a story to a column. Phone and desktop: pick the story, then the column (a menu per row is an engine growth item).
+- name-code: EAIT31100
+  name: Move Story
+  about: Pick a story, then the column it moves to
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28500
+    - EAIC28501
+    - EAIC28502
+    - EAIC28503
+    - EAIC28504
+    - EAIC28505
+    - EAIC28506
+    - EAIC28507
+    - EAIC28508

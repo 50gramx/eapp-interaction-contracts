@@ -10894,3 +10894,71 @@
   component:
     name-code: EIC1004
     label: Research
+
+# Board: move a story (tile EAIT31100)
+- name-code: EAIC28500
+  name: Move Pick List
+  component:
+    name-code: EIC1026
+    source: EAIV27064.eamvt27078
+    title-field: title
+    trailing-text-field: status
+    on-item-tap: EALC31100
+    empty-message: No stories in this sprint yet.
+
+- name-code: EAIC28501
+  name: Moving Sentence
+  component:
+    name-code: EIC1020
+    text: EAIV31103
+    variant: body01
+
+- name-code: EAIC28502
+  name: Move Reason Field
+  component:
+    name-code: EIC1009
+    label: Why (needed to block a story or to reopen a done one)
+    hint-text: The reason is kept with the story
+    text-bind: EAIV31104
+
+- name-code: EAIC28503
+  name: Move To To Do Button
+  component:
+    name-code: EIC1006
+    label: To do
+    on-click: EALC31101
+
+- name-code: EAIC28504
+  name: Move To In Progress Button
+  component:
+    name-code: EIC1006
+    label: In progress
+    on-click: EALC31102
+
+- name-code: EAIC28505
+  name: Move To In Review Button
+  component:
+    name-code: EIC1006
+    label: In review
+    on-click: EALC31103
+
+- name-code: EAIC28506
+  name: Move To Blocked Button
+  component:
+    name-code: EIC1006
+    label: Blocked
+    on-click: EALC31104
+
+- name-code: EAIC28507
+  name: Move To Done Button
+  component:
+    name-code: EIC1006
+    label: Done
+    on-click: EALC31105
+
+- name-code: EAIC28508
+  name: Move Message
+  component:
+    name-code: EIC1020
+    text: EAIV31105
+    variant: body01

@@ -7115,3 +7115,77 @@
       name: error
       type: ELVT1007
       default: ""
+
+# EAMV27394 - Story Move Request: story, to (to_do, in_progress, in_review, blocked, done), by, reason, base_revision, runs (boardmove.go).
+- name-code: EAMV27394
+  name: Story Move Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28573
+      name: story
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28574
+      name: to
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28575
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28576
+      name: reason
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28577
+      name: base_revision
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28578
+      name: runs
+      type: ELVT1007
+      default: ""
+
+# EAMV27395 - Story Move Answer: the story's column after the move, who made it, and what the board says (boardmove.go).
+- name-code: EAMV27395
+  name: Story Move Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28579
+      name: story
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28580
+      name: from
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28581
+      name: to
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28582
+      name: status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28583
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28584
+      name: by_kind
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28585
+      name: manual
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28586
+      name: tell_user
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28587
+      name: error
+      type: ELVT1007
+      default: ""
