@@ -3742,7 +3742,7 @@
   name: "Pick solution"
   component:
     name-code: "EIC1026"
-    source: "EAIV27193.eamvtEAMVT27429"
+    source: "EAIV27193.eamvt27429"
     title-field: "title"
     on-item-tap: "EALC27213"
     empty-message: "No solutions yet. Make a solution on the portfolio map."
@@ -3759,7 +3759,7 @@
   name: "Solution vision sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27194.eamvtEAMVT27426.eamvtEAMVT27435"
+    source: "EAIV27194.eamvt27426.eamvt27435"
     columns:
       - "Section"
       - "Words"
@@ -4007,7 +4007,7 @@
   name: "Solution context sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27204.eamvtEAMVT27452.eamvtEAMVT27458"
+    source: "EAIV27204.eamvt27452.eamvt27458"
     columns:
       - "Section"
       - "Words"
@@ -4023,7 +4023,7 @@
   name: "Solution constraints"
   component:
     name-code: "EIC1032"
-    source: "EAIV27204.eamvtEAMVT27452.eamvtEAMVT27459"
+    source: "EAIV27204.eamvt27452.eamvt27459"
     columns:
       - "Constraint"
       - "Kind"
@@ -4278,7 +4278,7 @@
   name: "Solution decided"
   component:
     name-code: "EIC1032"
-    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27501"
+    source: "EAIV27215.eamvt27495.eamvt27501"
     columns:
       - "Decided"
       - "Decision"
@@ -4292,7 +4292,7 @@
   name: "Solution still being explored"
   component:
     name-code: "EIC1032"
-    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27502"
+    source: "EAIV27215.eamvt27495.eamvt27502"
     columns:
       - "Open question"
     fields:
@@ -4329,7 +4329,7 @@
   name: "Pick open question list"
   component:
     name-code: "EIC1026"
-    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27502"
+    source: "EAIV27215.eamvt27495.eamvt27502"
     title-field: "text"
     on-item-tap: "EALC27255"
     empty-message: "No open questions."
@@ -4359,7 +4359,7 @@
   name: "Solution requirements"
   component:
     name-code: "EIC1032"
-    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27503"
+    source: "EAIV27215.eamvt27495.eamvt27503"
     columns:
       - "Requirement"
       - "Target"
@@ -4375,7 +4375,7 @@
   name: "Pick requirement list"
   component:
     name-code: "EIC1026"
-    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27503"
+    source: "EAIV27215.eamvt27495.eamvt27503"
     title-field: "name"
     on-item-tap: "EALC27259"
     empty-message: "No requirements yet."
@@ -4457,7 +4457,7 @@
   name: "Solution compliance"
   component:
     name-code: "EIC1032"
-    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27504"
+    source: "EAIV27215.eamvt27495.eamvt27504"
     columns:
       - "Item"
       - "Status"
@@ -4469,7 +4469,7 @@
   name: "Pick compliance list"
   component:
     name-code: "EIC1026"
-    source: "EAIV27215.eamvtEAMVT27495.eamvtEAMVT27504"
+    source: "EAIV27215.eamvt27495.eamvt27504"
     title-field: "name"
     on-item-tap: "EALC27261"
     empty-message: "No compliance items yet."
@@ -4528,7 +4528,7 @@
   name: "Pick Product"
   component:
     name-code: "EIC1026"
-    source: "EAIV27234.eamvtEAMVT27565"
+    source: "EAIV27234.eamvt27565"
     title-field: "title"
     on-item-tap: "EALC27265"
     empty-message: "No products yet. Make one on the portfolio map."
@@ -4543,7 +4543,7 @@
   name: "Product Vision sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27235.eamvtEAMVT27560.eamvtEAMVT27539"
+    source: "EAIV27235.eamvt27560.eamvt27539"
     columns:
       - "Section"
       - "Words"
@@ -4764,7 +4764,7 @@
   name: "Pick Persona"
   component:
     name-code: "EIC1026"
-    source: "EAIV27253.eamvtEAMVT27604"
+    source: "EAIV27253.eamvt27604"
     title-field: "title"
     on-item-tap: "EALC27283"
     empty-message: "No personas yet. Add one on this screen."
@@ -4779,7 +4779,7 @@
   name: "Personas sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27254.eamvtEAMVT27599.eamvtEAMVT27581"
+    source: "EAIV27254.eamvt27599.eamvt27581"
     columns:
       - "Section"
       - "Words"
@@ -5016,7 +5016,7 @@
   name: "Pick Persona"
   component:
     name-code: "EIC1026"
-    source: "EAIV27271.eamvtEAMVT27633"
+    source: "EAIV27271.eamvt27633"
     title-field: "title"
     on-item-tap: "EALC27302"
     empty-message: "No personas yet. Add one on the Personas screen first."
@@ -5031,7 +5031,7 @@
   name: "Empathy map sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27272.eamvtEAMVT27628.eamvtEAMVT27618"
+    source: "EAIV27272.eamvt27628.eamvt27618"
     columns:
       - "Section"
       - "Words"
@@ -5213,7 +5213,7 @@
   name: "Pick Persona"
   component:
     name-code: "EIC1026"
-    source: "EAIV27283.eamvtEAMVT27659"
+    source: "EAIV27283.eamvt27659"
     title-field: "title"
     on-item-tap: "EALC27320"
     empty-message: "No personas yet. Add one on the Personas screen first."
@@ -5228,7 +5228,7 @@
   name: "Journey map sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27284.eamvtEAMVT27654.eamvtEAMVT27644"
+    source: "EAIV27284.eamvt27654.eamvt27644"
     columns:
       - "Section"
       - "Words"
@@ -5410,7 +5410,7 @@
   name: "Pick Product"
   component:
     name-code: "EIC1026"
-    source: "EAIV27295.eamvtEAMVT27685"
+    source: "EAIV27295.eamvt27685"
     title-field: "title"
     on-item-tap: "EALC27338"
     empty-message: "No products yet. Make one on the portfolio map."
@@ -5425,7 +5425,7 @@
   name: "Roadmap sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27296.eamvtEAMVT27680.eamvtEAMVT27670"
+    source: "EAIV27296.eamvt27680.eamvt27670"
     columns:
       - "Section"
       - "Words"
@@ -5614,7 +5614,7 @@
   name: "Pick Study"
   component:
     name-code: "EIC1026"
-    source: "EAIV27307.eamvtEAMVT27726"
+    source: "EAIV27307.eamvt27726"
     title-field: "title"
     on-item-tap: "EALC27359"
     empty-message: "No studies logged yet. Log the first study on this screen."
@@ -5629,7 +5629,7 @@
   name: "Research log sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27308.eamvtEAMVT27721.eamvtEAMVT27702"
+    source: "EAIV27308.eamvt27721.eamvt27702"
     columns:
       - "Section"
       - "Words"
@@ -5844,7 +5844,7 @@
   name: "Pick Period"
   component:
     name-code: "EIC1026"
-    source: "EAIV27326.eamvtEAMVT27781"
+    source: "EAIV27326.eamvt27781"
     title-field: "title"
     on-item-tap: "EALC27375"
     empty-message: "No periods yet. Add the first statement on this screen."
@@ -5859,7 +5859,7 @@
   name: "Business figures sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27327.eamvtEAMVT27776.eamvtEAMVT27750"
+    source: "EAIV27327.eamvt27776.eamvt27750"
     columns:
       - "Section"
       - "Words"
@@ -6117,7 +6117,7 @@
   name: "Pick Supplier"
   component:
     name-code: "EIC1026"
-    source: "EAIV27348.eamvtEAMVT27825"
+    source: "EAIV27348.eamvt27825"
     title-field: "title"
     on-item-tap: "EALC27394"
     empty-message: "No suppliers yet. Add the first supplier on this screen."
@@ -6132,7 +6132,7 @@
   name: "Suppliers and contracts sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27349.eamvtEAMVT27820.eamvtEAMVT27801"
+    source: "EAIV27349.eamvt27820.eamvt27801"
     columns:
       - "Section"
       - "Words"
@@ -6347,7 +6347,7 @@
   name: "Pick Hypothesis"
   component:
     name-code: "EIC1026"
-    source: "EAIV27367.eamvtEAMVT27878"
+    source: "EAIV27367.eamvt27878"
     title-field: "title"
     on-item-tap: "EALC27410"
     empty-message: "No hypotheses yet. Add one on a feature."
@@ -6362,7 +6362,7 @@
   name: "Lean UX hypothesis sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27368.eamvtEAMVT27873.eamvtEAMVT27848"
+    source: "EAIV27368.eamvt27873.eamvt27848"
     columns:
       - "Section"
       - "Words"
@@ -6635,7 +6635,7 @@
   name: "Pick Product"
   component:
     name-code: "EIC1026"
-    source: "EAIV27388.eamvtEAMVT27918"
+    source: "EAIV27388.eamvt27918"
     title-field: "title"
     on-item-tap: "EALC27431"
     empty-message: "No products yet. Make one on the product vision screen."
@@ -6650,7 +6650,7 @@
   name: "Definition of Done sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27389.eamvtEAMVT27913.eamvtEAMVT27896"
+    source: "EAIV27389.eamvt27913.eamvt27896"
     columns:
       - "Section"
       - "Words"
@@ -6847,7 +6847,7 @@
   name: "Pick Team"
   component:
     name-code: "EIC1026"
-    source: "EAIV27403.eamvtEAMVT27955"
+    source: "EAIV27403.eamvt27955"
     title-field: "title"
     on-item-tap: "EALC27449"
     empty-message: "No teams yet. Add the first team on this screen."
@@ -6862,7 +6862,7 @@
   name: "Team charter sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27404.eamvtEAMVT27950.eamvtEAMVT27933"
+    source: "EAIV27404.eamvt27950.eamvt27933"
     columns:
       - "Section"
       - "Words"
@@ -7079,7 +7079,7 @@
   name: "Pick Value stream"
   component:
     name-code: "EIC1026"
-    source: "EAIV27420.eamvtEAMVT27997"
+    source: "EAIV27420.eamvt27997"
     title-field: "title"
     on-item-tap: "EALC27467"
     empty-message: "No value streams yet. Plan a value stream workshop, or add one on this screen."
@@ -7094,7 +7094,7 @@
   name: "Value streams sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27421.eamvtEAMVT27992.eamvtEAMVT27974"
+    source: "EAIV27421.eamvt27992.eamvt27974"
     columns:
       - "Section"
       - "Words"
@@ -7310,7 +7310,7 @@
   name: "Pick Budget"
   component:
     name-code: "EIC1026"
-    source: "EAIV27438.eamvtEAMVT28060"
+    source: "EAIV27438.eamvt28060"
     title-field: "title"
     on-item-tap: "EALC27483"
     empty-message: "Add a value stream first; each value stream has its own budget."
@@ -7325,7 +7325,7 @@
   name: "Budgets and guardrails sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27439.eamvtEAMVT28055.eamvtEAMVT28025"
+    source: "EAIV27439.eamvt28055.eamvt28025"
     columns:
       - "Section"
       - "Words"
@@ -7573,7 +7573,7 @@
   name: "Pick Program increment"
   component:
     name-code: "EIC1026"
-    source: "EAIV27462.eamvtEAMVT28097"
+    source: "EAIV27462.eamvt28097"
     title-field: "title"
     on-item-tap: "EALC27499"
     empty-message: "No program increments yet. Plan a PI, and its measures appear here."
@@ -7588,7 +7588,7 @@
   name: "Portfolio metrics sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27463.eamvtEAMVT28092.eamvtEAMVT28075"
+    source: "EAIV27463.eamvt28092.eamvt28075"
     columns:
       - "Section"
       - "Words"
@@ -7774,7 +7774,7 @@
   name: "Personas count"
   component:
     name-code: "EIC1020"
-    text: "EAIV27235.eamvtEAMVT27560.eamvtEAMVT28099"
+    text: "EAIV27235.eamvt27560.eamvt28099"
     variant: "body01"
 
 # Generated by tools/gen_document.py from tows.yaml (TOWS strategies).
@@ -7793,7 +7793,7 @@
   name: "Pick Portfolio"
   component:
     name-code: "EIC1026"
-    source: "EAIV27477.eamvtEAMVT28168"
+    source: "EAIV27477.eamvt28168"
     title-field: "title"
     on-item-tap: "EALC27515"
     empty-message: "Add a portfolio first; its TOWS strategies are named there."
@@ -7808,7 +7808,7 @@
   name: "TOWS strategies sections"
   component:
     name-code: "EIC1032"
-    source: "EAIV27478.eamvtEAMVT28163.eamvtEAMVT28125"
+    source: "EAIV27478.eamvt28163.eamvt28125"
     columns:
       - "Section"
       - "Words"
@@ -8063,7 +8063,7 @@
   name: "Backlog Sprints"
   component:
     name-code: "EIC1026"
-    source: "EAIV27501.eamvtEAMVT28185"
+    source: "EAIV27501.eamvt28185"
     title-field: "title"
     subtitle-field: "detail"
     on-item-tap: "EALC27540"
@@ -8072,7 +8072,7 @@
   name: "Backlog List"
   component:
     name-code: "EIC1026"
-    source: "EAIV27501.eamvtEAMVT28184"
+    source: "EAIV27501.eamvt28184"
     title-field: "title"
     subtitle-field: "detail"
     trailing-text-field: "sprint_title"
@@ -8082,7 +8082,7 @@
   name: "Backlog Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27501.eamvtEAMVT28186"
+    text: "EAIV27501.eamvt28186"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28037"
@@ -8107,7 +8107,7 @@
   name: "Search Results"
   component:
     name-code: "EIC1026"
-    source: "EAIV27505.eamvtEAMVT28196"
+    source: "EAIV27505.eamvt28196"
     title-field: "title"
     subtitle-field: "detail"
     on-item-tap: "EALC27010"
@@ -8116,13 +8116,13 @@
   name: "Search Count"
   component:
     name-code: "EIC1020"
-    text: "EAIV27505.eamvtEAMVT28197"
+    text: "EAIV27505.eamvt28197"
     variant: "body01"
 - name-code: "EAIC28042"
   name: "Search Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27505.eamvtEAMVT28198"
+    text: "EAIV27505.eamvt28198"
     variant: "body01"
     color: "negative"
 
@@ -8198,7 +8198,7 @@
   name: "Saved Views List"
   component:
     name-code: "EIC1026"
-    source: "EAIV27507.eamvtEAMVT28203"
+    source: "EAIV27507.eamvt28203"
     title-field: "name"
     subtitle-field: "query"
     on-item-tap: "EALC27535"
@@ -8218,7 +8218,7 @@
   name: "Approvals List"
   component:
     name-code: "EIC1026"
-    source: "EAIV27512.eamvtEAMVT28218"
+    source: "EAIV27512.eamvt28218"
     title-field: "title"
     subtitle-field: "detail"
     on-item-tap: "EALC27542"
@@ -8227,14 +8227,14 @@
   name: "Approvals Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27512.eamvtEAMVT28219"
+    text: "EAIV27512.eamvt28219"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28051"
   name: "Saved View Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27509.eamvtEAMVT28208"
+    text: "EAIV27509.eamvt28208"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28052"
@@ -8284,21 +8284,21 @@
   name: "Decision Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27520.eamvtEAMVT27103"
+    text: "EAIV27520.eamvt27103"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28067"
   name: "Release Decision Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27527.eamvtEAMVT27145"
+    text: "EAIV27527.eamvt27145"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28060"
   name: "Commit Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27519.eamvtEAMVT27042"
+    text: "EAIV27519.eamvt27042"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28061"
@@ -8317,21 +8317,21 @@
   name: "Backlog Commit Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27519.eamvtEAMVT27042"
+    text: "EAIV27519.eamvt27042"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28066"
   name: "Rank Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27526.eamvtEAMVT28188"
+    text: "EAIV27526.eamvt28188"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28068"
   name: "Home Summary"
   component:
     name-code: "EIC1020"
-    text: "EAIV27529.eamvtEAMVT28236"
+    text: "EAIV27529.eamvt28236"
     variant: "heading01"
 - name-code: "EAIC28069"
   name: "Needs You Header"
@@ -8342,7 +8342,7 @@
   name: "Needs You List"
   component:
     name-code: "EIC1026"
-    source: "EAIV27529.eamvtEAMVT28237"
+    source: "EAIV27529.eamvt28237"
     title-field: "title"
     subtitle-field: "detail"
     on-item-tap: "EALC27010"
@@ -8351,7 +8351,7 @@
   name: "Home Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27529.eamvtEAMVT28244"
+    text: "EAIV27529.eamvt28244"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28072"
@@ -8363,25 +8363,25 @@
   name: "Sprint Title"
   component:
     name-code: "EIC1020"
-    text: "EAIV27529.eamvtEAMVT28240"
+    text: "EAIV27529.eamvt28240"
     variant: "body01"
 - name-code: "EAIC28074"
   name: "Sprint Detail"
   component:
     name-code: "EIC1020"
-    text: "EAIV27529.eamvtEAMVT28241"
+    text: "EAIV27529.eamvt28241"
     variant: "body01"
 - name-code: "EAIC28075"
   name: "Gates Waiting"
   component:
     name-code: "EIC1020"
-    text: "EAIV27529.eamvtEAMVT28239"
+    text: "EAIV27529.eamvt28239"
     variant: "body01"
 - name-code: "EAIC28076"
   name: "Next Ceremony"
   component:
     name-code: "EIC1020"
-    text: "EAIV27529.eamvtEAMVT28242"
+    text: "EAIV27529.eamvt28242"
     variant: "body01"
 - name-code: "EAIC28077"
   name: "Cost Header"
@@ -8392,7 +8392,7 @@
   name: "Cost Detail"
   component:
     name-code: "EIC1020"
-    text: "EAIV27529.eamvtEAMVT28243"
+    text: "EAIV27529.eamvt28243"
     variant: "body01"
 
 # Release 26, Home: my work today, the sprint's counts, the gates waiting on the person.
@@ -8406,7 +8406,7 @@
   name: "My Work List"
   component:
     name-code: "EIC1026"
-    source: "EAIV27529.eamvtEAMVT28389"
+    source: "EAIV27529.eamvt28389"
     title-field: "title"
     subtitle-field: "detail"
     on-item-tap: "EALC27010"
@@ -8416,7 +8416,7 @@
   name: "Sprint Counts"
   component:
     name-code: "EIC1020"
-    text: "EAIV27529.eamvtEAMVT28391"
+    text: "EAIV27529.eamvt28391"
     variant: "body01"
 
 - name-code: "EAIC28163"
@@ -8429,7 +8429,7 @@
   name: "Gates List"
   component:
     name-code: "EIC1026"
-    source: "EAIV27529.eamvtEAMVT28390"
+    source: "EAIV27529.eamvt28390"
     title-field: "title"
     subtitle-field: "detail"
     on-item-tap: "EALC27010"
@@ -8446,7 +8446,7 @@
   name: "Roles Mine Text"
   component:
     name-code: "EIC1020"
-    text: "EAIV27532.eamvtEAMVT28270"
+    text: "EAIV27532.eamvt28270"
     variant: "body01"
 
 - name-code: "EAIC28081"
@@ -8459,7 +8459,7 @@
   name: "Roles People List"
   component:
     name-code: "EIC1026"
-    source: "EAIV27531.eamvtEAMVT28262"
+    source: "EAIV27531.eamvt28262"
     title-field: "person"
     subtitle-field: "roles_detail"
     on-item-tap: "EALC27557"
@@ -8498,7 +8498,7 @@
   name: "Roles Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27534.eamvtEAMVT28282"
+    text: "EAIV27534.eamvt28282"
     variant: "body01"
     color: "negative"
 
@@ -8526,7 +8526,7 @@
   name: "Home Sections List"
   component:
     name-code: "EIC1026"
-    source: "EAIV27529.eamvtEAMVT28252"
+    source: "EAIV27529.eamvt28252"
     title-field: "title"
     subtitle-field: "detail"
     empty-message: "Nothing to show for your role yet."
@@ -8541,7 +8541,7 @@
   name: "Spaces List"
   component:
     name-code: "EIC1026"
-    source: "EAIV27540.eamvtEAMVT28301"
+    source: "EAIV27540.eamvt28301"
     title-field: "name"
     subtitle-field: "detail"
     empty-message: "No company space yet. Create one below."
@@ -8554,7 +8554,7 @@
   name: "Guest Spaces List"
   component:
     name-code: "EIC1026"
-    source: "EAIV27540.eamvtEAMVT28302"
+    source: "EAIV27540.eamvt28302"
     title-field: "name"
     subtitle-field: "detail"
     empty-message: "You are not a guest in any space."
@@ -8595,7 +8595,7 @@
   name: "Space Create Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27538.eamvtEAMVT28293"
+    text: "EAIV27538.eamvt28293"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28102"
@@ -8625,7 +8625,7 @@
   name: "Start Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27544.eamvtEAMVT28320"
+    text: "EAIV27544.eamvt28320"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28107"
@@ -8656,13 +8656,13 @@
   name: "Invite Summary"
   component:
     name-code: "EIC1020"
-    text: "EAIV27542.eamvtEAMVT28312"
+    text: "EAIV27542.eamvt28312"
     variant: "body01"
 - name-code: "EAIC28112"
   name: "Invite Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27542.eamvtEAMVT28313"
+    text: "EAIV27542.eamvt28313"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28113"
@@ -8831,28 +8831,28 @@
   name: Cost Total
   component:
     name-code: EIC1020
-    text: "EAIV31003.eamvtEAMVT28405"
+    text: "EAIV31003.eamvt28405"
     variant: "body01"
 
 - name-code: EAIC28141
   name: Cost Credited
   component:
     name-code: EIC1020
-    text: "EAIV31003.eamvtEAMVT28406"
+    text: "EAIV31003.eamvt28406"
     variant: "body01"
 
 - name-code: EAIC28142
   name: Cost Paid
   component:
     name-code: EIC1020
-    text: "EAIV31003.eamvtEAMVT28407"
+    text: "EAIV31003.eamvt28407"
     variant: "body01"
 
 - name-code: EAIC28143
   name: Cost By Operator
   component:
     name-code: EIC1026
-    source: EAIV31003.eamvtEAMVT28410
+    source: EAIV31003.eamvt28410
     title-field: title
     subtitle-field: total
     trailing-text-field: paid
@@ -8862,7 +8862,7 @@
   name: Cost Receipts
   component:
     name-code: EIC1026
-    source: EAIV31003.eamvtEAMVT28411
+    source: EAIV31003.eamvt28411
     title-field: receipt_id
     subtitle-field: where
     trailing-text-field: amount
@@ -8892,7 +8892,7 @@
   name: Team People
   component:
     name-code: EIC1026
-    source: EAIV31005.eamvtEAMVT28426
+    source: EAIV31005.eamvt28426
     title-field: person
     subtitle-field: roles_detail
     trailing-text-field: load
@@ -8908,7 +8908,7 @@
   name: Team Agents
   component:
     name-code: EIC1026
-    source: EAIV31005.eamvtEAMVT28430
+    source: EAIV31005.eamvt28430
     title-field: agent
     subtitle-field: work_open
     trailing-text-field: cost_to_date
@@ -8953,7 +8953,7 @@
   name: Discussions List
   component:
     name-code: EIC1026
-    source: EAIV31007.eamvtEAMVT28445
+    source: EAIV31007.eamvt28445
     title-field: item_title
     subtitle-field: last_body
     trailing-text-field: replies
