@@ -1530,3 +1530,31 @@
     - "EAIC28059"
     - "EAIC28067"
     - "EAIC28060"
+- name-code: "EAIT27123"
+  name: "Needs you"
+  about: "What needs this person first"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28069"
+    - "EAIC28070"
+    - "EAIC28071"
+- name-code: "EAIT27124"
+  name: "This sprint"
+  about: "The active sprint's health, and the gates waiting"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28072"
+    - "EAIC28073"
+    - "EAIC28074"
+    - "EAIC28075"
+- name-code: "EAIT27125"
+  name: "Ceremony and cost"
+  about: "The next ceremony and what the work has cost"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28076"
+    - "EAIC28077"
+    - "EAIC28078"

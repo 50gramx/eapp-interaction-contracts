@@ -596,3 +596,17 @@
     name-code: "EIC1005"
     children-components:
     - "EAIT27122"
+
+- name-code: "EAIP27043"
+  name: "Home"
+  navigation:
+    heading: "Home"
+    label: "Home"
+    order: 5
+  on-appear: "EALC27547"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT27123"
+    - "EAIT27124"
+    - "EAIT27125"

@@ -1434,3 +1434,13 @@
     method: "EAMC27146"
     expects: "EAMV27315"
     returns: "EAMV27317"
+- name-code: "EAMC27150"
+  name: "Home"
+  operator: "portfolio.home.get"
+  mode: "read_only"
+  scope: "gramx"
+  mesh:
+    context: "discover"
+    method: "EAMC27150"
+    expects: "EAMV27326"
+    returns: "EAMV27327"
