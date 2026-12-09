@@ -11798,3 +11798,125 @@
     - command: open-page
       page: EAIP27064
       title: Problem solving
+
+# Release 34, Evo quick capture (EALC27670-27675).
+- name-code: EALC27670
+  name: Load Drafts
+  context:
+    steps:
+    - command: set
+      target: EAIV27663
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27663
+      key: EAMVT28551
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27665
+      on-error:
+        - command: notify
+          text: EAIV27665
+        - command: return
+      capability: EAMC27204
+      request: EAIV27663
+      assign-to: EAIV27664
+
+- name-code: EALC27671
+  name: Capture Draft
+  context:
+    steps:
+    - command: set
+      target: EAIV27663
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27663
+      key: EAMVT28551
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27663
+      key: EAMVT28552
+      value: EAIV27666
+    - command: mesh-invoke
+      error-to: EAIV27665
+      on-error:
+        - command: notify
+          text: EAIV27665
+        - command: return
+      capability: EAMC27203
+      request: EAIV27663
+      assign-to: EAIV27664
+    - command: call
+      capability: EALC27670
+
+- name-code: EALC27672
+  name: Pick Draft
+  context:
+    steps:
+    - command: set
+      target: EAIV27010
+      value: id
+
+- name-code: EALC27673
+  name: Accept Draft
+  context:
+    steps:
+    - command: set
+      target: EAIV27663
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27663
+      key: EAMVT28550
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27663
+      key: EAMVT28551
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27663
+      key: EAMVT28554
+      value: EAIV27667
+    - command: mesh-invoke
+      error-to: EAIV27665
+      on-error:
+        - command: notify
+          text: EAIV27665
+        - command: return
+      capability: EAMC27206
+      request: EAIV27663
+      assign-to: EAIV27664
+    - command: call
+      capability: EALC27670
+
+- name-code: EALC27674
+  name: Drop Draft
+  context:
+    steps:
+    - command: set
+      target: EAIV27663
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27663
+      key: EAMVT28550
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27663
+      key: EAMVT28551
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27665
+      on-error:
+        - command: notify
+          text: EAIV27665
+        - command: return
+      capability: EAMC27205
+      request: EAIV27663
+      assign-to: EAIV27664
+    - command: call
+      capability: EALC27670
+
+- name-code: EALC27675
+  name: Ask Evo
+  context:
+    steps:
+    - command: notify
+      text: 'Evo is not connected here yet. The draft waits for you to accept it or drop it.'

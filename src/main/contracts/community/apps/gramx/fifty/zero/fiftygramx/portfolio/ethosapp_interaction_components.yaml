@@ -10545,3 +10545,87 @@
     label: Problem solving
     on-click: EALC27663
 
+
+# Release 34, Evo quick capture (EAIP27066).
+- name-code: EAIC28407
+  name: Capture Heading
+  component:
+    name-code: EIC1004
+    label: Capture
+
+- name-code: EAIC28408
+  name: Capture Intro
+  component:
+    name-code: EIC1020
+    text: 'Write a few words. It stays a draft until you accept it into a sprint or drop it.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28409
+  name: Capture Text Field
+  component:
+    name-code: EIC1009
+    label: Capture
+    hint-text: 'A few words'
+    text-bind: EAIV27666
+
+- name-code: EAIC28410
+  name: Capture Button
+  component:
+    name-code: EIC1006
+    label: Capture
+    on-click: EALC27671
+
+- name-code: EAIC28411
+  name: Drafts Heading
+  component:
+    name-code: EIC1004
+    label: Your drafts
+
+- name-code: EAIC28412
+  name: Drafts List
+  component:
+    name-code: EIC1026
+    source: EAIV27664.eamvt28555
+    title-field: title
+    subtitle-field: status
+    on-item-tap: EALC27672
+    empty-message: 'No drafts waiting.'
+
+- name-code: EAIC28413
+  name: Accept Sprint Field
+  component:
+    name-code: EIC1009
+    label: Sprint
+    hint-text: 'The sprint it goes into'
+    text-bind: EAIV27667
+
+- name-code: EAIC28414
+  name: Accept Button
+  component:
+    name-code: EIC1006
+    label: Accept into the sprint
+    on-click: EALC27673
+
+- name-code: EAIC28415
+  name: Drop Button
+  component:
+    name-code: EIC1008
+    label: Drop
+    on-click: EALC27674
+
+- name-code: EAIC28416
+  name: Evo Not Connected
+  component:
+    name-code: EIC1008
+    label: Ask Evo to sort it out
+    on-click: EALC27675
+
+- name-code: EAIC28417
+  name: Capture Error
+  component:
+    name-code: EIC1020
+    text: EAIV27665
+    variant: body01
+    color: on-surface-subtle
+

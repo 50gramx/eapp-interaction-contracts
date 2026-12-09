@@ -7019,3 +7019,53 @@
       name: error
       type: ELVT1007
       default: ""
+
+# EAMV27388 - Draft Request: release 34, Evo quick capture (release34.go)
+- name-code: EAMV27388
+  name: Draft Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28550
+      name: item
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28551
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28552
+      name: text
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28553
+      name: kind
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28554
+      name: sprint
+      type: ELVT1007
+      default: ""
+
+# EAMV27389 - Draft Answer: release 34, Evo quick capture (release34.go)
+- name-code: EAMV27389
+  name: Draft Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28555
+      name: drafts
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28556
+      name: draft
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28557
+      name: story
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28558
+      name: error
+      type: ELVT1007
+      default: ""

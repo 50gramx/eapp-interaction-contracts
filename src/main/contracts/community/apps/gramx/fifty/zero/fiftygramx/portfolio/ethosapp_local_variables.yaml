@@ -3289,3 +3289,31 @@
   name: Improvement Sprint
   type: ELVT1007
   default: ''
+
+# Release 34, Evo quick capture: the request and answer, the error, the capture text and the sprint.
+- name-code: EAIV27663
+  name: Draft Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27664
+  name: Draft Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27665
+  name: Draft Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27666
+  name: Capture Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27667
+  name: Capture Sprint
+  type: ELVT1007
+  default: ''

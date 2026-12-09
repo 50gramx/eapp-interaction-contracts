@@ -1877,3 +1877,35 @@
   mode: read_only
   scope: gramx
   mesh: {context: discover, method: EAMC27202, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27203 - Draft Capture: release 34, Evo quick capture (9 Dec 2026)
+- name-code: EAMC27203
+  name: Draft Capture
+  operator: portfolio.draft.capture
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27203, expects: EAMV27388, returns: EAMV27389}
+
+# EAMC27204 - Draft List: release 34, Evo quick capture (9 Dec 2026)
+- name-code: EAMC27204
+  name: Draft List
+  operator: portfolio.draft.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27204, expects: EAMV27388, returns: EAMV27389}
+
+# EAMC27205 - Draft Drop: release 34, Evo quick capture (9 Dec 2026)
+- name-code: EAMC27205
+  name: Draft Drop
+  operator: portfolio.draft.drop
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27205, expects: EAMV27388, returns: EAMV27389}
+
+# EAMC27206 - Draft Accept: release 34, Evo quick capture (9 Dec 2026)
+- name-code: EAMC27206
+  name: Draft Accept
+  operator: portfolio.draft.accept
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27206, expects: EAMV27388, returns: EAMV27389}

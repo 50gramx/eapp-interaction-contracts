@@ -2118,3 +2118,22 @@
     - EAIC28405
     - EAIC28406
 
+
+# Release 34, Evo quick capture.
+- name-code: EAIT27157
+  name: Evo Capture
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28407
+    - EAIC28408
+    - EAIC28409
+    - EAIC28410
+    - EAIC28411
+    - EAIC28412
+    - EAIC28413
+    - EAIC28414
+    - EAIC28415
+    - EAIC28416
+    - EAIC28417
+

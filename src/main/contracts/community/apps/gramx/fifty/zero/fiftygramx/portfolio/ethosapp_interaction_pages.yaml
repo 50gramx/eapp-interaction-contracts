@@ -862,3 +862,16 @@
     name-code: EIC1005
     children-components:
     - EAIT27156
+
+# Release 34, Evo quick capture: the phone capture page (EAIP27066).
+- name-code: EAIP27066
+  name: Capture
+  navigation:
+    heading: Capture
+    label: Capture
+    order: 39
+  on-appear: EALC27670
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27157
