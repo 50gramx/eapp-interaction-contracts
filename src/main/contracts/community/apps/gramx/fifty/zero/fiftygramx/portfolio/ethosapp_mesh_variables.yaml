@@ -6874,6 +6874,48 @@
       type: ELVT1007
       default: ""
 
+# EAMV27390 - Ceremony Room Answer: release 32, the ceremony room (release32_room.go)
+- name-code: EAMV27390
+  name: Ceremony Room Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28560
+      name: room
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28561
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27391 - Ceremony Record Request: release 32, the ceremony room (release32_room.go)
+- name-code: EAMV27391
+  name: Ceremony Record Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28562
+      name: item
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28563
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28564
+      name: consent
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28565
+      name: lines
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28566
+      name: decisions
+      type: ELVT1007
+      default: ""
+
 # EAMV27386 - Strategy Request: release 33, the strategy group (release33.go)
 - name-code: EAMV27386
   name: Strategy Request

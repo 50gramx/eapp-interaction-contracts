@@ -11696,8 +11696,56 @@
   name: Join Ceremony
   context:
     steps:
-    - command: notify
-      text: 'The live room is not connected yet: no join capability is reachable from the portfolio.'
+    - command: set
+      target: EAIV27046
+      value: ""
+    - command: set
+      target: EAIV27612
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28502
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28503
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27615
+      on-error:
+        - command: notify
+          text: EAIV27615
+        - command: return
+      capability: EAMC27207
+      request: EAIV27612
+      assign-to: EAIV27729
+    - command: get-map-value
+      target-map: EAIV27729
+      key: room
+      assign-to: EAIV27730
+    # Not joinable (not invited, or the ceremony has ended): say why, and open nothing.
+    - command: get-map-value
+      target-map: EAIV27730
+      key: reason
+      assign-to: EAIV27732
+    - command: if
+      condition: [EAIV27732, not-equals, ""]
+      then:
+        - command: notify
+          text: EAIV27732
+        - command: return
+    # Join opens Evo Live with this room's context (the room id is derived from the ceremony and its gramx).
+    - command: get-map-value
+      target-map: EAIV27730
+      key: context
+      assign-to: EAIV27731
+    - command: platform-invoke
+      handler: epn.nav.open
+      params:
+        org: fiftygramx
+        app: evo_live
+        text: "Open this ceremony room: keep the agenda, write notes, and say each decision as it is made."
+        context: EAIV27731
 
 - name-code: EALC27641
   name: Open Ceremonies

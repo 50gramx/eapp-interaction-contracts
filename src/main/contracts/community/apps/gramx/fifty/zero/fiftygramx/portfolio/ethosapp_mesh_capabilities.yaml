@@ -1766,6 +1766,22 @@
   scope: gramx
   mesh: {context: discover, method: EAMC27188, expects: EAMV27384, returns: EAMV27385}
 
+# EAMC27207 - Ceremony Room: the room a ceremony is held in, and whether the asker may join (release 32, the ceremony room)
+- name-code: EAMC27207
+  name: Ceremony Room
+  operator: portfolio.ceremony.room
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27207, expects: EAMV27384, returns: EAMV27390}
+
+# EAMC27208 - Ceremony Record: the room's captions (once everyone accepts recording) and the decisions said in it (release 32, the ceremony room)
+- name-code: EAMC27208
+  name: Ceremony Record
+  operator: portfolio.ceremony.transcribe
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27208, expects: EAMV27391, returns: EAMV27385}
+
 # EAMC27189 - Input Ask: release 33, the strategy group (9 Dec 2026)
 - name-code: EAMC27189
   name: Input Ask

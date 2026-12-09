@@ -9868,7 +9868,7 @@
   name: Ceremonies Room Note
   component:
     name-code: EIC1020
-    text: 'The live room is not connected yet. Each ceremony says so on its page.'
+    text: 'Join opens Evo Live with the ceremony room. Shared room audio is not built yet, and each ceremony says so on its page.'
     variant: body01
     color: on-surface-subtle
 
@@ -10023,6 +10023,14 @@
     name-code: EIC1008
     label: Join
     on-click: EALC27640
+
+- name-code: EAIC28457
+  name: Transcript List
+  component:
+    name-code: EIC1026
+    source: EAIV27613.eamvt28512.transcript
+    title-field: text
+    empty-message: 'No captions kept. Captions are kept only once every attendee accepts recording.'
 
 - name-code: EAIC28330
   name: Ceremony Error Text

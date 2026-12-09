@@ -3107,6 +3107,27 @@
   default: {}
   modelled: true
 
+- name-code: EAIV27729
+  name: Ceremony Room Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV27730
+  name: Ceremony Room
+  type: ELVT1034
+  default: {}
+
+- name-code: EAIV27731
+  name: Ceremony Room Context
+  type: ELVT1034
+  default: {}
+
+- name-code: EAIV27732
+  name: Ceremony Room Reason
+  type: ELVT1007
+  default: ''
+
 - name-code: EAIV27615
   name: Ceremony Error
   type: ELVT1007
