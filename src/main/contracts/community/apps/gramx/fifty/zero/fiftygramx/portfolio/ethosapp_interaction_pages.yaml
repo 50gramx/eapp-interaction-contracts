@@ -620,6 +620,7 @@
     order: 1
     search: true
     query: "EAIV27513"
+    search-capability: "EALC27532"
   on-appear: "EALC27534"
   composition:
     name-code: "EIC1005"
