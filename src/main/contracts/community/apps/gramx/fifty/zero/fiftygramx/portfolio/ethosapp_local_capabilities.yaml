@@ -9463,3 +9463,222 @@
         capability: "EAMC27146"
         request: "EAIV27511"
         assign-to: "EAIV27512"
+- name-code: "EALC27538"
+  name: "Select backlog story (moves it to the top)"
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+      - command: "set"
+        target: "EAIV27516"
+        value: id
+      - command: "set"
+        target: "EAIV27517"
+        value: story
+      - command: "call"
+        capability: "EALC27539"
+- name-code: "EALC27539"
+  name: "Move the selected story to the top"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27525"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27525"
+        key: "eamvtEAMVT28187"
+        value: "EAIV27516"
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27141"
+        request: "EAIV27525"
+        assign-to: "EAIV27526"
+      - command: "call"
+        capability: "EALC27530"
+- name-code: "EALC27540"
+  name: "Select sprint"
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+      - command: "set"
+        target: "EAIV27516"
+        value: id
+      - command: "set"
+        target: "EAIV27517"
+        value: sprint
+- name-code: "EALC27541"
+  name: "Commit the selected sprint"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27522"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27522"
+        key: "eamvtEAMVT27039"
+        value: "EAIV27516"
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27006"
+        request: "EAIV27522"
+        assign-to: "EAIV27519"
+      - command: "call"
+        capability: "EALC27530"
+- name-code: "EALC27542"
+  name: "Select approval"
+  context:
+    expects:
+    - id: ELVT1007
+    - kind: ELVT1007
+    steps:
+      - command: "set"
+        target: "EAIV27516"
+        value: id
+      - command: "set"
+        target: "EAIV27517"
+        value: kind
+- name-code: "EALC27543"
+  name: "Go on the selected epic"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27523"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27523"
+        key: "eamvtEAMVT27096"
+        value: "EAIV27516"
+      - command: "set-map-value"
+        target-map: "EAIV27523"
+        key: "eamvtEAMVT27097"
+        value: "go"
+      - command: "set-map-value"
+        target-map: "EAIV27523"
+        key: "eamvtEAMVT27098"
+        value: "EAIV27050.uid"
+      - command: "set-map-value"
+        target-map: "EAIV27523"
+        key: "eamvtEAMVT27099"
+        value: "EAIV27518"
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27022"
+        request: "EAIV27523"
+        assign-to: "EAIV27520"
+      - command: "call"
+        capability: "EALC27537"
+- name-code: "EALC27544"
+  name: "No go on the selected epic"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27523"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27523"
+        key: "eamvtEAMVT27096"
+        value: "EAIV27516"
+      - command: "set-map-value"
+        target-map: "EAIV27523"
+        key: "eamvtEAMVT27097"
+        value: "no_go"
+      - command: "set-map-value"
+        target-map: "EAIV27523"
+        key: "eamvtEAMVT27098"
+        value: "EAIV27050.uid"
+      - command: "set-map-value"
+        target-map: "EAIV27523"
+        key: "eamvtEAMVT27099"
+        value: "EAIV27518"
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27022"
+        request: "EAIV27523"
+        assign-to: "EAIV27520"
+      - command: "call"
+        capability: "EALC27537"
+- name-code: "EALC27545"
+  name: "Go on the selected release"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27524"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27524"
+        key: "eamvtEAMVT27134"
+        value: "EAIV27516"
+      - command: "set-map-value"
+        target-map: "EAIV27524"
+        key: "eamvtEAMVT27135"
+        value: "go"
+      - command: "set-map-value"
+        target-map: "EAIV27524"
+        key: "eamvtEAMVT27136"
+        value: "EAIV27050.uid"
+      - command: "set-map-value"
+        target-map: "EAIV27524"
+        key: "eamvtEAMVT27137"
+        value: "EAIV27518"
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27028"
+        request: "EAIV27524"
+        assign-to: "EAIV27527"
+      - command: "call"
+        capability: "EALC27537"
+- name-code: "EALC27546"
+  name: "No go on the selected release"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27524"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27524"
+        key: "eamvtEAMVT27134"
+        value: "EAIV27516"
+      - command: "set-map-value"
+        target-map: "EAIV27524"
+        key: "eamvtEAMVT27135"
+        value: "no_go"
+      - command: "set-map-value"
+        target-map: "EAIV27524"
+        key: "eamvtEAMVT27136"
+        value: "EAIV27050.uid"
+      - command: "set-map-value"
+        target-map: "EAIV27524"
+        key: "eamvtEAMVT27137"
+        value: "EAIV27518"
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27028"
+        request: "EAIV27524"
+        assign-to: "EAIV27527"
+      - command: "call"
+        capability: "EALC27537"

@@ -2538,3 +2538,55 @@
   name: "Selected saved view id"
   type: "ELVT1007"
   default: ""
+- name-code: "EAIV27516"
+  name: "Selected item id"
+  type: "ELVT1007"
+  default: ""
+- name-code: "EAIV27517"
+  name: "Selected item kind"
+  type: "ELVT1007"
+  default: ""
+- name-code: "EAIV27518"
+  name: "Decision reason"
+  type: "ELVT1007"
+  default: ""
+- name-code: "EAIV27519"
+  name: "Sprint commit answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27520"
+  name: "Epic decision answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27522"
+  name: "Sprint commit request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27523"
+  name: "Epic decision request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27524"
+  name: "Release decision request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27525"
+  name: "Rank request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27526"
+  name: "Rank answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27527"
+  name: "Release decision answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
