@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_book_ceremony_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Book Ceremony capability executes",
+  "capability": "EALC27635",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27616": "test-value",
+    "EAIV27617": "test-value",
+    "EAIV27618": "test-value",
+    "EAIV27619": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27613"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27613 is populated",
+    "state": "EAIV27613 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27616 (Ceremony Kind) is set to \"test-value\"": "EAIV27616",
+    "And EAIV27617 (Ceremony Title) is set to \"test-value\"": "EAIV27617",
+    "And EAIV27618 (Ceremony When) is set to \"test-value\"": "EAIV27618",
+    "And EAIV27619 (Ceremony Attendees) is set to \"test-value\"": "EAIV27619",
+    "When capability EALC27635 (Book Ceremony) is invoked": "EALC27635",
+    "Then EAIV27613 (Ceremony Answer) is not empty": "EAIV27613"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27616",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27617",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27618",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27619",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27635"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27613"
+    }
+  ]
+}

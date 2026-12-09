@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_summary_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Summary capability executes",
+  "capability": "EALC27638",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27620": "test-value",
+    "EAIV27621": "test-value",
+    "EAIV27622": "test-value",
+    "EAIV27623": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27613"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27613 is populated",
+    "state": "EAIV27613 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27620 (Ceremony Notes) is set to \"test-value\"": "EAIV27620",
+    "And EAIV27621 (Ceremony Decisions) is set to \"test-value\"": "EAIV27621",
+    "And EAIV27622 (Ceremony Risks) is set to \"test-value\"": "EAIV27622",
+    "And EAIV27623 (Ceremony Actions) is set to \"test-value\"": "EAIV27623",
+    "When capability EALC27638 (Save Summary) is invoked": "EALC27638",
+    "Then EAIV27613 (Ceremony Answer) is not empty": "EAIV27613"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27620",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27621",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27622",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27623",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27638"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27613"
+    }
+  ]
+}
