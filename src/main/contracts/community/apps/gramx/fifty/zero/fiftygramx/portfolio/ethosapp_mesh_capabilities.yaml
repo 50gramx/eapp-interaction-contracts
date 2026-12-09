@@ -1933,3 +1933,11 @@
   mode: action
   scope: gramx
   mesh: {context: discover, method: EAMC27210, expects: EAMV27394, returns: EAMV27395}
+
+# EAMC27209 - PI Objective Score: a planner scores a committed objective's achieved value (release 35, flow measures, release35.go)
+- name-code: EAMC27209
+  name: PI Objective Score
+  operator: portfolio.pi.objective.score
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27209, expects: EAMV27392, returns: EAMV27393}

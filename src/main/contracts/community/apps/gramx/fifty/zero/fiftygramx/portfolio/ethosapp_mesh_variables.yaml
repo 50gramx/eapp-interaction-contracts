@@ -7189,3 +7189,41 @@
       name: error
       type: ELVT1007
       default: ""
+
+# EAMV27392 - PI Objective Score Request: release 35, flow measures (release35.go)
+- name-code: EAMV27392
+  name: PI Objective Score Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28567
+      name: pi
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28568
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28569
+      name: achieved
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28570
+      name: by
+      type: ELVT1007
+      default: ""
+
+# EAMV27393 - PI Objective Score Answer: release 35, flow measures (release35.go)
+- name-code: EAMV27393
+  name: PI Objective Score Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28571
+      name: objective
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28572
+      name: error
+      type: ELVT1007
+      default: ""
