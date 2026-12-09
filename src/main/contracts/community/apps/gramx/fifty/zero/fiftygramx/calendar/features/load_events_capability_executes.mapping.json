@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_load_events_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Events capability executes",
+  "capability": "EALC62007",
+  "inputs": {
+    "EAIV62001": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV62003"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62003 is populated",
+    "state": "EAIV62003 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV62001 (Calendar Span) is set to \"test-value\"": "EAIV62001",
+    "When capability EALC62007 (Load Events) is invoked": "EALC62007",
+    "Then EAIV62003 (Events Answer) is not empty": "EAIV62003"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV62001",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC62007"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62003"
+    }
+  ]
+}
