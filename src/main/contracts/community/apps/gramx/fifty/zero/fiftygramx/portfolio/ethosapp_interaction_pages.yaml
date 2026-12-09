@@ -618,6 +618,8 @@
     section: ""
     label: Search
     order: 1
+    search: true
+    query: "EAIV27513"
   on-appear: "EALC27534"
   composition:
     name-code: "EIC1005"
@@ -645,6 +647,7 @@
     section: ""
     label: Home
     order: 10
+    home: true
   on-appear: "EALC27547"
   composition:
     name-code: "EIC1005"
