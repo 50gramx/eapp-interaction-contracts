@@ -6735,3 +6735,33 @@
       name: error
       type: ELVT1007
       default: ""
+
+# EAMV27380 - Reports Request: release 30, reports (release30.go)
+- name-code: EAMV27380
+  name: Reports Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28493
+      name: pi
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28494
+      name: by
+      type: ELVT1007
+      default: ""
+
+# EAMV27381 - Reports Answer: release 30, reports (release30.go)
+- name-code: EAMV27381
+  name: Reports Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28495
+      name: report
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28496
+      name: error
+      type: ELVT1007
+      default: ""

@@ -3051,3 +3051,21 @@
   type: ELVT1021
   modelled: true
   default: {}
+
+# Release 30, reports: the request and answer (maps keyed by the operator's field names).
+- name-code: EAIV27606
+  name: Reports Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27607
+  name: Reports Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27608
+  name: Reports Error
+  type: ELVT1007
+  default: ''

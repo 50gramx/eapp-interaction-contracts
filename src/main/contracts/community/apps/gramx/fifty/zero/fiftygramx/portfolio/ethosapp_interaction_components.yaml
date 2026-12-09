@@ -9564,3 +9564,128 @@
     name-code: EIC1008
     label: Remove need
     on-click: EALC27627
+
+# Release 30, reports (EAIT27148).
+- name-code: EAIC28258
+  name: Reports Heading
+  component:
+    name-code: EIC1004
+    label: Reports
+
+- name-code: EAIC28259
+  name: Reports Scope
+  component:
+    name-code: EIC1020
+    text: EAIV27607.eamvt28495.scope
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28260
+  name: Velocity Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27607.eamvt28495.velocity
+    label: Velocity
+    status: neutral
+
+- name-code: EAIC28261
+  name: Predictability Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27607.eamvt28495.predictability
+    label: Predictability
+    status: primary
+
+- name-code: EAIC28262
+  name: Agent Share Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27607.eamvt28495.agent_share
+    label: Agent share
+    status: neutral
+
+- name-code: EAIC28263
+  name: Stories Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27607.eamvt28495.stories
+    label: Stories
+    status: neutral
+
+- name-code: EAIC28264
+  name: Reports Note
+  component:
+    name-code: EIC1020
+    text: EAIV27607.eamvt28495.note
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28265
+  name: Burn-up Heading
+  component:
+    name-code: EIC1004
+    label: Burn-up, by sprint
+
+- name-code: EAIC28266
+  name: Burn-up List
+  component:
+    name-code: EIC1026
+    source: EAIV27607.eamvt28495.burnup
+    title-field: sprint
+    subtitle-field: done_cumulative
+    empty-message: 'No sprints yet.'
+
+- name-code: EAIC28267
+  name: Load Heading
+  component:
+    name-code: EIC1004
+    label: Load by status
+
+- name-code: EAIC28268
+  name: Load List
+  component:
+    name-code: EIC1026
+    source: EAIV27607.eamvt28495.load
+    title-field: status
+    subtitle-field: stories
+    empty-message: 'No stories yet.'
+
+- name-code: EAIC28269
+  name: Flow Time Note
+  component:
+    name-code: EIC1020
+    text: EAIV27607.eamvt28495.flow_time_note
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28270
+  name: Flow Efficiency Note
+  component:
+    name-code: EIC1020
+    text: EAIV27607.eamvt28495.efficiency_note
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28271
+  name: DORA Note
+  component:
+    name-code: EIC1020
+    text: EAIV27607.eamvt28495.dora_note
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28272
+  name: Cost per Epic Heading
+  component:
+    name-code: EIC1004
+    label: Cost per epic
+
+- name-code: EAIC28273
+  name: Cost per Epic List
+  component:
+    name-code: EIC1026
+    source: EAIV27607.eamvt28495.cost_per_epic
+    title-field: title
+    subtitle-field: total
+    empty-message: 'Cost is for the owner, an admin, the portfolio manager, a product manager or the release train engineer.'
+

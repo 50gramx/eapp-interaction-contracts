@@ -1927,3 +1927,26 @@
     - EAIC28252
     - EAIC28253
     - EAIC28254
+
+# Release 30, reports.
+- name-code: EAIT27148
+  name: Reports
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28258
+    - EAIC28259
+    - EAIC28260
+    - EAIC28261
+    - EAIC28262
+    - EAIC28263
+    - EAIC28264
+    - EAIC28265
+    - EAIC28266
+    - EAIC28267
+    - EAIC28268
+    - EAIC28269
+    - EAIC28270
+    - EAIC28271
+    - EAIC28272
+    - EAIC28273

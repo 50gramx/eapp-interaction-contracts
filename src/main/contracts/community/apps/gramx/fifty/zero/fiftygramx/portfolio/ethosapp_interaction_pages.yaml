@@ -770,3 +770,16 @@
     name-code: EIC1005
     children-components:
     - EAIT27146
+
+# Release 30, reports: the Reports page.
+- name-code: EAIP27058
+  name: Reports
+  navigation:
+    heading: Reports
+    label: Reports
+    order: 27
+  on-appear: EALC27631
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27148

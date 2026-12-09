@@ -11045,3 +11045,26 @@
       capability: EAMC27179
       request: EAIV27596
       assign-to: EAIV27605
+
+# Release 30, reports (EALC27631).
+- name-code: EALC27631
+  name: Load Reports
+  context:
+    steps:
+    - command: set
+      target: EAIV27606
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27606
+      key: EAMVT28494
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27608
+      on-error:
+        - command: notify
+          text: EAIV27608
+        - command: return
+      capability: EAMC27182
+      request: EAIV27606
+      assign-to: EAIV27607
+
