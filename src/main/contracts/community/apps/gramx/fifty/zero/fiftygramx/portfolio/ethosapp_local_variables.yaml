@@ -2929,3 +2929,76 @@
   type: ELVT1021
   modelled: true
   default: {}
+
+# Release 28, PI planning: requests and answers (maps keyed by the operator's field names) and the form.
+- name-code: EAIV27581
+  name: PI Read Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27582
+  name: PI Board Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27583
+  name: PI Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27585
+  name: PI Objectives Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27586
+  name: Objective Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27587
+  name: Objective Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27588
+  name: Objective Team
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27589
+  name: Objective Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27591
+  name: Objective Value
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27592
+  name: Objective Committed
+  type: ELVT1007
+  default: 'false'
+
+- name-code: EAIV27593
+  name: Vote Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27594
+  name: Vote Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27595
+  name: Vote Score
+  type: ELVT1007
+  default: ''

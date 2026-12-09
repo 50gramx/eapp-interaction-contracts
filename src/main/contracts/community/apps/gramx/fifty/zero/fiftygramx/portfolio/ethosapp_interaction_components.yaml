@@ -9145,3 +9145,218 @@
     name-code: EIC1006
     label: Start your own company space
     on-click: EALC27605
+
+# Release 28, PI planning: the PI board (EAIP27054), objectives and the vote (EAIP27055), and the PI actions.
+- name-code: EAIC28198
+  name: PI Board Heading
+  component:
+    name-code: EIC1004
+    label: 'Iterations, teams and feature'
+
+- name-code: EAIC28199
+  name: PI Feature Text
+  component:
+    name-code: EIC1020
+    text: EAIV27582.eamvt28458.title
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28200
+  name: PI Board Note
+  component:
+    name-code: EIC1020
+    text: EAIV27582.eamvt28463
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28201
+  name: PI Iterations Heading
+  component:
+    name-code: EIC1004
+    label: Iterations
+
+- name-code: EAIC28202
+  name: PI Iterations List
+  component:
+    name-code: EIC1026
+    source: EAIV27582.eamvt28459
+    title-field: title
+    empty-message: 'This increment has no iterations yet.'
+
+- name-code: EAIC28203
+  name: PI Teams Heading
+  component:
+    name-code: EIC1004
+    label: Teams
+
+- name-code: EAIC28204
+  name: PI Teams List
+  component:
+    name-code: EIC1026
+    source: EAIV27582.eamvt28460
+    title-field: team
+    subtitle-field: stories
+    empty-message: 'No stories in this increment yet.'
+
+- name-code: EAIC28205
+  name: PI Board Error
+  component:
+    name-code: EIC1020
+    text: EAIV27583
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28206
+  name: PI Objectives Button
+  component:
+    name-code: EIC1006
+    label: Objectives and vote
+    on-click: EALC27618
+
+- name-code: EAIC28207
+  name: PI Objectives Heading
+  component:
+    name-code: EIC1004
+    label: Objectives
+
+- name-code: EAIC28208
+  name: Objective Team Field
+  component:
+    name-code: EIC1009
+    label: Team
+    hint-text: 'The team this is for'
+    text-bind: EAIV27588
+
+- name-code: EAIC28209
+  name: Objective Text Field
+  component:
+    name-code: EIC1009
+    label: Objective
+    hint-text: 'In words'
+    text-bind: EAIV27589
+
+- name-code: EAIC28210
+  name: Objective Value Field
+  component:
+    name-code: EIC1009
+    label: Business value
+    hint-text: '1 to 10'
+    text-bind: EAIV27591
+
+- name-code: EAIC28211
+  name: Add Committed Objective Button
+  component:
+    name-code: EIC1006
+    label: Add, committed
+    on-click: EALC27609
+
+- name-code: EAIC28212
+  name: Add Uncommitted Objective Button
+  component:
+    name-code: EIC1008
+    label: Add, not committed
+    on-click: EALC27610
+
+- name-code: EAIC28213
+  name: PI Objectives List
+  component:
+    name-code: EIC1026
+    source: EAIV27585.eamvt28469
+    title-field: text
+    subtitle-field: team
+    empty-message: 'No objectives yet.'
+
+- name-code: EAIC28214
+  name: PI Vote Heading
+  component:
+    name-code: EIC1004
+    label: Confidence vote
+
+- name-code: EAIC28215
+  name: PI Vote Count
+  component:
+    name-code: EIC1031
+    value: EAIV27585.eamvt28470.count
+    label: Votes
+    status: neutral
+
+- name-code: EAIC28216
+  name: PI Vote Average
+  component:
+    name-code: EIC1031
+    value: EAIV27585.eamvt28470.average
+    label: Average
+    status: primary
+
+- name-code: EAIC28217
+  name: PI Vote State
+  component:
+    name-code: EIC1031
+    value: EAIV27585.eamvt28470.state
+    label: State
+    status: neutral
+
+- name-code: EAIC28218
+  name: PI Vote Rule
+  component:
+    name-code: EIC1020
+    text: 'Fist of five: 1 is not ready, 5 is ready. A closed vote under 3 means plan again.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28219
+  name: Vote 1 Button
+  component:
+    name-code: EIC1008
+    label: '1'
+    on-click: EALC27612
+
+- name-code: EAIC28220
+  name: Vote 2 Button
+  component:
+    name-code: EIC1008
+    label: '2'
+    on-click: EALC27613
+
+- name-code: EAIC28221
+  name: Vote 3 Button
+  component:
+    name-code: EIC1008
+    label: '3'
+    on-click: EALC27614
+
+- name-code: EAIC28222
+  name: Vote 4 Button
+  component:
+    name-code: EIC1008
+    label: '4'
+    on-click: EALC27615
+
+- name-code: EAIC28223
+  name: Vote 5 Button
+  component:
+    name-code: EIC1008
+    label: '5'
+    on-click: EALC27616
+
+- name-code: EAIC28224
+  name: Close Vote Button
+  component:
+    name-code: EIC1008
+    label: Close vote
+    on-click: EALC27617
+
+- name-code: EAIC28225
+  name: PI Objectives Error
+  component:
+    name-code: EIC1020
+    text: EAIV27583
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28226
+  name: Open PI Board Button
+  component:
+    name-code: EIC1006
+    label: PI board
+    on-click: EALC27619

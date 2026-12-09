@@ -10513,3 +10513,237 @@
     - command: open-page
       page: EAIP27045
       title: Company spaces
+
+# Release 28, PI planning (EALC27606-27619).
+- name-code: EALC27606
+  name: Load PI Board
+  context:
+    steps:
+    - command: set
+      target: EAIV27581
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27581
+      key: EAMVT28447
+      value: EAIV27010
+    - command: mesh-invoke
+      error-to: EAIV27583
+      on-error:
+        - command: notify
+          text: EAIV27583
+        - command: return
+      capability: EAMC27171
+      request: EAIV27581
+      assign-to: EAIV27582
+
+- name-code: EALC27607
+  name: Load PI Objectives
+  context:
+    steps:
+    - command: set
+      target: EAIV27581
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27581
+      key: EAMVT28447
+      value: EAIV27010
+    - command: mesh-invoke
+      error-to: EAIV27583
+      on-error:
+        - command: notify
+          text: EAIV27583
+        - command: return
+      capability: EAMC27174
+      request: EAIV27581
+      assign-to: EAIV27585
+
+- name-code: EALC27608
+  name: Add PI Objective
+  context:
+    steps:
+    - command: set
+      target: EAIV27586
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27586
+      key: EAMVT28448
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27586
+      key: EAMVT28449
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27586
+      key: EAMVT28450
+      value: EAIV27588
+    - command: set-map-value
+      target-map: EAIV27586
+      key: EAMVT28451
+      value: EAIV27589
+    - command: set-map-value
+      target-map: EAIV27586
+      key: EAMVT28452
+      value: EAIV27591
+    - command: set-map-value
+      target-map: EAIV27586
+      key: EAMVT28453
+      value: EAIV27592
+    - command: mesh-invoke
+      error-to: EAIV27583
+      on-error:
+        - command: notify
+          text: EAIV27583
+        - command: return
+      capability: EAMC27172
+      request: EAIV27586
+      assign-to: EAIV27587
+    - command: call
+      capability: EALC27607
+
+- name-code: EALC27609
+  name: Add Committed Objective
+  context:
+    steps:
+    - command: set
+      target: EAIV27592
+      value: 'true'
+    - command: call
+      capability: EALC27608
+
+- name-code: EALC27610
+  name: Add Uncommitted Objective
+  context:
+    steps:
+    - command: set
+      target: EAIV27592
+      value: 'false'
+    - command: call
+      capability: EALC27608
+
+- name-code: EALC27611
+  name: Cast Vote
+  context:
+    steps:
+    - command: set
+      target: EAIV27593
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27593
+      key: EAMVT28454
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27593
+      key: EAMVT28455
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27593
+      key: EAMVT28456
+      value: EAIV27595
+    - command: mesh-invoke
+      error-to: EAIV27583
+      on-error:
+        - command: notify
+          text: EAIV27583
+        - command: return
+      capability: EAMC27173
+      request: EAIV27593
+      assign-to: EAIV27594
+    - command: call
+      capability: EALC27607
+
+- name-code: EALC27612
+  name: Vote 1
+  context:
+    steps:
+    - command: set
+      target: EAIV27595
+      value: '1'
+    - command: call
+      capability: EALC27611
+
+- name-code: EALC27613
+  name: Vote 2
+  context:
+    steps:
+    - command: set
+      target: EAIV27595
+      value: '2'
+    - command: call
+      capability: EALC27611
+
+- name-code: EALC27614
+  name: Vote 3
+  context:
+    steps:
+    - command: set
+      target: EAIV27595
+      value: '3'
+    - command: call
+      capability: EALC27611
+
+- name-code: EALC27615
+  name: Vote 4
+  context:
+    steps:
+    - command: set
+      target: EAIV27595
+      value: '4'
+    - command: call
+      capability: EALC27611
+
+- name-code: EALC27616
+  name: Vote 5
+  context:
+    steps:
+    - command: set
+      target: EAIV27595
+      value: '5'
+    - command: call
+      capability: EALC27611
+
+- name-code: EALC27617
+  name: Close Vote
+  context:
+    steps:
+    - command: set
+      target: EAIV27593
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27593
+      key: EAMVT28454
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27593
+      key: EAMVT28455
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27593
+      key: EAMVT28457
+      value: true
+    - command: mesh-invoke
+      error-to: EAIV27583
+      on-error:
+        - command: notify
+          text: EAIV27583
+        - command: return
+      capability: EAMC27173
+      request: EAIV27593
+      assign-to: EAIV27594
+    - command: call
+      capability: EALC27607
+
+- name-code: EALC27618
+  name: Open PI Objectives
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27055
+      title: PI objectives
+
+- name-code: EALC27619
+  name: Open PI Board
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27054
+      title: PI board

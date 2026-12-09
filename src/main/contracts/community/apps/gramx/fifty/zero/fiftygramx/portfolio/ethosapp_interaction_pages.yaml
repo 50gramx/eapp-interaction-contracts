@@ -28,6 +28,7 @@
     - EAIT27004
     - EAIT27046
     - EAIT27005
+    - EAIT27144
     - EAIT27045
     - EAIT27006
     - EAIT27044
@@ -722,3 +723,28 @@
     name-code: EIC1005
     children-components:
     - EAIT27139
+
+# Release 28, PI planning: the PI board and the PI objectives and vote.
+- name-code: EAIP27054
+  name: PI board
+  navigation:
+    heading: PI board
+    label: PI board
+    order: 24
+  on-appear: EALC27606
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27142
+
+- name-code: EAIP27055
+  name: PI objectives
+  navigation:
+    heading: PI objectives
+    label: PI objectives
+    order: 25
+  on-appear: EALC27607
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27143

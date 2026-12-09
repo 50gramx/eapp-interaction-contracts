@@ -1827,3 +1827,54 @@
     - EAIC28197
     - EAIC28194
     - EAIC28195
+
+# Release 28, PI planning: tiles for the PI board, the objectives and vote, and the PI actions.
+- name-code: EAIT27142
+  name: PI Board
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28198
+    - EAIC28199
+    - EAIC28200
+    - EAIC28201
+    - EAIC28202
+    - EAIC28203
+    - EAIC28204
+    - EAIC28205
+    - EAIC28206
+
+- name-code: EAIT27143
+  name: PI Objectives
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28207
+    - EAIC28208
+    - EAIC28209
+    - EAIC28210
+    - EAIC28211
+    - EAIC28212
+    - EAIC28213
+    - EAIC28214
+    - EAIC28215
+    - EAIC28216
+    - EAIC28217
+    - EAIC28218
+    - EAIC28219
+    - EAIC28220
+    - EAIC28221
+    - EAIC28222
+    - EAIC28223
+    - EAIC28224
+    - EAIC28225
+
+- name-code: EAIT27144
+  name: PI Actions
+  conditions:
+  - name-code: EAIV27017
+    value: pi
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28226

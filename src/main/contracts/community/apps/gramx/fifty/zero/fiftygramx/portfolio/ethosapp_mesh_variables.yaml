@@ -6486,3 +6486,165 @@
     - name-code: EAMVT28446
       name: count
       type: ELVT1007
+
+# Release 28, PI planning (release28.go): the request and answer maps; each key is the operator's own field name.
+# EAMV27371 - PI Request: see release28.go (release 28, PI planning)
+- name-code: EAMV27371
+  name: PI Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28447
+      name: pi
+      type: ELVT1007
+      default: ""
+
+# EAMV27372 - PI Objective Request: see release28.go (release 28, PI planning)
+- name-code: EAMV27372
+  name: PI Objective Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28448
+      name: pi
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28449
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28450
+      name: team
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28451
+      name: text
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28452
+      name: value
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28453
+      name: committed
+      type: ELVT1007
+      default: ""
+
+# EAMV27373 - PI Vote Request: see release28.go (release 28, PI planning)
+- name-code: EAMV27373
+  name: PI Vote Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28454
+      name: pi
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28455
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28456
+      name: score
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28457
+      name: close
+      type: ELVT1007
+      default: ""
+
+# EAMV27374 - PI Board Answer: see release28.go (release 28, PI planning)
+- name-code: EAMV27374
+  name: PI Board Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28458
+      name: pi
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28459
+      name: iterations
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28460
+      name: teams
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28461
+      name: dependencies
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28462
+      name: milestones
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28463
+      name: note
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28464
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27375 - PI Objective Answer: see release28.go (release 28, PI planning)
+- name-code: EAMV27375
+  name: PI Objective Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28465
+      name: objective
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28466
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27376 - PI Objectives Answer: see release28.go (release 28, PI planning)
+- name-code: EAMV27376
+  name: PI Objectives Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28467
+      name: pi
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28468
+      name: teams
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28469
+      name: objectives
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28470
+      name: vote
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28471
+      name: scale
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28472
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27377 - PI Vote Answer: see release28.go (release 28, PI planning)
+- name-code: EAMV27377
+  name: PI Vote Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28473
+      name: vote
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28474
+      name: error
+      type: ELVT1007
+      default: ""

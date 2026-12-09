@@ -1621,3 +1621,35 @@
   mode: read_only
   scope: gramx
   mesh: {context: discover, method: EAMC27167, expects: EAMV27368, returns: EAMV27370}
+
+# EAMC27171 - PI Board: a program increment's iterations, teams and feature (R28, 9 Dec 2026)
+- name-code: EAMC27171
+  name: PI Board
+  operator: portfolio.pi.board
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27171, expects: EAMV27371, returns: EAMV27374}
+
+# EAMC27172 - PI Objective Add: an objective for a team in the increment; planners only (R28, 9 Dec 2026)
+- name-code: EAMC27172
+  name: PI Objective Add
+  operator: portfolio.pi.objective.add
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27172, expects: EAMV27372, returns: EAMV27375}
+
+# EAMC27173 - PI Vote: a fist of five, or closing the vote (R28, 9 Dec 2026)
+- name-code: EAMC27173
+  name: PI Vote
+  operator: portfolio.pi.vote
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27173, expects: EAMV27373, returns: EAMV27377}
+
+# EAMC27174 - PI Objectives: objectives per team and the confidence vote (R28, 9 Dec 2026)
+- name-code: EAMC27174
+  name: PI Objectives
+  operator: portfolio.pi.objectives
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27174, expects: EAMV27371, returns: EAMV27376}
