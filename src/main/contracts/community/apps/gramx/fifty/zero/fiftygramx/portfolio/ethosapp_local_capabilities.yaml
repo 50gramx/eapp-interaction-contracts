@@ -11068,3 +11068,38 @@
       request: EAIV27606
       assign-to: EAIV27607
 
+
+# Release 31, agent run detail (EALC27632-27633).
+- name-code: EALC27632
+  name: Load Agent Run
+  context:
+    steps:
+    - command: set
+      target: EAIV27609
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27609
+      key: EAMVT28497
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27609
+      key: EAMVT28498
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27611
+      on-error:
+        - command: notify
+          text: EAIV27611
+        - command: return
+      capability: EAMC27183
+      request: EAIV27609
+      assign-to: EAIV27610
+
+- name-code: EALC27633
+  name: Open Agent Run
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27059
+      title: Agent run
+

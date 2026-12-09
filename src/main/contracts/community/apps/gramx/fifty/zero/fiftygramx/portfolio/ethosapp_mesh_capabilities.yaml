@@ -1717,3 +1717,11 @@
   mode: read_only
   scope: gramx
   mesh: {context: discover, method: EAMC27182, expects: EAMV27380, returns: EAMV27381}
+
+# EAMC27183 - Run Get: release 31, agent run detail (9 Dec 2026)
+- name-code: EAMC27183
+  name: Run Get
+  operator: portfolio.run.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27183, expects: EAMV27382, returns: EAMV27383}

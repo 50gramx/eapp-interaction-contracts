@@ -9689,3 +9689,107 @@
     subtitle-field: total
     empty-message: 'Cost is for the owner, an admin, the portfolio manager, a product manager or the release train engineer.'
 
+
+# Release 31, agent run detail (EAIT27149, EAIT27150).
+- name-code: EAIC28278
+  name: Agent Run Heading
+  component:
+    name-code: EIC1004
+    label: Agent run
+
+- name-code: EAIC28279
+  name: Run Story
+  component:
+    name-code: EIC1020
+    text: EAIV27610.eamvt28500.title
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC28280
+  name: Run State
+  component:
+    name-code: EIC1020
+    text: EAIV27610.eamvt28500.state
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28281
+  name: Run Operator
+  component:
+    name-code: EIC1020
+    text: EAIV27610.eamvt28500.operator
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28282
+  name: Run Id
+  component:
+    name-code: EIC1020
+    text: EAIV27610.eamvt28500.run_id
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28283
+  name: Run Committed At
+  component:
+    name-code: EIC1020
+    text: EAIV27610.eamvt28500.committed_at
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28284
+  name: Receipts Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27610.eamvt28500.receipt_count
+    label: Receipts
+    status: neutral
+
+- name-code: EAIC28285
+  name: Run Seconds Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27610.eamvt28500.seconds
+    label: Seconds
+    status: neutral
+
+- name-code: EAIC28286
+  name: Run Cost Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27610.eamvt28500.amount
+    label: Cost (cost of work only)
+    status: primary
+
+- name-code: EAIC28287
+  name: Run Receipts List
+  component:
+    name-code: EIC1026
+    source: EAIV27610.eamvt28500.receipts
+    title-field: where
+    subtitle-field: seconds
+    empty-message: 'Nothing has run for this story yet.'
+
+- name-code: EAIC28288
+  name: Run Not Recorded
+  component:
+    name-code: EIC1020
+    text: EAIV27610.eamvt28500.not_recorded
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28289
+  name: Run Error Text
+  component:
+    name-code: EIC1020
+    text: EAIV27611
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28290
+  name: Open Agent Run Button
+  component:
+    name-code: EIC1006
+    label: Agent run
+    on-click: EALC27633
+

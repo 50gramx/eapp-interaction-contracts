@@ -1950,3 +1950,33 @@
     - EAIC28271
     - EAIC28272
     - EAIC28273
+
+# Release 31, agent run detail: the run page, and the story action that opens it.
+- name-code: EAIT27149
+  name: Agent Run
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28278
+    - EAIC28279
+    - EAIC28280
+    - EAIC28281
+    - EAIC28282
+    - EAIC28283
+    - EAIC28284
+    - EAIC28285
+    - EAIC28286
+    - EAIC28287
+    - EAIC28288
+    - EAIC28289
+
+- name-code: EAIT27150
+  name: Story Run Actions
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28290
+

@@ -3069,3 +3069,21 @@
   name: Reports Error
   type: ELVT1007
   default: ''
+
+# Release 31, agent run detail: the request and answer, and the error.
+- name-code: EAIV27609
+  name: Run Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27610
+  name: Run Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27611
+  name: Run Error
+  type: ELVT1007
+  default: ''
