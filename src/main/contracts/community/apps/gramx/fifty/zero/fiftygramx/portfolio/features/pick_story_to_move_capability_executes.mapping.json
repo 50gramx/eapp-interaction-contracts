@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_story_to_move_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Story To Move capability executes",
+  "capability": "EALC31100",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31102",
+      "EAIV31103"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31102 is populated; EAIV31103 is populated",
+    "state": "EAIV31102 populated, EAIV31103 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC31100",
+    "When capability EALC31100 (Pick Story To Move) is invoked": "EALC31100",
+    "Then EAIV31102 (Story To Move) is not empty": "EAIV31102",
+    "Then EAIV31103 (Moving) is not empty": "EAIV31103"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31100"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31102"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31103"
+    }
+  ]
+}

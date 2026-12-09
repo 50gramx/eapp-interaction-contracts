@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_move_to_in_progress_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Move To In Progress capability executes",
+  "capability": "EALC31102",
+  "inputs": {
+    "EAIV31102": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV31104": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31101"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31101 is populated",
+    "state": "EAIV31101 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV31102 (Story To Move) is set to \"test-value\"": "EAIV31102",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV31104 (Move Reason) is set to \"test-value\"": "EAIV31104",
+    "When capability EALC31102 (Move To In Progress) is invoked": "EALC31102",
+    "Then EAIV31101 (Move Story Answer) is not empty": "EAIV31101"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV31102",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31104",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31102"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31101"
+    }
+  ]
+}
