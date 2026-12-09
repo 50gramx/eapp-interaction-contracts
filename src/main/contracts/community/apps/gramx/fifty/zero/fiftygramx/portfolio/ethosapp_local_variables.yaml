@@ -2831,3 +2831,18 @@
   type: "ELVT1007"
   modelled: true
   default: ''
+
+# The device class of the surface Portfolio renders on: phone | tablet | desktop
+# (from the page width against the 50gramx breakpoints; 390 phone, 820 tablet,
+# 1440 desktop). Fed by the surface.device platform stream and updated on every
+# resize. Home sends it so the operator can order "Needs you" first on a phone.
+- name-code: EAIV27576
+  name: Surface Device
+  type: ELVT1020
+  default:
+    platform-stream: surface.device
+
+- name-code: EAIV27590
+  name: Give To Person
+  type: ELVT1007
+  default: ''

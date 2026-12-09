@@ -9693,6 +9693,10 @@
         target-map: "EAIV27528"
         key: "eamvtEAMVT28235"
         value: "EAIV27050.uid"
+      - command: "set-map-value"
+        target-map: "EAIV27528"
+        key: "eamvtEAMVT28249"
+        value: "EAIV27576"
       - command: "mesh-invoke"
         error-to: "EAIV27046"
         on-error:
@@ -10167,3 +10171,109 @@
         capability: "EALC27566"
       - command: "open-page"
         page: "EAIP27046"
+
+# Release 26, search and backlog: Ask Evo and Plan with Evo open Evo's chat. The query is
+# not carried yet: no platform handler takes one (epn.nav.open takes an app only).
+- name-code: "EALC27590"
+  name: "Open Evo"
+  context:
+    steps:
+      - command: "platform-invoke"
+        handler: "browser.navigate"
+        params:
+          url: "https://live.50gramx.com/50/epn/epn_agent_chat"
+
+# Release 26, search example filters: each fills the query box; the person runs the search.
+- name-code: "EALC27591"
+  name: "Filter assignee agent"
+  context:
+    steps:
+      - command: set
+        target: EAIV27513
+        value: "assignee:agent"
+
+- name-code: "EALC27592"
+  name: "Filter status blocked"
+  context:
+    steps:
+      - command: set
+        target: EAIV27513
+        value: "status:blocked"
+
+- name-code: "EALC27593"
+  name: "Filter epic"
+  context:
+    steps:
+      - command: set
+        target: EAIV27513
+        value: "epic:"
+
+# Release 26, item: give the story to a person typed in by id (the operator takes a person or an agent).
+- name-code: EALC27594
+  name: Give To Person
+  context:
+    steps:
+    - command: set
+      target: EAIV27069
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27069
+      key: EAMVT27067
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27069
+      key: EAMVT27068
+      value: person
+    - command: set-map-value
+      target-map: EAIV27069
+      key: EAMVT27069
+      value: EAIV27590
+    - command: set-map-value
+      target-map: EAIV27069
+      key: EAMVT27070
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27069
+      key: EAMVT27071
+      value: EAIV27071
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27015
+      request: EAIV27069
+      assign-to: EAIV27072
+    - command: call
+      capability: EALC27011
+
+# Release 26, release: deploy with Run. Run is not connected: the operator records the request.
+- name-code: EALC27595
+  name: Deploy With Run
+  context:
+    steps:
+    - command: set
+      target: EAIV27103
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27103
+      key: EAMVT27134
+      value: EAIV27094
+    - command: set-map-value
+      target-map: EAIV27103
+      key: EAMVT27135
+      value: deploy
+    - command: set-map-value
+      target-map: EAIV27103
+      key: EAMVT27136
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27170
+      request: EAIV27103
+      assign-to: EAIV27095
