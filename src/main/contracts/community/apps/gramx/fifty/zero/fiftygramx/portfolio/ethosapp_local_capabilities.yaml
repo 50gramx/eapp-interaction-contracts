@@ -800,6 +800,12 @@
         - command: notify
           text: EAIV27066
       else:
+        - command: set
+          target: EAIV27050
+          value: EAIV27062
+        - command: set
+          target: EAIV27046
+          value: ''
         - command: call
           capability: EALC27001
 
