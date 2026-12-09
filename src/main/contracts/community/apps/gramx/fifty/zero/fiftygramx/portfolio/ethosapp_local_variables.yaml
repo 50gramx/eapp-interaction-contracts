@@ -3505,3 +3505,51 @@
   name: Work In Reason
   type: ELVT1007
   default: ''
+
+# Portfolio in the new company: the operator install ask, the bounded wait for Portfolio to answer,
+# and the owner claim (EALC27560).
+
+- name-code: EAIV27720
+  name: Install Ask
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27721
+  name: Install Answer
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27722
+  name: Install Note
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27723
+  name: Portfolio Ready
+  type: ELVT1007
+  default: "no"
+
+- name-code: EAIV27724
+  name: Portfolio Probe Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27725
+  name: Portfolio Probe Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27726
+  name: Portfolio Probe Answer
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27727
+  name: Owner Claim Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27728
+  name: Owner Claim Answer
+  type: ELVT1021
+  default: {}
