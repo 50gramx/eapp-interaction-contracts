@@ -48,3 +48,74 @@
     name-code: EIC1008
     label: How it works and what it costs
     on-click: EALC62002
+
+# Calendar views (v3): the events list, the booking form, and the error line.
+- name-code: EAIC62030
+  name: Events List
+  component:
+    name-code: EIC1026
+    source: EAIV62003.eamvt62008
+    title-field: title
+    subtitle-field: when
+    empty-message: 'Nothing is booked in this window.'
+
+- name-code: EAIC62031
+  name: Book Heading
+  component:
+    name-code: EIC1004
+    label: Book an event
+
+- name-code: EAIC62032
+  name: Event Title Field
+  component:
+    name-code: EIC1009
+    label: Title
+    hint-text: 'What it is called'
+    text-bind: EAIV62007
+
+- name-code: EAIC62033
+  name: Event Kind Field
+  component:
+    name-code: EIC1009
+    label: Kind
+    hint-text: 'quota-window, session, sprint, pi-planning, reminder, or your own'
+    text-bind: EAIV62008
+
+- name-code: EAIC62034
+  name: Event Start Field
+  component:
+    name-code: EIC1009
+    label: Start
+    hint-text: 'YYYY-MM-DD HH:MM (UTC)'
+    text-bind: EAIV62009
+
+- name-code: EAIC62035
+  name: Event End Field
+  component:
+    name-code: EIC1009
+    label: End
+    hint-text: 'YYYY-MM-DD HH:MM; empty for a reminder'
+    text-bind: EAIV62010
+
+- name-code: EAIC62036
+  name: Book Event Button
+  component:
+    name-code: EIC1006
+    label: Book
+    on-click: EALC62008
+
+- name-code: EAIC62037
+  name: Book Event Error
+  component:
+    name-code: EIC1020
+    text: EAIV62011
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC62038
+  name: Events Error
+  component:
+    name-code: EIC1020
+    text: EAIV62004
+    variant: body01
+    color: on-surface-subtle

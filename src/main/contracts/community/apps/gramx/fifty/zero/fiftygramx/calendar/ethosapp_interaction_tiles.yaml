@@ -24,3 +24,27 @@
     children-components:
     - EAIC62020
     - EAIC62021
+
+# Calendar views (v3): the events in the window, and booking an event.
+- name-code: EAIT62004
+  name: Events
+  about: The events in this window
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC62030
+    - EAIC62038
+
+- name-code: EAIT62005
+  name: Book
+  about: Book an event in the gramx's calendar
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC62031
+    - EAIC62032
+    - EAIC62033
+    - EAIC62034
+    - EAIC62035
+    - EAIC62036
+    - EAIC62037

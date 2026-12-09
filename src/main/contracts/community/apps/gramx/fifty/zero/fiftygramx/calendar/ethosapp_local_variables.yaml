@@ -1,1 +1,59 @@
-[]
+# Calendar pages' state (v3). The mesh messages are EAMV62001-62018 (ethosapp_mesh_variables.yaml).
+- name-code: EAIV62001
+  name: Calendar Span
+  type: ELVT1007
+  default: agenda
+
+- name-code: EAIV62002
+  name: Events Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV62003
+  name: Events Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV62004
+  name: Events Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV62005
+  name: Book Event Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV62006
+  name: Book Event Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV62007
+  name: Event Title
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV62008
+  name: Event Kind
+  type: ELVT1007
+  default: session
+
+- name-code: EAIV62009
+  name: Event Start
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV62010
+  name: Event End
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV62011
+  name: Event Booking Error
+  type: ELVT1007
+  default: ''

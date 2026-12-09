@@ -3607,3 +3607,21 @@
   name: Move Message
   type: ELVT1007
   default: ''
+
+# Release 34, calendar: book a ceremony in the company calendar (EALC28620, mesh EAMC62002 of the calendar app).
+- name-code: EAIV28620
+  name: Calendar Booking Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28621
+  name: Calendar Booking Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28622
+  name: Calendar Booking Error
+  type: ELVT1007
+  default: ''

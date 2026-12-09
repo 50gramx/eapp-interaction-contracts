@@ -10,3 +10,54 @@
     - EAIT62001
     - EAIT62002
     - EAIT62003
+
+# Calendar views (v3): agenda (two weeks, with booking), day, week, month. The engine draws the
+# navigation from each page's navigation block; each page loads its own window on appear.
+- name-code: EAIP62002
+  name: Agenda
+  navigation:
+    section: ""
+    label: Agenda
+    order: 11
+  on-appear: EALC62003
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT62004
+    - EAIT62005
+
+- name-code: EAIP62003
+  name: Day
+  navigation:
+    section: ""
+    label: Day
+    order: 12
+  on-appear: EALC62004
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT62004
+
+- name-code: EAIP62004
+  name: Week
+  navigation:
+    section: ""
+    label: Week
+    order: 13
+  on-appear: EALC62005
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT62004
+
+- name-code: EAIP62005
+  name: Month
+  navigation:
+    section: ""
+    label: Month
+    order: 14
+  on-appear: EALC62006
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT62004

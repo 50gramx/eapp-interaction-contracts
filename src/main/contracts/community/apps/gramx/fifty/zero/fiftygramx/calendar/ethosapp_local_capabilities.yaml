@@ -14,3 +14,103 @@
       handler: browser.navigate
       params:
         url: https://50gramx.com/fabric/calendar
+
+# Calendar pages (v3): load the window's events, book an event. Mesh: EAMC62001 (list), EAMC62002 (book).
+- name-code: EALC62003
+  name: Load Agenda
+  context:
+    steps:
+    - command: set
+      target: EAIV62001
+      value: agenda
+    - command: call
+      capability: EALC62007
+
+- name-code: EALC62004
+  name: Load Day
+  context:
+    steps:
+    - command: set
+      target: EAIV62001
+      value: day
+    - command: call
+      capability: EALC62007
+
+- name-code: EALC62005
+  name: Load Week
+  context:
+    steps:
+    - command: set
+      target: EAIV62001
+      value: week
+    - command: call
+      capability: EALC62007
+
+- name-code: EALC62006
+  name: Load Month
+  context:
+    steps:
+    - command: set
+      target: EAIV62001
+      value: month
+    - command: call
+      capability: EALC62007
+
+- name-code: EALC62007
+  name: Load Events
+  context:
+    steps:
+    - command: set
+      target: EAIV62002
+      value: {}
+    - command: set-map-value
+      target-map: EAIV62002
+      key: EAMVT62007
+      value: EAIV62001
+    - command: mesh-invoke
+      error-to: EAIV62004
+      on-error:
+        - command: notify
+          text: EAIV62004
+        - command: return
+      capability: EAMC62001
+      request: EAIV62002
+      assign-to: EAIV62003
+
+- name-code: EALC62008
+  name: Book Event
+  context:
+    steps:
+    - command: set
+      target: EAIV62005
+      value: {}
+    - command: set-map-value
+      target-map: EAIV62005
+      key: EAMVT62015
+      value: EAIV62007
+    - command: set-map-value
+      target-map: EAIV62005
+      key: EAMVT62016
+      value: EAIV62008
+    - command: set-map-value
+      target-map: EAIV62005
+      key: EAMVT62017
+      value: EAIV62009
+    - command: set-map-value
+      target-map: EAIV62005
+      key: EAMVT62018
+      value: EAIV62010
+    - command: mesh-invoke
+      error-to: EAIV62011
+      on-error:
+        - command: notify
+          text: EAIV62011
+        - command: return
+      capability: EAMC62002
+      request: EAIV62005
+      assign-to: EAIV62006
+    - command: set
+      target: EAIV62007
+      value: ""
+    - command: call
+      capability: EALC62007

@@ -11067,3 +11067,19 @@
     y-field: total
     title: Cost by operator, INR
     x-header: Operator
+
+# Release 34, calendar: the ceremony's booking button and the calendar's refusal, if any.
+- name-code: EAIC28620
+  name: Book In Calendar Button
+  component:
+    name-code: EIC1006
+    label: Book in calendar
+    on-click: EALC28620
+
+- name-code: EAIC28621
+  name: Book In Calendar Error
+  component:
+    name-code: EIC1020
+    text: EAIV28622
+    variant: body01
+    color: on-surface-subtle

@@ -1,1 +1,114 @@
-[]
+# CALENDAR, CONTRACT v3 (10 Dec 2026): the calendar operator's doors, each named by its EAMC62nnn code.
+# Served by the calendar operator (epn-operators-private operators/calendar/v1, version 3).
+# Field names are the operator's own argument and answer names (no renaming at the door).
+# Personal and company calendars are two gramxs: the caller asks each and shows one view.
+# Free/busy shows owners and times only. Invitations are records; reminders are a due list.
+# Sending email and delivering reminders to an inbox are not built.
+
+# EAMC62001 - Events: the calendar operator's calendar.list door (calendar v3).
+- name-code: EAMC62001
+  name: Events
+  operator: calendar.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC62001
+    expects: EAMV62001
+    returns: EAMV62002
+
+# EAMC62002 - Book Event: the calendar operator's calendar.book door (calendar v3).
+- name-code: EAMC62002
+  name: Book Event
+  operator: calendar.book
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC62002
+    expects: EAMV62003
+    returns: EAMV62004
+
+# EAMC62003 - Cancel Event: the calendar operator's calendar.cancel door (calendar v3).
+- name-code: EAMC62003
+  name: Cancel Event
+  operator: calendar.cancel
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC62003
+    expects: EAMV62005
+    returns: EAMV62006
+
+# EAMC62004 - Event: the calendar operator's calendar.get door (calendar v3).
+- name-code: EAMC62004
+  name: Event
+  operator: calendar.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC62004
+    expects: EAMV62007
+    returns: EAMV62008
+
+# EAMC62005 - Respond: the calendar operator's calendar.respond door (calendar v3).
+- name-code: EAMC62005
+  name: Respond
+  operator: calendar.respond
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC62005
+    expects: EAMV62009
+    returns: EAMV62010
+
+# EAMC62006 - Free Busy: the calendar operator's calendar.freebusy door (calendar v3).
+- name-code: EAMC62006
+  name: Free Busy
+  operator: calendar.freebusy
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC62006
+    expects: EAMV62011
+    returns: EAMV62012
+
+# EAMC62007 - Due Reminders: the calendar operator's calendar.due door (calendar v3).
+- name-code: EAMC62007
+  name: Due Reminders
+  operator: calendar.due
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC62007
+    expects: EAMV62013
+    returns: EAMV62014
+
+# EAMC62008 - Export ICS: the calendar operator's calendar.ics.export door (calendar v3).
+- name-code: EAMC62008
+  name: Export ICS
+  operator: calendar.ics.export
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC62008
+    expects: EAMV62015
+    returns: EAMV62016
+
+# EAMC62009 - Import ICS: the calendar operator's calendar.ics.import door (calendar v3).
+- name-code: EAMC62009
+  name: Import ICS
+  operator: calendar.ics.import
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC62009
+    expects: EAMV62017
+    returns: EAMV62018

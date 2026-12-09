@@ -1,1 +1,423 @@
-[]
+# Calendar messages (v3): every property carries its name-code (EAMVT62nnn); names are the operator's own.
+
+# EAMV62001 - Events request: the operator's own argument names (gramx empty is the person's default gramx).
+- name-code: EAMV62001
+  name: Events Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62001
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62002
+      name: from
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62003
+      name: to
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62004
+      name: owner
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62005
+      name: kind
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62006
+      name: scope
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62007
+      name: span
+      type: ELVT1007
+      default: ""
+
+# EAMV62002 - Events answer: the operator's own answer names; error is set when the calendar refuses.
+- name-code: EAMV62002
+  name: Events Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62008
+      name: events
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT62009
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62010
+      name: from
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62011
+      name: to
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62012
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV62003 - Book Event request: the operator's own argument names (gramx empty is the person's default gramx).
+- name-code: EAMV62003
+  name: Book Event Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62013
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62014
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62015
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62016
+      name: kind
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62017
+      name: start
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62018
+      name: end
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62019
+      name: tz
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62020
+      name: recur
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62021
+      name: weekly
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62022
+      name: owner
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62023
+      name: status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62024
+      name: scope
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62025
+      name: attendees
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62026
+      name: remind_minutes
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62027
+      name: post
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62028
+      name: note
+      type: ELVT1007
+      default: ""
+
+# EAMV62004 - Book Event answer: the operator's own answer names; error is set when the calendar refuses.
+- name-code: EAMV62004
+  name: Book Event Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62029
+      name: booked
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT62030
+      name: unchanged
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62031
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV62005 - Cancel Event request: the operator's own argument names (gramx empty is the person's default gramx).
+- name-code: EAMV62005
+  name: Cancel Event Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62032
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62033
+      name: id
+      type: ELVT1007
+      default: ""
+
+# EAMV62006 - Cancel Event answer: the operator's own answer names; error is set when the calendar refuses.
+- name-code: EAMV62006
+  name: Cancel Event Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62034
+      name: cancelled
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT62035
+      name: unchanged
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62036
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV62007 - Event request: the operator's own argument names (gramx empty is the person's default gramx).
+- name-code: EAMV62007
+  name: Event Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62037
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62038
+      name: id
+      type: ELVT1007
+      default: ""
+
+# EAMV62008 - Event answer: the operator's own answer names; error is set when the calendar refuses.
+- name-code: EAMV62008
+  name: Event Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62039
+      name: event
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT62040
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV62009 - Respond request: the operator's own argument names (gramx empty is the person's default gramx).
+- name-code: EAMV62009
+  name: Respond Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62041
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62042
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62043
+      name: attendee
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62044
+      name: answer
+      type: ELVT1007
+      default: ""
+
+# EAMV62010 - Respond answer: the operator's own answer names; error is set when the calendar refuses.
+- name-code: EAMV62010
+  name: Respond Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62045
+      name: responded
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT62046
+      name: unchanged
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62047
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV62011 - Free Busy request: the operator's own argument names (gramx empty is the person's default gramx).
+- name-code: EAMV62011
+  name: Free Busy Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62048
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62049
+      name: from
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62050
+      name: to
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62051
+      name: owners
+      type: ELVT1007
+      default: ""
+
+# EAMV62012 - Free Busy answer: the operator's own answer names; error is set when the calendar refuses.
+- name-code: EAMV62012
+  name: Free Busy Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62052
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62053
+      name: from
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62054
+      name: to
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62055
+      name: busy
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT62056
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV62013 - Due Reminders request: the operator's own argument names (gramx empty is the person's default gramx).
+- name-code: EAMV62013
+  name: Due Reminders Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62057
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62058
+      name: now
+      type: ELVT1007
+      default: ""
+
+# EAMV62014 - Due Reminders answer: the operator's own answer names; error is set when the calendar refuses.
+- name-code: EAMV62014
+  name: Due Reminders Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62059
+      name: due
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT62060
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV62015 - Export ICS request: the operator's own argument names (gramx empty is the person's default gramx).
+- name-code: EAMV62015
+  name: Export ICS Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62061
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62062
+      name: from
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62063
+      name: to
+      type: ELVT1007
+      default: ""
+
+# EAMV62016 - Export ICS answer: the operator's own answer names; error is set when the calendar refuses.
+- name-code: EAMV62016
+  name: Export ICS Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62064
+      name: ics
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62065
+      name: events
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62066
+      name: from
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62067
+      name: to
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62068
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV62017 - Import ICS request: the operator's own argument names (gramx empty is the person's default gramx).
+- name-code: EAMV62017
+  name: Import ICS Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62069
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62070
+      name: ics
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62071
+      name: scope
+      type: ELVT1007
+      default: ""
+
+# EAMV62018 - Import ICS answer: the operator's own answer names; error is set when the calendar refuses.
+- name-code: EAMV62018
+  name: Import ICS Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62072
+      name: imported
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62073
+      name: skipped
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62074
+      name: error
+      type: ELVT1007
+      default: ""

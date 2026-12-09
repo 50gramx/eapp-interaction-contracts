@@ -13180,3 +13180,46 @@
       text: EAIV31105
     - command: call
       capability: EALC27085
+
+# Release 34, calendar: a ceremony is booked as a calendar event of the gramx (the calendar app's EAMC62002).
+# The event is the ceremony's time, host and id (its post); attendees and an end time are not passed yet.
+- name-code: EALC28620
+  name: Book Ceremony In Calendar
+  context:
+    steps:
+    - command: set
+      target: EAIV28620
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28620
+      key: EAMVT62015
+      value: EAIV27613.eamvt28512.title
+    - command: set-map-value
+      target-map: EAIV28620
+      key: EAMVT62016
+      value: EAIV27613.eamvt28512.kind
+    - command: set-map-value
+      target-map: EAIV28620
+      key: EAMVT62017
+      value: EAIV27613.eamvt28512.when
+    - command: set-map-value
+      target-map: EAIV28620
+      key: EAMVT62022
+      value: EAIV27613.eamvt28512.host
+    - command: set-map-value
+      target-map: EAIV28620
+      key: EAMVT62027
+      value: EAIV27613.eamvt28512.id
+    - command: set-map-value
+      target-map: EAIV28620
+      key: EAMVT62028
+      value: Booked from the Portfolio ceremony page.
+    - command: mesh-invoke
+      error-to: EAIV28622
+      on-error:
+        - command: notify
+          text: EAIV28622
+        - command: return
+      capability: EAMC62002
+      request: EAIV28620
+      assign-to: EAIV28621
