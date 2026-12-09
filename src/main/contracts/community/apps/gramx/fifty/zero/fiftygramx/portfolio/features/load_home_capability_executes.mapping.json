@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_home_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load home capability executes",
+  "capability": "EALC27547",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27529"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27529 is populated",
+    "state": "EAIV27529 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC27547 (Load home) is invoked": "EALC27547",
+    "Then EAIV27529 (Home) is not empty": "EAIV27529"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27547"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27529"
+    }
+  ]
+}
