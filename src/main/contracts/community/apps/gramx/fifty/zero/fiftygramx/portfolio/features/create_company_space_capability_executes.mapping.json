@@ -7,62 +7,36 @@
   "scenario": "Create company space capability executes",
   "capability": "EALC27560",
   "inputs": {
-    "EAIV27050.uid": "test-value",
-    "EAIV27545": "hello from scenario test",
-    "EAIV27546": "hello from scenario test",
-    "EAIV27547": "hello from scenario test",
-    "EAIV27548": "hello from scenario test"
+    "EAIV27696": "test-value"
   },
   "expected": {
     "outputs": [
       "EAIV27695",
       "EAIV27698",
-      "EAIV27538"
+      "EAIV27721",
+      "EAIV27723"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27695 is populated; EAIV27698 is populated; EAIV27538 is populated",
-    "state": "EAIV27695 populated, EAIV27698 populated, EAIV27538 populated",
+    "behavioral": "EAIV27695 is populated; EAIV27698 is populated; EAIV27721 is populated; EAIV27723 is populated",
+    "state": "EAIV27695 populated, EAIV27698 populated, EAIV27721 populated, EAIV27723 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
   },
   "textToCodeMapping": {
-    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
-    "And EAIV27545 (Space Name Text) is set to \"hello from scenario test\"": "EAIV27545",
-    "And EAIV27546 (Space Key Text) is set to \"hello from scenario test\"": "EAIV27546",
-    "And EAIV27547 (Space Country Text) is set to \"hello from scenario test\"": "EAIV27547",
-    "And EAIV27548 (Space Team Size Text) is set to \"hello from scenario test\"": "EAIV27548",
+    "Given EAIV27696 (New Company Id) is set to \"test-value\"": "EAIV27696",
     "When capability EALC27560 (Create company space) is invoked": "EALC27560",
     "Then EAIV27695 (Company Create Result) is not empty": "EAIV27695",
     "Then EAIV27698 (Work In Result) is not empty": "EAIV27698",
-    "Then EAIV27538 (Space Create Answer) is not empty": "EAIV27538"
+    "Then EAIV27721 (Install Answer) is not empty": "EAIV27721",
+    "Then EAIV27723 (Portfolio Ready) is not empty": "EAIV27723"
   },
   "steps": [
     {
       "type": "given",
-      "variable": "EAIV27050.uid",
+      "variable": "EAIV27696",
       "value": "test-value"
-    },
-    {
-      "type": "given",
-      "variable": "EAIV27545",
-      "value": "hello from scenario test"
-    },
-    {
-      "type": "given",
-      "variable": "EAIV27546",
-      "value": "hello from scenario test"
-    },
-    {
-      "type": "given",
-      "variable": "EAIV27547",
-      "value": "hello from scenario test"
-    },
-    {
-      "type": "given",
-      "variable": "EAIV27548",
-      "value": "hello from scenario test"
     },
     {
       "type": "when",
@@ -81,7 +55,12 @@
     {
       "type": "then",
       "assert": "not-empty",
-      "variable": "EAIV27538"
+      "variable": "EAIV27721"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27723"
     }
   ]
 }
