@@ -658,135 +658,264 @@
 
 
 # Release 5 (strategy documents): generated screens and pickers.
-- name-code: EAIT27095
-  name: Portfolio vision
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC27241
-    - EAIC27242
-    - EAIC27243
-    - EAIC27244
-    - EAIC27245
-    - EAIC27246
-    - EAIC27247
-    - EAIC27253
-    - EAIC27254
-    - EAIC27255
-    - EAIC27264
-    - EAIC27265
-- name-code: EAIT27096
-  name: Portfolio canvas
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC27266
-    - EAIC27267
-    - EAIC27268
-    - EAIC27269
-    - EAIC27270
-    - EAIC27271
-    - EAIC27272
-    - EAIC27273
-    - EAIC27286
-    - EAIC27289
-    - EAIC27290
-    - EAIC27291
-    - EAIC27292
-    - EAIC27293
-    - EAIC27294
-- name-code: EAIT27097
-  name: Strategic themes
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC27295
-    - EAIC27296
-    - EAIC27297
-    - EAIC27298
-    - EAIC27299
-    - EAIC27300
-    - EAIC27301
-    - EAIC27302
-    - EAIC27303
-    - EAIC27304
-    - EAIC27305
-    - EAIC27306
-    - EAIC27307
-    - EAIC27308
-    - EAIC27309
-    - EAIC27312
-    - EAIC27313
-    - EAIC27314
-    - EAIC27315
-    - EAIC27316
-    - EAIC27320
-    - EAIC27321
-    - EAIC27322
-- name-code: EAIT27098
-  name: SWOT
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC27331
-    - EAIC27332
-    - EAIC27333
-    - EAIC27334
-    - EAIC27323
-    - EAIC27324
-    - EAIC27325
-    - EAIC27326
-    - EAIC27327
-    - EAIC27328
-    - EAIC27329
-    - EAIC27330
-    - EAIC27335
-    - EAIC27336
-    - EAIC27337
-    - EAIC27342
-    - EAIC27343
-    - EAIC27344
-    - EAIC27353
-    - EAIC27354
-    - EAIC27355
-    - EAIC27356
-    - EAIC27357
-- name-code: EAIT27099
-  name: Competitors
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC27358
-    - EAIC27359
-    - EAIC27360
-    - EAIC27361
-    - EAIC27362
-    - EAIC27363
-    - EAIC27364
-    - EAIC27365
-    - EAIC27369
-    - EAIC27370
-    - EAIC27371
-    - EAIC27372
-    - EAIC27376
-    - EAIC27377
-    - EAIC27378
-    - EAIC27379
-    - EAIC27380
-    - EAIC27381
-    - EAIC27382
-    - EAIC27383
-    - EAIC27386
-    - EAIC27387
-    - EAIC27388
-    - EAIC27389
-    - EAIC27397
-    - EAIC27398
-    - EAIC27399
-    - EAIC27400
-    - EAIC27401
-    - EAIC27404
-    - EAIC27405
+- name-code: EAIT27095
+
+  name: Portfolio vision
+
+  composition:
+
+    name-code: EIC1005
+
+    children-components:
+
+    - EAIC27241
+
+    - EAIC27242
+
+    - EAIC27243
+
+    - EAIC27244
+
+    - EAIC27245
+
+    - EAIC27246
+
+    - EAIC27247
+
+    - EAIC27253
+
+    - EAIC27254
+
+    - EAIC27255
+
+    - EAIC27264
+
+    - EAIC27265
+
+- name-code: EAIT27096
+
+  name: Portfolio canvas
+
+  composition:
+
+    name-code: EIC1005
+
+    children-components:
+
+    - EAIC27266
+
+    - EAIC27267
+
+    - EAIC27268
+
+    - EAIC27269
+
+    - EAIC27270
+
+    - EAIC27271
+
+    - EAIC27272
+
+    - EAIC27273
+
+    - EAIC27286
+
+    - EAIC27289
+
+    - EAIC27290
+
+    - EAIC27291
+
+    - EAIC27292
+
+    - EAIC27293
+
+    - EAIC27294
+
+- name-code: EAIT27097
+
+  name: Strategic themes
+
+  composition:
+
+    name-code: EIC1005
+
+    children-components:
+
+    - EAIC27295
+
+    - EAIC27296
+
+    - EAIC27297
+
+    - EAIC27298
+
+    - EAIC27299
+
+    - EAIC27300
+
+    - EAIC27301
+
+    - EAIC27302
+
+    - EAIC27303
+
+    - EAIC27304
+
+    - EAIC27305
+
+    - EAIC27306
+
+    - EAIC27307
+
+    - EAIC27308
+
+    - EAIC27309
+
+    - EAIC27312
+
+    - EAIC27313
+
+    - EAIC27314
+
+    - EAIC27315
+
+    - EAIC27316
+
+    - EAIC27320
+
+    - EAIC27321
+
+    - EAIC27322
+
+- name-code: EAIT27098
+
+  name: SWOT
+
+  composition:
+
+    name-code: EIC1005
+
+    children-components:
+
+    - EAIC27331
+
+    - EAIC27332
+
+    - EAIC27333
+
+    - EAIC27334
+
+    - EAIC27323
+
+    - EAIC27324
+
+    - EAIC27325
+
+    - EAIC27326
+
+    - EAIC27327
+
+    - EAIC27328
+
+    - EAIC27329
+
+    - EAIC27330
+
+    - EAIC27335
+
+    - EAIC27336
+
+    - EAIC27337
+
+    - EAIC27342
+
+    - EAIC27343
+
+    - EAIC27344
+
+    - EAIC27353
+
+    - EAIC27354
+
+    - EAIC27355
+
+    - EAIC27356
+
+    - EAIC27357
+
+- name-code: EAIT27099
+
+  name: Competitors
+
+  composition:
+
+    name-code: EIC1005
+
+    children-components:
+
+    - EAIC27358
+
+    - EAIC27359
+
+    - EAIC27360
+
+    - EAIC27361
+
+    - EAIC27362
+
+    - EAIC27363
+
+    - EAIC27364
+
+    - EAIC27365
+
+    - EAIC27369
+
+    - EAIC27370
+
+    - EAIC27371
+
+    - EAIC27372
+
+    - EAIC27376
+
+    - EAIC27377
+
+    - EAIC27378
+
+    - EAIC27379
+
+    - EAIC27380
+
+    - EAIC27381
+
+    - EAIC27382
+
+    - EAIC27383
+
+    - EAIC27386
+
+    - EAIC27387
+
+    - EAIC27388
+
+    - EAIC27389
+
+    - EAIC27397
+
+    - EAIC27398
+
+    - EAIC27399
+
+    - EAIC27400
+
+    - EAIC27401
+
+    - EAIC27404
+
+    - EAIC27405
+
 
 # Release 6, solution vision tile.
 - name-code: "EAIT27101"
@@ -1337,3 +1466,52 @@
       - "EAIC28031"
       - "EAIC28032"
 
+- name-code: "EAIT27119"
+  name: "Backlog"
+  about: "The planned stories no sprint has committed yet, and the upcoming sprints"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28033"
+    - "EAIC28034"
+    - "EAIC28035"
+    - "EAIC28036"
+- name-code: "EAIT27120"
+  name: "Search"
+  about: "Find items by words or by field:value"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28037"
+    - "EAIC28038"
+    - "EAIC28039"
+    - "EAIC28041"
+    - "EAIC28042"
+    - "EAIC28040"
+- name-code: "EAIT27121"
+  name: "Saved views"
+  about: "Searches kept under a name, yours alone"
+  conditions:
+  - name-code: "EAIV27050.signed_in"
+    value: true
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28043"
+    - "EAIC28044"
+    - "EAIC28045"
+    - "EAIC28046"
+    - "EAIC28047"
+    - "EAIC28051"
+- name-code: "EAIT27122"
+  name: "Approvals"
+  about: "What is waiting on a person's decision"
+  conditions:
+  - name-code: "EAIV27050.signed_in"
+    value: true
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28048"
+    - "EAIC28049"
+    - "EAIC28050"

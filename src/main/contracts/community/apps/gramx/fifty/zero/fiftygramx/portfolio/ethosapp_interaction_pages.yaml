@@ -197,61 +197,116 @@
 
 
 # Release 5 (strategy documents): generated screens and pickers.
-- name-code: EAIP27017
-  name: Portfolio vision
-  navigation:
-    heading: Portfolio vision
-    label: Portfolio vision
-    order: 23
-  on-appear: EALC27125
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIT27095
-- name-code: EAIP27018
-  name: Portfolio canvas
-  navigation:
-    heading: Portfolio canvas
-    label: Portfolio canvas
-    order: 24
-  on-appear: EALC27143
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIT27096
-- name-code: EAIP27019
-  name: Strategic themes
-  navigation:
-    heading: Strategic themes
-    label: Strategic themes
-    order: 25
-  on-appear: EALC27123
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIT27097
-- name-code: EAIP27020
-  name: SWOT
-  navigation:
-    heading: SWOT
-    label: SWOT
-    order: 26
-  on-appear: EALC27169
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIT27098
-- name-code: EAIP27021
-  name: Competitors
-  navigation:
-    heading: Competitors
-    label: Competitors
-    order: 27
-  on-appear: EALC27188
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIT27099
+- name-code: EAIP27017
+
+  name: Portfolio vision
+
+  navigation:
+
+    heading: Portfolio vision
+
+    label: Portfolio vision
+
+    order: 23
+
+  on-appear: EALC27125
+
+  composition:
+
+    name-code: EIC1005
+
+    children-components:
+
+    - EAIT27095
+
+- name-code: EAIP27018
+
+  name: Portfolio canvas
+
+  navigation:
+
+    heading: Portfolio canvas
+
+    label: Portfolio canvas
+
+    order: 24
+
+  on-appear: EALC27143
+
+  composition:
+
+    name-code: EIC1005
+
+    children-components:
+
+    - EAIT27096
+
+- name-code: EAIP27019
+
+  name: Strategic themes
+
+  navigation:
+
+    heading: Strategic themes
+
+    label: Strategic themes
+
+    order: 25
+
+  on-appear: EALC27123
+
+  composition:
+
+    name-code: EIC1005
+
+    children-components:
+
+    - EAIT27097
+
+- name-code: EAIP27020
+
+  name: SWOT
+
+  navigation:
+
+    heading: SWOT
+
+    label: SWOT
+
+    order: 26
+
+  on-appear: EALC27169
+
+  composition:
+
+    name-code: EIC1005
+
+    children-components:
+
+    - EAIT27098
+
+- name-code: EAIP27021
+
+  name: Competitors
+
+  navigation:
+
+    heading: Competitors
+
+    label: Competitors
+
+    order: 27
+
+  on-appear: EALC27188
+
+  composition:
+
+    name-code: EIC1005
+
+    children-components:
+
+    - EAIT27099
+
 
 # Release 6 (solution documents): the solution vision page.
 - name-code: "EAIP27022"
@@ -504,3 +559,40 @@
     children-components:
       - "EAIT27118"
 
+
+- name-code: "EAIP27040"
+  name: "Backlog"
+  navigation:
+    heading: "Backlog"
+    label: "Backlog"
+    order: 36
+  on-appear: "EALC27530"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT27119"
+
+- name-code: "EAIP27041"
+  name: "Search"
+  navigation:
+    heading: "Search"
+    label: "Search"
+    order: 38
+  on-appear: "EALC27534"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT27120"
+    - "EAIT27121"
+
+- name-code: "EAIP27042"
+  name: "Approvals"
+  navigation:
+    heading: "Approvals"
+    label: "Approvals"
+    order: 37
+  on-appear: "EALC27537"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT27122"
