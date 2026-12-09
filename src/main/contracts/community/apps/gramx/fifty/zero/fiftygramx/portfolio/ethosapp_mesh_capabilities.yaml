@@ -732,6 +732,8 @@
 - name-code: "EAMC27080"
   name: "Persona List"
   operator: "portfolio.persona.list"
+  # The empathy map lists the same personas as the Personas page (EAMC27076).
+  replaces: "EAMC27076"
   mode: "read_only"
   scope: "gramx"
   mesh:
@@ -767,6 +769,8 @@
   operator: "portfolio.persona.list"
   mode: "read_only"
   scope: "gramx"
+  # Same operator capability as EAMC27080: a second page reads it under its own code.
+  replaces: "EAMC27080"
   mesh:
     context: "discover"
     method: "EAMC27083"
@@ -800,6 +804,8 @@
   operator: "portfolio.product.list"
   mode: "read_only"
   scope: "gramx"
+  # Same operator capability as EAMC27072: a second page reads it under its own code.
+  replaces: "EAMC27072"
   mesh:
     context: "discover"
     method: "EAMC27086"
@@ -1075,6 +1081,8 @@
   operator: "portfolio.product.list"
   mode: "read_only"
   scope: "gramx"
+  # Same operator capability as EAMC27086: a second page reads it under its own code.
+  replaces: "EAMC27086"
   mesh:
     context: "discover"
     method: "EAMC27113"
