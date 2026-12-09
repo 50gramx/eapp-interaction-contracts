@@ -48,6 +48,18 @@ jobs:
             --contracts-root . \
             --system-contracts-root .ci/eapp-system-contracts
 
+      - name: Every generated proto compiles (fails loudly before anything is pushed)
+        # protoc over the whole tree, the way protobuf-distribution compiles it. A proto
+        # that names an undefined message broke every distribution from 8 Dec 2026.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq protobuf-compiler
+          cd .ci/eapp-system-contracts
+          protoc --version
+          protoc -I src/main/proto --descriptor_set_out=/dev/null \
+            $(find src/main/proto/community/apps -name "*.proto")
+          echo "✓ $(find src/main/proto/community/apps -name '*.proto' | wc -l) protos compile"
+
       - name: Commit and Push generated .proto files
         run: |
           cd .ci/eapp-system-contracts

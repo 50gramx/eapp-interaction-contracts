@@ -325,6 +325,53 @@ for (const capFile of meshCapFiles) {
   }
 }
 
+// 2b. Validate before anything is written. Every message a service names must be
+// defined by the contracts, or protoc fails later in every language. The proto
+// distribution broke on 8 Dec when a service still named EAMV27061/EAMV27062 after
+// the contracts had moved on. Fail here, loudly, with the door that is wrong.
+const problems = [];
+for (const [packageName, pkgInfo] of Object.entries(packagesMap)) {
+  for (const [entityCode, entityInfo] of Object.entries(pkgInfo.entities)) {
+    for (const [serviceName, methods] of Object.entries(entityInfo.services)) {
+      for (const method of methods) {
+        for (const code of [method.expects, method.returns]) {
+          if (code && /^(EAMV|EAIV)\d+$/.test(code) && !variablesByCode[code]) {
+            problems.push(`${packageName}: ${method.name} (${serviceName} of ${entityCode}) names ${code}, which no contract defines`);
+          }
+        }
+      }
+    }
+    for (const code of pkgInfo.variablesUsed) {
+      if (/^(EAMV|EAIV)\d+$/.test(code) && !variablesByCode[code]) {
+        problems.push(`${packageName}: message ${code} is used but no contract defines it`);
+      }
+    }
+  }
+}
+if (problems.length > 0) {
+  console.error(`Mesh contracts do not compile to proto (${problems.length}):`);
+  problems.forEach((p) => console.error(`  - ${p}`));
+  process.exit(1);
+}
+
+// Remove every generated service and entities file under the apps tree before
+// writing. They are rebuilt from the contracts on each run; a service whose door
+// has since moved on (EAMV27062 after the portfolio contracts changed) otherwise
+// stayed behind and named messages that were no longer generated.
+function removeStaleGenerated(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      removeStaleGenerated(full);
+    } else if (entry.name === 'entities.proto' || entry.name.endsWith('_service.proto')) {
+      fs.unlinkSync(full);
+      console.log(`Removed stale generated file: ${full}`);
+    }
+  }
+}
+removeStaleGenerated(path.join(systemContractsRoot, 'src/main/proto/community/apps'));
+
 // 3. Generate and write the .proto files (entities.proto and <entity>_service.proto)
 for (const [packageName, pkgInfo] of Object.entries(packagesMap)) {
   const { entities, variablesUsed } = pkgInfo;
