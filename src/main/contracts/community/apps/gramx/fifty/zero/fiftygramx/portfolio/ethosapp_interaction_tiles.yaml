@@ -194,6 +194,9 @@
 - name-code: EAIT27060
   name: Sign In
   about: Sign in to see your company's themes
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: true
   uses:
     app: fiftygramx/identity
     tile: EAIT31001

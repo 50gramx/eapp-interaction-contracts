@@ -486,7 +486,8 @@
     title-field: title
     trailing-text-field: level
     on-item-tap: EALC27010
-    empty-message: At the top of the ladder.
+    # A theme has nothing above it: the empty list renders no card at all.
+    hide-empty: true
 
 - name-code: EAIC27111
   name: Change Error
