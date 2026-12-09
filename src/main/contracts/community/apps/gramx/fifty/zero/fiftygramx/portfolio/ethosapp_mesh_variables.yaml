@@ -6221,3 +6221,268 @@
     - name-code: "EAMVT28388"
       name: "error"
       type: "ELVT1007"
+
+# EAMV27359 - Cost Summary Request (release 26, Area D first batch).
+- name-code: EAMV27359
+  name: Cost Summary Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28389
+      name: by
+      type: ELVT1007
+
+# EAMV27360 - Cost Receipt (release 26, Area D first batch).
+- name-code: EAMV27360
+  name: Cost Receipt
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28390
+      name: story_id
+      type: ELVT1007
+    - name-code: EAMVT28391
+      name: where
+      type: ELVT1007
+    - name-code: EAMVT28392
+      name: seconds
+      type: ELVT1007
+    - name-code: EAMVT28393
+      name: amount
+      type: ELVT1007
+    - name-code: EAMVT28394
+      name: receipt_id
+      type: ELVT1007
+
+# EAMV27361 - Cost Operator Row (release 26, Area D first batch).
+- name-code: EAMV27361
+  name: Cost Operator Row
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28395
+      name: operator_id
+      type: ELVT1007
+    - name-code: EAMVT28396
+      name: owner_kind
+      type: ELVT1007
+    - name-code: EAMVT28397
+      name: title
+      type: ELVT1007
+    - name-code: EAMVT28398
+      name: stories
+      type: ELVT1007
+    - name-code: EAMVT28399
+      name: currency
+      type: ELVT1007
+    - name-code: EAMVT28400
+      name: total
+      type: ELVT1007
+    - name-code: EAMVT28401
+      name: credited
+      type: ELVT1007
+    - name-code: EAMVT28402
+      name: paid
+      type: ELVT1007
+
+# EAMV27362 - Cost Summary Answer (release 26, Area D first batch).
+- name-code: EAMV27362
+  name: Cost Summary Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28403
+      name: by
+      type: ELVT1007
+    - name-code: EAMVT28404
+      name: currency
+      type: ELVT1007
+    - name-code: EAMVT28405
+      name: total
+      type: ELVT1007
+    - name-code: EAMVT28406
+      name: credited
+      type: ELVT1007
+    - name-code: EAMVT28407
+      name: paid
+      type: ELVT1007
+    - name-code: EAMVT28408
+      name: receipt_count
+      type: ELVT1007
+    - name-code: EAMVT28409
+      name: nothing_yet
+      type: ELVT1007
+    - name-code: EAMVT28410
+      name: by_operator
+      type: EAMV27361
+      repeated: true
+    - name-code: EAMVT28411
+      name: receipts
+      type: EAMV27360
+      repeated: true
+
+# EAMV27363 - Team Request (release 26, Area D first batch).
+- name-code: EAMV27363
+  name: Team Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28412
+      name: by
+      type: ELVT1007
+    - name-code: EAMVT28413
+      name: page
+      type: ELVT1007
+
+# EAMV27364 - Team Person (release 26, Area D first batch).
+- name-code: EAMV27364
+  name: Team Person
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28414
+      name: person
+      type: ELVT1007
+    - name-code: EAMVT28415
+      name: roles
+      type: EAMV27330
+      repeated: true
+    - name-code: EAMVT28416
+      name: roles_detail
+      type: ELVT1007
+    - name-code: EAMVT28417
+      name: load
+      type: ELVT1007
+
+# EAMV27365 - Team Permission (release 26, Area D first batch).
+- name-code: EAMV27365
+  name: Team Permission
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28418
+      name: permission
+      type: ELVT1007
+    - name-code: EAMVT28419
+      name: level
+      type: ELVT1007
+
+# EAMV27366 - Team Agent (release 26, Area D first batch).
+- name-code: EAMV27366
+  name: Team Agent
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28420
+      name: agent
+      type: ELVT1007
+    - name-code: EAMVT28421
+      name: permissions
+      type: EAMV27365
+      repeated: true
+    - name-code: EAMVT28422
+      name: work_open
+      type: ELVT1007
+    - name-code: EAMVT28423
+      name: cost_to_date
+      type: ELVT1007
+    - name-code: EAMVT28424
+      name: currency
+      type: ELVT1007
+
+# EAMV27367 - Team Answer (release 26, Area D first batch).
+- name-code: EAMV27367
+  name: Team Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28425
+      name: by
+      type: ELVT1007
+    - name-code: EAMVT28426
+      name: people
+      type: EAMV27364
+      repeated: true
+    - name-code: EAMVT28427
+      name: people_count
+      type: ELVT1007
+    - name-code: EAMVT28428
+      name: page
+      type: ELVT1007
+    - name-code: EAMVT28429
+      name: pages
+      type: ELVT1007
+    - name-code: EAMVT28430
+      name: agents
+      type: EAMV27366
+      repeated: true
+
+# EAMV27368 - Discussions Request (release 26, Area D first batch).
+- name-code: EAMV27368
+  name: Discussions Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28431
+      name: by
+      type: ELVT1007
+    - name-code: EAMVT28432
+      name: filter
+      type: ELVT1007
+
+# EAMV27369 - Discussion Thread (release 26, Area D first batch).
+- name-code: EAMV27369
+  name: Discussion Thread
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28433
+      name: id
+      type: ELVT1007
+    - name-code: EAMVT28434
+      name: item_title
+      type: ELVT1007
+    - name-code: EAMVT28435
+      name: level
+      type: ELVT1007
+    - name-code: EAMVT28436
+      name: owner
+      type: ELVT1007
+    - name-code: EAMVT28437
+      name: replies
+      type: ELVT1007
+    - name-code: EAMVT28438
+      name: last_by
+      type: ELVT1007
+    - name-code: EAMVT28439
+      name: last_body
+      type: ELVT1007
+    - name-code: EAMVT28440
+      name: last_at
+      type: ELVT1007
+    - name-code: EAMVT28441
+      name: waiting_on
+      type: ELVT1007
+    - name-code: EAMVT28442
+      name: proposals
+      type: ELVT1007
+
+# EAMV27370 - Discussions Answer (release 26, Area D first batch).
+- name-code: EAMV27370
+  name: Discussions Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28443
+      name: by
+      type: ELVT1007
+    - name-code: EAMVT28444
+      name: filter
+      type: ELVT1007
+    - name-code: EAMVT28445
+      name: threads
+      type: EAMV27369
+      repeated: true
+    - name-code: EAMVT28446
+      name: count
+      type: ELVT1007

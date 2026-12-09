@@ -1596,3 +1596,28 @@
     method: "EAMC27170"
     expects: "EAMV27044"
     returns: "EAMV27046"
+
+# EAMC27165 - Cost Summary: cost of work for the gramx (release 26). Owner, admin, lpm, pm, rte.
+- name-code: EAMC27165
+  name: Cost Summary
+  operator: portfolio.cost.summary
+  mode: read_only
+  scope: gramx
+  meter: calls
+  mesh: {context: discover, method: EAMC27165, expects: EAMV27359, returns: EAMV27362}
+
+# EAMC27166 - Team: people with roles and open load, agents with permissions (release 26).
+- name-code: EAMC27166
+  name: Team Roster
+  operator: portfolio.team.roster
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27166, expects: EAMV27363, returns: EAMV27367}
+
+# EAMC27167 - Discussions: item threads with who they wait on and agent proposals (release 26).
+- name-code: EAMC27167
+  name: Discussions List
+  operator: portfolio.discussions.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27167, expects: EAMV27368, returns: EAMV27370}

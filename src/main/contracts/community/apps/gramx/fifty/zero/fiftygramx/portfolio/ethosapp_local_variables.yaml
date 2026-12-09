@@ -2846,3 +2846,43 @@
   name: Give To Person
   type: ELVT1007
   default: ''
+
+# Release 26, Area D first batch: cost of work, team, discussions.
+- name-code: EAIV31002
+  name: Cost Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+- name-code: EAIV31003
+  name: Cost Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+- name-code: EAIV31004
+  name: Team Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+- name-code: EAIV31005
+  name: Team Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+- name-code: EAIV31006
+  name: Discussions Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+- name-code: EAIV31007
+  name: Discussions Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+- name-code: EAIV31008
+  name: Discussions Filter
+  type: ELVT1007
+  default: all
+- name-code: EAIV31009
+  name: Area D Last Error
+  type: ELVT1007
+  default: ''

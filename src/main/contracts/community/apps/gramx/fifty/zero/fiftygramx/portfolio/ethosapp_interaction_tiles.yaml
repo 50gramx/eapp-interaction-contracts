@@ -1735,3 +1735,42 @@
     - "EAIC28136"
     - "EAIC28137"
     - "EAIC28138"
+
+# Release 26, Area D first batch.
+- name-code: "EAIT31004"
+  name: "Cost of work"
+  about: "What the company's work cost, by agent"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28139"
+    - "EAIC28140"
+    - "EAIC28141"
+    - "EAIC28142"
+    - "EAIC28143"
+    - "EAIC28144"
+    - "EAIC28145"
+- name-code: "EAIT31005"
+  name: "Team"
+  about: "People and agents"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28146"
+    - "EAIC28147"
+    - "EAIC28148"
+    - "EAIC28149"
+    - "EAIC28150"
+    - "EAIC28151"
+- name-code: "EAIT31006"
+  name: "Discussions"
+  about: "Item threads, who they wait on"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28152"
+    - "EAIC28153"
+    - "EAIC28154"
+    - "EAIC28155"
+    - "EAIC28156"
+    - "EAIC28157"

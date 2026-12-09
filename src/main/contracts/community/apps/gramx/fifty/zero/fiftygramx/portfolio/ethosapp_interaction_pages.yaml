@@ -649,3 +649,40 @@
     - "EAIT27136"
     - "EAIT27137"
     - "EAIT27138"
+
+# Release 26, Area D first batch: cost of work, team and discussions.
+- name-code: "EAIP27047"
+  name: "Cost of work"
+  navigation:
+    heading: "Insight"
+    label: "Cost of work"
+    order: 80
+  on-appear: "EALC27573"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT31004"
+
+- name-code: "EAIP27048"
+  name: "Team"
+  navigation:
+    heading: "People"
+    label: "Team"
+    order: 81
+  on-appear: "EALC27574"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT31005"
+
+- name-code: "EAIP27049"
+  name: "Discussions"
+  navigation:
+    heading: "Portfolio"
+    label: "Discussions"
+    order: 82
+  on-appear: "EALC27575"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT31006"

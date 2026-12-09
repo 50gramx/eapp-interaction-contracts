@@ -10277,3 +10277,96 @@
       capability: EAMC27170
       request: EAIV27103
       assign-to: EAIV27095
+
+# Release 26, Area D first batch: cost of work, team, discussions.
+- name-code: "EALC27573"
+  name: "Load cost of work"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV31002"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV31002"
+        key: "eamvtEAMVT28389"
+        value: EAIV27050.uid
+      - command: "mesh-invoke"
+        error-to: "EAIV31009"
+        on-error:
+          - command: "notify"
+            text: "EAIV31009"
+          - command: "return"
+        capability: "EAMC27165"
+        request: "EAIV31002"
+        assign-to: "EAIV31003"
+- name-code: "EALC27574"
+  name: "Load team"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV31004"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV31004"
+        key: "eamvtEAMVT28412"
+        value: EAIV27050.uid
+      - command: "mesh-invoke"
+        error-to: "EAIV31009"
+        on-error:
+          - command: "notify"
+            text: "EAIV31009"
+          - command: "return"
+        capability: "EAMC27166"
+        request: "EAIV31004"
+        assign-to: "EAIV31005"
+- name-code: "EALC27575"
+  name: "Load discussions"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV31006"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV31006"
+        key: "eamvtEAMVT28431"
+        value: EAIV27050.uid
+      - command: "set-map-value"
+        target-map: "EAIV31006"
+        key: "eamvtEAMVT28432"
+        value: EAIV31008
+      - command: "mesh-invoke"
+        error-to: "EAIV31009"
+        on-error:
+          - command: "notify"
+            text: "EAIV31009"
+          - command: "return"
+        capability: "EAMC27167"
+        request: "EAIV31006"
+        assign-to: "EAIV31007"
+- name-code: "EALC27576"
+  name: "Discussions: all"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV31008"
+        value: all
+      - command: "call"
+        capability: "EALC27575"
+- name-code: "EALC27577"
+  name: "Discussions: waiting on me"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV31008"
+        value: waiting_on_me
+      - command: "call"
+        capability: "EALC27575"
+- name-code: "EALC27578"
+  name: "Discussions: agent proposals"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV31008"
+        value: with_proposals
+      - command: "call"
+        capability: "EALC27575"

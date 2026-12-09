@@ -8819,3 +8819,152 @@
     name-code: "EIC1006"
     label: "Save agent permission"
     on-click: "EALC27571"
+
+# Release 26, Area D first batch: cost of work, team, discussions.
+- name-code: EAIC28139
+  name: Cost Header
+  component:
+    name-code: EIC1004
+    label: "Cost of work"
+
+- name-code: EAIC28140
+  name: Cost Total
+  component:
+    name-code: EIC1020
+    text: "EAIV31003.eamvtEAMVT28405"
+    variant: "body01"
+
+- name-code: EAIC28141
+  name: Cost Credited
+  component:
+    name-code: EIC1020
+    text: "EAIV31003.eamvtEAMVT28406"
+    variant: "body01"
+
+- name-code: EAIC28142
+  name: Cost Paid
+  component:
+    name-code: EIC1020
+    text: "EAIV31003.eamvtEAMVT28407"
+    variant: "body01"
+
+- name-code: EAIC28143
+  name: Cost By Operator
+  component:
+    name-code: EIC1026
+    source: EAIV31003.eamvtEAMVT28410
+    title-field: title
+    subtitle-field: total
+    trailing-text-field: paid
+    empty-message: "Nothing spent yet. Cost and receipts show when an agent or ceremony does work."
+
+- name-code: EAIC28144
+  name: Cost Receipts
+  component:
+    name-code: EIC1026
+    source: EAIV31003.eamvtEAMVT28411
+    title-field: receipt_id
+    subtitle-field: where
+    trailing-text-field: amount
+    empty-message: "No receipts yet."
+
+- name-code: EAIC28145
+  name: Cost Error
+  component:
+    name-code: EIC1020
+    text: "EAIV31009"
+    variant: "body01"
+    color: "negative"
+
+- name-code: EAIC28146
+  name: Team Header
+  component:
+    name-code: EIC1004
+    label: "Team"
+
+- name-code: EAIC28147
+  name: Team People Header
+  component:
+    name-code: EIC1004
+    label: "People"
+
+- name-code: EAIC28148
+  name: Team People
+  component:
+    name-code: EIC1026
+    source: EAIV31005.eamvtEAMVT28426
+    title-field: person
+    subtitle-field: roles_detail
+    trailing-text-field: load
+    empty-message: "No people yet."
+
+- name-code: EAIC28149
+  name: Team Agents Header
+  component:
+    name-code: EIC1004
+    label: "Agents"
+
+- name-code: EAIC28150
+  name: Team Agents
+  component:
+    name-code: EIC1026
+    source: EAIV31005.eamvtEAMVT28430
+    title-field: agent
+    subtitle-field: work_open
+    trailing-text-field: cost_to_date
+    empty-message: "No agents yet. An agent appears once it has a permission or owns a story."
+
+- name-code: EAIC28151
+  name: Team Error
+  component:
+    name-code: EIC1020
+    text: "EAIV31009"
+    variant: "body01"
+    color: "negative"
+
+- name-code: EAIC28152
+  name: Discussions Header
+  component:
+    name-code: EIC1004
+    label: "Discussions"
+
+- name-code: EAIC28153
+  name: Discussions Filter All
+  component:
+    name-code: EIC1006
+    label: "All"
+    on-click: "EALC27576"
+
+- name-code: EAIC28154
+  name: Discussions Filter Waiting
+  component:
+    name-code: EIC1006
+    label: "Waiting on me"
+    on-click: "EALC27577"
+
+- name-code: EAIC28155
+  name: Discussions Filter Proposals
+  component:
+    name-code: EIC1006
+    label: "Agent proposals"
+    on-click: "EALC27578"
+
+- name-code: EAIC28156
+  name: Discussions List
+  component:
+    name-code: EIC1026
+    source: EAIV31007.eamvtEAMVT28445
+    title-field: item_title
+    subtitle-field: last_body
+    trailing-text-field: replies
+    on-item-tap: EALC27010
+    empty-message: "Threads appear when someone discusses an item."
+
+- name-code: EAIC28157
+  name: Discussions Error
+  component:
+    name-code: EIC1020
+    text: "EAIV31009"
+    variant: "body01"
+    color: "negative"
+
