@@ -1980,3 +1980,48 @@
     children-components:
     - EAIC28290
 
+
+# Release 32, ceremonies.
+- name-code: EAIT27151
+  name: Ceremonies
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28300
+    - EAIC28301
+    - EAIC28302
+    - EAIC28303
+    - EAIC28304
+    - EAIC28305
+    - EAIC28306
+    - EAIC28307
+    - EAIC28308
+    - EAIC28309
+
+- name-code: EAIT27152
+  name: Ceremony
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28310
+    - EAIC28311
+    - EAIC28312
+    - EAIC28313
+    - EAIC28314
+    - EAIC28315
+    - EAIC28316
+    - EAIC28317
+    - EAIC28318
+    - EAIC28319
+    - EAIC28320
+    - EAIC28321
+    - EAIC28322
+    - EAIC28323
+    - EAIC28324
+    - EAIC28325
+    - EAIC28326
+    - EAIC28327
+    - EAIC28328
+    - EAIC28329
+    - EAIC28330
+

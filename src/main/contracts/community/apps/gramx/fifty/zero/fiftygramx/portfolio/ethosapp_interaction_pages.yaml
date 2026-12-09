@@ -793,3 +793,24 @@
     name-code: EIC1005
     children-components:
     - EAIT27149
+
+# Release 32, ceremonies: the list and booking (EAIP27060), and one ceremony with its summary (EAIP27061).
+- name-code: EAIP27060
+  name: Ceremonies
+  navigation:
+    heading: Ceremonies
+    label: Ceremonies
+    order: 29
+  on-appear: EALC27634
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27151
+
+- name-code: EAIP27061
+  name: Ceremony
+  on-appear: EALC27636
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27152

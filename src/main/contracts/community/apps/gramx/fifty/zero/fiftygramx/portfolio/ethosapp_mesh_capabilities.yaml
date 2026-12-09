@@ -1725,3 +1725,43 @@
   mode: read_only
   scope: gramx
   mesh: {context: discover, method: EAMC27183, expects: EAMV27382, returns: EAMV27383}
+
+# EAMC27184 - Ceremony Create: release 32, ceremonies (9 Dec 2026)
+- name-code: EAMC27184
+  name: Ceremony Create
+  operator: portfolio.ceremony.create
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27184, expects: EAMV27384, returns: EAMV27385}
+
+# EAMC27185 - Ceremony List: release 32, ceremonies (9 Dec 2026)
+- name-code: EAMC27185
+  name: Ceremony List
+  operator: portfolio.ceremony.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27185, expects: EAMV27384, returns: EAMV27385}
+
+# EAMC27186 - Ceremony Get: release 32, ceremonies (9 Dec 2026)
+- name-code: EAMC27186
+  name: Ceremony Get
+  operator: portfolio.ceremony.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27186, expects: EAMV27384, returns: EAMV27385}
+
+# EAMC27187 - Ceremony Summarise: release 32, ceremonies (9 Dec 2026)
+- name-code: EAMC27187
+  name: Ceremony Summarise
+  operator: portfolio.ceremony.summarise
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27187, expects: EAMV27384, returns: EAMV27385}
+
+# EAMC27188 - Ceremony Publish: release 32, ceremonies (9 Dec 2026)
+- name-code: EAMC27188
+  name: Ceremony Publish
+  operator: portfolio.ceremony.publish
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27188, expects: EAMV27384, returns: EAMV27385}

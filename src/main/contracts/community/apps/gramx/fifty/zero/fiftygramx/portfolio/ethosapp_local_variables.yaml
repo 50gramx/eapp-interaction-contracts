@@ -3087,3 +3087,67 @@
   name: Run Error
   type: ELVT1007
   default: ''
+
+# Release 32, ceremonies: requests and answers, and the forms.
+- name-code: EAIV27612
+  name: Ceremony Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV27613
+  name: Ceremony Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV27614
+  name: Ceremonies List Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV27615
+  name: Ceremony Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27616
+  name: Ceremony Kind
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27617
+  name: Ceremony Title
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27618
+  name: Ceremony When
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27619
+  name: Ceremony Attendees
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27620
+  name: Ceremony Notes
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27621
+  name: Ceremony Decisions
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27622
+  name: Ceremony Risks
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27623
+  name: Ceremony Actions
+  type: ELVT1007
+  default: ''

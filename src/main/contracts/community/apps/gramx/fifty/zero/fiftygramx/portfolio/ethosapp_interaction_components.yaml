@@ -9793,3 +9793,242 @@
     label: Agent run
     on-click: EALC27633
 
+
+# Release 32, ceremonies: the Ceremonies page (EAIP27060) and the Ceremony page (EAIP27061).
+- name-code: EAIC28300
+  name: Ceremonies Heading
+  component:
+    name-code: EIC1004
+    label: Ceremonies
+
+- name-code: EAIC28301
+  name: Ceremonies List
+  component:
+    name-code: EIC1026
+    source: EAIV27614.eamvt28513.
+    title-field: title
+    subtitle-field: when
+    on-item-tap: EALC27637
+    empty-message: 'Nothing is booked yet.'
+
+- name-code: EAIC28302
+  name: Book Heading
+  component:
+    name-code: EIC1004
+    label: Book a ceremony
+
+- name-code: EAIC28303
+  name: Ceremony Kind Field
+  component:
+    name-code: EIC1009
+    label: Kind
+    hint-text: 'planning, standup, review, retro or pi_planning'
+    text-bind: EAIV27616
+
+- name-code: EAIC28304
+  name: Ceremony Title Field
+  component:
+    name-code: EIC1009
+    label: Title
+    hint-text: 'What it is called'
+    text-bind: EAIV27617
+
+- name-code: EAIC28305
+  name: Ceremony When Field
+  component:
+    name-code: EIC1009
+    label: When
+    hint-text: 'YYYY-MM-DD HH:MM'
+    text-bind: EAIV27618
+
+- name-code: EAIC28306
+  name: Ceremony Attendees Field
+  component:
+    name-code: EIC1009
+    label: Attendees
+    hint-text: 'Their handles, separated by commas'
+    text-bind: EAIV27619
+
+- name-code: EAIC28307
+  name: Book Ceremony Button
+  component:
+    name-code: EIC1006
+    label: Book
+    on-click: EALC27635
+
+- name-code: EAIC28308
+  name: Ceremonies Error
+  component:
+    name-code: EIC1020
+    text: EAIV27615
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28309
+  name: Ceremonies Room Note
+  component:
+    name-code: EIC1020
+    text: 'The live room is not connected yet. Each ceremony says so on its page.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28310
+  name: Ceremony Heading
+  component:
+    name-code: EIC1004
+    label: Ceremony
+
+- name-code: EAIC28311
+  name: Ceremony Title
+  component:
+    name-code: EIC1020
+    text: EAIV27613.eamvt28512.title
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC28312
+  name: Ceremony Kind
+  component:
+    name-code: EIC1020
+    text: EAIV27613.eamvt28512.kind
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28313
+  name: Ceremony When
+  component:
+    name-code: EIC1020
+    text: EAIV27613.eamvt28512.when
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28314
+  name: Ceremony Host
+  component:
+    name-code: EIC1020
+    text: EAIV27613.eamvt28512.host
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28315
+  name: Ceremony Status
+  component:
+    name-code: EIC1020
+    text: EAIV27613.eamvt28512.status
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28316
+  name: Ceremony Room
+  component:
+    name-code: EIC1020
+    text: EAIV27613.eamvt28512.room.note
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28317
+  name: Ceremony Booking
+  component:
+    name-code: EIC1020
+    text: EAIV27613.eamvt28512.booking
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28318
+  name: Summary Heading
+  component:
+    name-code: EIC1004
+    label: Summary
+
+- name-code: EAIC28319
+  name: Decisions List
+  component:
+    name-code: EIC1026
+    source: EAIV27613.eamvt28512.decisions
+    title-field: text
+    empty-message: 'No decisions yet.'
+
+- name-code: EAIC28320
+  name: Risks List
+  component:
+    name-code: EIC1026
+    source: EAIV27613.eamvt28512.risks
+    title-field: text
+    empty-message: 'No risks yet.'
+
+- name-code: EAIC28321
+  name: Actions List
+  component:
+    name-code: EIC1026
+    source: EAIV27613.eamvt28512.actions
+    title-field: text
+    subtitle-field: owner
+    empty-message: 'No actions yet.'
+
+- name-code: EAIC28322
+  name: Write Summary Heading
+  component:
+    name-code: EIC1004
+    label: Write the summary (the host)
+
+- name-code: EAIC28323
+  name: Summary Notes Field
+  component:
+    name-code: EIC1009
+    label: Notes
+    hint-text: 'What happened'
+    text-bind: EAIV27620
+
+- name-code: EAIC28324
+  name: Summary Decisions Field
+  component:
+    name-code: EIC1009
+    label: Decisions
+    hint-text: 'Separated by vertical bars'
+    text-bind: EAIV27621
+
+- name-code: EAIC28325
+  name: Summary Risks Field
+  component:
+    name-code: EIC1009
+    label: Risks
+    hint-text: 'Separated by vertical bars'
+    text-bind: EAIV27622
+
+- name-code: EAIC28326
+  name: Summary Actions Field
+  component:
+    name-code: EIC1009
+    label: Actions
+    hint-text: 'owner: what, separated by vertical bars'
+    text-bind: EAIV27623
+
+- name-code: EAIC28327
+  name: Save Summary Button
+  component:
+    name-code: EIC1006
+    label: Save summary
+    on-click: EALC27638
+
+- name-code: EAIC28328
+  name: Publish Summary Button
+  component:
+    name-code: EIC1008
+    label: Publish
+    on-click: EALC27639
+
+- name-code: EAIC28329
+  name: Join Ceremony Button
+  component:
+    name-code: EIC1008
+    label: Join
+    on-click: EALC27640
+
+- name-code: EAIC28330
+  name: Ceremony Error Text
+  component:
+    name-code: EIC1020
+    text: EAIV27615
+    variant: body01
+    color: on-surface-subtle
+

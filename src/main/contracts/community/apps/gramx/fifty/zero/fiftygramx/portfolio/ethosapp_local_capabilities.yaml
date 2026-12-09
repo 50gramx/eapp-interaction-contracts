@@ -11103,3 +11103,185 @@
       page: EAIP27059
       title: Agent run
 
+
+# Release 32, ceremonies (EALC27634-27641).
+- name-code: EALC27634
+  name: Load Ceremonies
+  context:
+    steps:
+    - command: set
+      target: EAIV27612
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28503
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27615
+      on-error:
+        - command: notify
+          text: EAIV27615
+        - command: return
+      capability: EAMC27185
+      request: EAIV27612
+      assign-to: EAIV27614
+
+- name-code: EALC27635
+  name: Book Ceremony
+  context:
+    steps:
+    - command: set
+      target: EAIV27612
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28503
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28504
+      value: EAIV27616
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28505
+      value: EAIV27617
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28506
+      value: EAIV27618
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28507
+      value: EAIV27619
+    - command: mesh-invoke
+      error-to: EAIV27615
+      on-error:
+        - command: notify
+          text: EAIV27615
+        - command: return
+      capability: EAMC27184
+      request: EAIV27612
+      assign-to: EAIV27613
+    - command: call
+      capability: EALC27634
+
+- name-code: EALC27636
+  name: Load Ceremony
+  context:
+    steps:
+    - command: set
+      target: EAIV27612
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28502
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28503
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27615
+      on-error:
+        - command: notify
+          text: EAIV27615
+        - command: return
+      capability: EAMC27186
+      request: EAIV27612
+      assign-to: EAIV27613
+
+- name-code: EALC27637
+  name: Open Ceremony
+  context:
+    steps:
+    - command: set
+      target: EAIV27010
+      value: id
+    - command: open-page
+      page: EAIP27061
+      title: Ceremony
+
+- name-code: EALC27638
+  name: Save Summary
+  context:
+    steps:
+    - command: set
+      target: EAIV27612
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28502
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28503
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28508
+      value: EAIV27620
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28509
+      value: EAIV27621
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28510
+      value: EAIV27622
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28511
+      value: EAIV27623
+    - command: mesh-invoke
+      error-to: EAIV27615
+      on-error:
+        - command: notify
+          text: EAIV27615
+        - command: return
+      capability: EAMC27187
+      request: EAIV27612
+      assign-to: EAIV27613
+    - command: call
+      capability: EALC27636
+
+- name-code: EALC27639
+  name: Publish Summary
+  context:
+    steps:
+    - command: set
+      target: EAIV27612
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28502
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV27612
+      key: EAMVT28503
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27615
+      on-error:
+        - command: notify
+          text: EAIV27615
+        - command: return
+      capability: EAMC27188
+      request: EAIV27612
+      assign-to: EAIV27613
+    - command: call
+      capability: EALC27636
+
+- name-code: EALC27640
+  name: Join Ceremony
+  context:
+    steps:
+    - command: notify
+      text: 'The live room is not connected yet: no join capability is reachable from the portfolio.'
+
+- name-code: EALC27641
+  name: Open Ceremonies
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27060
+      title: Ceremonies
