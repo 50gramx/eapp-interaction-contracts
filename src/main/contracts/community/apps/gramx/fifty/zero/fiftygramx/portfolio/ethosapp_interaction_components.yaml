@@ -9670,7 +9670,7 @@
   name: DORA Note
   component:
     name-code: EIC1020
-    text: EAIV27607.eamvt28495.dora_note
+    text: EAIV27607.eamvt28495.dora.note
     variant: body01
     color: on-surface-subtle
 
@@ -10962,3 +10962,108 @@
     name-code: EIC1020
     text: EAIV31105
     variant: body01
+
+- name-code: EAIC28520
+  name: Sprint Health Chart
+  component:
+    name-code: EIC1040
+    kind: bar
+    source: EAIV27529.eamvt28600
+    x-field: status
+    y-field: stories
+    title: Sprint health, stories by status
+    height: 160
+    x-header: Status
+
+- name-code: EAIC28521
+  name: Burn-up Chart
+  component:
+    name-code: EIC1040
+    kind: line
+    source: EAIV27607.eamvt28495.burnup
+    x-field: sprint
+    series-fields: scope_cumulative,done_cumulative
+    series-names: Scope,Done
+    dashed-series: Scope
+    title: Burn-up, by sprint
+    x-header: Sprint
+
+- name-code: EAIC28522
+  name: Velocity Chart
+  component:
+    name-code: EIC1040
+    kind: bar
+    source: EAIV27607.eamvt28495.burnup
+    x-field: sprint
+    series-fields: done
+    series-names: Done
+    title: Velocity, points done per sprint
+    x-header: Sprint
+
+- name-code: EAIC28523
+  name: Cumulative Flow Chart
+  component:
+    name-code: EIC1040
+    kind: stacked-area
+    source: EAIV27607.eamvt28495.cfd
+    x-field: day
+    series-fields: done,in_progress,blocked,failed,committed,planned
+    series-names: Done,In progress,Blocked,Failed,Committed,Planned
+    title: Cumulative flow, stories by status
+    x-header: Day
+
+- name-code: EAIC28524
+  name: Flow Time Chart
+  component:
+    name-code: EIC1040
+    kind: bar
+    source: EAIV27607.eamvt28495.flow_time_buckets
+    x-field: bucket
+    y-field: stories
+    title: Flow time, stories by days in progress
+    x-header: Flow time
+
+- name-code: EAIC28525
+  name: Flow Distribution Chart
+  component:
+    name-code: EIC1040
+    kind: bar
+    source: EAIV27607.eamvt28495.distribution
+    x-field: type
+    y-field: stories
+    title: Flow distribution, by work type
+    x-header: Work type
+
+- name-code: EAIC28526
+  name: Predictability Chart
+  component:
+    name-code: EIC1040
+    kind: bar
+    source: EAIV27607.eamvt28495.predictability_pi
+    x-field: pi
+    series-fields: planned,achieved
+    series-names: Planned,Achieved
+    title: Predictability, planned against achieved value
+    x-header: Increment
+
+- name-code: EAIC28527
+  name: Confidence Vote Chart
+  component:
+    name-code: EIC1040
+    kind: bar
+    source: EAIV27585.eamvt28470.histogram
+    x-field: score
+    y-field: votes
+    title: Confidence vote, fist of five
+    x-header: Score
+
+- name-code: EAIC28528
+  name: Cost by Operator Chart
+  component:
+    name-code: EIC1040
+    kind: bar
+    source: EAIV31003.eamvt28410
+    x-field: title
+    y-field: total
+    title: Cost by operator, INR
+    x-header: Operator

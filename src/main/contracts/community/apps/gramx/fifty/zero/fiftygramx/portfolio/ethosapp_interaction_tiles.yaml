@@ -1588,6 +1588,7 @@
     - "EAIC28072"
     - "EAIC28073"
     - "EAIC28074"
+    - "EAIC28520"
     - "EAIC28162"
     - "EAIC28075"
     - "EAIC28163"
@@ -1761,6 +1762,7 @@
     children-components:
     - "EAIC28139"
     - "EAIC28140"
+    - "EAIC28528"
     - "EAIC28141"
     - "EAIC28142"
     - "EAIC28143"
@@ -1871,6 +1873,7 @@
     - EAIC28211
     - EAIC28212
     - EAIC28213
+    - EAIC28527
     - EAIC28214
     - EAIC28215
     - EAIC28216
@@ -1965,6 +1968,12 @@
     - EAIC28271
     - EAIC28272
     - EAIC28273
+    - EAIC28521
+    - EAIC28522
+    - EAIC28523
+    - EAIC28524
+    - EAIC28525
+    - EAIC28526
 
 # Release 31, agent run detail: the run page, and the story action that opens it.
 - name-code: EAIT27149
