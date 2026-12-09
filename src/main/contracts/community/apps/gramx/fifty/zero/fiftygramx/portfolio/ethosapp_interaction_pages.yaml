@@ -634,3 +634,16 @@
     - "EAIT27131"
     - "EAIT27132"
     - "EAIT27133"
+
+# Release 25, settings sections (opened from Settings, button EAIC28114).
+- name-code: "EAIP27046"
+  name: "Settings sections"
+  on-appear: "EALC27566"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT27134"
+    - "EAIT27135"
+    - "EAIT27136"
+    - "EAIT27137"
+    - "EAIT27138"

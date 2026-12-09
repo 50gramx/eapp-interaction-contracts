@@ -2709,3 +2709,125 @@
   type: "ELVT1007"
   modelled: true
   default: ''
+
+# Release 25, settings sections.
+- name-code: "EAIV27552"
+  name: "General Answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27553"
+  name: "General Set Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27554"
+  name: "Levels Set Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27555"
+  name: "Levels Set Answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27556"
+  name: "Security Set Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27557"
+  name: "Security Set Answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27558"
+  name: "Document Set Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27559"
+  name: "Document Set Answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27560"
+  name: "Agent Set Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27561"
+  name: "Agent Set Answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27562"
+  name: "General Get Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27563"
+  name: "Settings Name"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27564"
+  name: "Settings Item Key"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27565"
+  name: "Settings Country"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27566"
+  name: "Settings Levels On"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27567"
+  name: "Settings Levels Mode"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27568"
+  name: "Settings Sign In"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27569"
+  name: "Settings Session Days"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27570"
+  name: "Settings Document Kind"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27571"
+  name: "Settings Document Rule"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27572"
+  name: "Settings Approvers"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27573"
+  name: "Settings Agent"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27574"
+  name: "Settings Permission"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27575"
+  name: "Settings Agent Level"
+  type: "ELVT1007"
+  modelled: true
+  default: ''

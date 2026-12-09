@@ -657,6 +657,7 @@
     - EAIC27218
     - EAIC28088
     - EAIC28113
+    - EAIC28114
 
 
 # Release 5 (strategy documents): generated screens and pickers.
@@ -1645,3 +1646,59 @@
     - "EAIC28110"
     - "EAIC28111"
     - "EAIC28112"
+
+# Release 25, settings sections.
+- name-code: "EAIT27134"
+  name: "General settings"
+  about: "The company's name and item key"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28115"
+    - "EAIC28116"
+    - "EAIC28117"
+    - "EAIC28118"
+    - "EAIC28119"
+    - "EAIC28120"
+- name-code: "EAIT27135"
+  name: "Levels"
+  about: "Which levels the company works on"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28121"
+    - "EAIC28122"
+    - "EAIC28123"
+    - "EAIC28124"
+- name-code: "EAIT27136"
+  name: "Sign-in and security"
+  about: "Methods, session length; the audit log stays on"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28125"
+    - "EAIC28126"
+    - "EAIC28127"
+    - "EAIC28128"
+- name-code: "EAIT27137"
+  name: "Document approval rules"
+  about: "Who approves each kind of document"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28129"
+    - "EAIC28130"
+    - "EAIC28131"
+    - "EAIC28132"
+    - "EAIC28133"
+- name-code: "EAIT27138"
+  name: "Agent permissions"
+  about: "Off, Suggest or Act; commit, accept and release stay with people"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28134"
+    - "EAIC28135"
+    - "EAIC28136"
+    - "EAIC28137"
+    - "EAIC28138"

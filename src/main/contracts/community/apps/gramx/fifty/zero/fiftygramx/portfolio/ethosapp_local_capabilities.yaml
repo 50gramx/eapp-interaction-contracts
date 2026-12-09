@@ -9983,3 +9983,187 @@
     steps:
       - command: "open-page"
         page: "EAIP27045"
+
+# Release 25, settings sections.
+- name-code: "EALC27566"
+  name: "Load general settings"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27562"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27562"
+        key: "eamvtEAMVT28321"
+        value: EAIV27050.uid
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27158"
+        request: "EAIV27562"
+        assign-to: "EAIV27552"
+- name-code: "EALC27567"
+  name: "Save general settings"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27553"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27553"
+        key: "eamvtEAMVT28322"
+        value: EAIV27050.uid
+      - command: "set-map-value"
+        target-map: "EAIV27553"
+        key: "eamvtEAMVT28323"
+        value: EAIV27563
+      - command: "set-map-value"
+        target-map: "EAIV27553"
+        key: "eamvtEAMVT28324"
+        value: EAIV27564
+      - command: "set-map-value"
+        target-map: "EAIV27553"
+        key: "eamvtEAMVT28325"
+        value: EAIV27565
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27159"
+        request: "EAIV27553"
+        assign-to: "EAIV27552"
+      - command: "call"
+        capability: "EALC27566"
+- name-code: "EALC27568"
+  name: "Save levels"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27554"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27554"
+        key: "eamvtEAMVT28343"
+        value: EAIV27050.uid
+      - command: "set-map-value"
+        target-map: "EAIV27554"
+        key: "eamvtEAMVT28344"
+        value: EAIV27566
+      - command: "set-map-value"
+        target-map: "EAIV27554"
+        key: "eamvtEAMVT28345"
+        value: EAIV27567
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27160"
+        request: "EAIV27554"
+        assign-to: "EAIV27555"
+- name-code: "EALC27569"
+  name: "Save sign-in and security"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27556"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27556"
+        key: "eamvtEAMVT28359"
+        value: EAIV27050.uid
+      - command: "set-map-value"
+        target-map: "EAIV27556"
+        key: "eamvtEAMVT28360"
+        value: EAIV27568
+      - command: "set-map-value"
+        target-map: "EAIV27556"
+        key: "eamvtEAMVT28361"
+        value: EAIV27569
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27162"
+        request: "EAIV27556"
+        assign-to: "EAIV27557"
+- name-code: "EALC27570"
+  name: "Save document approval rule"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27558"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27558"
+        key: "eamvtEAMVT28369"
+        value: EAIV27050.uid
+      - command: "set-map-value"
+        target-map: "EAIV27558"
+        key: "eamvtEAMVT28370"
+        value: EAIV27570
+      - command: "set-map-value"
+        target-map: "EAIV27558"
+        key: "eamvtEAMVT28371"
+        value: EAIV27571
+      - command: "set-map-value"
+        target-map: "EAIV27558"
+        key: "eamvtEAMVT28372"
+        value: EAIV27572
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27163"
+        request: "EAIV27558"
+        assign-to: "EAIV27559"
+- name-code: "EALC27571"
+  name: "Save agent permission"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27560"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27560"
+        key: "eamvtEAMVT28379"
+        value: EAIV27050.uid
+      - command: "set-map-value"
+        target-map: "EAIV27560"
+        key: "eamvtEAMVT28380"
+        value: EAIV27573
+      - command: "set-map-value"
+        target-map: "EAIV27560"
+        key: "eamvtEAMVT28381"
+        value: EAIV27574
+      - command: "set-map-value"
+        target-map: "EAIV27560"
+        key: "eamvtEAMVT28382"
+        value: EAIV27575
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27164"
+        request: "EAIV27560"
+        assign-to: "EAIV27561"
+- name-code: "EALC27572"
+  name: "Open settings sections"
+  context:
+    steps:
+      - command: "call"
+        capability: "EALC27566"
+      - command: "open-page"
+        page: "EAIP27046"
