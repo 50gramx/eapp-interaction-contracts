@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_roadmap_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Roadmap capability executes",
+  "capability": "EALC27337",
+  "inputs": {
+    "EAIV27300": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27296"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27296 is populated",
+    "state": "EAIV27296 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27300 (Roadmap Id) is set to \"test-value\"": "EAIV27300",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27337 (Load Roadmap) is invoked": "EALC27337",
+    "Then EAIV27296 (Roadmap Vision) is not empty": "EAIV27296"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27300",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27337"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27296"
+    }
+  ]
+}

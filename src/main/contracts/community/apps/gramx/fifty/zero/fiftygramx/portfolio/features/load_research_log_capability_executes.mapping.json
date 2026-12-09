@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_research_log_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Research log capability executes",
+  "capability": "EALC27357",
+  "inputs": {
+    "EAIV27312": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27308"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27308 is populated",
+    "state": "EAIV27308 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27312 (Research log Id) is set to \"test-value\"": "EAIV27312",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27357 (Load Research log) is invoked": "EALC27357",
+    "Then EAIV27308 (Research log Vision) is not empty": "EAIV27308"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27312",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27357"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27308"
+    }
+  ]
+}

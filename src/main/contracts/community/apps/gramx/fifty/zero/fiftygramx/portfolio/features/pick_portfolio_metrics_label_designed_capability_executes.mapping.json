@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_portfolio_metrics_label_designed_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Portfolio metrics label Designed capability executes",
+  "capability": "EALC27504",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27471"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27471 is populated",
+    "state": "EAIV27471 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27504",
+    "When capability EALC27504 (Pick Portfolio metrics label Designed) is invoked": "EALC27504",
+    "Then EAIV27471 (Portfolio metrics Label) is not empty": "EAIV27471"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27504"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27471"
+    }
+  ]
+}

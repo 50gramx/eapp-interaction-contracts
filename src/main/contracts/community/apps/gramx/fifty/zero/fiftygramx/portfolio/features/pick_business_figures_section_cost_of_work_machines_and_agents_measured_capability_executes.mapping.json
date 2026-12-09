@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_business_figures_section_cost_of_work_machines_and_agents_measured_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Business figures section Cost of work (machines and agents, measured) capability executes",
+  "capability": "EALC27377",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27332"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27332 is populated",
+    "state": "EAIV27332 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27377",
+    "When capability EALC27377 (Pick Business figures section Cost of work (machines and agents, measured)) is invoked": "EALC27377",
+    "Then EAIV27332 (Business figures Section Key) is not empty": "EAIV27332"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27377"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27332"
+    }
+  ]
+}

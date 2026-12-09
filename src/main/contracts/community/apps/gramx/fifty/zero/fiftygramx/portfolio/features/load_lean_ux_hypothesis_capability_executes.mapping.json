@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_lean_ux_hypothesis_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Lean UX hypothesis capability executes",
+  "capability": "EALC27408",
+  "inputs": {
+    "EAIV27372": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27368"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27368 is populated",
+    "state": "EAIV27368 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27372 (Lean UX hypothesis Id) is set to \"test-value\"": "EAIV27372",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27408 (Load Lean UX hypothesis) is invoked": "EALC27408",
+    "Then EAIV27368 (Lean UX hypothesis Vision) is not empty": "EAIV27368"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27372",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27408"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27368"
+    }
+  ]
+}

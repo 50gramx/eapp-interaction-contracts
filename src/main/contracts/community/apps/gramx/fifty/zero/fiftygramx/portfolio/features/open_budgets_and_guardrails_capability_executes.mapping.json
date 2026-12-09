@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_budgets_and_guardrails_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Budgets and guardrails capability executes",
+  "capability": "EALC27481",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27438"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27438 is populated",
+    "state": "EAIV27438 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC27481 (Open Budgets and guardrails) is invoked": "EALC27481",
+    "Then EAIV27438 (Budget List) is not empty": "EAIV27438"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27481"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27438"
+    }
+  ]
+}

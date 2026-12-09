@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_value_streams_label_customer_accepted_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Value streams label Customer accepted capability executes",
+  "capability": "EALC27477",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27429"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27429 is populated",
+    "state": "EAIV27429 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27477",
+    "When capability EALC27477 (Pick Value streams label Customer accepted) is invoked": "EALC27477",
+    "Then EAIV27429 (Value streams Label) is not empty": "EAIV27429"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27477"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27429"
+    }
+  ]
+}

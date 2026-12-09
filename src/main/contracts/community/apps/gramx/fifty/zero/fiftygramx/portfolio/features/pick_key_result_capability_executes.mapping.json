@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_key_result_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick key result capability executes",
+  "capability": "EALC27163",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27154"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27154 is populated",
+    "state": "EAIV27154 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27163",
+    "When capability EALC27163 (Pick key result) is invoked": "EALC27163",
+    "Then EAIV27154 (Key Result Id) is not empty": "EAIV27154"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27163"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27154"
+    }
+  ]
+}

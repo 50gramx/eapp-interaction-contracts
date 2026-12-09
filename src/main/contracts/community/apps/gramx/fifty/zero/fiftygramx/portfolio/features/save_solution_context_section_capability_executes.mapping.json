@@ -1,0 +1,87 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_solution_context_section_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Solution Context Section capability executes",
+  "capability": "EALC27248",
+  "inputs": {
+    "EAIV27198": "test-value",
+    "EAIV27208": "hello from scenario test",
+    "EAIV27209": "hello from scenario test",
+    "EAIV27211": "hello from scenario test",
+    "EAIV27210": "hello from scenario test",
+    "EAIV27050.uid": "test-value",
+    "EAIV27212": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27207"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27207 is populated",
+    "state": "EAIV27207 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27198 (Solution Id) is set to \"test-value\"": "EAIV27198",
+    "And EAIV27208 (Solution Context Section Key) is set to \"hello from scenario test\"": "EAIV27208",
+    "And EAIV27209 (Solution Context Words) is set to \"hello from scenario test\"": "EAIV27209",
+    "And EAIV27211 (Solution Context Label) is set to \"hello from scenario test\"": "EAIV27211",
+    "And EAIV27210 (Solution Context Owner) is set to \"hello from scenario test\"": "EAIV27210",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27212 (Solution Context Revision) is set to \"hello from scenario test\"": "EAIV27212",
+    "When capability EALC27248 (Save Solution Context Section) is invoked": "EALC27248",
+    "Then EAIV27207 (Solution Context Saved) is not empty": "EAIV27207"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27198",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27208",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27209",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27211",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27210",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27212",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27248"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27207"
+    }
+  ]
+}

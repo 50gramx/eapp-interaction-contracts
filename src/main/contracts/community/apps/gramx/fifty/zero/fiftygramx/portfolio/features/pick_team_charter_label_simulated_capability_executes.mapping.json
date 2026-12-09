@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_team_charter_label_simulated_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Team charter label Simulated capability executes",
+  "capability": "EALC27456",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27412"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27412 is populated",
+    "state": "EAIV27412 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27456",
+    "When capability EALC27456 (Pick Team charter label Simulated) is invoked": "EALC27456",
+    "Then EAIV27412 (Team charter Label) is not empty": "EAIV27412"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27456"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27412"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_add_solution_constraint_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Add Solution Constraint capability executes",
+  "capability": "EALC27251",
+  "inputs": {
+    "EAIV27198": "test-value",
+    "EAIV27214": "hello from scenario test",
+    "EAIV27213": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27212": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27207"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27207 is populated",
+    "state": "EAIV27207 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27198 (Solution Id) is set to \"test-value\"": "EAIV27198",
+    "And EAIV27214 (Solution Constraint Text) is set to \"hello from scenario test\"": "EAIV27214",
+    "And EAIV27213 (Solution Constraint Kind) is set to \"test-value\"": "EAIV27213",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27212 (Solution Context Revision) is set to \"hello from scenario test\"": "EAIV27212",
+    "When capability EALC27251 (Add Solution Constraint) is invoked": "EALC27251",
+    "Then EAIV27207 (Solution Context Saved) is not empty": "EAIV27207"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27198",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27214",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27213",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27212",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27251"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27207"
+    }
+  ]
+}

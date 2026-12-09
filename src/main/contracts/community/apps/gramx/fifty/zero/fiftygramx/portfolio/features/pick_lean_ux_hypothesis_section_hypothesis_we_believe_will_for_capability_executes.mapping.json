@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_lean_ux_hypothesis_section_hypothesis_we_believe_will_for_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Lean UX hypothesis section Hypothesis (we believe ... will ... for ...) capability executes",
+  "capability": "EALC27415",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27373"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27373 is populated",
+    "state": "EAIV27373 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27415",
+    "When capability EALC27415 (Pick Lean UX hypothesis section Hypothesis (we believe ... will ... for ...)) is invoked": "EALC27415",
+    "Then EAIV27373 (Lean UX hypothesis Section Key) is not empty": "EAIV27373"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27415"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27373"
+    }
+  ]
+}

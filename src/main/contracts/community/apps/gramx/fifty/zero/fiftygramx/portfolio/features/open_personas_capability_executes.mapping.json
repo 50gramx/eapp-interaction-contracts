@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_personas_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Personas capability executes",
+  "capability": "EALC27280",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27253"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27253 is populated",
+    "state": "EAIV27253 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC27280 (Open Personas) is invoked": "EALC27280",
+    "Then EAIV27253 (Persona List) is not empty": "EAIV27253"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27280"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27253"
+    }
+  ]
+}

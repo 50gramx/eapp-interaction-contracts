@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_definition_of_done_section_definition_of_done_release_train_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Definition of Done section Definition of Done: release train capability executes",
+  "capability": "EALC27434",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27394"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27394 is populated",
+    "state": "EAIV27394 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27434",
+    "When capability EALC27434 (Pick Definition of Done section Definition of Done: release train) is invoked": "EALC27434",
+    "Then EAIV27394 (Definition of Done Section Key) is not empty": "EAIV27394"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27434"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27394"
+    }
+  ]
+}

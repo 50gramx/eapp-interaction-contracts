@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_personas_section_jobs_to_be_done_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Personas section Jobs to be done capability executes",
+  "capability": "EALC27284",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27259"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27259 is populated",
+    "state": "EAIV27259 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27284",
+    "When capability EALC27284 (Pick Personas section Jobs to be done) is invoked": "EALC27284",
+    "Then EAIV27259 (Personas Section Key) is not empty": "EAIV27259"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27284"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27259"
+    }
+  ]
+}

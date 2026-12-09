@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_personas_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Personas capability executes",
+  "capability": "EALC27281",
+  "inputs": {
+    "EAIV27258": "epn.concierge.v1",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27254"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27254 is populated",
+    "state": "EAIV27254 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27258 (Personas Id) is set to \"epn.concierge.v1\"": "EAIV27258",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27281 (Load Personas) is invoked": "EALC27281",
+    "Then EAIV27254 (Personas Vision) is not empty": "EAIV27254"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27258",
+      "value": "epn.concierge.v1"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27281"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27254"
+    }
+  ]
+}

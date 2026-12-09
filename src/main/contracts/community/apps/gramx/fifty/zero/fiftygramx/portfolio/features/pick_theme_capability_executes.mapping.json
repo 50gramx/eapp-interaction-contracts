@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_theme_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick theme capability executes",
+  "capability": "EALC27162",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27152"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27152 is populated",
+    "state": "EAIV27152 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27162",
+    "When capability EALC27162 (Pick theme) is invoked": "EALC27162",
+    "Then EAIV27152 (Theme Id) is not empty": "EAIV27152"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27162"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27152"
+    }
+  ]
+}

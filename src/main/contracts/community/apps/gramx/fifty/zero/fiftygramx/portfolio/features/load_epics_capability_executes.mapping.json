@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_epics_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Epics capability executes",
+  "capability": "EALC27124",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27133"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27133 is populated",
+    "state": "EAIV27133 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27124",
+    "When capability EALC27124 (Load Epics) is invoked": "EALC27124",
+    "Then EAIV27133 (Epic List Answer) is not empty": "EAIV27133"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27124"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27133"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_definition_of_done_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Definition of Done capability executes",
+  "capability": "EALC27430",
+  "inputs": {
+    "EAIV27393": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27389"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27389 is populated",
+    "state": "EAIV27389 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27393 (Definition of Done Id) is set to \"test-value\"": "EAIV27393",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27430 (Load Definition of Done) is invoked": "EALC27430",
+    "Then EAIV27389 (Definition of Done Vision) is not empty": "EAIV27389"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27393",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27430"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27389"
+    }
+  ]
+}

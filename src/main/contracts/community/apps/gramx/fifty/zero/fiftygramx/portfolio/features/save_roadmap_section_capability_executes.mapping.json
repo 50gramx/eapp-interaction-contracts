@@ -1,0 +1,87 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_roadmap_section_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Roadmap section capability executes",
+  "capability": "EALC27354",
+  "inputs": {
+    "EAIV27300": "test-value",
+    "EAIV27301": "test-value",
+    "EAIV27302": "test-value",
+    "EAIV27304": "test-value",
+    "EAIV27303": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27305": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27299"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27299 is populated",
+    "state": "EAIV27299 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27300 (Roadmap Id) is set to \"test-value\"": "EAIV27300",
+    "And EAIV27301 (Roadmap Section Key) is set to \"test-value\"": "EAIV27301",
+    "And EAIV27302 (Roadmap Words) is set to \"test-value\"": "EAIV27302",
+    "And EAIV27304 (Roadmap Label) is set to \"test-value\"": "EAIV27304",
+    "And EAIV27303 (Roadmap Owner) is set to \"test-value\"": "EAIV27303",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27305 (Roadmap Revision) is set to \"test-value\"": "EAIV27305",
+    "When capability EALC27354 (Save Roadmap section) is invoked": "EALC27354",
+    "Then EAIV27299 (Roadmap Saved) is not empty": "EAIV27299"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27300",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27301",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27302",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27304",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27303",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27305",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27354"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27299"
+    }
+  ]
+}

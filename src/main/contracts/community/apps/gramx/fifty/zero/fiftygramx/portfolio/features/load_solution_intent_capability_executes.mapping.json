@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_solution_intent_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Solution Intent capability executes",
+  "capability": "EALC27253",
+  "inputs": {
+    "EAIV27198": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27215"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27215 is populated",
+    "state": "EAIV27215 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27198 (Solution Id) is set to \"test-value\"": "EAIV27198",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27253 (Load Solution Intent) is invoked": "EALC27253",
+    "Then EAIV27215 (Solution Intent) is not empty": "EAIV27215"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27198",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27253"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27215"
+    }
+  ]
+}

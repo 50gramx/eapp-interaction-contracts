@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_empathy_map_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Empathy map capability executes",
+  "capability": "EALC27301",
+  "inputs": {
+    "EAIV27276": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27272"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27272 is populated",
+    "state": "EAIV27272 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27276 (Empathy map Id) is set to \"test-value\"": "EAIV27276",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27301 (Load Empathy map) is invoked": "EALC27301",
+    "Then EAIV27272 (Empathy map Vision) is not empty": "EAIV27272"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27276",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27301"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27272"
+    }
+  ]
+}

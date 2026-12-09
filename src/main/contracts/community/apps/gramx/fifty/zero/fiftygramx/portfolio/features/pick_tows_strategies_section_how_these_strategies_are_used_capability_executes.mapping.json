@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_tows_strategies_section_how_these_strategies_are_used_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick TOWS strategies section How these strategies are used capability executes",
+  "capability": "EALC27516",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27483"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27483 is populated",
+    "state": "EAIV27483 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27516",
+    "When capability EALC27516 (Pick TOWS strategies section How these strategies are used) is invoked": "EALC27516",
+    "Then EAIV27483 (TOWS strategies Section Key) is not empty": "EAIV27483"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27516"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27483"
+    }
+  ]
+}

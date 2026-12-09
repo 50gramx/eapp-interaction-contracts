@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_suppliers_and_contracts_section_work_they_own_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Suppliers and contracts section Work they own capability executes",
+  "capability": "EALC27395",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27354"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27354 is populated",
+    "state": "EAIV27354 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27395",
+    "When capability EALC27395 (Pick Suppliers and contracts section Work they own) is invoked": "EALC27395",
+    "Then EAIV27354 (Suppliers and contracts Section Key) is not empty": "EAIV27354"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27395"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27354"
+    }
+  ]
+}

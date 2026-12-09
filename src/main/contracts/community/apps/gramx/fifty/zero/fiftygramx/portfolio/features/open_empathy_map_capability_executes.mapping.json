@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_empathy_map_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Empathy map capability executes",
+  "capability": "EALC27300",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27271"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27271 is populated",
+    "state": "EAIV27271 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC27300 (Open Empathy map) is invoked": "EALC27300",
+    "Then EAIV27271 (Persona List) is not empty": "EAIV27271"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27300"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27271"
+    }
+  ]
+}

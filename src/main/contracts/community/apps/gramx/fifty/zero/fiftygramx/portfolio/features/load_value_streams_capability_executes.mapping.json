@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_value_streams_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Value streams capability executes",
+  "capability": "EALC27465",
+  "inputs": {
+    "EAIV27425": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27421"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27421 is populated",
+    "state": "EAIV27421 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27425 (Value streams Id) is set to \"test-value\"": "EAIV27425",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27465 (Load Value streams) is invoked": "EALC27465",
+    "Then EAIV27421 (Value streams Vision) is not empty": "EAIV27421"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27425",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27465"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27421"
+    }
+  ]
+}

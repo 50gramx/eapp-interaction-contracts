@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_open_question_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick open question capability executes",
+  "capability": "EALC27255",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27221"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27221 is populated",
+    "state": "EAIV27221 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27255",
+    "When capability EALC27255 (Pick open question) is invoked": "EALC27255",
+    "Then EAIV27221 (Solution Question Id) is not empty": "EAIV27221"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27255"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27221"
+    }
+  ]
+}

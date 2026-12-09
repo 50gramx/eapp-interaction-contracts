@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_work_in_company_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Work In Company capability executes",
+  "capability": "EALC27355",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27062"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27062 is populated",
+    "state": "EAIV27062 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27355",
+    "When capability EALC27355 (Work In Company) is invoked": "EALC27355",
+    "Then EAIV27062 (Set Up Answer) is not empty": "EAIV27062"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27355"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27062"
+    }
+  ]
+}

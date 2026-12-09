@@ -1,0 +1,94 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_business_figures_how_each_figure_is_known_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Business figures How each figure is known capability executes",
+  "capability": "EALC27389",
+  "inputs": {
+    "EAIV27331": "test-value",
+    "EAIV27339": "test-value",
+    "EAIV27340": "test-value",
+    "EAIV27341": "test-value",
+    "EAIV27342": "test-value",
+    "EAIV27343": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27336": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27330"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27330 is populated",
+    "state": "EAIV27330 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27331 (Business figures Id) is set to \"test-value\"": "EAIV27331",
+    "And EAIV27339 (Business figures How each figure is known Revenue: measured, entered or worked out) is set to \"test-value\"": "EAIV27339",
+    "And EAIV27340 (Business figures How each figure is known Cost of work: measured (from receipts)) is set to \"test-value\"": "EAIV27340",
+    "And EAIV27341 (Business figures How each figure is known Other cost: measured, entered or worked out) is set to \"test-value\"": "EAIV27341",
+    "And EAIV27342 (Business figures How each figure is known People: measured, entered or worked out) is set to \"test-value\"": "EAIV27342",
+    "And EAIV27343 (Business figures How each figure is known Owner) is set to \"test-value\"": "EAIV27343",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27336 (Business figures Revision) is set to \"test-value\"": "EAIV27336",
+    "When capability EALC27389 (Save Business figures How each figure is known) is invoked": "EALC27389",
+    "Then EAIV27330 (Business figures Saved) is not empty": "EAIV27330"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27331",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27339",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27340",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27341",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27342",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27343",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27336",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27389"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27330"
+    }
+  ]
+}

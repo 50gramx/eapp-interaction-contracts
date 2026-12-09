@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_swot_quadrant_opportunities_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick swot quadrant opportunities capability executes",
+  "capability": "EALC27178",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27167"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27167 is populated",
+    "state": "EAIV27167 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27178",
+    "When capability EALC27178 (Pick swot quadrant opportunities) is invoked": "EALC27178",
+    "Then EAIV27167 (SWOT Quadrant) is not empty": "EAIV27167"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27178"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27167"
+    }
+  ]
+}

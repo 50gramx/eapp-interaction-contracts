@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_add_personas_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Add Personas capability executes",
+  "capability": "EALC27282",
+  "inputs": {
+    "EAIV27264": "epn.concierge.v1",
+    "EAIV27265": "epn.concierge.v1",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27257"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27257 is populated",
+    "state": "EAIV27257 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27264 (Personas New Name) is set to \"epn.concierge.v1\"": "EAIV27264",
+    "And EAIV27265 (Personas New Product) is set to \"epn.concierge.v1\"": "EAIV27265",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27282 (Add Personas) is invoked": "EALC27282",
+    "Then EAIV27257 (Personas Saved) is not empty": "EAIV27257"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27264",
+      "value": "epn.concierge.v1"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27265",
+      "value": "epn.concierge.v1"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27282"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27257"
+    }
+  ]
+}

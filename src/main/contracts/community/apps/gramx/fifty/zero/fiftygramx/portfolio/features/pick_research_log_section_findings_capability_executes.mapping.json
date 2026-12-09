@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_research_log_section_findings_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Research log section Findings capability executes",
+  "capability": "EALC27360",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27313"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27313 is populated",
+    "state": "EAIV27313 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27360",
+    "When capability EALC27360 (Pick Research log section Findings) is invoked": "EALC27360",
+    "Then EAIV27313 (Research log Section Key) is not empty": "EAIV27313"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27360"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27313"
+    }
+  ]
+}

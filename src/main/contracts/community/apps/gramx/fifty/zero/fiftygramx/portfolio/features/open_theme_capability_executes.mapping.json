@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_theme_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Theme capability executes",
+  "capability": "EALC27159",
+  "inputs": {
+    "EAIV27152": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27150"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27150 is populated",
+    "state": "EAIV27150 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27152 (Theme Id) is set to \"test-value\"": "EAIV27152",
+    "When capability EALC27159 (Open Theme) is invoked": "EALC27159",
+    "Then EAIV27150 (Theme Answer) is not empty": "EAIV27150"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27152",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27159"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27150"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_value_stream_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Value stream capability executes",
+  "capability": "EALC27467",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27425"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27425 is populated",
+    "state": "EAIV27425 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27467",
+    "When capability EALC27467 (Pick Value stream) is invoked": "EALC27467",
+    "Then EAIV27425 (Value streams Id) is not empty": "EAIV27425"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27467"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27425"
+    }
+  ]
+}

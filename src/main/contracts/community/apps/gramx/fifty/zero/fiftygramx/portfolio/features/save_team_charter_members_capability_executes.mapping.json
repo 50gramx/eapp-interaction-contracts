@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_team_charter_members_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Team charter Members capability executes",
+  "capability": "EALC27463",
+  "inputs": {
+    "EAIV27408": "test-value",
+    "EAIV27416": "test-value",
+    "EAIV27417": "test-value",
+    "EAIV27418": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27413": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27407"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27407 is populated",
+    "state": "EAIV27407 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27408 (Team charter Id) is set to \"test-value\"": "EAIV27408",
+    "And EAIV27416 (Team charter Members People (names)) is set to \"test-value\"": "EAIV27416",
+    "And EAIV27417 (Team charter Members Agents (names)) is set to \"test-value\"": "EAIV27417",
+    "And EAIV27418 (Team charter Members Owner) is set to \"test-value\"": "EAIV27418",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27413 (Team charter Revision) is set to \"test-value\"": "EAIV27413",
+    "When capability EALC27463 (Save Team charter Members) is invoked": "EALC27463",
+    "Then EAIV27407 (Team charter Saved) is not empty": "EAIV27407"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27408",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27416",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27417",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27418",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27413",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27463"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27407"
+    }
+  ]
+}

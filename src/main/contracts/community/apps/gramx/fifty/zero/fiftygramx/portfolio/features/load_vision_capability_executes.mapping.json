@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_vision_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Vision capability executes",
+  "capability": "EALC27125",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27136"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27136 is populated",
+    "state": "EAIV27136 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27125",
+    "When capability EALC27125 (Load Vision) is invoked": "EALC27125",
+    "Then EAIV27136 (Vision Answer) is not empty": "EAIV27136"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27125"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27136"
+    }
+  ]
+}

@@ -11,6 +11,7 @@
   },
   "expected": {
     "outputs": [
+      "EAIV27191",
       "EAIV27011",
       "EAIV27013",
       "EAIV27054",
@@ -19,8 +20,8 @@
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27011 is populated; EAIV27013 is populated; EAIV27054 is populated; EAIV27059 is populated; EAIV27071 is populated",
-    "state": "EAIV27011 populated, EAIV27013 populated, EAIV27054 populated, EAIV27059 populated, EAIV27071 populated",
+    "behavioral": "EAIV27191 is populated; EAIV27011 is populated; EAIV27013 is populated; EAIV27054 is populated; EAIV27059 is populated; EAIV27071 is populated",
+    "state": "EAIV27191 populated, EAIV27011 populated, EAIV27013 populated, EAIV27054 populated, EAIV27059 populated, EAIV27071 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -28,6 +29,7 @@
   "textToCodeMapping": {
     "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
     "When capability EALC27011 (Reload Item) is invoked": "EALC27011",
+    "Then EAIV27191 (Save Refused) is not empty": "EAIV27191",
     "Then EAIV27011 (Current Status) is not empty": "EAIV27011",
     "Then EAIV27013 (Children) is not empty": "EAIV27013",
     "Then EAIV27054 (Item Detail) is not empty": "EAIV27054",
@@ -43,6 +45,11 @@
     {
       "type": "when",
       "capability": "EALC27011"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27191"
     },
     {
       "type": "then",

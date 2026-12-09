@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_journey_map_label_vision_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Journey map label Vision capability executes",
+  "capability": "EALC27327",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27292"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27292 is populated",
+    "state": "EAIV27292 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27327",
+    "When capability EALC27327 (Pick Journey map label Vision) is invoked": "EALC27327",
+    "Then EAIV27292 (Journey map Label) is not empty": "EAIV27292"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27327"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27292"
+    }
+  ]
+}

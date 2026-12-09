@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_swot_label_experimentally_tested_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick swot label Experimentally tested capability executes",
+  "capability": "EALC27183",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27170"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27170 is populated",
+    "state": "EAIV27170 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27183",
+    "When capability EALC27183 (Pick swot label Experimentally tested) is invoked": "EALC27183",
+    "Then EAIV27170 (SWOT Label) is not empty": "EAIV27170"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27183"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27170"
+    }
+  ]
+}

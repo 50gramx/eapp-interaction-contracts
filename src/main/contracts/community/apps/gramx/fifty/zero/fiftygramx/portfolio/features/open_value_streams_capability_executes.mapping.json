@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_value_streams_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Value streams capability executes",
+  "capability": "EALC27464",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27420"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27420 is populated",
+    "state": "EAIV27420 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC27464 (Open Value streams) is invoked": "EALC27464",
+    "Then EAIV27420 (Value stream List) is not empty": "EAIV27420"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27464"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27420"
+    }
+  ]
+}

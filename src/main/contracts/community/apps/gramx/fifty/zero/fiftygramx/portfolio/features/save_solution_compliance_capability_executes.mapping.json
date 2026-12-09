@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_solution_compliance_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Solution Compliance capability executes",
+  "capability": "EALC27262",
+  "inputs": {
+    "EAIV27198": "test-value",
+    "EAIV27230": "test-value",
+    "EAIV27231": "test-value",
+    "EAIV27232": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27219": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27218"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27218 is populated",
+    "state": "EAIV27218 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27198 (Solution Id) is set to \"test-value\"": "EAIV27198",
+    "And EAIV27230 (Solution Compliance Id) is set to \"test-value\"": "EAIV27230",
+    "And EAIV27231 (Solution Compliance Name) is set to \"test-value\"": "EAIV27231",
+    "And EAIV27232 (Solution Compliance Evidence) is set to \"test-value\"": "EAIV27232",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27219 (Solution Intent Revision) is set to \"test-value\"": "EAIV27219",
+    "When capability EALC27262 (Save Solution Compliance) is invoked": "EALC27262",
+    "Then EAIV27218 (Solution Intent Saved) is not empty": "EAIV27218"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27198",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27230",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27231",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27232",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27219",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27262"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27218"
+    }
+  ]
+}

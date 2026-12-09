@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_requirement_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick requirement capability executes",
+  "capability": "EALC27259",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27223"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27223 is populated",
+    "state": "EAIV27223 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27259",
+    "When capability EALC27259 (Pick requirement) is invoked": "EALC27259",
+    "Then EAIV27223 (Solution Requirement Id) is not empty": "EAIV27223"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27259"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27223"
+    }
+  ]
+}

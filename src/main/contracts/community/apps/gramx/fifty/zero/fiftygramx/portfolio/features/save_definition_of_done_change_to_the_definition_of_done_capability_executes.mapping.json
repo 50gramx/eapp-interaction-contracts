@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_definition_of_done_change_to_the_definition_of_done_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Definition of Done Change to the Definition of Done capability executes",
+  "capability": "EALC27445",
+  "inputs": {
+    "EAIV27393": "test-value",
+    "EAIV27399": "test-value",
+    "EAIV27400": "test-value",
+    "EAIV27401": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27398": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27392"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27392 is populated",
+    "state": "EAIV27392 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27393 (Definition of Done Id) is set to \"test-value\"": "EAIV27393",
+    "And EAIV27399 (Definition of Done Change to the Definition of Done Why it changed) is set to \"test-value\"": "EAIV27399",
+    "And EAIV27400 (Definition of Done Change to the Definition of Done Teams told (a number)) is set to \"test-value\"": "EAIV27400",
+    "And EAIV27401 (Definition of Done Change to the Definition of Done Owner) is set to \"test-value\"": "EAIV27401",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27398 (Definition of Done Revision) is set to \"test-value\"": "EAIV27398",
+    "When capability EALC27445 (Save Definition of Done Change to the Definition of Done) is invoked": "EALC27445",
+    "Then EAIV27392 (Definition of Done Saved) is not empty": "EAIV27392"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27393",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27399",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27400",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27401",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27398",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27445"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27392"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_canvas_box_budget_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick canvas box budget capability executes",
+  "capability": "EALC27149",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27146"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27146 is populated",
+    "state": "EAIV27146 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27149",
+    "When capability EALC27149 (Pick canvas box budget) is invoked": "EALC27149",
+    "Then EAIV27146 (Canvas Box Key) is not empty": "EAIV27146"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27149"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27146"
+    }
+  ]
+}

@@ -15,12 +15,13 @@
   },
   "expected": {
     "outputs": [
+      "EAIV27191",
       "EAIV27075"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27075 is populated",
-    "state": "EAIV27075 populated",
+    "behavioral": "EAIV27191 is populated; EAIV27075 is populated",
+    "state": "EAIV27191 populated, EAIV27075 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -32,6 +33,7 @@
     "And EAIV27057 (Edit Description) is set to \"test-value\"": "EAIV27057",
     "And EAIV27058 (Edit Estimate) is set to \"test-value\"": "EAIV27058",
     "When capability EALC27080 (Save Edit) is invoked": "EALC27080",
+    "Then EAIV27191 (Save Refused) is not empty": "EAIV27191",
     "Then EAIV27075 (Change Answer) is not empty": "EAIV27075"
   },
   "steps": [
@@ -63,6 +65,11 @@
     {
       "type": "when",
       "capability": "EALC27080"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27191"
     },
     {
       "type": "then",

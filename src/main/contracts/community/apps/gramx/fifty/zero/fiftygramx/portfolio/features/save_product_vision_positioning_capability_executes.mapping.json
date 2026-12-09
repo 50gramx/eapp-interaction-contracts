@@ -1,0 +1,108 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_product_vision_positioning_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Product Vision Positioning capability executes",
+  "capability": "EALC27279",
+  "inputs": {
+    "EAIV27239": "test-value",
+    "EAIV27245": "test-value",
+    "EAIV27246": "test-value",
+    "EAIV27247": "test-value",
+    "EAIV27248": "test-value",
+    "EAIV27249": "test-value",
+    "EAIV27250": "test-value",
+    "EAIV27251": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27244": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27238"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27238 is populated",
+    "state": "EAIV27238 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27239 (Product Vision Id) is set to \"test-value\"": "EAIV27239",
+    "And EAIV27245 (Product Vision Positioning For) is set to \"test-value\"": "EAIV27245",
+    "And EAIV27246 (Product Vision Positioning who) is set to \"test-value\"": "EAIV27246",
+    "And EAIV27247 (Product Vision Positioning our product is) is set to \"test-value\"": "EAIV27247",
+    "And EAIV27248 (Product Vision Positioning that) is set to \"test-value\"": "EAIV27248",
+    "And EAIV27249 (Product Vision Positioning unlike) is set to \"test-value\"": "EAIV27249",
+    "And EAIV27250 (Product Vision Positioning we) is set to \"test-value\"": "EAIV27250",
+    "And EAIV27251 (Product Vision Positioning Owner) is set to \"test-value\"": "EAIV27251",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27244 (Product Vision Revision) is set to \"test-value\"": "EAIV27244",
+    "When capability EALC27279 (Save Product Vision Positioning) is invoked": "EALC27279",
+    "Then EAIV27238 (Product Vision Saved) is not empty": "EAIV27238"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27239",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27245",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27246",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27247",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27248",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27249",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27250",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27251",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27244",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27279"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27238"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_add_business_figures_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Add Business figures capability executes",
+  "capability": "EALC27374",
+  "inputs": {
+    "EAIV27337": "test-value",
+    "EAIV27338": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27330"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27330 is populated",
+    "state": "EAIV27330 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27337 (Business figures New Name) is set to \"test-value\"": "EAIV27337",
+    "And EAIV27338 (Business figures New Product) is set to \"test-value\"": "EAIV27338",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27374 (Add Business figures) is invoked": "EALC27374",
+    "Then EAIV27330 (Business figures Saved) is not empty": "EAIV27330"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27337",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27338",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27374"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27330"
+    }
+  ]
+}

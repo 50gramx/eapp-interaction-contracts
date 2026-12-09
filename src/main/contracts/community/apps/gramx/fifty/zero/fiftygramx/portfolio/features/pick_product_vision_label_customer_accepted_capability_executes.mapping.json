@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_product_vision_label_customer_accepted_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Product Vision label Customer accepted capability executes",
+  "capability": "EALC27276",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27243"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27243 is populated",
+    "state": "EAIV27243 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27276",
+    "When capability EALC27276 (Pick Product Vision label Customer accepted) is invoked": "EALC27276",
+    "Then EAIV27243 (Product Vision Label) is not empty": "EAIV27243"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27276"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27243"
+    }
+  ]
+}

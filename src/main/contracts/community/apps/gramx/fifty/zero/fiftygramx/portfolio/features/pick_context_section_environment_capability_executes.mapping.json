@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_context_section_environment_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick context section environment capability executes",
+  "capability": "EALC27236",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27208"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27208 is populated",
+    "state": "EAIV27208 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27236",
+    "When capability EALC27236 (Pick context section environment) is invoked": "EALC27236",
+    "Then EAIV27208 (Solution Context Section Key) is not empty": "EAIV27208"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27236"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27208"
+    }
+  ]
+}

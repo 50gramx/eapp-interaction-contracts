@@ -1,0 +1,87 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_close_key_result_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Close Key Result capability executes",
+  "capability": "EALC27161",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27152": "test-value",
+    "EAIV27154": "test-value",
+    "EAIV27162": "test-value",
+    "EAIV27161": "test-value",
+    "EAIV27163": "test-value",
+    "EAIV27153": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27150"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27150 is populated",
+    "state": "EAIV27150 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27152 (Theme Id) is set to \"test-value\"": "EAIV27152",
+    "And EAIV27154 (Key Result Id) is set to \"test-value\"": "EAIV27154",
+    "And EAIV27162 (Key Result Action) is set to \"test-value\"": "EAIV27162",
+    "And EAIV27161 (Key Result Score) is set to \"test-value\"": "EAIV27161",
+    "And EAIV27163 (Key Result Raise To) is set to \"test-value\"": "EAIV27163",
+    "And EAIV27153 (Theme Revision) is set to \"test-value\"": "EAIV27153",
+    "When capability EALC27161 (Close Key Result) is invoked": "EALC27161",
+    "Then EAIV27150 (Theme Answer) is not empty": "EAIV27150"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27152",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27154",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27162",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27161",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27163",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27153",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27161"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27150"
+    }
+  ]
+}

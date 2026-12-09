@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_value_streams_section_improvement_items_to_the_backlog_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Value streams section Improvement items (to the backlog) capability executes",
+  "capability": "EALC27470",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27426"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27426 is populated",
+    "state": "EAIV27426 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27470",
+    "When capability EALC27470 (Pick Value streams section Improvement items (to the backlog)) is invoked": "EALC27470",
+    "Then EAIV27426 (Value streams Section Key) is not empty": "EAIV27426"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27470"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27426"
+    }
+  ]
+}

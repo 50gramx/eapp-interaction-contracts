@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_journey_map_label_human_tested_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Journey map label Human tested capability executes",
+  "capability": "EALC27331",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27292"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27292 is populated",
+    "state": "EAIV27292 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27331",
+    "When capability EALC27331 (Pick Journey map label Human tested) is invoked": "EALC27331",
+    "Then EAIV27292 (Journey map Label) is not empty": "EAIV27292"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27331"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27292"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_add_value_streams_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Add Value streams capability executes",
+  "capability": "EALC27466",
+  "inputs": {
+    "EAIV27431": "test-value",
+    "EAIV27432": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27424"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27424 is populated",
+    "state": "EAIV27424 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27431 (Value streams New Name) is set to \"test-value\"": "EAIV27431",
+    "And EAIV27432 (Value streams New Product) is set to \"test-value\"": "EAIV27432",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27466 (Add Value streams) is invoked": "EALC27466",
+    "Then EAIV27424 (Value streams Saved) is not empty": "EAIV27424"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27431",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27432",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27466"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27424"
+    }
+  ]
+}

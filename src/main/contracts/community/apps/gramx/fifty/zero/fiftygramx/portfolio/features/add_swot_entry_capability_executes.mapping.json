@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_add_swot_entry_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Add SWOT Entry capability executes",
+  "capability": "EALC27170",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27167": "test-value",
+    "EAIV27168": "test-value",
+    "EAIV27169": "test-value",
+    "EAIV27170": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27165"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27165 is populated",
+    "state": "EAIV27165 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27167 (SWOT Quadrant) is set to \"test-value\"": "EAIV27167",
+    "And EAIV27168 (SWOT Statement) is set to \"test-value\"": "EAIV27168",
+    "And EAIV27169 (SWOT Source) is set to \"test-value\"": "EAIV27169",
+    "And EAIV27170 (SWOT Label) is set to \"test-value\"": "EAIV27170",
+    "When capability EALC27170 (Add SWOT Entry) is invoked": "EALC27170",
+    "Then EAIV27165 (SWOT Entry Answer) is not empty": "EAIV27165"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27167",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27168",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27169",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27170",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27170"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27165"
+    }
+  ]
+}

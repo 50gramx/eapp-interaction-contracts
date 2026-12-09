@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_roadmap_section_metrics_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Roadmap section Metrics capability executes",
+  "capability": "EALC27345",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27301"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27301 is populated",
+    "state": "EAIV27301 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27345",
+    "When capability EALC27345 (Pick Roadmap section Metrics) is invoked": "EALC27345",
+    "Then EAIV27301 (Roadmap Section Key) is not empty": "EAIV27301"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27345"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27301"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_budgets_and_guardrails_label_customer_validated_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Budgets and guardrails label Customer validated capability executes",
+  "capability": "EALC27491",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27447"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27447 is populated",
+    "state": "EAIV27447 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27491",
+    "When capability EALC27491 (Pick Budgets and guardrails label Customer validated) is invoked": "EALC27491",
+    "Then EAIV27447 (Budgets and guardrails Label) is not empty": "EAIV27447"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27491"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27447"
+    }
+  ]
+}

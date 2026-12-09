@@ -1,0 +1,94 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_budgets_and_guardrails_guardrails_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Budgets and guardrails Guardrails capability executes",
+  "capability": "EALC27496",
+  "inputs": {
+    "EAIV27443": "test-value",
+    "EAIV27456": "test-value",
+    "EAIV27457": "test-value",
+    "EAIV27458": "test-value",
+    "EAIV27459": "test-value",
+    "EAIV27460": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27448": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27442"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27442 is populated",
+    "state": "EAIV27442 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27443 (Budgets and guardrails Id) is set to \"test-value\"": "EAIV27443",
+    "And EAIV27456 (Budgets and guardrails Guardrails Spend limit (whole currency units)) is set to \"test-value\"": "EAIV27456",
+    "And EAIV27457 (Budgets and guardrails Guardrails Share of capacity for enablers (percent)) is set to \"test-value\"": "EAIV27457",
+    "And EAIV27458 (Budgets and guardrails Guardrails Guardrail state (worked out)) is set to \"test-value\"": "EAIV27458",
+    "And EAIV27459 (Budgets and guardrails Guardrails Approval (worked out)) is set to \"test-value\"": "EAIV27459",
+    "And EAIV27460 (Budgets and guardrails Guardrails Owner) is set to \"test-value\"": "EAIV27460",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27448 (Budgets and guardrails Revision) is set to \"test-value\"": "EAIV27448",
+    "When capability EALC27496 (Save Budgets and guardrails Guardrails) is invoked": "EALC27496",
+    "Then EAIV27442 (Budgets and guardrails Saved) is not empty": "EAIV27442"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27443",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27456",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27457",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27458",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27459",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27460",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27448",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27496"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27442"
+    }
+  ]
+}

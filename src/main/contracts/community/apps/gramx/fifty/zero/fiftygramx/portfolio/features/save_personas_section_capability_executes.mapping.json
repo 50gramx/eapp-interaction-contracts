@@ -1,0 +1,87 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_personas_section_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Personas section capability executes",
+  "capability": "EALC27298",
+  "inputs": {
+    "EAIV27258": "epn.concierge.v1",
+    "EAIV27259": "epn.concierge.v1",
+    "EAIV27260": "epn.concierge.v1",
+    "EAIV27262": "epn.concierge.v1",
+    "EAIV27261": "epn.concierge.v1",
+    "EAIV27050.uid": "test-value",
+    "EAIV27263": "epn.concierge.v1"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27257"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27257 is populated",
+    "state": "EAIV27257 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27258 (Personas Id) is set to \"epn.concierge.v1\"": "EAIV27258",
+    "And EAIV27259 (Personas Section Key) is set to \"epn.concierge.v1\"": "EAIV27259",
+    "And EAIV27260 (Personas Words) is set to \"epn.concierge.v1\"": "EAIV27260",
+    "And EAIV27262 (Personas Label) is set to \"epn.concierge.v1\"": "EAIV27262",
+    "And EAIV27261 (Personas Owner) is set to \"epn.concierge.v1\"": "EAIV27261",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27263 (Personas Revision) is set to \"epn.concierge.v1\"": "EAIV27263",
+    "When capability EALC27298 (Save Personas section) is invoked": "EALC27298",
+    "Then EAIV27257 (Personas Saved) is not empty": "EAIV27257"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27258",
+      "value": "epn.concierge.v1"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27259",
+      "value": "epn.concierge.v1"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27260",
+      "value": "epn.concierge.v1"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27262",
+      "value": "epn.concierge.v1"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27261",
+      "value": "epn.concierge.v1"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27263",
+      "value": "epn.concierge.v1"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27298"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27257"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_add_solution_question_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Add Solution Question capability executes",
+  "capability": "EALC27254",
+  "inputs": {
+    "EAIV27198": "test-value",
+    "EAIV27220": "hello from scenario test",
+    "EAIV27050.uid": "test-value",
+    "EAIV27219": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27218"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27218 is populated",
+    "state": "EAIV27218 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27198 (Solution Id) is set to \"test-value\"": "EAIV27198",
+    "And EAIV27220 (Solution Question Text) is set to \"hello from scenario test\"": "EAIV27220",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27219 (Solution Intent Revision) is set to \"test-value\"": "EAIV27219",
+    "When capability EALC27254 (Add Solution Question) is invoked": "EALC27254",
+    "Then EAIV27218 (Solution Intent Saved) is not empty": "EAIV27218"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27198",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27220",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27219",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27254"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27218"
+    }
+  ]
+}

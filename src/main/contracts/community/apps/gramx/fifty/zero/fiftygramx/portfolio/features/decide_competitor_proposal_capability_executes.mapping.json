@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_decide_competitor_proposal_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Decide Competitor Proposal capability executes",
+  "capability": "EALC27193",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27175": "test-value",
+    "EAIV27189": "test-value",
+    "EAIV27190": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27172"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27172 is populated",
+    "state": "EAIV27172 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27175 (Competitor Id) is set to \"test-value\"": "EAIV27175",
+    "And EAIV27189 (Competitor Proposal Id) is set to \"test-value\"": "EAIV27189",
+    "And EAIV27190 (Competitor Decision) is set to \"test-value\"": "EAIV27190",
+    "When capability EALC27193 (Decide Competitor Proposal) is invoked": "EALC27193",
+    "Then EAIV27172 (Competitor Answer) is not empty": "EAIV27172"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27175",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27189",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27190",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27193"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27172"
+    }
+  ]
+}

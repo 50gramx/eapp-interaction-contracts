@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_requirement_direction_down_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick requirement direction down capability executes",
+  "capability": "EALC27258",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27226"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27226 is populated",
+    "state": "EAIV27226 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27258",
+    "When capability EALC27258 (Pick requirement direction down) is invoked": "EALC27258",
+    "Then EAIV27226 (Solution Requirement Direction) is not empty": "EAIV27226"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27258"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27226"
+    }
+  ]
+}

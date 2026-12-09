@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_journey_map_section_opportunities_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Journey map section Opportunities capability executes",
+  "capability": "EALC27326",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27289"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27289 is populated",
+    "state": "EAIV27289 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27326",
+    "When capability EALC27326 (Pick Journey map section Opportunities) is invoked": "EALC27326",
+    "Then EAIV27289 (Journey map Section Key) is not empty": "EAIV27289"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27326"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27289"
+    }
+  ]
+}

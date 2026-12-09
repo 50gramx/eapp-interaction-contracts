@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_definition_of_done_label_human_tested_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Definition of Done label Human tested capability executes",
+  "capability": "EALC27440",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27397"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27397 is populated",
+    "state": "EAIV27397 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27440",
+    "When capability EALC27440 (Pick Definition of Done label Human tested) is invoked": "EALC27440",
+    "Then EAIV27397 (Definition of Done Label) is not empty": "EAIV27397"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27440"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27397"
+    }
+  ]
+}

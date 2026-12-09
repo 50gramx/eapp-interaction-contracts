@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_team_charter_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Team charter capability executes",
+  "capability": "EALC27447",
+  "inputs": {
+    "EAIV27408": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27404"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27404 is populated",
+    "state": "EAIV27404 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27408 (Team charter Id) is set to \"test-value\"": "EAIV27408",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27447 (Load Team charter) is invoked": "EALC27447",
+    "Then EAIV27404 (Team charter Vision) is not empty": "EAIV27404"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27408",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27447"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27404"
+    }
+  ]
+}

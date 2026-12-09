@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_journey_map_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Journey map capability executes",
+  "capability": "EALC27318",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27283"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27283 is populated",
+    "state": "EAIV27283 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC27318 (Open Journey map) is invoked": "EALC27318",
+    "Then EAIV27283 (Persona List) is not empty": "EAIV27283"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27318"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27283"
+    }
+  ]
+}

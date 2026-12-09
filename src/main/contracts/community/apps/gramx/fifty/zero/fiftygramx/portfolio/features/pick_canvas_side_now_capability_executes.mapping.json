@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_canvas_side_now_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick canvas side now capability executes",
+  "capability": "EALC27156",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27147"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27147 is populated",
+    "state": "EAIV27147 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27156",
+    "When capability EALC27156 (Pick canvas side now) is invoked": "EALC27156",
+    "Then EAIV27147 (Canvas Side) is not empty": "EAIV27147"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27156"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27147"
+    }
+  ]
+}

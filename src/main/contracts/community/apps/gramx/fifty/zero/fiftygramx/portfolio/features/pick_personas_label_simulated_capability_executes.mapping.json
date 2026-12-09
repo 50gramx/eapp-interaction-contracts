@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_personas_label_simulated_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Personas label Simulated capability executes",
+  "capability": "EALC27292",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27262"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27262 is populated",
+    "state": "EAIV27262 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27292",
+    "When capability EALC27292 (Pick Personas label Simulated) is invoked": "EALC27292",
+    "Then EAIV27262 (Personas Label) is not empty": "EAIV27262"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27292"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27262"
+    }
+  ]
+}

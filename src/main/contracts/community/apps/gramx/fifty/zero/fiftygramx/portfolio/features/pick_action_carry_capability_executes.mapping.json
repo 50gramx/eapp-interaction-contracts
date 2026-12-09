@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_action_carry_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick action carry capability executes",
+  "capability": "EALC27166",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27162"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27162 is populated",
+    "state": "EAIV27162 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27166",
+    "When capability EALC27166 (Pick action carry) is invoked": "EALC27166",
+    "Then EAIV27162 (Key Result Action) is not empty": "EAIV27162"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27166"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27162"
+    }
+  ]
+}
