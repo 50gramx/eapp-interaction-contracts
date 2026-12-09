@@ -15,12 +15,14 @@
   },
   "expected": {
     "outputs": [
+      "EAIV27695",
+      "EAIV27698",
       "EAIV27538"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27538 is populated",
-    "state": "EAIV27538 populated",
+    "behavioral": "EAIV27695 is populated; EAIV27698 is populated; EAIV27538 is populated",
+    "state": "EAIV27695 populated, EAIV27698 populated, EAIV27538 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -32,6 +34,8 @@
     "And EAIV27547 (Space Country Text) is set to \"hello from scenario test\"": "EAIV27547",
     "And EAIV27548 (Space Team Size Text) is set to \"hello from scenario test\"": "EAIV27548",
     "When capability EALC27560 (Create company space) is invoked": "EALC27560",
+    "Then EAIV27695 (Company Create Result) is not empty": "EAIV27695",
+    "Then EAIV27698 (Work In Result) is not empty": "EAIV27698",
     "Then EAIV27538 (Space Create Answer) is not empty": "EAIV27538"
   },
   "steps": [
@@ -63,6 +67,16 @@
     {
       "type": "when",
       "capability": "EALC27560"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27695"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27698"
     },
     {
       "type": "then",
