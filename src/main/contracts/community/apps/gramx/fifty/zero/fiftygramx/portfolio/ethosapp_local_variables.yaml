@@ -2600,3 +2600,40 @@
   type: "ELVT1021"
   modelled: true
   default: {}
+
+# Release 23, roles (EAMC27151-27153): the roles page and Home's sections.
+- name-code: "EAIV27530"
+  name: "Roles Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27531"
+  name: "Roles List"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27532"
+  name: "My Roles"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27533"
+  name: "Role Set Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27534"
+  name: "Role Set Answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27535"
+  name: "Roles Text"
+  type: "ELVT1007"
+  modelled: true
+  default: ''
+- name-code: "EAIV27536"
+  name: "Roles Person Text"
+  type: "ELVT1007"
+  modelled: true
+  default: ''

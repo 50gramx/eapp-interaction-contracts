@@ -9702,3 +9702,102 @@
         capability: "EAMC27150"
         request: "EAIV27528"
         assign-to: "EAIV27529"
+
+# Release 23, roles.
+- name-code: "EALC27551"
+  name: "Load roles"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27530"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27530"
+        key: "eamvtEAMVT28266"
+        value: "EAIV27050.uid"
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27151"
+        request: "EAIV27530"
+        assign-to: "EAIV27531"
+- name-code: "EALC27552"
+  name: "Load my roles"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27530"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27530"
+        key: "eamvtEAMVT28266"
+        value: "EAIV27050.uid"
+      - command: "set-map-value"
+        target-map: "EAIV27530"
+        key: "eamvtEAMVT28267"
+        value: "EAIV27050.uid"
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27152"
+        request: "EAIV27530"
+        assign-to: "EAIV27532"
+- name-code: "EALC27553"
+  name: "Save roles"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27533"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27533"
+        key: "eamvtEAMVT28274"
+        value: "EAIV27050.uid"
+      - command: "set-map-value"
+        target-map: "EAIV27533"
+        key: "eamvtEAMVT28275"
+        value: "EAIV27536"
+      - command: "set-map-value"
+        target-map: "EAIV27533"
+        key: "eamvtEAMVT28276"
+        value: "EAIV27535"
+      - command: "mesh-invoke"
+        error-to: "EAIV27046"
+        on-error:
+          - command: "notify"
+            text: "EAIV27046"
+          - command: "return"
+        capability: "EAMC27153"
+        request: "EAIV27533"
+        assign-to: "EAIV27534"
+      - command: "call"
+        capability: "EALC27551"
+- name-code: "EALC27554"
+  name: "Refresh roles page"
+  context:
+    steps:
+      - command: "call"
+        capability: "EALC27552"
+      - command: "call"
+        capability: "EALC27551"
+- name-code: "EALC27557"
+  name: "Pick person for roles"
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27536
+      value: id
+- name-code: "EALC27558"
+  name: "Open roles and permissions"
+  context:
+    steps:
+      - command: "open-page"
+        page: "EAIP27044"

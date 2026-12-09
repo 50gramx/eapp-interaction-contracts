@@ -607,6 +607,18 @@
   composition:
     name-code: "EIC1005"
     children-components:
+    - "EAIT27129"
     - "EAIT27123"
     - "EAIT27124"
     - "EAIT27125"
+
+# Release 23, roles: opened from Settings; loads the company's people and my roles.
+- name-code: "EAIP27044"
+  name: "Roles and permissions"
+  on-appear: "EALC27554"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT27126"
+    - "EAIT27127"
+    - "EAIT27128"

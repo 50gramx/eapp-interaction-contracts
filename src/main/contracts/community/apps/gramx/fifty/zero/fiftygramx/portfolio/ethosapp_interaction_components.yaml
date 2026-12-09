@@ -8300,3 +8300,99 @@
     name-code: "EIC1020"
     text: "EAIV27529.eamvtEAMVT28243"
     variant: "body01"
+
+# Release 23, roles and Home by role.
+- name-code: "EAIC28079"
+  name: "Roles Mine Header"
+  component:
+    name-code: "EIC1004"
+    label: "Your roles"
+
+- name-code: "EAIC28080"
+  name: "Roles Mine Text"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27532.eamvtEAMVT28270"
+    variant: "body01"
+
+- name-code: "EAIC28081"
+  name: "Roles People Header"
+  component:
+    name-code: "EIC1004"
+    label: "People and roles"
+
+- name-code: "EAIC28082"
+  name: "Roles People List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27531.eamvtEAMVT28262"
+    title-field: "person"
+    subtitle-field: "roles_detail"
+    on-item-tap: "EALC27557"
+    empty-message: "Nobody has a role yet. The first owner claims the company."
+
+- name-code: "EAIC28083"
+  name: "Roles Edit Header"
+  component:
+    name-code: "EIC1004"
+    label: "Edit roles"
+
+- name-code: "EAIC28084"
+  name: "Field Roles Person"
+  component:
+    name-code: "EIC1009"
+    label: "Person"
+    hint-text: "Their name"
+    text-bind: "EAIV27536"
+
+- name-code: "EAIC28085"
+  name: "Field Roles Text"
+  component:
+    name-code: "EIC1009"
+    label: "Roles"
+    hint-text: "Comma-separated, for example lpm, architect"
+    text-bind: "EAIV27535"
+
+- name-code: "EAIC28086"
+  name: "Button Save Roles"
+  component:
+    name-code: "EIC1006"
+    label: "Save roles"
+    on-click: "EALC27553"
+
+- name-code: "EAIC28087"
+  name: "Roles Error"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27534.eamvtEAMVT28282"
+    variant: "body01"
+    color: "negative"
+
+- name-code: "EAIC28088"
+  name: "Button Roles Settings"
+  component:
+    name-code: "EIC1008"
+    label: "Roles and permissions"
+    on-click: "EALC27558"
+
+- name-code: "EAIC28089"
+  name: "Roles Guide"
+  component:
+    name-code: "EIC1020"
+    text: "Only an owner or an admin sets roles. The roles are owner, admin, rte, lpm, pm, architect, ba, member, guest and the business roles exec, finance, cto, marketing, sales, cs, research and bo."
+    variant: "body01"
+
+- name-code: "EAIC28090"
+  name: "Home Sections Header"
+  component:
+    name-code: "EIC1004"
+    label: "Your sections"
+
+- name-code: "EAIC28091"
+  name: "Home Sections List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27529.eamvtEAMVT28252"
+    title-field: "title"
+    subtitle-field: "detail"
+    empty-message: "Nothing to show for your role yet."

@@ -655,6 +655,7 @@
     - EAIC27240
     - EAIC27239
     - EAIC27218
+    - EAIC28088
 
 
 # Release 5 (strategy documents): generated screens and pickers.
@@ -1558,3 +1559,41 @@
     - "EAIC28076"
     - "EAIC28077"
     - "EAIC28078"
+
+# Release 23, roles.
+- name-code: "EAIT27126"
+  name: "Your roles"
+  about: "The roles this person holds"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28079"
+    - "EAIC28080"
+- name-code: "EAIT27127"
+  name: "People and roles"
+  about: "Who holds which role"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28081"
+    - "EAIC28082"
+    - "EAIC28089"
+- name-code: "EAIT27128"
+  name: "Edit roles"
+  about: "Set a person's roles"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28083"
+    - "EAIC28084"
+    - "EAIC28085"
+    - "EAIC28086"
+    - "EAIC28087"
+- name-code: "EAIT27129"
+  name: "Your sections"
+  about: "Home's sections, in the order your role takes"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28090"
+    - "EAIC28091"
