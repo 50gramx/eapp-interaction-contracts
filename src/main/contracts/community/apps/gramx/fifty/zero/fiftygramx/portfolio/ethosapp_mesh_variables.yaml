@@ -6869,3 +6869,153 @@
       name: error
       type: ELVT1007
       default: ""
+
+# EAMV27386 - Strategy Request: release 33, the strategy group (release33.go)
+- name-code: EAMV27386
+  name: Strategy Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28516
+      name: item
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28517
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28518
+      name: of
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28519
+      name: question
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28520
+      name: document
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28521
+      name: due
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28522
+      name: current
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28523
+      name: answer
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28524
+      name: source
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28525
+      name: voice
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28526
+      name: reason
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28527
+      name: to
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28528
+      name: section
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28529
+      name: value
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28530
+      name: method
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28531
+      name: sources
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28532
+      name: state
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28533
+      name: text
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28534
+      name: name
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28535
+      name: size
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28536
+      name: need
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28537
+      name: fit
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28538
+      name: label
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28539
+      name: statement
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28540
+      name: category
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28541
+      name: cause
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28542
+      name: sprint
+      type: ELVT1007
+      default: ""
+
+# EAMV27387 - Strategy Answer: release 33, the strategy group (release33.go)
+- name-code: EAMV27387
+  name: Strategy Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28543
+      name: inputs
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28544
+      name: input
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28545
+      name: market
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28546
+      name: problem
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28547
+      name: story
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28548
+      name: overview
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28549
+      name: error
+      type: ELVT1007
+      default: ""

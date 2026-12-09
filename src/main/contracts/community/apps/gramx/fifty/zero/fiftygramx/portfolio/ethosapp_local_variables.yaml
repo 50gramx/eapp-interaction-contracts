@@ -3151,3 +3151,141 @@
   name: Ceremony Actions
   type: ELVT1007
   default: ''
+
+# Release 33, the strategy group: the request and answer (maps keyed by the operator's field names), and the forms.
+- name-code: EAIV27627
+  name: Strategy Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27628
+  name: Strategy Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27629
+  name: Strategy Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27630
+  name: Input Of
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27631
+  name: Input Question
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27632
+  name: Input Due
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27633
+  name: Input Document
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27634
+  name: Input Answer
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27635
+  name: Input Source
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27636
+  name: Input Reason
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27637
+  name: Input Pass To
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27638
+  name: Market Section
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27639
+  name: Market Value
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27640
+  name: Market Method
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27641
+  name: Market Sources
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27642
+  name: Market State
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27643
+  name: Market Trends
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27644
+  name: Segment Name
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27645
+  name: Segment Size
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27646
+  name: Segment Need
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27647
+  name: Segment Fit
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27648
+  name: Segment Label
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27649
+  name: Problem Statement
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27650
+  name: Cause Category
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27651
+  name: Cause Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27652
+  name: Picked Cause
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27653
+  name: Improvement Sprint
+  type: ELVT1007
+  default: ''

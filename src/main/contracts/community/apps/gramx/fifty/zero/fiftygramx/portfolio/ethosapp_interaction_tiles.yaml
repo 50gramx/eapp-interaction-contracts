@@ -2025,3 +2025,96 @@
     - EAIC28329
     - EAIC28330
 
+
+# Release 33, the strategy group.
+- name-code: EAIT27153
+  name: Inputs
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28340
+    - EAIC28341
+    - EAIC28342
+    - EAIC28343
+    - EAIC28344
+    - EAIC28345
+    - EAIC28346
+    - EAIC28347
+    - EAIC28348
+    - EAIC28349
+    - EAIC28350
+    - EAIC28351
+    - EAIC28352
+    - EAIC28353
+    - EAIC28354
+    - EAIC28355
+    - EAIC28356
+
+- name-code: EAIT27154
+  name: Market
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28357
+    - EAIC28358
+    - EAIC28359
+    - EAIC28360
+    - EAIC28361
+    - EAIC28362
+    - EAIC28363
+    - EAIC28364
+    - EAIC28365
+    - EAIC28366
+    - EAIC28367
+    - EAIC28368
+    - EAIC28369
+    - EAIC28370
+    - EAIC28371
+    - EAIC28372
+    - EAIC28373
+    - EAIC28374
+    - EAIC28375
+    - EAIC28376
+    - EAIC28377
+    - EAIC28378
+    - EAIC28379
+    - EAIC28380
+    - EAIC28381
+    - EAIC28382
+    - EAIC28383
+
+- name-code: EAIT27155
+  name: Problem Solving
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28384
+    - EAIC28385
+    - EAIC28386
+    - EAIC28387
+    - EAIC28388
+    - EAIC28389
+    - EAIC28390
+    - EAIC28391
+    - EAIC28392
+    - EAIC28393
+    - EAIC28394
+    - EAIC28395
+    - EAIC28396
+
+- name-code: EAIT27156
+  name: Strategy Overview
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28397
+    - EAIC28398
+    - EAIC28399
+    - EAIC28400
+    - EAIC28401
+    - EAIC28402
+    - EAIC28403
+    - EAIC28404
+    - EAIC28405
+    - EAIC28406
+

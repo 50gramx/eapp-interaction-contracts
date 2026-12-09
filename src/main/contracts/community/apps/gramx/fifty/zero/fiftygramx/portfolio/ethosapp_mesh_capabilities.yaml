@@ -1765,3 +1765,115 @@
   mode: action
   scope: gramx
   mesh: {context: discover, method: EAMC27188, expects: EAMV27384, returns: EAMV27385}
+
+# EAMC27189 - Input Ask: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27189
+  name: Input Ask
+  operator: portfolio.input.ask
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27189, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27190 - Input List: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27190
+  name: Input List
+  operator: portfolio.input.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27190, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27191 - Input Answer: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27191
+  name: Input Answer
+  operator: portfolio.input.answer
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27191, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27192 - Input Decline: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27192
+  name: Input Decline
+  operator: portfolio.input.decline
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27192, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27193 - Input Pass: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27193
+  name: Input Pass
+  operator: portfolio.input.pass
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27193, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27194 - Market Get: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27194
+  name: Market Get
+  operator: portfolio.market.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27194, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27195 - Market Set: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27195
+  name: Market Set
+  operator: portfolio.market.set
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27195, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27196 - Segment Set: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27196
+  name: Segment Set
+  operator: portfolio.segment.set
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27196, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27197 - Problem Create: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27197
+  name: Problem Create
+  operator: portfolio.problem.create
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27197, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27198 - Problem Cause: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27198
+  name: Problem Cause
+  operator: portfolio.problem.cause
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27198, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27199 - Problem Vote: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27199
+  name: Problem Vote
+  operator: portfolio.problem.vote
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27199, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27200 - Problem Get: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27200
+  name: Problem Get
+  operator: portfolio.problem.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27200, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27201 - Problem Improve: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27201
+  name: Problem Improve
+  operator: portfolio.problem.improve
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27201, expects: EAMV27386, returns: EAMV27387}
+
+# EAMC27202 - Strategy Overview: release 33, the strategy group (9 Dec 2026)
+- name-code: EAMC27202
+  name: Strategy Overview
+  operator: portfolio.strategy.overview
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27202, expects: EAMV27386, returns: EAMV27387}

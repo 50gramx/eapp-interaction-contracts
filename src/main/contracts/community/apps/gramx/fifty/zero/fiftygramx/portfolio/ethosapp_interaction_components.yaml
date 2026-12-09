@@ -10032,3 +10032,516 @@
     variant: body01
     color: on-surface-subtle
 
+
+# Release 33, the strategy group: inputs, market, problem solving, overview.
+- name-code: EAIC28340
+  name: Inputs Heading
+  component:
+    name-code: EIC1004
+    label: Inputs asked of me
+
+- name-code: EAIC28341
+  name: Inputs List
+  component:
+    name-code: EIC1026
+    source: EAIV27628.eamvt28543
+    title-field: question
+    subtitle-field: due
+    on-item-tap: EALC27644
+    empty-message: 'Nothing is asked of you.'
+
+- name-code: EAIC28342
+  name: Ask Heading
+  component:
+    name-code: EIC1004
+    label: Ask someone
+
+- name-code: EAIC28343
+  name: Input Of Field
+  component:
+    name-code: EIC1009
+    label: Of
+    hint-text: 'The person asked'
+    text-bind: EAIV27630
+
+- name-code: EAIC28344
+  name: Input Question Field
+  component:
+    name-code: EIC1009
+    label: Question
+    hint-text: 'What do you need to know'
+    text-bind: EAIV27631
+
+- name-code: EAIC28345
+  name: Input Due Field
+  component:
+    name-code: EIC1009
+    label: Due
+    hint-text: 'YYYY-MM-DD, optional'
+    text-bind: EAIV27632
+
+- name-code: EAIC28346
+  name: Input Document Field
+  component:
+    name-code: EIC1009
+    label: Document
+    hint-text: 'The document it is for'
+    text-bind: EAIV27633
+
+- name-code: EAIC28347
+  name: Ask Button
+  component:
+    name-code: EIC1006
+    label: Ask
+    on-click: EALC27643
+
+- name-code: EAIC28348
+  name: Answer Heading
+  component:
+    name-code: EIC1004
+    label: Answer the selected input
+
+- name-code: EAIC28349
+  name: Answer Field
+  component:
+    name-code: EIC1009
+    label: Answer
+    hint-text: 'Your answer'
+    text-bind: EAIV27634
+
+- name-code: EAIC28350
+  name: Source Field
+  component:
+    name-code: EIC1009
+    label: Source
+    hint-text: 'Where it comes from'
+    text-bind: EAIV27635
+
+- name-code: EAIC28351
+  name: Answer Button
+  component:
+    name-code: EIC1006
+    label: Answer
+    on-click: EALC27645
+
+- name-code: EAIC28352
+  name: Decline Reason Field
+  component:
+    name-code: EIC1009
+    label: Can't answer because
+    hint-text: 'Say why'
+    text-bind: EAIV27636
+
+- name-code: EAIC28353
+  name: Decline Button
+  component:
+    name-code: EIC1008
+    label: Decline
+    on-click: EALC27646
+
+- name-code: EAIC28354
+  name: Pass To Field
+  component:
+    name-code: EIC1009
+    label: Pass to
+    hint-text: 'A person with a role'
+    text-bind: EAIV27637
+
+- name-code: EAIC28355
+  name: Pass Button
+  component:
+    name-code: EIC1008
+    label: Pass on
+    on-click: EALC27647
+
+- name-code: EAIC28356
+  name: Inputs Error
+  component:
+    name-code: EIC1020
+    text: EAIV27629
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28357
+  name: Market Heading
+  component:
+    name-code: EIC1004
+    label: Market and segments
+
+- name-code: EAIC28358
+  name: Total Market
+  component:
+    name-code: EIC1020
+    text: EAIV27628.eamvt28545.total.value
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC28359
+  name: Total Method
+  component:
+    name-code: EIC1020
+    text: EAIV27628.eamvt28545.total.method
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28360
+  name: Total State
+  component:
+    name-code: EIC1020
+    text: EAIV27628.eamvt28545.total.state
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28361
+  name: Serviceable Market
+  component:
+    name-code: EIC1020
+    text: EAIV27628.eamvt28545.serviceable.value
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC28362
+  name: Serviceable Method
+  component:
+    name-code: EIC1020
+    text: EAIV27628.eamvt28545.serviceable.method
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28363
+  name: Winnable Market
+  component:
+    name-code: EIC1020
+    text: EAIV27628.eamvt28545.winnable.value
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC28364
+  name: Winnable Method
+  component:
+    name-code: EIC1020
+    text: EAIV27628.eamvt28545.winnable.method
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28365
+  name: Trends
+  component:
+    name-code: EIC1020
+    text: EAIV27628.eamvt28545.trends
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28366
+  name: Set Heading
+  component:
+    name-code: EIC1004
+    label: Set a figure (planners)
+
+- name-code: EAIC28367
+  name: Market Section Field
+  component:
+    name-code: EIC1009
+    label: Section
+    hint-text: 'total, serviceable or winnable'
+    text-bind: EAIV27638
+
+- name-code: EAIC28368
+  name: Market Value Field
+  component:
+    name-code: EIC1009
+    label: Value
+    hint-text: 'The figure'
+    text-bind: EAIV27639
+
+- name-code: EAIC28369
+  name: Market Method Field
+  component:
+    name-code: EIC1009
+    label: Method
+    hint-text: 'How it was worked out'
+    text-bind: EAIV27640
+
+- name-code: EAIC28370
+  name: Market Sources Field
+  component:
+    name-code: EIC1009
+    label: Sources
+    hint-text: 'Where it comes from'
+    text-bind: EAIV27641
+
+- name-code: EAIC28371
+  name: Market State Field
+  component:
+    name-code: EIC1009
+    label: State
+    hint-text: 'estimate or disputed'
+    text-bind: EAIV27642
+
+- name-code: EAIC28372
+  name: Set Figure Button
+  component:
+    name-code: EIC1006
+    label: Set figure
+    on-click: EALC27651
+
+- name-code: EAIC28373
+  name: Trends Field
+  component:
+    name-code: EIC1009
+    label: Trends
+    hint-text: 'What is changing'
+    text-bind: EAIV27643
+
+- name-code: EAIC28374
+  name: Save Trends Button
+  component:
+    name-code: EIC1008
+    label: Save trends
+    on-click: EALC27652
+
+- name-code: EAIC28375
+  name: Segments Heading
+  component:
+    name-code: EIC1004
+    label: Segments
+
+- name-code: EAIC28376
+  name: Segments List
+  component:
+    name-code: EIC1026
+    source: EAIV27628.eamvt28545.segments
+    title-field: name
+    subtitle-field: label
+    empty-message: 'No segments yet.'
+
+- name-code: EAIC28377
+  name: Segment Name Field
+  component:
+    name-code: EIC1009
+    label: Segment
+    hint-text: 'Its name'
+    text-bind: EAIV27644
+
+- name-code: EAIC28378
+  name: Segment Size Field
+  component:
+    name-code: EIC1009
+    label: Size
+    hint-text: 'How many'
+    text-bind: EAIV27645
+
+- name-code: EAIC28379
+  name: Segment Need Field
+  component:
+    name-code: EIC1009
+    label: Need
+    hint-text: 'The need it meets'
+    text-bind: EAIV27646
+
+- name-code: EAIC28380
+  name: Segment Fit Field
+  component:
+    name-code: EIC1009
+    label: Fit
+    hint-text: 'How well we fit'
+    text-bind: EAIV27647
+
+- name-code: EAIC28381
+  name: Segment Label Field
+  component:
+    name-code: EIC1009
+    label: Label
+    hint-text: 'candidate or validated'
+    text-bind: EAIV27648
+
+- name-code: EAIC28382
+  name: Save Segment Button
+  component:
+    name-code: EIC1006
+    label: Save segment
+    on-click: EALC27653
+
+- name-code: EAIC28383
+  name: Market Error
+  component:
+    name-code: EIC1020
+    text: EAIV27629
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28384
+  name: Problem Heading
+  component:
+    name-code: EIC1004
+    label: Inspect and adapt
+
+- name-code: EAIC28385
+  name: New Problem Field
+  component:
+    name-code: EIC1009
+    label: Problem
+    hint-text: 'The problem in one sentence'
+    text-bind: EAIV27649
+
+- name-code: EAIC28386
+  name: Raise Problem Button
+  component:
+    name-code: EIC1006
+    label: Raise problem
+    on-click: EALC27654
+
+- name-code: EAIC28387
+  name: Problem Statement
+  component:
+    name-code: EIC1020
+    text: EAIV27628.eamvt28546.statement
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC28388
+  name: Problem Voters
+  component:
+    name-code: EIC1020
+    text: EAIV27628.eamvt28546.voters
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28389
+  name: Causes List
+  component:
+    name-code: EIC1026
+    source: EAIV27628.eamvt28546.causes
+    title-field: text
+    subtitle-field: votes
+    on-item-tap: EALC27658
+    empty-message: 'No causes yet. Tap a cause to pick it.'
+
+- name-code: EAIC28390
+  name: Vote Picked Cause Button
+  component:
+    name-code: EIC1008
+    label: Vote for the picked cause
+    on-click: EALC27657
+
+- name-code: EAIC28391
+  name: Cause Category Field
+  component:
+    name-code: EIC1009
+    label: Category
+    hint-text: 'people, process, tools, agents, environment or measurement'
+    text-bind: EAIV27650
+
+- name-code: EAIC28392
+  name: Cause Text Field
+  component:
+    name-code: EIC1009
+    label: Cause
+    hint-text: 'What causes it'
+    text-bind: EAIV27651
+
+- name-code: EAIC28393
+  name: Add Cause Button
+  component:
+    name-code: EIC1006
+    label: Add cause
+    on-click: EALC27656
+
+- name-code: EAIC28394
+  name: Improvement Sprint Field
+  component:
+    name-code: EIC1009
+    label: Improve under sprint
+    hint-text: 'The sprint id'
+    text-bind: EAIV27653
+
+- name-code: EAIC28395
+  name: Make Improvement Button
+  component:
+    name-code: EIC1008
+    label: Make the picked cause an improvement
+    on-click: EALC27659
+
+- name-code: EAIC28396
+  name: Problem Error
+  component:
+    name-code: EIC1020
+    text: EAIV27629
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28397
+  name: Overview Heading
+  component:
+    name-code: EIC1004
+    label: Strategy overview
+
+- name-code: EAIC28398
+  name: Inputs Waiting Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27628.eamvt28548.inputs_waiting
+    label: Inputs waiting on you
+    status: neutral
+
+- name-code: EAIC28399
+  name: Inputs Overdue Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27628.eamvt28548.inputs_overdue
+    label: Overdue
+    status: negative
+
+- name-code: EAIC28400
+  name: Problems Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27628.eamvt28548.problems
+    label: Problems
+    status: neutral
+
+- name-code: EAIC28401
+  name: Validated Segments Metric
+  component:
+    name-code: EIC1031
+    value: EAIV27628.eamvt28548.segments_validated
+    label: Validated segments
+    status: primary
+
+- name-code: EAIC28402
+  name: Market State
+  component:
+    name-code: EIC1020
+    text: EAIV27628.eamvt28548.market_total
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28403
+  name: Not In Operator
+  component:
+    name-code: EIC1020
+    text: EAIV27628.eamvt28548.not_in_operator
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28404
+  name: Open Inputs Button
+  component:
+    name-code: EIC1008
+    label: Inputs
+    on-click: EALC27661
+
+- name-code: EAIC28405
+  name: Open Market Button
+  component:
+    name-code: EIC1008
+    label: Market
+    on-click: EALC27662
+
+- name-code: EAIC28406
+  name: Open Problem Solving Button
+  component:
+    name-code: EIC1008
+    label: Problem solving
+    on-click: EALC27663
+
