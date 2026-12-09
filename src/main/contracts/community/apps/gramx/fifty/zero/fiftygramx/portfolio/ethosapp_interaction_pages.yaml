@@ -3,9 +3,9 @@
 - name-code: EAIP27001
   name: Portfolio
   navigation:
-    heading: Portfolio
-    label: Themes
-    order: 10
+    section: "Portfolio"
+    label: Portfolio map
+    order: 110
   on-appear: EALC27001
   composition:
     name-code: EIC1005
@@ -77,6 +77,11 @@
 
 - name-code: EAIP27006
   name: Board
+  navigation:
+    section: ""
+    label: Sprint board
+    order: 30
+    bar: 2
   composition:
     name-code: EIC1005
     children-components:
@@ -86,9 +91,10 @@
 - name-code: EAIP27007
   name: My Work
   navigation:
-    heading: My work
+    section: ""
     label: My work
     order: 20
+    bar: 1
   on-appear: EALC27090
   composition:
     name-code: EIC1005
@@ -101,9 +107,9 @@
 - name-code: EAIP27008
   name: Kanban
   navigation:
-    heading: 'Portfolio Kanban'
-    label: Kanban
-    order: 15
+    section: "Portfolio"
+    label: Portfolio Kanban
+    order: 120
   on-appear: EALC27091
   composition:
     name-code: EIC1005
@@ -134,9 +140,9 @@
 - name-code: EAIP27011
   name: Releases
   navigation:
-    heading: Releases
+    section: "Portfolio"
     label: Releases
-    order: 17
+    order: 140
   on-appear: EALC27100
   composition:
     name-code: EIC1005
@@ -169,9 +175,10 @@
 - name-code: EAIP27014
   name: Inbox
   navigation:
-    heading: Notifications
+    section: ""
     label: Notifications
-    order: 18
+    order: 320
+    pinned: true
   on-appear: EALC27112
   composition:
     name-code: EIC1005
@@ -183,6 +190,7 @@
   name: Shared with you
   on-appear: EALC27118
   navigation:
+    visible: false
     heading: Shared with you
     label: Shared with you
     order: 19
@@ -195,9 +203,10 @@
 - name-code: EAIP27016
   name: Settings
   navigation:
-    heading: Settings
+    section: ""
     label: Settings
-    order: 21
+    order: 330
+    pinned: true
   on-appear: EALC27121
   composition:
     name-code: EIC1005
@@ -211,6 +220,7 @@
   name: Portfolio vision
 
   navigation:
+    visible: false
 
     heading: Portfolio vision
 
@@ -233,6 +243,7 @@
   name: Portfolio canvas
 
   navigation:
+    visible: false
 
     heading: Portfolio canvas
 
@@ -255,6 +266,7 @@
   name: Strategic themes
 
   navigation:
+    visible: false
 
     heading: Strategic themes
 
@@ -277,6 +289,7 @@
   name: SWOT
 
   navigation:
+    visible: false
 
     heading: SWOT
 
@@ -299,6 +312,7 @@
   name: Competitors
 
   navigation:
+    visible: false
 
     heading: Competitors
 
@@ -321,6 +335,7 @@
 - name-code: "EAIP27022"
   name: "Solution vision"
   navigation:
+    visible: false
     heading: "Solution vision"
     label: "Solution vision"
     order: 28
@@ -335,6 +350,7 @@
 - name-code: "EAIP27023"
   name: "Solution context"
   navigation:
+    visible: false
     heading: "Solution context"
     label: "Solution context"
     order: 29
@@ -349,6 +365,7 @@
 - name-code: "EAIP27024"
   name: "Solution intent"
   navigation:
+    visible: false
     heading: "Solution intent"
     label: "Solution intent"
     order: 30
@@ -363,6 +380,7 @@
 - name-code: "EAIP27025"
   name: "Product Vision"
   navigation:
+    visible: false
     heading: "Product"
     label: "Product vision"
     order: 31
@@ -377,6 +395,7 @@
 - name-code: "EAIP27026"
   name: "Personas"
   navigation:
+    visible: false
     heading: "Product"
     label: "Personas"
     order: 32
@@ -391,6 +410,7 @@
 - name-code: "EAIP27027"
   name: "Empathy map"
   navigation:
+    visible: false
     heading: "Product"
     label: "Empathy map"
     order: 33
@@ -405,6 +425,7 @@
 - name-code: "EAIP27028"
   name: "Journey map"
   navigation:
+    visible: false
     heading: "Product"
     label: "Journey map"
     order: 34
@@ -419,9 +440,9 @@
 - name-code: "EAIP27029"
   name: "Roadmap"
   navigation:
-    heading: "Product"
-    label: "Roadmap"
-    order: 32
+    section: ""
+    label: Roadmap
+    order: 50
   on-appear: "EALC27336"
   composition:
     name-code: "EIC1005"
@@ -433,6 +454,7 @@
 - name-code: "EAIP27030"
   name: "Research log"
   navigation:
+    visible: false
     heading: "Product"
     label: "Research"
     order: 33
@@ -447,6 +469,7 @@
 - name-code: "EAIP27031"
   name: "Business figures"
   navigation:
+    visible: false
     heading: "Product"
     label: "Business figures"
     order: 34
@@ -461,6 +484,7 @@
 - name-code: "EAIP27032"
   name: "Suppliers and contracts"
   navigation:
+    visible: false
     heading: "Solution"
     label: "Suppliers and contracts"
     order: 35
@@ -475,6 +499,7 @@
 - name-code: "EAIP27033"
   name: "Lean UX hypothesis"
   navigation:
+    visible: false
     heading: "Product"
     label: "Lean UX hypothesis"
     order: 36
@@ -489,6 +514,7 @@
 - name-code: "EAIP27034"
   name: "Definition of Done"
   navigation:
+    visible: false
     heading: "Product"
     label: "Definition of Done"
     order: 37
@@ -503,6 +529,7 @@
 - name-code: "EAIP27035"
   name: "Team charter"
   navigation:
+    visible: false
     heading: "Product"
     label: "Team charter"
     order: 38
@@ -517,6 +544,7 @@
 - name-code: "EAIP27036"
   name: "Value streams"
   navigation:
+    visible: false
     heading: "Product"
     label: "Value streams"
     order: 38
@@ -531,6 +559,7 @@
 - name-code: "EAIP27037"
   name: "Budgets and guardrails"
   navigation:
+    visible: false
     heading: "Portfolio"
     label: "Budgets and guardrails"
     order: 36
@@ -545,6 +574,7 @@
 - name-code: "EAIP27038"
   name: "Portfolio metrics"
   navigation:
+    visible: false
     heading: "Portfolio"
     label: "Portfolio metrics"
     order: 37
@@ -559,6 +589,7 @@
 - name-code: "EAIP27039"
   name: "TOWS strategies"
   navigation:
+    visible: false
     heading: "Portfolio"
     label: "TOWS strategies"
     order: 35
@@ -572,9 +603,9 @@
 - name-code: "EAIP27040"
   name: "Backlog"
   navigation:
-    heading: "Backlog"
-    label: "Backlog"
-    order: 36
+    section: ""
+    label: Backlog
+    order: 40
   on-appear: "EALC27530"
   composition:
     name-code: "EIC1005"
@@ -584,9 +615,9 @@
 - name-code: "EAIP27041"
   name: "Search"
   navigation:
-    heading: "Search"
-    label: "Search"
-    order: 38
+    section: ""
+    label: Search
+    order: 1
   on-appear: "EALC27534"
   composition:
     name-code: "EIC1005"
@@ -597,9 +628,11 @@
 - name-code: "EAIP27042"
   name: "Approvals"
   navigation:
-    heading: "Approvals"
-    label: "Approvals"
-    order: 37
+    section: ""
+    label: Approvals
+    order: 310
+    bar: 3
+    pinned: true
   on-appear: "EALC27537"
   composition:
     name-code: "EIC1005"
@@ -609,9 +642,9 @@
 - name-code: "EAIP27043"
   name: "Home"
   navigation:
-    heading: "Home"
-    label: "Home"
-    order: 5
+    section: ""
+    label: Home
+    order: 10
   on-appear: "EALC27547"
   composition:
     name-code: "EIC1005"
@@ -662,9 +695,9 @@
 - name-code: "EAIP27047"
   name: "Cost of work"
   navigation:
-    heading: "Insight"
-    label: "Cost of work"
-    order: 80
+    section: "Strategy and product"
+    label: Cost of work
+    order: 260
   on-appear: "EALC27573"
   composition:
     name-code: "EIC1005"
@@ -674,9 +707,9 @@
 - name-code: "EAIP27048"
   name: "Team"
   navigation:
-    heading: "People"
-    label: "Team"
-    order: 81
+    section: ""
+    label: Team
+    order: 70
   on-appear: "EALC27574"
   composition:
     name-code: "EIC1005"
@@ -686,9 +719,9 @@
 - name-code: "EAIP27049"
   name: "Discussions"
   navigation:
-    heading: "Portfolio"
-    label: "Discussions"
-    order: 82
+    section: "Strategy and product"
+    label: Discussions
+    order: 220
   on-appear: "EALC27575"
   composition:
     name-code: "EIC1005"
@@ -722,6 +755,7 @@
 - name-code: EAIP27053
   name: Share
   navigation:
+    visible: false
     heading: Share
     label: Share
     order: 22
@@ -735,9 +769,9 @@
 - name-code: EAIP27054
   name: PI board
   navigation:
-    heading: PI board
-    label: PI board
-    order: 24
+    section: "Portfolio"
+    label: PI planning
+    order: 130
   on-appear: EALC27606
   composition:
     name-code: EIC1005
@@ -747,6 +781,7 @@
 - name-code: EAIP27055
   name: PI objectives
   navigation:
+    visible: false
     heading: PI objectives
     label: PI objectives
     order: 25
@@ -760,9 +795,9 @@
 - name-code: EAIP27056
   name: Runway
   navigation:
-    heading: Runway
+    section: "Portfolio"
     label: Runway
-    order: 26
+    order: 150
   on-appear: EALC27620
   composition:
     name-code: EIC1005
@@ -781,9 +816,9 @@
 - name-code: EAIP27058
   name: Reports
   navigation:
-    heading: Reports
+    section: "Portfolio"
     label: Reports
-    order: 27
+    order: 160
   on-appear: EALC27631
   composition:
     name-code: EIC1005
@@ -803,9 +838,9 @@
 - name-code: EAIP27060
   name: Ceremonies
   navigation:
-    heading: Ceremonies
+    section: ""
     label: Ceremonies
-    order: 29
+    order: 60
   on-appear: EALC27634
   composition:
     name-code: EIC1005
@@ -824,9 +859,9 @@
 - name-code: EAIP27062
   name: Inputs
   navigation:
-    heading: Inputs
-    label: Inputs
-    order: 34
+    section: "Strategy and product"
+    label: Inputs asked of me
+    order: 230
   on-appear: EALC27642
   composition:
     name-code: EIC1005
@@ -836,6 +871,7 @@
 - name-code: EAIP27063
   name: Market
   navigation:
+    visible: false
     heading: Market
     label: Market
     order: 35
@@ -849,6 +885,7 @@
   name: Problem solving
   on-appear: EALC27655
   navigation:
+    visible: false
     heading: Problem solving
     label: Problem solving
     order: 36
@@ -860,9 +897,9 @@
 - name-code: EAIP27065
   name: Strategy overview
   navigation:
-    heading: Strategy overview
+    section: "Strategy and product"
     label: Strategy
-    order: 37
+    order: 210
   on-appear: EALC27660
   composition:
     name-code: EIC1005
@@ -873,6 +910,7 @@
 - name-code: EAIP27066
   name: Capture
   navigation:
+    visible: false
     heading: Capture
     label: Capture
     order: 39
@@ -881,3 +919,25 @@
     name-code: EIC1005
     children-components:
     - EAIT27157
+
+- name-code: EAIP27067
+  name: Product Hub
+  navigation:
+    section: "Strategy and product"
+    label: Product
+    order: 240
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27158
+
+- name-code: EAIP27068
+  name: Research Hub
+  navigation:
+    section: "Strategy and product"
+    label: Research
+    order: 250
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27159

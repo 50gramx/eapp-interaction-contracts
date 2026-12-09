@@ -2135,6 +2135,19 @@
     - EAIC28404
     - EAIC28405
     - EAIC28406
+    - EAIC28430
+    - EAIC28431
+    - EAIC28432
+    - EAIC28433
+    - EAIC28434
+    - EAIC28435
+    - EAIC28436
+    - EAIC28437
+    - EAIC28438
+    - EAIC28439
+    - EAIC28440
+    - EAIC28441
+    - EAIC28442
 
 
 # Release 34, Evo quick capture.
@@ -2155,3 +2168,29 @@
     - EAIC28416
     - EAIC28417
 
+- name-code: EAIT27158
+  name: Product Hub
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28455
+    - EAIC28443
+    - EAIC28444
+    - EAIC28445
+    - EAIC28446
+    - EAIC28447
+    - EAIC28448
+    - EAIC28449
+    - EAIC28450
+    - EAIC28451
+
+
+- name-code: EAIT27159
+  name: Research Hub
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28456
+    - EAIC28452
+    - EAIC28453
+    - EAIC28454

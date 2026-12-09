@@ -12433,3 +12433,227 @@
         capability: EAMC27014
         request: EAIV27073
         assign-to: EAIV27074
+
+- name-code: EALC27690
+  name: Open Portfolio vision
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27017
+      title: Portfolio vision
+
+
+- name-code: EALC27691
+  name: Open Portfolio canvas
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27018
+      title: Portfolio canvas
+
+
+- name-code: EALC27692
+  name: Open Strategic themes
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27019
+      title: Strategic themes
+
+
+- name-code: EALC27693
+  name: Open SWOT
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27020
+      title: SWOT
+
+
+- name-code: EALC27694
+  name: Open Competitors
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27021
+      title: Competitors
+
+
+- name-code: EALC27695
+  name: Open TOWS strategies
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27039
+      title: TOWS strategies
+
+
+- name-code: EALC27696
+  name: Open Solution vision
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27022
+      title: Solution vision
+
+
+- name-code: EALC27697
+  name: Open Solution context
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27023
+      title: Solution context
+
+
+- name-code: EALC27698
+  name: Open Solution intent
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27024
+      title: Solution intent
+
+
+- name-code: EALC27699
+  name: Open Business figures
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27031
+      title: Business figures
+
+
+- name-code: EALC27700
+  name: Open Budgets and guardrails
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27037
+      title: Budgets and guardrails
+
+
+- name-code: EALC27701
+  name: Open Portfolio metrics
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27038
+      title: Portfolio metrics
+
+
+- name-code: EALC27702
+  name: Open Suppliers and contracts
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27032
+      title: Suppliers and contracts
+
+
+- name-code: EALC27703
+  name: Open Product vision
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27025
+      title: Product vision
+
+
+- name-code: EALC27704
+  name: Open Personas
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27026
+      title: Personas
+
+
+- name-code: EALC27705
+  name: Open Empathy map
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27027
+      title: Empathy map
+
+
+- name-code: EALC27706
+  name: Open Journey map
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27028
+      title: Journey map
+
+
+- name-code: EALC27707
+  name: Open Roadmap
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27029
+      title: Roadmap
+
+
+- name-code: EALC27708
+  name: Open Lean UX hypothesis
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27033
+      title: Lean UX hypothesis
+
+
+- name-code: EALC27709
+  name: Open Definition of Done
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27034
+      title: Definition of Done
+
+
+- name-code: EALC27710
+  name: Open Team charter
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27035
+      title: Team charter
+
+
+- name-code: EALC27711
+  name: Open Value streams
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27036
+      title: Value streams
+
+
+- name-code: EALC27712
+  name: Open Research log
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27030
+      title: Research log
+
+
+- name-code: EALC27713
+  name: Open Market
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27063
+      title: Market
+
+
+- name-code: EALC27714
+  name: Open Problem solving
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27064
+      title: Problem solving

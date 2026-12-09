@@ -10673,3 +10673,216 @@
     name-code: EIC1006
     label: Open levels
     on-click: EALC27572
+
+- name-code: EAIC28430
+  name: Open Portfolio vision Button
+  component:
+    name-code: EIC1008
+    label: Portfolio vision
+    on-click: EALC27690
+
+
+- name-code: EAIC28431
+  name: Open Portfolio canvas Button
+  component:
+    name-code: EIC1008
+    label: Portfolio canvas
+    on-click: EALC27691
+
+
+- name-code: EAIC28432
+  name: Open Strategic themes Button
+  component:
+    name-code: EIC1008
+    label: Strategic themes
+    on-click: EALC27692
+
+
+- name-code: EAIC28433
+  name: Open SWOT Button
+  component:
+    name-code: EIC1008
+    label: SWOT
+    on-click: EALC27693
+
+
+- name-code: EAIC28434
+  name: Open Competitors Button
+  component:
+    name-code: EIC1008
+    label: Competitors
+    on-click: EALC27694
+
+
+- name-code: EAIC28435
+  name: Open TOWS strategies Button
+  component:
+    name-code: EIC1008
+    label: TOWS strategies
+    on-click: EALC27695
+
+
+- name-code: EAIC28436
+  name: Open Solution vision Button
+  component:
+    name-code: EIC1008
+    label: Solution vision
+    on-click: EALC27696
+
+
+- name-code: EAIC28437
+  name: Open Solution context Button
+  component:
+    name-code: EIC1008
+    label: Solution context
+    on-click: EALC27697
+
+
+- name-code: EAIC28438
+  name: Open Solution intent Button
+  component:
+    name-code: EIC1008
+    label: Solution intent
+    on-click: EALC27698
+
+
+- name-code: EAIC28439
+  name: Open Business figures Button
+  component:
+    name-code: EIC1008
+    label: Business figures
+    on-click: EALC27699
+
+
+- name-code: EAIC28440
+  name: Open Budgets and guardrails Button
+  component:
+    name-code: EIC1008
+    label: Budgets and guardrails
+    on-click: EALC27700
+
+
+- name-code: EAIC28441
+  name: Open Portfolio metrics Button
+  component:
+    name-code: EIC1008
+    label: Portfolio metrics
+    on-click: EALC27701
+
+
+- name-code: EAIC28442
+  name: Open Suppliers and contracts Button
+  component:
+    name-code: EIC1008
+    label: Suppliers and contracts
+    on-click: EALC27702
+
+
+- name-code: EAIC28443
+  name: Open Product vision Button
+  component:
+    name-code: EIC1008
+    label: Product vision
+    on-click: EALC27703
+
+
+- name-code: EAIC28444
+  name: Open Personas Button
+  component:
+    name-code: EIC1008
+    label: Personas
+    on-click: EALC27704
+
+
+- name-code: EAIC28445
+  name: Open Empathy map Button
+  component:
+    name-code: EIC1008
+    label: Empathy map
+    on-click: EALC27705
+
+
+- name-code: EAIC28446
+  name: Open Journey map Button
+  component:
+    name-code: EIC1008
+    label: Journey map
+    on-click: EALC27706
+
+
+- name-code: EAIC28447
+  name: Open Roadmap Button
+  component:
+    name-code: EIC1008
+    label: Roadmap
+    on-click: EALC27707
+
+
+- name-code: EAIC28448
+  name: Open Lean UX hypothesis Button
+  component:
+    name-code: EIC1008
+    label: Lean UX hypothesis
+    on-click: EALC27708
+
+
+- name-code: EAIC28449
+  name: Open Definition of Done Button
+  component:
+    name-code: EIC1008
+    label: Definition of Done
+    on-click: EALC27709
+
+
+- name-code: EAIC28450
+  name: Open Team charter Button
+  component:
+    name-code: EIC1008
+    label: Team charter
+    on-click: EALC27710
+
+
+- name-code: EAIC28451
+  name: Open Value streams Button
+  component:
+    name-code: EIC1008
+    label: Value streams
+    on-click: EALC27711
+
+
+- name-code: EAIC28452
+  name: Open Research log Button
+  component:
+    name-code: EIC1008
+    label: Research log
+    on-click: EALC27712
+
+
+- name-code: EAIC28453
+  name: Open Market Button
+  component:
+    name-code: EIC1008
+    label: Market
+    on-click: EALC27713
+
+
+- name-code: EAIC28454
+  name: Open Problem solving Button
+  component:
+    name-code: EIC1008
+    label: Problem solving
+    on-click: EALC27714
+
+
+- name-code: EAIC28455
+  name: Product Heading
+  component:
+    name-code: EIC1004
+    label: Product
+
+
+- name-code: EAIC28456
+  name: Research Heading
+  component:
+    name-code: EIC1004
+    label: Research
