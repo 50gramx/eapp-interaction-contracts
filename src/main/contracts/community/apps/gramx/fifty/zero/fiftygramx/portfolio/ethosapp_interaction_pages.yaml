@@ -708,3 +708,17 @@
     name-code: "EIC1005"
     children-components:
     - "EAIT31009"
+
+# Release 27, share: invite and share (design 04_SCREENS.md share). Share Create, List and
+# Revoke are the operator's (EAMC27033-27035); the page only asks them.
+- name-code: EAIP27053
+  name: Share
+  navigation:
+    heading: Share
+    label: Share
+    order: 22
+  on-appear: EALC27115
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27139

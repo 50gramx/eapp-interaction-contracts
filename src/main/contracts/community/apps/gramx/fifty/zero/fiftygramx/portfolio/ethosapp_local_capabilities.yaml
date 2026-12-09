@@ -10384,3 +10384,132 @@
     steps:
       - command: "open-page"
         page: "EAIP27043"
+
+# Release 27, share page (EAIP27053). Scope is one of roadmap, release, sprint.
+- name-code: EALC27600
+  name: Share Scope Roadmap
+  context:
+    steps:
+    - command: set
+      target: EAIV27502
+      value: roadmap
+    - command: set
+      target: EAIV27578
+      value: Sharing a roadmap.
+- name-code: EALC27601
+  name: Share Scope Release
+  context:
+    steps:
+    - command: set
+      target: EAIV27502
+      value: release
+    - command: set
+      target: EAIV27578
+      value: Sharing a release.
+- name-code: EALC27602
+  name: Share Scope Sprint
+  context:
+    steps:
+    - command: set
+      target: EAIV27502
+      value: sprint
+    - command: set
+      target: EAIV27578
+      value: Sharing a sprint.
+- name-code: EALC27603
+  name: Share Page Share, Cost Off
+  context:
+    steps:
+    - command: set
+      target: EAIV27577
+      value: ''
+    - command: set
+      target: EAIV27579
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27579
+      key: EAMVT27165
+      value: EAIV27502
+    - command: set-map-value
+      target-map: EAIV27579
+      key: EAMVT27166
+      value: EAIV27503
+    - command: set-map-value
+      target-map: EAIV27579
+      key: EAMVT27167
+      value: EAIV27521
+    - command: set-map-value
+      target-map: EAIV27579
+      key: EAMVT27168
+      value: EAIV27549
+    - command: set-map-value
+      target-map: EAIV27579
+      key: EAMVT27169
+      value: 'false'
+    - command: set-map-value
+      target-map: EAIV27579
+      key: EAMVT27170
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27577
+      on-error:
+        - command: notify
+          text: EAIV27577
+        - command: return
+      capability: EAMC27033
+      request: EAIV27579
+      assign-to: EAIV27580
+    - command: call
+      capability: EALC27115
+- name-code: EALC27604
+  name: Share Page Share With Cost
+  context:
+    steps:
+    - command: set
+      target: EAIV27577
+      value: ''
+    - command: set
+      target: EAIV27579
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27579
+      key: EAMVT27165
+      value: EAIV27502
+    - command: set-map-value
+      target-map: EAIV27579
+      key: EAMVT27166
+      value: EAIV27503
+    - command: set-map-value
+      target-map: EAIV27579
+      key: EAMVT27167
+      value: EAIV27521
+    - command: set-map-value
+      target-map: EAIV27579
+      key: EAMVT27168
+      value: EAIV27549
+    - command: set-map-value
+      target-map: EAIV27579
+      key: EAMVT27169
+      value: 'true'
+    - command: set-map-value
+      target-map: EAIV27579
+      key: EAMVT27170
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27577
+      on-error:
+        - command: notify
+          text: EAIV27577
+        - command: return
+      capability: EAMC27033
+      request: EAIV27579
+      assign-to: EAIV27580
+    - command: call
+      capability: EALC27115
+- name-code: EALC27605
+  name: Start Own Company Space
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27045
+      title: Company spaces

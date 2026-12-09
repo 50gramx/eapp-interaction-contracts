@@ -658,6 +658,7 @@
     - EAIC27233
     - EAIC27234
     - EAIC27218
+    - EAIC28196
 
 # Release 4 (settings): the Settings tile.
 
@@ -1804,3 +1805,25 @@
     - "EAIC28184"
     - "EAIC28185"
     - "EAIC28181"
+
+# Release 27, share: the Share page.
+- name-code: EAIT27139
+  name: Share Page
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28062
+    - EAIC28065
+    - EAIC28158
+    - EAIC28159
+    - EAIC28186
+    - EAIC28187
+    - EAIC28188
+    - EAIC28189
+    - EAIC28190
+    - EAIC28191
+    - EAIC28192
+    - EAIC28193
+    - EAIC28197
+    - EAIC28194
+    - EAIC28195

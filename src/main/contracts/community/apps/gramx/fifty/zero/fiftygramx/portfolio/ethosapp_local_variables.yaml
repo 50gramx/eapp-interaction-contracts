@@ -2886,3 +2886,46 @@
   name: Area D Last Error
   type: ELVT1007
   default: ''
+
+# Release 27, share page.
+- name-code: EAIV27502
+  name: Share Page Scope
+  type: ELVT1007
+  default: 'roadmap'
+
+- name-code: EAIV27503
+  name: Share Page Target
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27521
+  name: Share Page Audience
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27549
+  name: Share Page Expires
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27577
+  name: Share Page Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27578
+  name: Share Page Scope Note
+  type: ELVT1007
+  default: 'Sharing a roadmap.'
+
+- name-code: EAIV27579
+  name: Share Page Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27580
+  name: Share Page Answer
+  type: ELVT1021
+  modelled: true
+  default: {}

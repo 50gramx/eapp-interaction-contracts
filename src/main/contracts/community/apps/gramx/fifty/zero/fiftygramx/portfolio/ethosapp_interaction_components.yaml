@@ -9023,3 +9023,125 @@
     text: "No computer of the company is online right now. Nothing is lost; your work is kept and synced when one is back."
     variant: "body01"
 
+
+# Release 27, share page (EAIP27053).
+- name-code: EAIC28062
+  name: Share Heading
+  component:
+    name-code: EIC1004
+    label: Invite and share
+
+- name-code: EAIC28065
+  name: Share Intro
+  component:
+    name-code: EIC1020
+    text: 'Share a roadmap, release or sprint with one person by email. Cost is off unless you turn it on.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28158
+  name: Scope Roadmap Button
+  component:
+    name-code: EIC1008
+    label: Roadmap
+    on-click: EALC27600
+
+- name-code: EAIC28159
+  name: Scope Release Button
+  component:
+    name-code: EIC1008
+    label: Release
+    on-click: EALC27601
+
+- name-code: EAIC28186
+  name: Scope Sprint Button
+  component:
+    name-code: EIC1008
+    label: Sprint
+    on-click: EALC27602
+
+- name-code: EAIC28187
+  name: Scope Note
+  component:
+    name-code: EIC1020
+    text: EAIV27578
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28188
+  name: Share Target Field
+  component:
+    name-code: EIC1009
+    label: Item to share
+    hint-text: 'The id of the roadmap, release or sprint'
+    text-bind: EAIV27503
+
+- name-code: EAIC28189
+  name: Share Audience Field
+  component:
+    name-code: EIC1009
+    label: Who can see
+    hint-text: 'Their email'
+    text-bind: EAIV27521
+
+- name-code: EAIC28190
+  name: Share Expires Field
+  component:
+    name-code: EIC1009
+    label: Expires
+    hint-text: 'YYYY-MM-DD, optional'
+    text-bind: EAIV27549
+
+- name-code: EAIC28191
+  name: Share Button
+  component:
+    name-code: EIC1006
+    label: Share, cost off
+    on-click: EALC27603
+
+- name-code: EAIC28192
+  name: Share With Cost Button
+  component:
+    name-code: EIC1008
+    label: Share with cost
+    on-click: EALC27604
+
+- name-code: EAIC28193
+  name: Share Error
+  component:
+    name-code: EIC1020
+    text: EAIV27577
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28197
+  name: Share Revoke Error
+  component:
+    name-code: EIC1020
+    text: EAIV27121
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28194
+  name: Shares Heading
+  component:
+    name-code: EIC1004
+    label: Shared pages
+
+- name-code: EAIC28195
+  name: Shares List
+  component:
+    name-code: EIC1026
+    source: EAIV27117.eamvt27176
+    title-field: title
+    subtitle-field: audience
+    on-item-tap: EALC27119
+    empty-message: 'Nothing is shared from here yet.'
+
+# Release 27, guest home: start a company space of their own (the shared tile).
+- name-code: EAIC28196
+  name: Start Own Space Button
+  component:
+    name-code: EIC1006
+    label: Start your own company space
+    on-click: EALC27605
