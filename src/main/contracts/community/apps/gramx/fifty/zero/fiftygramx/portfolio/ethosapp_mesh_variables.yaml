@@ -22,7 +22,7 @@
       type: ELVT1007
       default: ""
 
-# EAMV27002 - Items: items, oldest first: {id, level, parent_id, title, description, status, estimate, owner_did, created_at}.
+# EAMV27002 - Items: items, oldest first: {id, level, parent_id, title, description, status, estimate, owner_did, created_at}; levels_on "yes" or "no" for a theme list (no levels setting = yes).
 - name-code: EAMV27002
   name: Items
   type: ELVT1021
@@ -34,6 +34,10 @@
       default: []
     - name-code: EAMVT27005
       name: error
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28559
+      name: levels_on
       type: ELVT1007
       default: ""
 
