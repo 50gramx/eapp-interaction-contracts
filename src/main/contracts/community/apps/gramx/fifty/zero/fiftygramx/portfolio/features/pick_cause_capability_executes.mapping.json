@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_cause_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Cause capability executes",
+  "capability": "EALC27658",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27652"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27652 is populated",
+    "state": "EAIV27652 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27658",
+    "When capability EALC27658 (Pick Cause) is invoked": "EALC27658",
+    "Then EAIV27652 (Picked Cause) is not empty": "EAIV27652"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27658"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27652"
+    }
+  ]
+}

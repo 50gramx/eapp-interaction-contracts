@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_problem_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Problem capability executes",
+  "capability": "EALC27655",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27628"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27628 is populated",
+    "state": "EAIV27628 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27655 (Load Problem) is invoked": "EALC27655",
+    "Then EAIV27628 (Strategy Answer) is not empty": "EAIV27628"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27655"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27628"
+    }
+  ]
+}

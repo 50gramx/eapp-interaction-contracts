@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_add_cause_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Add Cause capability executes",
+  "capability": "EALC27656",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27650": "test-value",
+    "EAIV27651": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27628"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27628 is populated",
+    "state": "EAIV27628 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27650 (Cause Category) is set to \"test-value\"": "EAIV27650",
+    "And EAIV27651 (Cause Text) is set to \"hello from scenario test\"": "EAIV27651",
+    "When capability EALC27656 (Add Cause) is invoked": "EALC27656",
+    "Then EAIV27628 (Strategy Answer) is not empty": "EAIV27628"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27650",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27651",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27656"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27628"
+    }
+  ]
+}

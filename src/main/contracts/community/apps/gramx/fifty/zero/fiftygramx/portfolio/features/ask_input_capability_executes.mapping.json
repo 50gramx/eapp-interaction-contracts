@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_ask_input_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Ask Input capability executes",
+  "capability": "EALC27643",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27630": "test-value",
+    "EAIV27631": "test-value",
+    "EAIV27632": "test-value",
+    "EAIV27633": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27628"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27628 is populated",
+    "state": "EAIV27628 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27630 (Input Of) is set to \"test-value\"": "EAIV27630",
+    "And EAIV27631 (Input Question) is set to \"test-value\"": "EAIV27631",
+    "And EAIV27632 (Input Due) is set to \"test-value\"": "EAIV27632",
+    "And EAIV27633 (Input Document) is set to \"test-value\"": "EAIV27633",
+    "When capability EALC27643 (Ask Input) is invoked": "EALC27643",
+    "Then EAIV27628 (Strategy Answer) is not empty": "EAIV27628"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27630",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27631",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27632",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27633",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27643"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27628"
+    }
+  ]
+}
