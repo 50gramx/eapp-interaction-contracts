@@ -3479,3 +3479,29 @@
   name: Solution First Item
   type: ELVT1021
   default: {}
+
+# Getting in: the result of creating a company and working in it (epn.gramx.create, epn.gramx.work_in).
+- name-code: EAIV27695
+  name: Company Create Result
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27696
+  name: New Company Id
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27697
+  name: Company Create Reason
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27698
+  name: Work In Result
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27699
+  name: Work In Reason
+  type: ELVT1007
+  default: ''

@@ -9945,6 +9945,52 @@
   name: "Create company space"
   context:
     steps:
+      # Make the company itself first: a real private gramx for the signed-in, verified
+      # person (platform handler epn.gramx.create). Nothing below runs if it is refused.
+      - command: platform-invoke
+        handler: epn.gramx.create
+        params:
+          name: EAIV27545
+        assign-to: EAIV27695
+      - command: get-map-value
+        target-map: EAIV27695
+        key: reason
+        assign-to: EAIV27697
+      - command: if
+        condition: [EAIV27697, not-equals, "ok"]
+        then:
+          - command: get-map-value
+            target-map: EAIV27695
+            key: error
+            assign-to: EAIV27046
+          - command: notify
+            text: EAIV27046
+          - command: return
+      - command: get-map-value
+        target-map: EAIV27695
+        key: gramx_id
+        assign-to: EAIV27696
+      # Work in the new company, so the space is created in it (the operator call below
+      # runs in the working company).
+      - command: platform-invoke
+        handler: epn.gramx.work_in
+        params:
+          gramx: EAIV27696
+        assign-to: EAIV27698
+      - command: get-map-value
+        target-map: EAIV27698
+        key: reason
+        assign-to: EAIV27699
+      - command: if
+        condition: [EAIV27699, not-equals, "ok"]
+        then:
+          - command: get-map-value
+            target-map: EAIV27698
+            key: error
+            assign-to: EAIV27046
+          - command: notify
+            text: EAIV27046
+          - command: return
       - command: "set"
         target: "EAIV27537"
         value: {}
