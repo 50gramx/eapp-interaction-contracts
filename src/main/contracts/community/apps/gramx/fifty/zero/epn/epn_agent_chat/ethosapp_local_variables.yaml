@@ -325,3 +325,15 @@
   name: Spoken Language
   type: ELVT1020
   default: {}
+
+# The hand-off another eApp left for this chat (EALC6039): what came back from
+# epn.nav.take, and its goal text.
+- name-code: EAIV6062
+  name: Hand-off
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV6063
+  name: Hand-off Text
+  type: ELVT1007
+  default: ""

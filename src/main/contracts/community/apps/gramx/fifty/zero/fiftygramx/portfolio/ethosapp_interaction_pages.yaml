@@ -789,7 +789,7 @@
 # Release 31, agent run detail: one story's run.
 - name-code: EAIP27059
   name: Agent run
-  on-appear: EALC27632
+  on-appear: EALC27680
   composition:
     name-code: EIC1005
     children-components:

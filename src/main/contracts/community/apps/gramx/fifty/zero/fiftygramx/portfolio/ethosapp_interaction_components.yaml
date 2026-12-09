@@ -8159,7 +8159,7 @@
   name: "Ask Evo Note"
   component:
     name-code: "EIC1020"
-    text: "Evo opens in its chat. It does not read this search yet."
+    text: "Evo's chat opens with this search as the goal. The person sends it there."
     variant: "body01"
 
 # Release 26, backlog: Plan with Evo opens Evo's chat (the backlog is not carried yet).
@@ -8168,13 +8168,13 @@
   component:
     name-code: "EIC1006"
     label: "Plan with Evo"
-    on-click: "EALC27590"
+    on-click: "EALC27677"
 
 - name-code: "EAIC28171"
   name: "Plan With Evo Note"
   component:
     name-code: "EIC1020"
-    text: "Evo opens in its chat. It does not read this backlog yet."
+    text: "Evo's chat opens with the backlog's size as context. The person sends the goal there."
     variant: "body01"
 - name-code: "EAIC28043"
   name: "Save View Name Field"
@@ -10618,7 +10618,7 @@
   name: Evo Not Connected
   component:
     name-code: EIC1008
-    label: Ask Evo to sort it out
+    label: Send to Evo
     on-click: EALC27675
 
 - name-code: EAIC28417
@@ -10629,3 +10629,25 @@
     variant: body01
     color: on-surface-subtle
 
+# Release 35, ceremonies (Book with Evo), agent run (Evo's record).
+- name-code: EAIC28418
+  name: Book With Evo Button
+  component:
+    name-code: EIC1006
+    label: Book with Evo
+    on-click: EALC27678
+
+- name-code: EAIC28419
+  name: Book With Evo Note
+  component:
+    name-code: EIC1020
+    text: 'Evo plans the booking in its chat. Nothing is booked by this button: the calendar is not connected yet.'
+    variant: body01
+
+- name-code: EAIC28420
+  name: Evo Record
+  component:
+    name-code: EIC1020
+    text: EAIV27691
+    variant: body01
+    color: on-surface-subtle

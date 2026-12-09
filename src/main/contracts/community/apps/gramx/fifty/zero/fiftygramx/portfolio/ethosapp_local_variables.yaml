@@ -3317,3 +3317,134 @@
   name: Capture Sprint
   type: ELVT1007
   default: ''
+
+# Release 35, Evo hand-offs and the company room (see EALC27590, EALC27675).
+- name-code: EAIV27668
+  name: Evo Goal
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV27669
+  name: Evo Context
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27670
+  name: Backlog Count
+  type: ELVT1006
+  default: 0
+
+- name-code: EAIV27671
+  name: Backlog Stories
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV27672
+  name: Chats Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27673
+  name: Chats Answer
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27674
+  name: Chat Rows
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV27675
+  name: Room Rows
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV27677
+  name: Company Id
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV27678
+  name: Room Conversation
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV27679
+  name: Room Row
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27680
+  name: Chat Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27681
+  name: Chat Reply
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27682
+  name: Turn Id
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV27683
+  name: Room Count
+  type: ELVT1006
+  default: 0
+
+- name-code: EAIV27684
+  name: Reply Conversation
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV27685
+  name: Reply Note
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV27686
+  name: Record Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27687
+  name: Record Answer
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27688
+  name: Record Rows
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV27689
+  name: Record Matches
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV27690
+  name: Record Count
+  type: ELVT1006
+  default: 0
+
+- name-code: EAIV27691
+  name: Record Text
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV27692
+  name: Record Row
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV27693
+  name: Record Subtitle
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV27694
+  name: Run Id
+  type: ELVT1007
+  default: ""
