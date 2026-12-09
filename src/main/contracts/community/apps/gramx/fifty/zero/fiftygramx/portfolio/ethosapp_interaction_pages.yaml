@@ -686,3 +686,25 @@
     name-code: "EIC1005"
     children-components:
     - "EAIT31006"
+
+# Release 26, Area D: system screens. Opened by the app when an item, a page or a company space cannot be reached.
+- name-code: "EAIP27050"
+  name: "Item not found"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT31007"
+
+- name-code: "EAIP27051"
+  name: "No access"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT31008"
+
+- name-code: "EAIP27052"
+  name: "Company space unreachable"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIT31009"

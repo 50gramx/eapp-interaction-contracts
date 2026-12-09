@@ -8968,3 +8968,58 @@
     variant: "body01"
     color: "negative"
 
+
+# Release 26, Area D: system screens (not found, no access, unreachable). No operator call.
+- name-code: EAIC28178
+  name: System Not Found Header
+  component:
+    name-code: EIC1004
+    label: "We could not find that"
+
+- name-code: EAIC28179
+  name: System Not Found Text
+  component:
+    name-code: EIC1020
+    text: "It may have moved, or the link has a typo. Search for it, or go Home."
+    variant: "body01"
+
+- name-code: EAIC28180
+  name: System Not Found Search
+  component:
+    name-code: EIC1006
+    label: "Search"
+    on-click: "EALC27596"
+
+- name-code: EAIC28181
+  name: System Home Button
+  component:
+    name-code: EIC1006
+    label: "Home"
+    on-click: "EALC27597"
+
+- name-code: EAIC28182
+  name: System No Access Header
+  component:
+    name-code: EIC1004
+    label: "You do not have access to this"
+
+- name-code: EAIC28183
+  name: System No Access Text
+  component:
+    name-code: EIC1020
+    text: "Your roles do not include this page. An owner or admin of the company can give you access."
+    variant: "body01"
+
+- name-code: EAIC28184
+  name: System Unreachable Header
+  component:
+    name-code: EIC1004
+    label: "The company space is unreachable"
+
+- name-code: EAIC28185
+  name: System Unreachable Text
+  component:
+    name-code: EIC1020
+    text: "No computer of the company is online right now. Nothing is lost; your work is kept and synced when one is back."
+    variant: "body01"
+

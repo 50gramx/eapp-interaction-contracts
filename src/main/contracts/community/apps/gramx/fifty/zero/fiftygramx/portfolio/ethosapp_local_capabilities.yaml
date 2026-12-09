@@ -10370,3 +10370,17 @@
         value: with_proposals
       - command: "call"
         capability: "EALC27575"
+
+# Release 26, Area D: system screens and their way out.
+- name-code: "EALC27596"
+  name: "Open search"
+  context:
+    steps:
+      - command: "open-page"
+        page: "EAIP27041"
+- name-code: "EALC27597"
+  name: "Open home"
+  context:
+    steps:
+      - command: "open-page"
+        page: "EAIP27043"

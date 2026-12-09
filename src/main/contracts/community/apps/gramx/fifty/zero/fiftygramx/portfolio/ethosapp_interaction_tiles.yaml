@@ -1774,3 +1774,33 @@
     - "EAIC28155"
     - "EAIC28156"
     - "EAIC28157"
+
+# Release 26, Area D: system screens.
+- name-code: "EAIT31007"
+  name: "Item not found"
+  about: "The item or page is not here"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28178"
+    - "EAIC28179"
+    - "EAIC28180"
+    - "EAIC28181"
+- name-code: "EAIT31008"
+  name: "No access"
+  about: "The roles this page needs"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28182"
+    - "EAIC28183"
+    - "EAIC28181"
+- name-code: "EAIT31009"
+  name: "Company space unreachable"
+  about: "No computer of the company is online"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28184"
+    - "EAIC28185"
+    - "EAIC28181"
