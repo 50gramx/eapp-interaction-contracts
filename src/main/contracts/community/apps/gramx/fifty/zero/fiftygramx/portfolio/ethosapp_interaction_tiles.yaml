@@ -2223,3 +2223,14 @@
     - EAIC28506
     - EAIC28507
     - EAIC28508
+
+# Company verification: the honest status of this company. Set from the KYB operator; defaults to Not verified.
+- name-code: EAMVT62081
+  name: Verified company
+  about: Whether this company is verified, and from which source
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAMVT62082
+    - EAMVT62083
+    - EAMVT62084

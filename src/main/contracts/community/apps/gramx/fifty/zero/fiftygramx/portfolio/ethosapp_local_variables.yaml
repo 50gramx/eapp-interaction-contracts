@@ -3625,3 +3625,8 @@
   name: Calendar Booking Error
   type: ELVT1007
   default: ''
+
+- name-code: EAMVT62085
+  name: Company Verification Status
+  type: ELVT1007
+  default: 'Not verified'

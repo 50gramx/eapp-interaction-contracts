@@ -11083,3 +11083,25 @@
     text: EAIV28622
     variant: body01
     color: on-surface-subtle
+
+- name-code: EAMVT62082
+  name: Verified Company Heading
+  component:
+    name-code: EIC1004
+    label: Verified company
+
+- name-code: EAMVT62083
+  name: Verified Company Status
+  component:
+    name-code: EIC1020
+    text: EAMVT62085
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAMVT62084
+  name: Verified Company Note
+  component:
+    name-code: EIC1020
+    text: "Verified means a registry or tax record agreed with the company's details. Self-declared is what the company says about itself. Not verified means nothing has been checked."
+    variant: body01
+    color: on-surface-subtle
