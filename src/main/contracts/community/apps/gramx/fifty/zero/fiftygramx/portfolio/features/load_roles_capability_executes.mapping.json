@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_roles_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load roles capability executes",
+  "capability": "EALC27551",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27531"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27531 is populated",
+    "state": "EAIV27531 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC27551 (Load roles) is invoked": "EALC27551",
+    "Then EAIV27531 (Roles List) is not empty": "EAIV27531"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27551"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27531"
+    }
+  ]
+}

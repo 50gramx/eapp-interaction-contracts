@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_roles_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save roles capability executes",
+  "capability": "EALC27553",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27536": "hello from scenario test",
+    "EAIV27535": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27534"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27534 is populated",
+    "state": "EAIV27534 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27536 (Roles Person Text) is set to \"hello from scenario test\"": "EAIV27536",
+    "And EAIV27535 (Roles Text) is set to \"hello from scenario test\"": "EAIV27535",
+    "When capability EALC27553 (Save roles) is invoked": "EALC27553",
+    "Then EAIV27534 (Role Set Answer) is not empty": "EAIV27534"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27536",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27535",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27553"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27534"
+    }
+  ]
+}
