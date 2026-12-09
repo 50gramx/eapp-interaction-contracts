@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_create_company_space_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Create company space capability executes",
+  "capability": "EALC27560",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27545": "hello from scenario test",
+    "EAIV27546": "hello from scenario test",
+    "EAIV27547": "hello from scenario test",
+    "EAIV27548": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27538"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27538 is populated",
+    "state": "EAIV27538 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27545 (Space Name Text) is set to \"hello from scenario test\"": "EAIV27545",
+    "And EAIV27546 (Space Key Text) is set to \"hello from scenario test\"": "EAIV27546",
+    "And EAIV27547 (Space Country Text) is set to \"hello from scenario test\"": "EAIV27547",
+    "And EAIV27548 (Space Team Size Text) is set to \"hello from scenario test\"": "EAIV27548",
+    "When capability EALC27560 (Create company space) is invoked": "EALC27560",
+    "Then EAIV27538 (Space Create Answer) is not empty": "EAIV27538"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27545",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27546",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27547",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27548",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27560"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27538"
+    }
+  ]
+}

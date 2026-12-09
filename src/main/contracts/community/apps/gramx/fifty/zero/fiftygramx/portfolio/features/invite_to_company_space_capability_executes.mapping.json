@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_invite_to_company_space_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Invite to company space capability executes",
+  "capability": "EALC27561",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27546": "hello from scenario test",
+    "EAIV27550": "hello from scenario test",
+    "EAIV27551": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27542"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27542 is populated",
+    "state": "EAIV27542 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27546 (Space Key Text) is set to \"hello from scenario test\"": "EAIV27546",
+    "And EAIV27550 (Invite Contact Text) is set to \"hello from scenario test\"": "EAIV27550",
+    "And EAIV27551 (Invite Kind Text) is set to \"hello from scenario test\"": "EAIV27551",
+    "When capability EALC27561 (Invite to company space) is invoked": "EALC27561",
+    "Then EAIV27542 (Space Invite Answer) is not empty": "EAIV27542"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27546",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27550",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27551",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27561"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27542"
+    }
+  ]
+}
