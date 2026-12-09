@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_remove_need_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Remove Need capability executes",
+  "capability": "EALC27627",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27604": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27597"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27597 is populated",
+    "state": "EAIV27597 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27604 (Need Enabler) is set to \"test-value\"": "EAIV27604",
+    "When capability EALC27627 (Remove Need) is invoked": "EALC27627",
+    "Then EAIV27597 (Runway Answer) is not empty": "EAIV27597"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27604",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27627"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27597"
+    }
+  ]
+}

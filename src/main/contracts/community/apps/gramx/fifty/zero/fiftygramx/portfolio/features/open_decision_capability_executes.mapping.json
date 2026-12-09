@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_decision_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Decision capability executes",
+  "capability": "EALC27622",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27010"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27010 is populated",
+    "state": "EAIV27010 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27622",
+    "When capability EALC27622 (Open Decision) is invoked": "EALC27622",
+    "Then EAIV27010 (Current Item) is not empty": "EAIV27010"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27622"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27010"
+    }
+  ]
+}
