@@ -38,6 +38,9 @@
   name: Reload Item
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27191
       value: ''
@@ -1086,6 +1089,9 @@
   name: Load My Work
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27067
       value: {}
@@ -1113,9 +1119,18 @@
   name: Load Kanban
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27077
       value: {}
+    # The kanban is the company's own (the operator is gramx-scoped and reads the
+    # gramx field of its request); the company's gramx is in the loaded settings.
+    - command: set-map-value
+      target-map: EAIV27077
+      key: EAMVT27090
+      value: EAIV27126.eamvt27182.gramx
     - command: mesh-invoke
       error-to: EAIV27046
       on-error:
@@ -1145,6 +1160,9 @@
   name: Load Business Case
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27080
       value: {}
@@ -1306,6 +1324,9 @@
   name: Load Releases
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27093
       value: {}
@@ -1323,6 +1344,9 @@
   name: Load Release
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27096
       value: {}
@@ -1579,6 +1603,9 @@
   name: Load Inbox
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27112
       value: {}
@@ -1624,6 +1651,9 @@
   name: Load Shares
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27122
       value: {}
@@ -1727,6 +1757,9 @@
   name: Show Shared With Me
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27119
       value: {}
@@ -1789,6 +1822,9 @@
   name: Load Settings
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27125
       value: {}
@@ -1931,6 +1967,9 @@
   context:
 
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
 
     - command: set
 
@@ -2439,6 +2478,9 @@
   context:
 
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
 
     - command: call
 
@@ -3049,6 +3091,9 @@
   context:
 
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
 
     - command: set
 
@@ -3467,6 +3512,9 @@
   context:
 
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
 
     - command: set
 
@@ -4186,6 +4234,9 @@
   name: "Open Solution Vision"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27192"
         value: {}
@@ -4970,6 +5021,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV27046"
+        value: ""
+      - command: "set"
         target: "EAIV27233"
         value: {}
       - command: "set-map-value"
@@ -5251,6 +5305,9 @@
   name: "Open Personas"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27252"
         value: {}
@@ -5560,6 +5617,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV27046"
+        value: ""
+      - command: "set"
         target: "EAIV27270"
         value: {}
       - command: "set-map-value"
@@ -5774,6 +5834,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV27046"
+        value: ""
+      - command: "set"
         target: "EAIV27282"
         value: {}
       - command: "set-map-value"
@@ -5987,6 +6050,9 @@
   name: "Open Roadmap"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27294"
         value: {}
@@ -6208,6 +6274,9 @@
   name: "Open Research log"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27306"
         value: {}
@@ -6495,6 +6564,9 @@
   name: "Open Business figures"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27325"
         value: {}
@@ -6851,6 +6923,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV27046"
+        value: ""
+      - command: "set"
         target: "EAIV27347"
         value: {}
       - command: "set-map-value"
@@ -7137,6 +7212,9 @@
   name: "Open Lean UX hypothesis"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27366"
         value: {}
@@ -7507,6 +7585,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV27046"
+        value: ""
+      - command: "set"
         target: "EAIV27387"
         value: {}
       - command: "set-map-value"
@@ -7760,6 +7841,9 @@
   name: "Open Team charter"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27402"
         value: {}
@@ -8048,6 +8132,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV27046"
+        value: ""
+      - command: "set"
         target: "EAIV27419"
         value: {}
       - command: "set-map-value"
@@ -8334,6 +8421,9 @@
   name: "Open Budgets and guardrails"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27437"
         value: {}
@@ -8671,6 +8761,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV27046"
+        value: ""
+      - command: "set"
         target: "EAIV27461"
         value: {}
       - command: "set-map-value"
@@ -8917,6 +9010,9 @@
   name: "Open TOWS strategies"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27476"
         value: {}
@@ -9311,6 +9407,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV27046"
+        value: ""
+      - command: "set"
         target: "EAIV27500"
         value: {}
       - command: "mesh-invoke"
@@ -9350,6 +9449,9 @@
   name: "Load saved views"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27506"
         value: {}
@@ -9447,6 +9549,9 @@
   name: "Load approvals"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27511"
         value: {}
@@ -9687,6 +9792,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV27046"
+        value: ""
+      - command: "set"
         target: "EAIV27528"
         value: {}
       - command: "set-map-value"
@@ -9786,6 +9894,9 @@
   name: "Refresh roles page"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "call"
         capability: "EALC27552"
       - command: "call"
@@ -9811,6 +9922,9 @@
   name: "Load company spaces"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27539"
         value: {}
@@ -9993,6 +10107,9 @@
   name: "Load general settings"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV27562"
         value: {}
@@ -10298,6 +10415,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV27046"
+        value: ""
+      - command: "set"
         target: "EAIV31009"
         value: ""
       - command: "set"
@@ -10321,6 +10441,9 @@
   context:
     steps:
       - command: "set"
+        target: "EAIV27046"
+        value: ""
+      - command: "set"
         target: "EAIV31009"
         value: ""
       - command: "set"
@@ -10343,6 +10466,9 @@
   name: "Load discussions"
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: "set"
         target: "EAIV31009"
         value: ""
@@ -10542,6 +10668,9 @@
   name: Load PI Board
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27581
       value: {}
@@ -10563,6 +10692,9 @@
   name: Load PI Objectives
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27581
       value: {}
@@ -10776,6 +10908,9 @@
   name: Load Runway
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27596
       value: {}
@@ -10795,6 +10930,9 @@
   name: Load Decision
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27596
       value: {}
@@ -11074,6 +11212,9 @@
   name: Load Reports
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27606
       value: {}
@@ -11132,6 +11273,9 @@
   name: Load Ceremonies
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27612
       value: {}
@@ -11192,6 +11336,9 @@
   name: Load Ceremony
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27612
       value: {}
@@ -11314,6 +11461,9 @@
   name: Load Inputs
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27627
       value: {}
@@ -11479,6 +11629,9 @@
   name: Load Market
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27627
       value: {}
@@ -11647,6 +11800,9 @@
   name: Load Problem
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27627
       value: {}
@@ -11781,6 +11937,9 @@
   name: Load Overview
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27627
       value: {}
@@ -11827,6 +11986,9 @@
   name: Load Drafts
   context:
     steps:
+    - command: "set"
+      target: "EAIV27046"
+      value: ""
     - command: set
       target: EAIV27663
       value: {}
@@ -12168,6 +12330,9 @@
   name: Open Agent Run
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: call
         capability: EALC27632
       - command: call
@@ -12177,6 +12342,9 @@
   name: Open Strategic Themes
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: call
         capability: EALC27123
       - command: set
@@ -12202,6 +12370,9 @@
   name: Open Solution Intent
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: call
         capability: EALC27212
       - command: set
@@ -12227,6 +12398,9 @@
   name: Load Plan Epic
   context:
     steps:
+      - command: "set"
+        target: "EAIV27046"
+        value: ""
       - command: set
         target: EAIV27040
         value: {}
