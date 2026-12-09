@@ -1251,8 +1251,6 @@
   name: Business case here
   context:
     steps:
-    - command: call
-      capability: EALC27093
     - command: open-page
       page: EAIP27010
       title: 'Business case'
