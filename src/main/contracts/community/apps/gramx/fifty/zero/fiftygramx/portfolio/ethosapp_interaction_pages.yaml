@@ -119,6 +119,7 @@
 
 - name-code: EAIP27010
   name: Business case
+  on-appear: EALC27093
   composition:
     name-code: EIC1005
     children-components:
