@@ -1,5 +1,5 @@
 # Bridge page: heading, then the networks and their state.
-- name-code: EAIP72001
+- name-code: EAIP73001
   name: Bridge
   navigation:
     heading: Bridge
@@ -8,5 +8,5 @@
   composition:
     name-code: EIC1005
     children-components:
-    - EAIT72001
-    - EAIT72002
+    - EAIT73001
+    - EAIT73002
