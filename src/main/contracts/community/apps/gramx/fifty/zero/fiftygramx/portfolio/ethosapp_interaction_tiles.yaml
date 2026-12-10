@@ -191,7 +191,7 @@
 
 # Passkey first (10 Dec 2026): the identity eApp's passkey tile, shown above Google when this device
 # offers a passkey. Google stays as the second way in (EAIT27060).
-- name-code: EAIT27062
+- name-code: EAIT27162
   name: Sign In With Passkey
   about: Sign in with a passkey on this device
   conditions:
