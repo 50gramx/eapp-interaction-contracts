@@ -7,7 +7,8 @@
   "scenario": "Load Reports capability executes",
   "capability": "EALC27631",
   "inputs": {
-    "EAIV27050.uid": "test-value"
+    "EAIV27050.uid": "test-value",
+    "EAIV28881": "test-value"
   },
   "expected": {
     "outputs": [
@@ -23,6 +24,7 @@
   },
   "textToCodeMapping": {
     "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV28881 (Reports Product) is set to \"test-value\"": "EAIV28881",
     "When capability EALC27631 (Load Reports) is invoked": "EALC27631",
     "Then EAIV27607 (Reports Answer) is not empty": "EAIV27607"
   },
@@ -30,6 +32,11 @@
     {
       "type": "given",
       "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV28881",
       "value": "test-value"
     },
     {
