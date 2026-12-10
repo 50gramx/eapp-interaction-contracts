@@ -1821,3 +1821,49 @@
   apps:
     - name: clients
       live: true
+
+- organisation: fiftygramx
+  brand:
+    id: elastic
+    community-code: 50
+    display-name: "Elastic"
+    product-name: "50GRAMx Elastic"
+    window-title: "Elastic"
+    home-app: elastic
+    launch-environment: com.50gramx.50.fiftygramx.elastic
+    app-icon: brands/elastic/icon.png
+    ios:
+      team-id: V9YYYP7GU9
+      display-name: "Elastic"
+    site:
+      summary: "Sizes your machines, times the batch window and says when renting is allowed."
+      category: "Developer Tools"
+      developer: 50GRAMx
+      description: "Sizes the machines your grams run on, says when waiting work is worth waking capacity for, and says whether renting a machine is allowed for a job, with the reason."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: elastic_session.json
+      singleton-name: 50gramx_elastic_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: elastic
+      live: true

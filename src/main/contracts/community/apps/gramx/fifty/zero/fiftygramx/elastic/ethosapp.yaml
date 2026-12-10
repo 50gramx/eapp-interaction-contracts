@@ -1,0 +1,20 @@
+# Elastic: a 50GRAMx fabric service as its own app (founder, 10 Dec 2026).
+# The service is the operator fiftygramx.elastic.v1 (epn-operators-private, operators/elastic/v1).
+# Its store app is the brand "elastic" in ../../ethosapps.yaml. It sizes the machines the person's
+# grams run on, says when waiting work is worth waking capacity for, and says whether renting a
+# machine is allowed for a job, with the reason. It rents nothing and calls no vendor.
+name-code: elastic
+name: Elastic
+org: fiftygramx
+version: 1.0.0
+about: Sizes your machines, times the batch window and says when renting is allowed, with the reason.
+icon: memory
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- elastic
+- machines
+- capacity
+- batch
+- rent
