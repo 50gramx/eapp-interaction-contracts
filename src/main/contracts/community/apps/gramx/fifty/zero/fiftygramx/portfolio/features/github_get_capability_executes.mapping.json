@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_github_get_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "GitHub Get capability executes",
+  "capability": "EALC28806",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28808"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28808 is populated",
+    "state": "EAIV28808 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC28806 (GitHub Get) is invoked": "EALC28806",
+    "Then EAIV28808 (GitHub Answer) is not empty": "EAIV28808"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28806"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28808"
+    }
+  ]
+}

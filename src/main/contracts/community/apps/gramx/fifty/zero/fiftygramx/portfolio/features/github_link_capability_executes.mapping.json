@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_github_link_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "GitHub Link capability executes",
+  "capability": "EALC28805",
+  "inputs": {
+    "EAIV28807": "hello from scenario test",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28808"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28808 is populated",
+    "state": "EAIV28808 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV28807 (Repo Text) is set to \"hello from scenario test\"": "EAIV28807",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC28805 (GitHub Link) is invoked": "EALC28805",
+    "Then EAIV28808 (GitHub Answer) is not empty": "EAIV28808"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV28807",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28805"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28808"
+    }
+  ]
+}
