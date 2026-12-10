@@ -9,6 +9,8 @@ platform: core
 # FiftyGramxTokens). Design: epn-operators-private/operators/portfolio/v1/design.
 design-language: 50gramx
 color-scheme: two-tone
+# The design is warm paper (tokens.json). Light is the default whatever the device mode is.
+theme: light
 keywords:
   - portfolio
   - planning
