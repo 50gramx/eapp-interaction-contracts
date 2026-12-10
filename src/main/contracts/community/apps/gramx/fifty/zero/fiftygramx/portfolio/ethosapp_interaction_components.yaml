@@ -8581,9 +8581,10 @@
 - name-code: "EAIC28099"
   name: "Field Team Size"
   component:
-    name-code: "EIC1009"
+    name-code: "EIC1013"
     label: "Team size"
-    hint-text: "small, medium or large"
+    hint-text: "Choose a size"
+    options: ["small", "medium", "large"]
     text-bind: "EAIV27548"
 - name-code: "EAIC28100"
   name: "Button Create Space"
