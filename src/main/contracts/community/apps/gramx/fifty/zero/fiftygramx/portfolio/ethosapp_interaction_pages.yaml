@@ -42,6 +42,7 @@
     - EAIT27088
     - EAIT27091
     - EAIT27092
+    - EAIT28800
 
 - name-code: EAIP27003
   name: New Item
@@ -90,6 +91,7 @@
     - EAIT27050
     - EAIT27051
     - EAIT31100
+    - EAIT28803
 
 - name-code: EAIP27007
   name: My Work
@@ -1017,3 +1019,18 @@
     name-code: "EIC1005"
     children-components:
       - "EAIT27210"
+
+- name-code: EAIP28801
+  name: Agent Run
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT28802
+
+- name-code: EAIP28802
+  name: Link GitHub
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT28801
+

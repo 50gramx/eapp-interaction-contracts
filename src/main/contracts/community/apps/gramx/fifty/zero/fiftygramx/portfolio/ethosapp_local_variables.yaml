@@ -3681,3 +3681,100 @@
   type: ELVT1021
   modelled: true
   default: {}
+
+# Stage 3, an agent does a story (10 Dec 2026): local state for the story panel, the run page and the GitHub sheet.
+- name-code: EAIV28800
+  name: Story Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV28801
+  name: Story Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV28802
+  name: Run Message
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV28803
+  name: Answer Text
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV28804
+  name: Note Text
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV28805
+  name: Give To Text
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV28806
+  name: GitHub Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV28807
+  name: Repo Text
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV28808
+  name: GitHub Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV28809
+  name: GitHub State Label
+  type: ELVT1007
+  default: "Not linked"
+
+- name-code: EAIV28810
+  name: GitHub Message
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV28811
+  name: Give Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV28812
+  name: Gate Label
+  type: ELVT1007
+  default: "Gate not checked yet"
+
+- name-code: EAIV28813
+  name: Owner Label
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV28814
+  name: Cost Label
+  type: ELVT1007
+  default: "No data yet"
+
+- name-code: EAIV28815
+  name: Question Text
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV28816
+  name: Run Steps Text
+  type: ELVT1007
+  default: "No steps yet"
+
+- name-code: EAIV28817
+  name: Story Status Text
+  type: ELVT1007
+  default: ""
+

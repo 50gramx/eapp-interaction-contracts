@@ -13790,3 +13790,245 @@
       - command: "notify"
         text: "Asked in the company: accept each card that appears in the company room. Then press Install Portfolio."
 
+
+- name-code: EALC28800
+  name: Story Start
+  context:
+    steps:
+    - command: set
+      target: EAIV28800
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28631
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28632
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV28802
+      on-error:
+      - command: notify
+        text: EAIV28802
+      - command: return
+      capability: EAMC27221
+      request: EAIV28800
+      assign-to: EAIV28801
+    - command: get-map-value
+      target-map: EAIV28801
+      key: tell_user
+      assign-to: EAIV28802
+    - command: notify
+      text: EAIV28802
+
+- name-code: EALC28801
+  name: Story Retry
+  context:
+    steps:
+    - command: set
+      target: EAIV28800
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28631
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28632
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV28802
+      on-error:
+      - command: notify
+        text: EAIV28802
+      - command: return
+      capability: EAMC27222
+      request: EAIV28800
+      assign-to: EAIV28801
+    - command: get-map-value
+      target-map: EAIV28801
+      key: tell_user
+      assign-to: EAIV28802
+    - command: notify
+      text: EAIV28802
+
+- name-code: EALC28802
+  name: Story Send Back
+  context:
+    steps:
+    - command: set
+      target: EAIV28800
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28634
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28635
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28636
+      value: EAIV28804
+    - command: mesh-invoke
+      error-to: EAIV28802
+      on-error:
+      - command: notify
+        text: EAIV28802
+      - command: return
+      capability: EAMC27223
+      request: EAIV28800
+      assign-to: EAIV28801
+    - command: get-map-value
+      target-map: EAIV28801
+      key: tell_user
+      assign-to: EAIV28802
+    - command: notify
+      text: EAIV28802
+
+- name-code: EALC28803
+  name: Story Answer
+  context:
+    steps:
+    - command: set
+      target: EAIV28800
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28638
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28639
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28640
+      value: EAIV28803
+    - command: mesh-invoke
+      error-to: EAIV28802
+      on-error:
+      - command: notify
+        text: EAIV28802
+      - command: return
+      capability: EAMC27224
+      request: EAIV28800
+      assign-to: EAIV28801
+    - command: get-map-value
+      target-map: EAIV28801
+      key: tell_user
+      assign-to: EAIV28802
+    - command: notify
+      text: EAIV28802
+
+- name-code: EALC28804
+  name: Story Give
+  context:
+    steps:
+    - command: set
+      target: EAIV28800
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28642
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28643
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28644
+      value: EAIV28805
+    - command: mesh-invoke
+      error-to: EAIV28802
+      on-error:
+      - command: notify
+        text: EAIV28802
+      - command: return
+      capability: EAMC27225
+      request: EAIV28800
+      assign-to: EAIV28811
+    - command: get-map-value
+      target-map: EAIV28811
+      key: tell_user
+      assign-to: EAIV28802
+    - command: notify
+      text: EAIV28802
+
+- name-code: EALC28805
+  name: GitHub Link
+  context:
+    steps:
+    - command: set
+      target: EAIV28800
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28658
+      value: EAIV28807
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28659
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV28802
+      on-error:
+      - command: notify
+        text: EAIV28802
+      - command: return
+      capability: EAMC27226
+      request: EAIV28800
+      assign-to: EAIV28808
+    - command: get-map-value
+      target-map: EAIV28808
+      key: tell_user
+      assign-to: EAIV28810
+    - command: notify
+      text: EAIV28810
+
+- name-code: EALC28806
+  name: GitHub Get
+  context:
+    steps:
+    - command: set
+      target: EAIV28800
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28800
+      key: EAMVT28660
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV28802
+      on-error:
+      - command: notify
+        text: EAIV28802
+      - command: return
+      capability: EAMC27227
+      request: EAIV28800
+      assign-to: EAIV28808
+    - command: get-map-value
+      target-map: EAIV28808
+      key: tell_user
+      assign-to: EAIV28810
+    - command: notify
+      text: EAIV28810
+
+- name-code: EALC28807
+  name: Open GitHub Link
+  context:
+    steps:
+    - command: open-page
+      page: EAIP28802
+      title: Link GitHub
+
+- name-code: EALC28808
+  name: Open Agent Run
+  context:
+    steps:
+    - command: open-page
+      page: EAIP28801
+      title: Agent run
+

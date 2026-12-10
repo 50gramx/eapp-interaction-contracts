@@ -11591,3 +11591,218 @@
       - "EAIC28721"
       - "EAIC28722"
       - "EAIC28723"
+
+- name-code: EAIC28800
+  name: Story Title
+  component:
+    name-code: EIC1020
+    text: "Agent story"
+    variant: "heading03"
+
+- name-code: EAIC28801
+  name: Story Gate Pill
+  component:
+    name-code: EIC1043
+    label: "EAIV28812"
+    tone: "neutral"
+
+- name-code: EAIC28802
+  name: Story Owner Line
+  component:
+    name-code: EIC1020
+    text: "EAIV28813"
+    variant: "body01"
+    color: "on-surface-subtle"
+
+- name-code: EAIC28803
+  name: Start Button
+  component:
+    name-code: EIC1008
+    label: "Start"
+    on-click: "EALC28800"
+
+- name-code: EAIC28804
+  name: Retry Button
+  component:
+    name-code: EIC1006
+    label: "Retry"
+    on-click: "EALC28801"
+
+- name-code: EAIC28805
+  name: Working Banner
+  component:
+    name-code: EIC1041
+    title: "Working"
+    text: "EAIV28802"
+    tone: "agent"
+
+- name-code: EAIC28806
+  name: Cost Chip
+  component:
+    name-code: EIC1043
+    label: "EAIV28814"
+    tone: "neutral"
+
+- name-code: EAIC28807
+  name: Review Banner
+  component:
+    name-code: EIC1041
+    title: "Ready for your review"
+    text: "EAIV28802"
+    tone: "success"
+
+- name-code: EAIC28808
+  name: Accept Button
+  component:
+    name-code: EIC1008
+    label: "Accept story"
+    on-click: "EALC31105"
+
+- name-code: EAIC28809
+  name: Send Back Note Field
+  component:
+    name-code: EIC1009
+    label: "Send back with a note"
+    hint-text: "What should the agent change?"
+    text-bind: "EAIV28804"
+
+- name-code: EAIC28810
+  name: Send Back Button
+  component:
+    name-code: EIC1006
+    label: "Send back"
+    on-click: "EALC28802"
+
+- name-code: EAIC28811
+  name: Give Field
+  component:
+    name-code: EIC1009
+    label: "Give to a person"
+    hint-text: "Name the person"
+    text-bind: "EAIV28805"
+
+- name-code: EAIC28812
+  name: Give Button
+  component:
+    name-code: EIC1006
+    label: "Give to"
+    on-click: "EALC28804"
+
+- name-code: EAIC28813
+  name: Question Banner
+  component:
+    name-code: EIC1041
+    title: "The agent has a question"
+    text: "EAIV28815"
+    tone: "warn"
+
+- name-code: EAIC28814
+  name: Answer Field
+  component:
+    name-code: EIC1009
+    label: "Answer"
+    hint-text: "Your answer to the agent"
+    text-bind: "EAIV28803"
+
+- name-code: EAIC28815
+  name: Answer Button
+  component:
+    name-code: EIC1008
+    label: "Send answer"
+    on-click: "EALC28803"
+
+- name-code: EAIC28816
+  name: Open Run Button
+  component:
+    name-code: EIC1006
+    label: "Open the agent run"
+    on-click: "EALC28808"
+
+- name-code: EAIC28818
+  name: Run Card
+  component:
+    name-code: EIC1042
+    title: "Agent run"
+    subtitle: "Planned by Evo"
+    pill: "EAIV28812"
+    pill-tone: "neutral"
+    children-components:
+    - EAIC28819
+    - EAIC28820
+
+- name-code: EAIC28819
+  name: Run Message Banner
+  component:
+    name-code: EIC1041
+    title: "Status"
+    text: "EAIV28802"
+    tone: "info"
+
+- name-code: EAIC28820
+  name: Run Steps
+  component:
+    name-code: EIC1020
+    text: "EAIV28816"
+    variant: "body01"
+    color: "on-surface-subtle"
+
+- name-code: EAIC28821
+  name: GitHub Intro Banner
+  component:
+    name-code: EIC1041
+    title: "Link GitHub"
+    text: "Stories move by themselves when a branch, commit or pull request names their key, like the story key."
+    tone: "info"
+
+- name-code: EAIC28822
+  name: GitHub Repo Field
+  component:
+    name-code: EIC1009
+    label: "Repository"
+    hint-text: "owner/name"
+    text-bind: "EAIV28807"
+
+- name-code: EAIC28823
+  name: GitHub Link Button
+  component:
+    name-code: EIC1008
+    label: "Link repository"
+    on-click: "EALC28805"
+
+- name-code: EAIC28824
+  name: GitHub State Pill
+  component:
+    name-code: EIC1043
+    label: "EAIV28809"
+    tone: "neutral"
+
+- name-code: EAIC28825
+  name: GitHub Message Banner
+  component:
+    name-code: EIC1041
+    title: "GitHub said"
+    text: "EAIV28810"
+    tone: "warn"
+
+- name-code: EAIC28826
+  name: GitHub Later Button
+  component:
+    name-code: EIC1006
+    label: "Later"
+    on-click: "close-page"
+
+- name-code: EAIC28827
+  name: GitHub Approver Notice
+  component:
+    name-code: EIC1033
+    kind: "info"
+    title: "An organisation owner approves the app"
+    body: "If GitHub asks for approval, the message names the organisation owner who can allow the 50gramx app. Then retry."
+
+- name-code: EAIC28830
+  name: Link GitHub Button
+  component:
+    name-code: EIC1006
+    label: "Link GitHub"
+    on-click: "EALC28807"
+

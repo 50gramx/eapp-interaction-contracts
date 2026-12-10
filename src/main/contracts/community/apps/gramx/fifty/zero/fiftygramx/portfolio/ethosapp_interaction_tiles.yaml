@@ -2366,3 +2366,58 @@
     name-code: "EIC1005"
     children-components:
       - "EAIC28724"
+
+- name-code: EAIT28800
+  name: Story Panel
+  about: "An agent's story: gate, start, progress, cost, review and questions"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28800
+    - EAIC28801
+    - EAIC28802
+    - EAIC28803
+    - EAIC28804
+    - EAIC28805
+    - EAIC28806
+    - EAIC28807
+    - EAIC28808
+    - EAIC28809
+    - EAIC28810
+    - EAIC28811
+    - EAIC28812
+    - EAIC28813
+    - EAIC28814
+    - EAIC28815
+    - EAIC28816
+
+- name-code: EAIT28801
+  name: GitHub Sheet
+  about: "Link GitHub to the board: linked, needs approval, refused, or later"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28821
+    - EAIC28822
+    - EAIC28823
+    - EAIC28824
+    - EAIC28825
+    - EAIC28826
+    - EAIC28827
+
+- name-code: EAIT28802
+  name: Agent Run
+  about: "One agent run, its status, steps and the open question"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28818
+
+- name-code: EAIT28803
+  name: Link GitHub Entry
+  about: "Board entry that opens the GitHub sheet"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28830
+
