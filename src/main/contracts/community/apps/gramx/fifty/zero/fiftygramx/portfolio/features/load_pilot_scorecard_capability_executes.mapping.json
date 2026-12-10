@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_pilot_scorecard_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Pilot Scorecard capability executes",
+  "capability": "EALC31204",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31205"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31205 is populated",
+    "state": "EAIV31205 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC31204 (Load Pilot Scorecard) is invoked": "EALC31204",
+    "Then EAIV31205 (Pilot Read) is not empty": "EAIV31205"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31204"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31205"
+    }
+  ]
+}

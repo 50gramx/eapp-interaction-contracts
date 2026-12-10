@@ -5,37 +5,34 @@
   "org": "fiftygramx",
   "community": 50,
   "scenario": "Accept Draft capability executes",
-  "capability": "EALC27673",
+  "capability": "EALC31203",
   "inputs": {
-    "EAIV27010": "test-value",
     "EAIV27050.uid": "test-value",
-    "EAIV27667": "test-value"
+    "EAIV31202.eamvt28618.id": "test-value",
+    "EAIV31207": "test-value",
+    "EAIV31206": "test-value"
   },
   "expected": {
     "outputs": [
-      "EAIV27664"
+      "EAIV31202"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27664 is populated",
-    "state": "EAIV27664 populated",
+    "behavioral": "EAIV31202 is populated",
+    "state": "EAIV31202 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
   },
   "textToCodeMapping": {
-    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
-    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
-    "And EAIV27667 (Capture Sprint) is set to \"test-value\"": "EAIV27667",
-    "When capability EALC27673 (Accept Draft) is invoked": "EALC27673",
-    "Then EAIV27664 (Draft Answer) is not empty": "EAIV27664"
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV31202.eamvt28618.id (EAIV31202.eamvt28618.id) is set to \"test-value\"": "EAIV31202",
+    "And EAIV31207 (Scope Key) is set to \"test-value\"": "EAIV31207",
+    "And EAIV31206 (Scope Picks) is set to \"test-value\"": "EAIV31206",
+    "When capability EALC31203 (Accept Draft) is invoked": "EALC31203",
+    "Then EAIV31202 (Scope Answer) is not empty": "EAIV31202"
   },
   "steps": [
-    {
-      "type": "given",
-      "variable": "EAIV27010",
-      "value": "test-value"
-    },
     {
       "type": "given",
       "variable": "EAIV27050.uid",
@@ -43,17 +40,27 @@
     },
     {
       "type": "given",
-      "variable": "EAIV27667",
+      "variable": "EAIV31202.eamvt28618.id",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31207",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31206",
       "value": "test-value"
     },
     {
       "type": "when",
-      "capability": "EALC27673"
+      "capability": "EALC31203"
     },
     {
       "type": "then",
       "assert": "not-empty",
-      "variable": "EAIV27664"
+      "variable": "EAIV31202"
     }
   ]
 }

@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_start_empty_from_draft_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Start Empty From Draft capability executes",
+  "capability": "EALC31202",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV31202.eamvt28618.id": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31202"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31202 is populated",
+    "state": "EAIV31202 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV31202.eamvt28618.id (EAIV31202.eamvt28618.id) is set to \"test-value\"": "EAIV31202",
+    "When capability EALC31202 (Start Empty From Draft) is invoked": "EALC31202",
+    "Then EAIV31202 (Scope Answer) is not empty": "EAIV31202"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31202.eamvt28618.id",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31202"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31202"
+    }
+  ]
+}
