@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_run_steps_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Run Steps capability executes",
+  "capability": "EALC28820",
+  "inputs": {
+    "EAIV27610.eamvt28500.run_id": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28853"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28853 is populated",
+    "state": "EAIV28853 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27610.eamvt28500.run_id (EAIV27610.eamvt28500.run_id) is set to \"test-value\"": "EAIV27610.eamvt28500.run_id",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC28820 (Load Run Steps) is invoked": "EALC28820",
+    "Then EAIV28853 (Run Steps Answer) is not empty": "EAIV28853"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27610.eamvt28500.run_id",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28820"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28853"
+    }
+  ]
+}
