@@ -304,6 +304,12 @@
       name: error
       type: ELVT1007
       default: ""
+    - name-code: EAMVT28710
+      name: served
+      type: ELVT1018
+    - name-code: EAMVT28711
+      name: changed
+      type: ELVT1018
 
 # EAMV27022 - Edit Item Request: base_revision: the revision being edited; a stale one is refused (R7).
 - name-code: EAMV27022
@@ -5361,6 +5367,10 @@
     - name-code: "EAMVT28175"
       name: "sprint_title"
       type: "ELVT1007"
+    - name-code: EAMVT28712
+      name: priority_label
+      type: ELVT1007
+      default: ""
 - name-code: "EAMV27302"
   name: "Backlog Sprint"
   type: "ELVT1021"
@@ -7583,5 +7593,324 @@
       default: ""
     - name-code: EAMVT28666
       name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV27420 - Artifact Changes Request (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27420
+  name: Artifact Changes Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28588
+      name: artifact
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28589
+      name: since
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28590
+      name: by
+      type: ELVT1007
+      default: ""
+
+# EAMV27421 - Artifact Change (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27421
+  name: Artifact Change
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28591
+      name: at
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28592
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28593
+      name: why
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28594
+      name: change
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28595
+      name: source_link
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28596
+      name: line
+      type: ELVT1007
+      default: ""
+
+# EAMV27422 - Artifact Changed (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27422
+  name: Artifact Changed
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28597
+      name: artifact
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28598
+      name: level
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28599
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28668
+      name: stakeholders
+      type: ELVT1007
+      repeated: true
+    - name-code: EAMVT28669
+      name: changes
+      type: EAMV27421
+      repeated: true
+
+# EAMV27423 - Artifact Changes (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27423
+  name: Artifact Changes
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28670
+      name: items
+      type: EAMV27422
+      repeated: true
+    - name-code: EAMVT28671
+      name: since
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28672
+      name: changes
+      type: EAMV27421
+      repeated: true
+
+# EAMV27424 - Artifact Follow Request (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27424
+  name: Artifact Follow Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28673
+      name: artifact
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28674
+      name: who
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28675
+      name: off
+      type: ELVT1007
+      default: ""
+
+# EAMV27425 - Artifact Head (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27425
+  name: Artifact Head
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28676
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28677
+      name: level
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28678
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28679
+      name: stakeholders
+      type: ELVT1007
+      repeated: true
+
+# EAMV27426 - Artifact Follow (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27426
+  name: Artifact Follow
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28680
+      name: artifact
+      type: EAMV27425
+    - name-code: EAMVT28681
+      name: summary
+      type: ELVT1007
+      default: ""
+
+# EAMV27427 - Artifact Link Request (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27427
+  name: Artifact Link Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28682
+      name: story
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28683
+      name: artifact
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28684
+      name: key_result
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28685
+      name: off
+      type: ELVT1007
+      default: ""
+
+# EAMV27428 - Story Serves (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27428
+  name: Story Serves
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28686
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28687
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28688
+      name: serves
+      type: ELVT1007
+      repeated: true
+    - name-code: EAMVT28689
+      name: serves_kr
+      type: ELVT1007
+      repeated: true
+
+# EAMV27429 - Artifact Link (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27429
+  name: Artifact Link
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28690
+      name: story
+      type: EAMV27428
+    - name-code: EAMVT28691
+      name: summary
+      type: ELVT1007
+      default: ""
+
+# EAMV27430 - OKR Progress Request (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27430
+  name: OKR Progress Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28692
+      name: theme
+      type: ELVT1007
+      default: ""
+
+# EAMV27431 - OKR Progress Row (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27431
+  name: OKR Progress Row
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28693
+      name: theme
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28694
+      name: theme_title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28695
+      name: key_result
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28696
+      name: name
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28697
+      name: linked
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28698
+      name: done
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28699
+      name: progress
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28700
+      name: note
+      type: ELVT1007
+      default: ""
+
+# EAMV27432 - OKR Progress (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27432
+  name: OKR Progress
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28701
+      name: items
+      type: EAMV27431
+      repeated: true
+
+# EAMV27433 - Served Artifact (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27433
+  name: Served Artifact
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28702
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28703
+      name: level
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28704
+      name: title
+      type: ELVT1007
+      default: ""
+
+# EAMV27434 - Served Change (living artifacts and roll-ups, 10 Dec 2026)
+- name-code: EAMV27434
+  name: Served Change
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28705
+      name: artifact
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28706
+      name: decision
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28707
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28708
+      name: at
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28709
+      name: note
       type: ELVT1007
       default: ""

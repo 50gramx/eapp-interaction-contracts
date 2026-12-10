@@ -8075,7 +8075,7 @@
     source: "EAIV27501.eamvt28184"
     title-field: "title"
     subtitle-field: "detail"
-    trailing-text-field: "sprint_title"
+    trailing-text-field: "priority_label"
     on-item-tap: "EALC27538"
     empty-message: "The backlog is empty. Stories join it when a sprint is planned."
 - name-code: "EAIC28036"
@@ -11820,3 +11820,202 @@
     name-code: EIC1006
     label: Refresh
     on-click: EALC27680
+
+- name-code: "EAIC28900"
+  name: "Living Banner"
+  component:
+    name-code: "EIC1041"
+    title: "What changed since you last looked"
+    text: "Newest first. Each line says who changed this, and why. Changes are recorded when a decision is made."
+    tone: "neutral"
+
+- name-code: "EAIC28901"
+  name: "Changes Since Last Look"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27900.eamvt28672"
+    title-field: "line"
+    empty-message: "Nothing has changed since you last looked."
+
+- name-code: "EAIC28902"
+  name: "Follow Changes Button"
+  component:
+    name-code: "EIC1006"
+    label: "Follow changes"
+    on-click: "EALC27901"
+
+- name-code: "EAIC28903"
+  name: "Stop Following Button"
+  component:
+    name-code: "EIC1008"
+    label: "Stop following"
+    on-click: "EALC27902"
+
+- name-code: "EAIC28904"
+  name: "History Heading"
+  component:
+    name-code: "EIC1004"
+    label: "History"
+
+- name-code: "EAIC28905"
+  name: "History List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27903.eamvt28672"
+    title-field: "line"
+    empty-message: "No changes yet."
+
+- name-code: "EAIC28906"
+  name: "Living Error Text"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27902"
+    variant: "body01"
+    color: "on-surface-subtle"
+
+- name-code: "EAIC28907"
+  name: "Serves Heading"
+  component:
+    name-code: "EIC1004"
+    label: "Serves"
+
+- name-code: "EAIC28908"
+  name: "Serves List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27054.eamvt28710"
+    title-field: "title"
+    subtitle-field: "level"
+    empty-message: "Serves no strategy or product yet. Link the artifact it moves."
+
+- name-code: "EAIC28909"
+  name: "Serves Artifact Field"
+  component:
+    name-code: "EIC1009"
+    label: "Artifact (id)"
+    hint-text: "The theme, product, persona, competitor or SWOT entry this serves"
+    text-bind: "EAIV27909"
+
+- name-code: "EAIC28910"
+  name: "Serves Key Result Field"
+  component:
+    name-code: "EIC1009"
+    label: "Key result (id, optional)"
+    hint-text: "The key result it moves, when the artifact is a theme"
+    text-bind: "EAIV27910"
+
+- name-code: "EAIC28911"
+  name: "Serve Artifact Button"
+  component:
+    name-code: "EIC1006"
+    label: "Serve this artifact"
+    on-click: "EALC27903"
+
+- name-code: "EAIC28912"
+  name: "Stop Serving Button"
+  component:
+    name-code: "EIC1008"
+    label: "Stop serving"
+    on-click: "EALC27904"
+
+- name-code: "EAIC28913"
+  name: "Serves Error Text"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV27911"
+    variant: "body01"
+    color: "on-surface-subtle"
+
+- name-code: "EAIC28914"
+  name: "Changed Heading"
+  component:
+    name-code: "EIC1004"
+    label: "Changed"
+
+- name-code: "EAIC28915"
+  name: "Changed List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27054.eamvt28711"
+    title-field: "decision"
+    subtitle-field: "note"
+    empty-message: "Nothing has changed on the artifacts this story serves."
+
+- name-code: "EAIC28916"
+  name: "Priority Heading"
+  component:
+    name-code: "EIC1004"
+    label: "Priority (WSJF)"
+
+- name-code: "EAIC28917"
+  name: "WSJF Metric"
+  component:
+    name-code: "EIC1031"
+    value: "EAIV27054.eamvt27044.case.wsjf"
+    label: "WSJF"
+    status: "neutral"
+
+- name-code: "EAIC28918"
+  name: "Value Metric"
+  component:
+    name-code: "EIC1031"
+    value: "EAIV27054.eamvt27044.case.value"
+    label: "Value"
+    status: "neutral"
+
+- name-code: "EAIC28919"
+  name: "Urgency Metric"
+  component:
+    name-code: "EIC1031"
+    value: "EAIV27054.eamvt27044.case.urgency"
+    label: "Urgency"
+    status: "neutral"
+
+- name-code: "EAIC28920"
+  name: "Risk Metric"
+  component:
+    name-code: "EIC1031"
+    value: "EAIV27054.eamvt27044.case.risk"
+    label: "Risk"
+    status: "neutral"
+
+- name-code: "EAIC28921"
+  name: "Size Metric"
+  component:
+    name-code: "EIC1031"
+    value: "EAIV27054.eamvt27044.case.size"
+    label: "Size (effort)"
+    status: "neutral"
+
+- name-code: "EAIC28922"
+  name: "WSJF Note Text"
+  component:
+    name-code: "EIC1020"
+    text: "WSJF is (value + urgency + risk) over size. An epic with no estimate has no priority, and the backlog says it needs a value estimate."
+    variant: "body01"
+
+- name-code: "EAIC28923"
+  name: "OKR Heading"
+  component:
+    name-code: "EIC1004"
+    label: "OKR progress"
+
+- name-code: "EAIC28924"
+  name: "OKR Progress Chart"
+  component:
+    name-code: "EIC1040"
+    kind: "bar"
+    source: "EAIV27906.eamvt28701"
+    x-field: "name"
+    series-fields: "done,linked"
+    series-names: "Done,Linked"
+    title: "Stories done by key result"
+    height: 200
+    x-header: "Key result"
+
+- name-code: "EAIC28925"
+  name: "OKR Note Text"
+  component:
+    name-code: "EIC1020"
+    text: "Progress is the share of the stories serving a key result that are done. A key result no story serves shows no progress."
+    variant: "body01"

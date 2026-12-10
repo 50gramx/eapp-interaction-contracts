@@ -3805,3 +3805,88 @@
   type: ELVT1021
   modelled: true
   default: {}
+
+- name-code: EAIV27900
+  name: Living Changes Since
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27901
+  name: Living Changes Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27902
+  name: Living Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27903
+  name: Living History
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27904
+  name: Living Artifact
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27905
+  name: Living Follow Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27906
+  name: Living OKR Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27907
+  name: Living History Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27908
+  name: Living Follow Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27909
+  name: Serve Artifact Input
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27910
+  name: Serve Key Result Input
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27911
+  name: Serve Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV27912
+  name: Serve Link Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27913
+  name: Serve Link Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27914
+  name: OKR Request
+  type: ELVT1021
+  modelled: true
+  default: {}

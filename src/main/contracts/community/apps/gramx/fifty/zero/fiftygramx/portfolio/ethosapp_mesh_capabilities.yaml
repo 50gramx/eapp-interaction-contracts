@@ -2087,3 +2087,51 @@
   mode: action
   scope: gramx
   mesh: {context: discover, method: EAMC27228, expects: EAMV27406, returns: EAMV27407}
+
+# EAMC27420 - Artifact Changes: what changed on an artifact (since a time, or since this person last looked).
+- name-code: EAMC27420
+  name: Artifact Changes
+  operator: portfolio.artifact.changes
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27420
+    expects: EAMV27420
+    returns: EAMV27423
+
+# EAMC27421 - Artifact Follow: a person follows an artifact, or stops (off).
+- name-code: EAMC27421
+  name: Artifact Follow
+  operator: portfolio.artifact.follow
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27421
+    expects: EAMV27424
+    returns: EAMV27426
+
+# EAMC27422 - Artifact Link: a story serves an artifact (and a key result); off unlinks.
+- name-code: EAMC27422
+  name: Artifact Link
+  operator: portfolio.artifact.link
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27422
+    expects: EAMV27427
+    returns: EAMV27429
+
+# EAMC27423 - OKR Progress: each key result, the stories that serve it and the share done.
+- name-code: EAMC27423
+  name: OKR Progress
+  operator: portfolio.okr.progress
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27423
+    expects: EAMV27430
+    returns: EAMV27432

@@ -2436,3 +2436,58 @@
     children-components:
     - EAIC28830
 
+- name-code: "EAIT27900"
+  name: "Living Artifact"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIC28900"
+      - "EAIC28901"
+      - "EAIC28902"
+      - "EAIC28903"
+      - "EAIC28904"
+      - "EAIC28905"
+      - "EAIC28906"
+
+- name-code: "EAIT27901"
+  name: "Item Serves"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIC28907"
+      - "EAIC28908"
+      - "EAIC28909"
+      - "EAIC28910"
+      - "EAIC28911"
+      - "EAIC28912"
+      - "EAIC28913"
+
+- name-code: "EAIT27902"
+  name: "Item Changed"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIC28914"
+      - "EAIC28915"
+
+- name-code: "EAIT27903"
+  name: "Epic Priority"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIC28916"
+      - "EAIC28917"
+      - "EAIC28918"
+      - "EAIC28919"
+      - "EAIC28920"
+      - "EAIC28921"
+      - "EAIC28922"
+
+- name-code: "EAIT27904"
+  name: "OKR Progress"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIC28923"
+      - "EAIC28924"
+      - "EAIC28925"
