@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "epn_circle_licence_summary_capability_executes",
+  "app": "epn_circle",
+  "org": "epn",
+  "community": 50,
+  "scenario": "Licence Summary capability executes",
+  "capability": "EALC15054",
+  "inputs": {
+    "EAIV15026.EAMVT15006": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV15027"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV15027 is populated",
+    "state": "EAIV15027 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV15026.EAMVT15006 (EAIV15026.EAMVT15006) is set to \"test-value\"": "EAIV15026.EAMVT15006",
+    "When capability EALC15054 (Licence Summary) is invoked": "EALC15054",
+    "Then EAIV15027 (Open Gramx) is not empty": "EAIV15027"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV15026.EAMVT15006",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC15054"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV15027"
+    }
+  ]
+}
