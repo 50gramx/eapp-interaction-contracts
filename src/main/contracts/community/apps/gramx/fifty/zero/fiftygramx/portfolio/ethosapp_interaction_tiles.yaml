@@ -2348,3 +2348,13 @@
     children-components:
     - EAIC28713
     - EAIC28714
+
+# Design parity (10 Dec): the Home top section, Evo banner and sprint health card.
+- name-code: "EAIT27200"
+  name: "Evo and sprint"
+  about: "Home's first section: Evo's invitation and the sprint's health"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28700"
+    - "EAIC28701"

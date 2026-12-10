@@ -5,6 +5,7 @@
   navigation:
     section: "Portfolio"
     label: Portfolio map
+    icon: map
     order: 110
   on-appear: EALC27001
   composition:
@@ -80,6 +81,7 @@
   navigation:
     section: ""
     label: Sprint board
+    icon: board
     order: 30
     bar: 2
   composition:
@@ -94,6 +96,7 @@
   navigation:
     section: ""
     label: My work
+    icon: my-work
     order: 20
     bar: 1
   on-appear: EALC27090
@@ -110,6 +113,7 @@
   navigation:
     section: "Portfolio"
     label: Portfolio Kanban
+    icon: kanban
     order: 120
   on-appear: EALC27091
   composition:
@@ -143,6 +147,7 @@
   navigation:
     section: "Portfolio"
     label: Releases
+    icon: release
     order: 140
   on-appear: EALC27100
   composition:
@@ -178,6 +183,7 @@
   navigation:
     section: ""
     label: Notifications
+    icon: bell
     order: 320
     pinned: true
   on-appear: EALC27112
@@ -206,6 +212,7 @@
   navigation:
     section: ""
     label: Settings
+    icon: settings
     order: 330
     pinned: true
   on-appear: EALC27121
@@ -273,6 +280,7 @@
     heading: Strategic themes
 
     label: Strategic themes
+    icon: roadmap
 
     order: 25
 
@@ -649,12 +657,14 @@
   navigation:
     section: ""
     label: Home
+    icon: home
     order: 10
     home: true
   on-appear: "EALC27547"
   composition:
     name-code: "EIC1005"
     children-components:
+    - "EAIT27200"
     - "EAIT27166"
     - "EAIT27129"
     - "EAIT27123"

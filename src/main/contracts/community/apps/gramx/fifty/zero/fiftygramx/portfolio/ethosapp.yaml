@@ -18,3 +18,18 @@ keywords:
   - story
   - epic
   - safe
+# The top bar (10 Dec, design parity): search or ask Evo with ctrl+k, the Evo
+# and New buttons. Counters and the avatar come when their variables exist.
+top-bar:
+  search:
+    placeholder: Search or ask Evo
+    shortcut: ctrl+k
+  actions:
+    - id: evo
+      icon: agent
+      label: Evo
+      page: EAIP27003
+    - id: new
+      icon: plus
+      label: New
+      page: EAIP27003

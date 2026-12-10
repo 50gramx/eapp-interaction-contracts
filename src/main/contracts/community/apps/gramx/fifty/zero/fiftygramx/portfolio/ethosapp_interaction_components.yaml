@@ -11535,3 +11535,24 @@
     name-code: EIC1006
     label: Start empty from this draft
     on-click: EALC31202
+
+# Design parity (10 Dec): the Evo banner and the sprint health card (EIC1042 with
+# the EIC1040 chart inside), copy from the design prototype (copy.js).
+- name-code: EAIC28700
+  name: Evo Banner
+  component:
+    name-code: EIC1041
+    title: Tell Evo about a project
+    text: Say what you are building. Evo drafts the project, the first sprint and its stories for you to accept.
+    tone: agent
+
+- name-code: EAIC28701
+  name: Sprint Health Card
+  component:
+    name-code: EIC1042
+    title: Sprint health
+    subtitle: This sprint
+    pill: On track
+    pill-tone: success
+    children-components:
+    - EAIC28520
