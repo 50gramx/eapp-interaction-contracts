@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_follow_changes_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Follow Changes capability executes",
+  "capability": "EALC27901",
+  "inputs": {
+    "EAIV27904": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27905"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27905 is populated",
+    "state": "EAIV27905 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27904 (Living Artifact) is set to \"test-value\"": "EAIV27904",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27901 (Follow Changes) is invoked": "EALC27901",
+    "Then EAIV27905 (Living Follow Answer) is not empty": "EAIV27905"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27904",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27901"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27905"
+    }
+  ]
+}

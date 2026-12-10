@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_stop_serving_artifact_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Stop Serving Artifact capability executes",
+  "capability": "EALC27904",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27909": "test-value",
+    "EAIV27910": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27913"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27913 is populated",
+    "state": "EAIV27913 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27909 (Serve Artifact Input) is set to \"test-value\"": "EAIV27909",
+    "And EAIV27910 (Serve Key Result Input) is set to \"test-value\"": "EAIV27910",
+    "When capability EALC27904 (Stop Serving Artifact) is invoked": "EALC27904",
+    "Then EAIV27913 (Serve Link Answer) is not empty": "EAIV27913"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27909",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27910",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27904"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27913"
+    }
+  ]
+}

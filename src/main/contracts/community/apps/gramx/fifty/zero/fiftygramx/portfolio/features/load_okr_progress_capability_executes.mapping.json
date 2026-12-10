@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_okr_progress_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load OKR Progress capability executes",
+  "capability": "EALC27905",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27906"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27906 is populated",
+    "state": "EAIV27906 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27905",
+    "When capability EALC27905 (Load OKR Progress) is invoked": "EALC27905",
+    "Then EAIV27906 (Living OKR Answer) is not empty": "EAIV27906"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27905"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27906"
+    }
+  ]
+}
