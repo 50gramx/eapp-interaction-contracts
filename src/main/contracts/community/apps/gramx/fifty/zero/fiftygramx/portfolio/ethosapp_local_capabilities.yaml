@@ -10020,230 +10020,13 @@
           - command: notify
             text: EAIV27046
           - command: return
-      # Portfolio into the new company: the company's gramx installs it (EAMC15005, operator-install).
-      # A licensed operator is a licence request to its owner (D120); the probe below says whether it arrived.
-      - command: set
-        target: EAIV27720
-        value: {}
-      - command: set-map-value
-        target-map: EAIV27720
-        key: eamvt15021
-        value: EAIV27696
-      - command: set-map-value
-        target-map: EAIV27720
-        key: eamvt15022
-        value: "operator-install"
-      - command: set-map-value
-        target-map: EAIV27720
-        key: eamvt15023
-        value: "fiftygramx.portfolio.v1"
-      - command: set-map-value
-        target-map: EAIV27720
-        key: eamvt15024
-        value: ""
-      - command: mesh-invoke
-        app: epn/epn_circle
-        error-to: EAIV27046
-        on-error:
-          - command: notify
-            text: EAIV27046
-          - command: return
-        capability: EAMC15005
-        request: EAIV27720
-        assign-to: EAIV27721
-      - command: set
-        target: EAIV27722
-        value: EAIV27721.eamvt15008
-      - command: if
-        condition: [EAIV27722, not-equals, ""]
-        then:
-          - command: notify
-            text: EAIV27722
-      # Bounded wait: four tries, a few seconds apart, each only while Portfolio does not answer in the
-      # new company. Its first answer (the space list) means the operator is installed there.
-      - command: set
-        target: EAIV27723
-        value: "no"
-      - command: if
-        condition: [EAIV27723, equals, "no"]
-        then:
-          - command: set
-            target: EAIV27724
-            value: ""
-          - command: set
-            target: EAIV27725
-            value: {}
-          - command: mesh-invoke
-            capability: EAMC27155
-            request: EAIV27725
-            error-to: EAIV27724
-            on-error:
-              - command: notify
-                text: "Portfolio is not in this company yet. Trying again (1 of 4)."
-            assign-to: EAIV27726
-          - command: if
-            condition: [EAIV27724, equals, ""]
-            then:
-              - command: set
-                target: EAIV27723
-                value: "yes"
-      - command: if
-        condition: [EAIV27723, equals, "no"]
-        then:
-          - command: platform-invoke
-            handler: epn.wait
-            params:
-              seconds: 4
-      - command: if
-        condition: [EAIV27723, equals, "no"]
-        then:
-          - command: set
-            target: EAIV27724
-            value: ""
-          - command: set
-            target: EAIV27725
-            value: {}
-          - command: mesh-invoke
-            capability: EAMC27155
-            request: EAIV27725
-            error-to: EAIV27724
-            on-error:
-              - command: notify
-                text: "Portfolio is not in this company yet. Trying again (2 of 4)."
-            assign-to: EAIV27726
-          - command: if
-            condition: [EAIV27724, equals, ""]
-            then:
-              - command: set
-                target: EAIV27723
-                value: "yes"
-      - command: if
-        condition: [EAIV27723, equals, "no"]
-        then:
-          - command: platform-invoke
-            handler: epn.wait
-            params:
-              seconds: 4
-      - command: if
-        condition: [EAIV27723, equals, "no"]
-        then:
-          - command: set
-            target: EAIV27724
-            value: ""
-          - command: set
-            target: EAIV27725
-            value: {}
-          - command: mesh-invoke
-            capability: EAMC27155
-            request: EAIV27725
-            error-to: EAIV27724
-            on-error:
-              - command: notify
-                text: "Portfolio is not in this company yet. Trying again (3 of 4)."
-            assign-to: EAIV27726
-          - command: if
-            condition: [EAIV27724, equals, ""]
-            then:
-              - command: set
-                target: EAIV27723
-                value: "yes"
-      - command: if
-        condition: [EAIV27723, equals, "no"]
-        then:
-          - command: platform-invoke
-            handler: epn.wait
-            params:
-              seconds: 4
-      - command: if
-        condition: [EAIV27723, equals, "no"]
-        then:
-          - command: set
-            target: EAIV27724
-            value: ""
-          - command: set
-            target: EAIV27725
-            value: {}
-          - command: mesh-invoke
-            capability: EAMC27155
-            request: EAIV27725
-            error-to: EAIV27724
-            on-error:
-              - command: notify
-                text: "Portfolio is not in this company yet. Trying again (4 of 4)."
-            assign-to: EAIV27726
-          - command: if
-            condition: [EAIV27724, equals, ""]
-            then:
-              - command: set
-                target: EAIV27723
-                value: "yes"
-      - command: if
-        condition: [EAIV27723, equals, "yes"]
-        then:
-          # The creator claims the company as its owner in Portfolio (the first roles set claims it).
-          - command: set
-            target: EAIV27727
-            value: {}
-          - command: set-map-value
-            target-map: EAIV27727
-            key: eamvt28274
-            value: EAIV27050.uid
-          - command: set-map-value
-            target-map: EAIV27727
-            key: eamvt28275
-            value: EAIV27050.uid
-          - command: set-map-value
-            target-map: EAIV27727
-            key: eamvt28276
-            value: "owner"
-          - command: mesh-invoke
-            error-to: EAIV27046
-            on-error:
-              - command: notify
-                text: EAIV27046
-              - command: return
-            capability: EAMC27153
-            request: EAIV27727
-            assign-to: EAIV27728
-          - command: "set"
-            target: "EAIV27537"
-            value: {}
-          - command: "set-map-value"
-            target-map: "EAIV27537"
-            key: "eamvt28283"
-            value: EAIV27050.uid
-          - command: "set-map-value"
-            target-map: "EAIV27537"
-            key: "eamvt28284"
-            value: EAIV27545
-          - command: "set-map-value"
-            target-map: "EAIV27537"
-            key: "eamvt28285"
-            value: EAIV27546
-          - command: "set-map-value"
-            target-map: "EAIV27537"
-            key: "eamvt28286"
-            value: EAIV27547
-          - command: "set-map-value"
-            target-map: "EAIV27537"
-            key: "eamvt28287"
-            value: EAIV27548
-          - command: "mesh-invoke"
-            error-to: "EAIV27046"
-            on-error:
-              - command: "notify"
-                text: "EAIV27046"
-              - command: "return"
-            capability: "EAMC27154"
-            request: "EAIV27537"
-            assign-to: "EAIV27538"
-          - command: "call"
-            capability: "EALC27559"
-        else:
-          - command: notify
-            text: "Portfolio is not in this company yet. Its owner has to license it to this company first; the request is with them. Your company is open; its space is created once Portfolio answers."
-          - command: call
-            capability: EALC27559
+      # Portfolio's terms come first (EAIP27080): the company accepts them there, then installs
+      # Portfolio from that page (EALC27740). Nothing is installed before the terms are seen.
+      - command: "open-page"
+        page: "EAIP27080"
+        title: "Portfolio's terms"
+      - command: "return"
+
 - name-code: "EALC27561"
   name: "Invite to company space"
   context:
@@ -13469,3 +13252,541 @@
     - command: open-page
       page: EAIP27001
       title: Portfolio
+
+# Install Portfolio into the new company (moved from the create flow, EALC27560). It runs from the
+# terms page after the person has accepted the terms in the company (EALC27741 / EALC27742).
+- name-code: "EALC27740"
+  name: "Install Portfolio In Company"
+  context:
+    steps:
+      # Portfolio into the new company: the company's gramx installs it (EAMC15005, operator-install).
+      # A licensed operator is a licence request to its owner (D120); the probe below says whether it arrived.
+      - command: set
+        target: EAIV27720
+        value: {}
+      - command: set-map-value
+        target-map: EAIV27720
+        key: eamvt15021
+        value: EAIV27696
+      - command: set-map-value
+        target-map: EAIV27720
+        key: eamvt15022
+        value: "operator-install"
+      - command: set-map-value
+        target-map: EAIV27720
+        key: eamvt15023
+        value: "fiftygramx.portfolio.v1"
+      - command: set-map-value
+        target-map: EAIV27720
+        key: eamvt15024
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        error-to: EAIV27046
+        on-error:
+          - command: notify
+            text: EAIV27046
+          - command: return
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: set
+        target: EAIV27722
+        value: EAIV27721.eamvt15008
+      - command: if
+        condition: [EAIV27722, not-equals, ""]
+        then:
+          - command: notify
+            text: EAIV27722
+      # Bounded wait: four tries, a few seconds apart, each only while Portfolio does not answer in the
+      # new company. Its first answer (the space list) means the operator is installed there.
+      - command: set
+        target: EAIV27723
+        value: "no"
+      - command: if
+        condition: [EAIV27723, equals, "no"]
+        then:
+          - command: set
+            target: EAIV27724
+            value: ""
+          - command: set
+            target: EAIV27725
+            value: {}
+          - command: mesh-invoke
+            capability: EAMC27155
+            request: EAIV27725
+            error-to: EAIV27724
+            on-error:
+              - command: notify
+                text: "Portfolio is not in this company yet. Trying again (1 of 4)."
+            assign-to: EAIV27726
+          - command: if
+            condition: [EAIV27724, equals, ""]
+            then:
+              - command: set
+                target: EAIV27723
+                value: "yes"
+      - command: if
+        condition: [EAIV27723, equals, "no"]
+        then:
+          - command: platform-invoke
+            handler: epn.wait
+            params:
+              seconds: 4
+      - command: if
+        condition: [EAIV27723, equals, "no"]
+        then:
+          - command: set
+            target: EAIV27724
+            value: ""
+          - command: set
+            target: EAIV27725
+            value: {}
+          - command: mesh-invoke
+            capability: EAMC27155
+            request: EAIV27725
+            error-to: EAIV27724
+            on-error:
+              - command: notify
+                text: "Portfolio is not in this company yet. Trying again (2 of 4)."
+            assign-to: EAIV27726
+          - command: if
+            condition: [EAIV27724, equals, ""]
+            then:
+              - command: set
+                target: EAIV27723
+                value: "yes"
+      - command: if
+        condition: [EAIV27723, equals, "no"]
+        then:
+          - command: platform-invoke
+            handler: epn.wait
+            params:
+              seconds: 4
+      - command: if
+        condition: [EAIV27723, equals, "no"]
+        then:
+          - command: set
+            target: EAIV27724
+            value: ""
+          - command: set
+            target: EAIV27725
+            value: {}
+          - command: mesh-invoke
+            capability: EAMC27155
+            request: EAIV27725
+            error-to: EAIV27724
+            on-error:
+              - command: notify
+                text: "Portfolio is not in this company yet. Trying again (3 of 4)."
+            assign-to: EAIV27726
+          - command: if
+            condition: [EAIV27724, equals, ""]
+            then:
+              - command: set
+                target: EAIV27723
+                value: "yes"
+      - command: if
+        condition: [EAIV27723, equals, "no"]
+        then:
+          - command: platform-invoke
+            handler: epn.wait
+            params:
+              seconds: 4
+      - command: if
+        condition: [EAIV27723, equals, "no"]
+        then:
+          - command: set
+            target: EAIV27724
+            value: ""
+          - command: set
+            target: EAIV27725
+            value: {}
+          - command: mesh-invoke
+            capability: EAMC27155
+            request: EAIV27725
+            error-to: EAIV27724
+            on-error:
+              - command: notify
+                text: "Portfolio is not in this company yet. Trying again (4 of 4)."
+            assign-to: EAIV27726
+          - command: if
+            condition: [EAIV27724, equals, ""]
+            then:
+              - command: set
+                target: EAIV27723
+                value: "yes"
+      - command: if
+        condition: [EAIV27723, equals, "yes"]
+        then:
+          # The creator claims the company as its owner in Portfolio (the first roles set claims it).
+          - command: set
+            target: EAIV27727
+            value: {}
+          - command: set-map-value
+            target-map: EAIV27727
+            key: eamvt28274
+            value: EAIV27050.uid
+          - command: set-map-value
+            target-map: EAIV27727
+            key: eamvt28275
+            value: EAIV27050.uid
+          - command: set-map-value
+            target-map: EAIV27727
+            key: eamvt28276
+            value: "owner"
+          - command: mesh-invoke
+            error-to: EAIV27046
+            on-error:
+              - command: notify
+                text: EAIV27046
+              - command: return
+            capability: EAMC27153
+            request: EAIV27727
+            assign-to: EAIV27728
+          - command: "set"
+            target: "EAIV27537"
+            value: {}
+          - command: "set-map-value"
+            target-map: "EAIV27537"
+            key: "eamvt28283"
+            value: EAIV27050.uid
+          - command: "set-map-value"
+            target-map: "EAIV27537"
+            key: "eamvt28284"
+            value: EAIV27545
+          - command: "set-map-value"
+            target-map: "EAIV27537"
+            key: "eamvt28285"
+            value: EAIV27546
+          - command: "set-map-value"
+            target-map: "EAIV27537"
+            key: "eamvt28286"
+            value: EAIV27547
+          - command: "set-map-value"
+            target-map: "EAIV27537"
+            key: "eamvt28287"
+            value: EAIV27548
+          - command: "mesh-invoke"
+            error-to: "EAIV27046"
+            on-error:
+              - command: "notify"
+                text: "EAIV27046"
+              - command: "return"
+            capability: "EAMC27154"
+            request: "EAIV27537"
+            assign-to: "EAIV27538"
+          - command: "call"
+            capability: "EALC27559"
+        else:
+          - command: notify
+            text: "Portfolio is not in this company yet. Its owner has to license it to this company first; the request is with them. Your company is open; its space is created once Portfolio answers."
+          - command: call
+            capability: EALC27559
+
+# Accept the personal terms of Portfolio and its five role operators for this company. Each
+# accept asks on an Evo card in the company room; the person accepts there. Nothing is accepted here.
+- name-code: "EALC27741"
+  name: "Accept Portfolio Terms Personal"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27720"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15021"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15022"
+        value: "licence.accept.personal"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15023"
+        value: "fiftygramx.portfolio.v1"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15024"
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: "set"
+        target: "EAIV27720"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15021"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15022"
+        value: "licence.accept.personal"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15023"
+        value: "fiftygramx.portfolio.lpm.v1"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15024"
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: "set"
+        target: "EAIV27720"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15021"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15022"
+        value: "licence.accept.personal"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15023"
+        value: "fiftygramx.portfolio.architect.v1"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15024"
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: "set"
+        target: "EAIV27720"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15021"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15022"
+        value: "licence.accept.personal"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15023"
+        value: "fiftygramx.portfolio.business-analyst.v1"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15024"
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: "set"
+        target: "EAIV27720"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15021"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15022"
+        value: "licence.accept.personal"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15023"
+        value: "fiftygramx.portfolio.product-manager.v1"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15024"
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: "set"
+        target: "EAIV27720"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15021"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15022"
+        value: "licence.accept.personal"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15023"
+        value: "fiftygramx.portfolio.rte.v1"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15024"
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: "notify"
+        text: "Asked in the company: accept each card that appears in the company room. Then press Install Portfolio."
+
+# Accept the commercial terms of Portfolio and its five role operators for this company. Each
+# accept asks on an Evo card in the company room; the person accepts there. Nothing is accepted here.
+- name-code: "EALC27742"
+  name: "Accept Portfolio Terms Commercial"
+  context:
+    steps:
+      - command: "set"
+        target: "EAIV27720"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15021"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15022"
+        value: "licence.accept.commercial"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15023"
+        value: "fiftygramx.portfolio.v1"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15024"
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: "set"
+        target: "EAIV27720"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15021"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15022"
+        value: "licence.accept.commercial"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15023"
+        value: "fiftygramx.portfolio.lpm.v1"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15024"
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: "set"
+        target: "EAIV27720"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15021"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15022"
+        value: "licence.accept.commercial"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15023"
+        value: "fiftygramx.portfolio.architect.v1"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15024"
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: "set"
+        target: "EAIV27720"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15021"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15022"
+        value: "licence.accept.commercial"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15023"
+        value: "fiftygramx.portfolio.business-analyst.v1"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15024"
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: "set"
+        target: "EAIV27720"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15021"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15022"
+        value: "licence.accept.commercial"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15023"
+        value: "fiftygramx.portfolio.product-manager.v1"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15024"
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: "set"
+        target: "EAIV27720"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15021"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15022"
+        value: "licence.accept.commercial"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15023"
+        value: "fiftygramx.portfolio.rte.v1"
+      - command: "set-map-value"
+        target-map: "EAIV27720"
+        key: "eamvt15024"
+        value: ""
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15005
+        request: EAIV27720
+        assign-to: EAIV27721
+      - command: "notify"
+        text: "Asked in the company: accept each card that appears in the company room. Then press Install Portfolio."
+

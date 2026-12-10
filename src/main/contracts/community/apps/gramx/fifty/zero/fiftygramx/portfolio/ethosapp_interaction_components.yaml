@@ -11557,3 +11557,37 @@
     pill-tone: success
     children-components:
     - EAIC28520
+
+- name-code: "EAIC28720"
+  name: "Portfolio Terms Text"
+  component:
+    name-code: "EIC1020"
+    text: "Portfolio and its five role operators are licensed to this company. They are free during beta. Choose personal or commercial use; each operator asks in the company room, where you accept it. Then install Portfolio."
+    variant: "body01"
+- name-code: "EAIC28721"
+  name: "Accept Personal Terms Button"
+  component:
+    name-code: "EIC1006"
+    label: "Accept terms for personal use"
+    on-click: "EALC27741"
+- name-code: "EAIC28722"
+  name: "Accept Commercial Terms Button"
+  component:
+    name-code: "EIC1008"
+    label: "Accept terms for commercial use"
+    on-click: "EALC27742"
+- name-code: "EAIC28723"
+  name: "Install Portfolio Button"
+  component:
+    name-code: "EIC1008"
+    label: "Install Portfolio"
+    on-click: "EALC27740"
+- name-code: "EAIC28724"
+  name: "Portfolio Terms Column"
+  component:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIC28720"
+      - "EAIC28721"
+      - "EAIC28722"
+      - "EAIC28723"

@@ -1010,3 +1010,10 @@
     name-code: EIC1005
     children-components:
     - EAIT31204
+
+- name-code: "EAIP27080"
+  name: "Portfolio Terms Page"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIT27210"

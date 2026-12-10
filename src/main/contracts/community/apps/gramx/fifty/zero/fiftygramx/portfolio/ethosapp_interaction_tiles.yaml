@@ -2358,3 +2358,11 @@
     children-components:
     - "EAIC28700"
     - "EAIC28701"
+
+- name-code: "EAIT27210"
+  name: "Portfolio Terms Tile"
+  about: "Opened after a company is created: Portfolio's terms, accepted in the company before Portfolio installs"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIC28724"
