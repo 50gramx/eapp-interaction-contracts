@@ -70,6 +70,9 @@ jobs:
             echo "ℹ  No Protobuf contract changes detected."
           else
             git commit -m "chore: auto-compile yaml mesh contracts to proto [skip ci]"
+            # The distribution commits its manifest to the same branch. Rebase onto it, or
+            # this push is rejected and no dispatch follows (the chain then stalls quietly).
+            git pull --rebase -q origin master
             git push origin master
             echo "✓ Proto files pushed to eapp-system-contracts/master"
           fi

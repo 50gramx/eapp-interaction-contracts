@@ -3,9 +3,9 @@
 name: Validate contracts
 on:
   push:
-    paths: ['src/main/contracts/**', 'tools/validate-contracts.rb', 'tools/known-invalid-contracts.txt']
+    paths: ['src/main/contracts/**', 'tools/validate-contracts.rb', 'tools/known-invalid-contracts.txt', 'tools/check-duplicate-codes.mjs', 'tools/duplicate-codes-exceptions.txt']
   pull_request:
-    paths: ['src/main/contracts/**']
+    paths: ['src/main/contracts/**', 'tools/check-duplicate-codes.mjs', 'tools/duplicate-codes-exceptions.txt']
   workflow_dispatch:
 jobs:
   validate:
@@ -13,3 +13,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ruby tools/validate-contracts.rb
+
+  # A name-code defined in two apps: the mesh registry keys doors by code, so the second
+  # app's door silently is the first's (11 Dec 2026). Grandfathered codes are listed in
+  # tools/duplicate-codes-exceptions.txt; a new one fails here.
+  duplicate-codes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-save yaml
+      - run: node tools/check-duplicate-codes.mjs src/main/contracts
