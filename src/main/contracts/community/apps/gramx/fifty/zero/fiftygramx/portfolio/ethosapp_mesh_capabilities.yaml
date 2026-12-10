@@ -2021,3 +2021,69 @@
   mode: read_only
   scope: gramx
   mesh: {context: discover, method: EAMC27220, expects: EAMV27396, returns: EAMV27397}
+
+# release 37 (stage 3): an agent's story and the GitHub link (release37.go; operators portfolio.story.* and portfolio.github.*).
+
+# EAMC27221 - Story Start: a person starts a story an agent owns through the gate; the answer carries the run for the daemon to make (release36/37).
+- name-code: EAMC27221
+  name: Story Start
+  operator: portfolio.story.start
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27221, expects: EAMV27398, returns: EAMV27402}
+
+# EAMC27222 - Story Retry: a person retries a failed story; the cost keeps adding to the same chip (release37.go).
+- name-code: EAMC27222
+  name: Story Retry
+  operator: portfolio.story.retry
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27222, expects: EAMV27398, returns: EAMV27402}
+
+# EAMC27223 - Story Send Back: a person sends a story in review back to its agent with a note (release37.go).
+- name-code: EAMC27223
+  name: Story Send Back
+  operator: portfolio.story.send_back
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27223, expects: EAMV27399, returns: EAMV27402}
+
+# EAMC27224 - Story Answer: a person answers an agent's question on a blocked story (release37.go).
+- name-code: EAMC27224
+  name: Story Answer
+  operator: portfolio.story.answer
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27224, expects: EAMV27400, returns: EAMV27402}
+
+# EAMC27225 - Story Give: a person gives a story to a person (failed or blocked, or their choice) (release37.go).
+- name-code: EAMC27225
+  name: Story Give
+  operator: portfolio.story.give
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27225, expects: EAMV27401, returns: EAMV27403}
+
+# EAMC27226 - GitHub Link: a person links a GitHub repository; the git operator checks it (release37.go).
+- name-code: EAMC27226
+  name: GitHub Link
+  operator: portfolio.github.link
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27226, expects: EAMV27404, returns: EAMV27407}
+
+# EAMC27227 - GitHub Get: the GitHub link as the git operator last reported it (release37.go).
+- name-code: EAMC27227
+  name: GitHub Get
+  operator: portfolio.github.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27227, expects: EAMV27405, returns: EAMV27407}
+
+# EAMC27228 - GitHub Report: the git operator reports a link check: linked, needs_approval or refused (release37.go).
+- name-code: EAMC27228
+  name: GitHub Report
+  operator: portfolio.github.report
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27228, expects: EAMV27406, returns: EAMV27407}
