@@ -2308,3 +2308,43 @@
     - EAIC28667
     - EAIC28668
     - EAIC28669
+
+# Release 36, day one: tiles for the first-run, Evo draft, draft review and pilot pages.
+- name-code: EAIT31201
+  name: First Run
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28701
+    - EAIC28702
+    - EAIC28703
+    - EAIC28704
+    - EAIC28705
+
+- name-code: EAIT31202
+  name: Evo Draft
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28706
+    - EAIC28707
+    - EAIC28708
+    - EAIC28715
+
+- name-code: EAIT31203
+  name: Draft Review
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28710
+    - EAIC28711
+    - EAIC28712
+    - EAIC28709
+
+- name-code: EAIT31204
+  name: Pilot Scorecard
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28713
+    - EAIC28714

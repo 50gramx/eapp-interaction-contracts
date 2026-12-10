@@ -3630,3 +3630,54 @@
   name: Company Verification Status
   type: ELVT1007
   default: 'Not verified'
+
+# Release 36, day one: what the Scope and pilot pages hold.
+- name-code: EAIV31201
+  name: Scope Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31202
+  name: Scope Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31203
+  name: Scope Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31205
+  name: Pilot Read
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31206
+  name: Scope Picks
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31207
+  name: Scope Key
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31208
+  name: Space Start Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31209
+  name: Space Key
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31210
+  name: Space Start Answer
+  type: ELVT1021
+  modelled: true
+  default: {}

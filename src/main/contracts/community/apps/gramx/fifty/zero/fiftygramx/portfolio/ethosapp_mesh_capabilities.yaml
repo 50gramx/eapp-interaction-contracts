@@ -1941,3 +1941,83 @@
   mode: action
   scope: gramx
   mesh: {context: discover, method: EAMC27209, expects: EAMV27392, returns: EAMV27393}
+
+# EAMC27211 - Scope Start: release 36, day one (release36.go)
+- name-code: EAMC27211
+  name: Scope Start
+  operator: portfolio.scope.start
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27211, expects: EAMV27396, returns: EAMV27397}
+
+# EAMC27212 - Scope Evo: release 36, day one (release36.go)
+- name-code: EAMC27212
+  name: Scope Evo
+  operator: portfolio.scope.evo
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27212, expects: EAMV27396, returns: EAMV27397}
+
+# EAMC27213 - Scope Answer: release 36, day one (release36.go)
+- name-code: EAMC27213
+  name: Scope Answer
+  operator: portfolio.scope.answer
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27213, expects: EAMV27396, returns: EAMV27397}
+
+# EAMC27214 - Scope Get: release 36, day one (release36.go)
+- name-code: EAMC27214
+  name: Scope Get
+  operator: portfolio.scope.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27214, expects: EAMV27396, returns: EAMV27397}
+
+# EAMC27215 - Scope Accept: release 36, day one (release36.go)
+- name-code: EAMC27215
+  name: Scope Accept
+  operator: portfolio.scope.accept
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27215, expects: EAMV27396, returns: EAMV27397}
+
+# EAMC27216 - Scope Start Empty: release 36, day one (release36.go)
+- name-code: EAMC27216
+  name: Scope Start Empty
+  operator: portfolio.scope.start_empty
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27216, expects: EAMV27396, returns: EAMV27397}
+
+# EAMC27217 - Pilot Propose: release 36, day one (release36.go)
+- name-code: EAMC27217
+  name: Pilot Propose
+  operator: portfolio.pilot.propose
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27217, expects: EAMV27396, returns: EAMV27397}
+
+# EAMC27218 - Pilot Accept: release 36, day one (release36.go)
+- name-code: EAMC27218
+  name: Pilot Accept
+  operator: portfolio.pilot.accept
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27218, expects: EAMV27396, returns: EAMV27397}
+
+# EAMC27219 - Pilot Get: release 36, day one (release36.go)
+- name-code: EAMC27219
+  name: Pilot Get
+  operator: portfolio.pilot.get
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27219, expects: EAMV27396, returns: EAMV27397}
+
+# EAMC27220 - Pilot Review: release 36, day one (release36.go)
+- name-code: EAMC27220
+  name: Pilot Review
+  operator: portfolio.pilot.review
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC27220, expects: EAMV27396, returns: EAMV27397}

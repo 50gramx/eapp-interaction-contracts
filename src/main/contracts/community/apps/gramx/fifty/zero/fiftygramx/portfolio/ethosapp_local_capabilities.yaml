@@ -13323,3 +13323,147 @@
     steps:
       - command: "open-page"
         page: "EAIP27069"
+
+# Release 36, day one: what each button does.
+- name-code: EALC31201
+  name: Draft My Board
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28601
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28603
+      value: EAIV31203
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27211
+      request: EAIV31201
+      assign-to: EAIV31202
+
+- name-code: EALC31202
+  name: Start Empty From Draft
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28601
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28602
+      value: EAIV31202.eamvt28618.id
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27216
+      request: EAIV31201
+      assign-to: EAIV31202
+    - command: open-page
+      page: EAIP27001
+      title: Portfolio
+
+- name-code: EALC31203
+  name: Accept Draft
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28601
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28602
+      value: EAIV31202.eamvt28618.id
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28609
+      value: EAIV31207
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28608
+      value: EAIV31206
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27215
+      request: EAIV31201
+      assign-to: EAIV31202
+    - command: open-page
+      page: EAIP27001
+      title: Portfolio
+
+- name-code: EALC31204
+  name: Load Pilot Scorecard
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28601
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27219
+      request: EAIV31201
+      assign-to: EAIV31205
+
+- name-code: EALC31205
+  name: Open Evo Draft
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27071
+      title: Tell Evo about a project
+
+- name-code: EALC31206
+  name: Open Draft Review
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27072
+      title: Check Evo's draft
+
+- name-code: EALC31207
+  name: Start Empty Space
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV31208
+      key: EAMVT28314
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31208
+      key: EAMVT28315
+      value: EAIV31209
+    - command: set-map-value
+      target-map: EAIV31208
+      key: EAMVT28316
+      value: 'empty'
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27157
+      request: EAIV31208
+      assign-to: EAIV31210
+    - command: open-page
+      page: EAIP27001
+      title: Portfolio

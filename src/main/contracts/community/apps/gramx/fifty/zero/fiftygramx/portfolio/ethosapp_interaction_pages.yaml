@@ -965,3 +965,37 @@
     name-code: EIC1005
     children-components:
     - EAIT27165
+
+# Release 36, day one: the first-run, Evo draft, draft review and pilot scorecard pages.
+- name-code: EAIP27070
+  name: First Run
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT31201
+
+- name-code: EAIP27071
+  name: Evo Draft
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT31202
+
+- name-code: EAIP27072
+  name: Draft Review
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT31203
+
+- name-code: EAIP27073
+  name: Pilot Scorecard
+  navigation:
+    section: "Portfolio"
+    label: Pilot scorecard
+    order: 111
+  on-appear: EALC31204
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT31204

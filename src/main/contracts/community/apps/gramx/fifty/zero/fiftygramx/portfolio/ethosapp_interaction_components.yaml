@@ -11415,3 +11415,123 @@
     label: "Works with"
     on-click: EALC27723
 
+# Release 36, day one: the components of the first-run, Evo draft, draft review and pilot pages.
+- name-code: EAIC28701
+  name: First Run Heading
+  component:
+    name-code: EIC1004
+    label: Bring your work in
+
+- name-code: EAIC28702
+  name: First Run Intro
+  component:
+    name-code: EIC1020
+    text: Tell Evo about the project, or start empty. Nothing is saved until you accept it.
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28703
+  name: Tell Evo Button
+  component:
+    name-code: EIC1006
+    label: Tell Evo about a project
+    on-click: EALC31205
+
+- name-code: EAIC28704
+  name: Company Key Field
+  component:
+    name-code: EIC1009
+    label: Company key
+    hint-text: Three to five letters, for example KLN
+    text-bind: EAIV31209
+
+- name-code: EAIC28705
+  name: Start Empty Button
+  component:
+    name-code: EIC1006
+    label: Start empty
+    on-click: EALC31207
+
+- name-code: EAIC28706
+  name: Scope Text Field
+  component:
+    name-code: EIC1009
+    label: What is the project?
+    hint-text: 'A few words, for example: a clinic booking app'
+    text-bind: EAIV31203
+
+- name-code: EAIC28707
+  name: Draft Button
+  component:
+    name-code: EIC1006
+    label: Draft my board
+    on-click: EALC31201
+
+- name-code: EAIC28708
+  name: Draft Summary
+  component:
+    name-code: EIC1020
+    text: EAIV31202.eamvt28614
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28709
+  name: Check Draft Button
+  component:
+    name-code: EIC1006
+    label: Check Evo's draft
+    on-click: EALC31206
+
+- name-code: EAIC28710
+  name: Draft Stories List
+  component:
+    name-code: EIC1026
+    source: EAIV31202.eamvt28621
+    title-field: title
+    subtitle-field: estimate
+    empty-message: Evo has not proposed stories yet.
+
+- name-code: EAIC28711
+  name: Backlog Count
+  component:
+    name-code: EIC1031
+    value: EAIV31202.eamvt28622
+    label: In the backlog
+    status: neutral
+
+- name-code: EAIC28712
+  name: Accept Draft Button
+  component:
+    name-code: EIC1006
+    label: Accept and create board
+    on-click: EALC31203
+
+- name-code: EAIC28713
+  name: Pilot Heading
+  component:
+    name-code: EIC1004
+    label: Pilot scorecard
+
+- name-code: EAIC28714
+  name: Pilot Measures Table
+  component:
+    name-code: EIC1032
+    source: EAIV31205.eamvt28623
+    columns:
+    - Measure
+    - Target
+    - Actual
+    - Status
+    fields:
+    - name
+    - target
+    - actual
+    - status
+    empty-message: No pilot measures yet. Evo proposes three or four on day one.
+
+- name-code: EAIC28715
+  name: Start Empty From Draft Button
+  component:
+    name-code: EIC1006
+    label: Start empty from this draft
+    on-click: EALC31202

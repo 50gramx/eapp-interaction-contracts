@@ -7231,3 +7231,137 @@
       name: error
       type: ELVT1007
       default: ""
+
+# EAMV27396 - Scope Request: release 36, day one, Scope and the pilot scorecard (release36.go)
+- name-code: EAMV27396
+  name: Scope Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28601
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28602
+      name: session
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28603
+      name: text
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28604
+      name: answer
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28605
+      name: evo
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28606
+      name: question
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28607
+      name: proposal
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28608
+      name: picks
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28609
+      name: key
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28610
+      name: measures
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28611
+      name: space
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28612
+      name: way
+      type: ELVT1007
+      default: ""
+
+# EAMV27397 - Scope Answer: release 36, day one, Scope and the pilot scorecard (release36.go)
+- name-code: EAMV27397
+  name: Scope Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28613
+      name: status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28614
+      name: summary
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28615
+      name: question
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28616
+      name: offer
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28617
+      name: pay
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28618
+      name: session
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28619
+      name: project
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28620
+      name: sprint
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28621
+      name: stories
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28622
+      name: backlog_count
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28623
+      name: measures
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28624
+      name: pilot
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28625
+      name: due
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28626
+      name: personas
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28627
+      name: themes
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28628
+      name: epics
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT28629
+      name: vision
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28630
+      name: error
+      type: ELVT1007
+      default: ""
