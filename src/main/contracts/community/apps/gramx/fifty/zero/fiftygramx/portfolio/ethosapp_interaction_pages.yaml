@@ -671,6 +671,7 @@
     - "EAIT27160"
     - "EAIT27124"
     - "EAIT27125"
+    - "EAIT31204"
 
 # Release 23, roles: opened from Settings; loads the company's people and my roles.
 - name-code: "EAIP27044"

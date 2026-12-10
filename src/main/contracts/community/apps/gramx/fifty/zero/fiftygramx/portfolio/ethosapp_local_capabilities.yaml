@@ -9814,6 +9814,8 @@
         capability: "EAMC27150"
         request: "EAIV27528"
         assign-to: "EAIV27529"
+      - command: "call"
+        capability: "EALC31204"
 
 # Release 23, roles.
 - name-code: "EALC27551"
