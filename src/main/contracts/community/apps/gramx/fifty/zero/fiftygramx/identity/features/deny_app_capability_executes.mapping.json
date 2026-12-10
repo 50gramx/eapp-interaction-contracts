@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_deny_app_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Deny App capability executes",
+  "capability": "EALC31017",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31069"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31069 is populated",
+    "state": "EAIV31069 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31017",
+    "When capability EALC31017 (Deny App) is invoked": "EALC31017",
+    "Then EAIV31069 (Authorize Answer) is not empty": "EAIV31069"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31017"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31069"
+    }
+  ]
+}
