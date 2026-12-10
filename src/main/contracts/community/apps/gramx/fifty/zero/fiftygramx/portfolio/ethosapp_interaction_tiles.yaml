@@ -2451,6 +2451,9 @@
 
 - name-code: "EAIT27901"
   name: "Item Serves"
+  conditions:
+  - name-code: EAIV27017
+    value: story
   composition:
     name-code: "EIC1005"
     children-components:
@@ -2464,6 +2467,9 @@
 
 - name-code: "EAIT27902"
   name: "Item Changed"
+  conditions:
+  - name-code: EAIV27017
+    value: story
   composition:
     name-code: "EIC1005"
     children-components:
@@ -2472,6 +2478,9 @@
 
 - name-code: "EAIT27903"
   name: "Epic Priority"
+  conditions:
+  - name-code: EAIV27017
+    value: epic
   composition:
     name-code: "EIC1005"
     children-components:
