@@ -3778,3 +3778,7 @@
   type: ELVT1007
   default: ""
 
+- name-code: EAIV28821
+  name: Run Amount Text
+  type: ELVT1007
+  default: ""

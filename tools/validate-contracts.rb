@@ -50,10 +50,36 @@ end
 stale = known.keys.reject { |k| File.exist?(k) }
 stale.each { |k| puts "::warning::known-invalid entry no longer exists: #{k}" }
 
-if failed.empty?
-  puts 'every contract file is UTF-8 and parses'
+# Within one app's folder, a top-level name-code must be unique. A duplicate makes the
+# app resolve one of the two entries to the wrong part, with no error (10 Dec 2026:
+# EAIC28701 was defined twice in Portfolio's components). Kit codes inside a component
+# (EIC1041 and the like) are not top-level, so they are not counted.
+by_app = Hash.new { |h, k| h[k] = Hash.new { |g, c| g[c] = [] } }
+Dir.glob(File.join(root, '**', '*.{yaml,yml}')).sort.each do |f|
+  doc = begin
+    YAML.safe_load(File.binread(f).force_encoding('UTF-8'), aliases: true, permitted_classes: [Date, Time, Symbol])
+  rescue StandardError
+    nil
+  end
+  next unless doc.is_a?(Array)
+  doc.each do |entry|
+    next unless entry.is_a?(Hash) && entry['name-code']
+    by_app[File.dirname(f)][entry['name-code'].to_s] << File.basename(f)
+  end
+end
+duplicates = []
+by_app.each do |app, codes|
+  codes.each { |code, files| duplicates << [app, code, files] if files.size > 1 }
+end
+duplicates.each do |app, code, files|
+  puts "::error::duplicate name-code #{code} in #{app}: #{files.join(', ')}"
+end
+
+if failed.empty? && duplicates.empty?
+  puts 'every contract file is UTF-8 and parses, and no app repeats a name-code'
 else
   failed.each { |f, e| puts "::error file=#{f}::#{e}" }
-  puts "#{failed.size} contract file(s) would be dropped whole by the app"
+  puts "#{failed.size} contract file(s) would be dropped whole by the app" unless failed.empty?
+  puts "#{duplicates.size} name-code(s) repeated within an app" unless duplicates.empty?
   exit 1
 end

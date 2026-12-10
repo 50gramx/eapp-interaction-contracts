@@ -2357,7 +2357,7 @@
     name-code: "EIC1005"
     children-components:
     - "EAIC28700"
-    - "EAIC28701"
+    - "EAIC28840"
 
 - name-code: "EAIT27210"
   name: "Portfolio Terms Tile"
@@ -2404,14 +2404,6 @@
     - EAIC28825
     - EAIC28826
     - EAIC28827
-
-- name-code: EAIT28802
-  name: Agent Run
-  about: "One agent run, its status, steps and the open question"
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC28818
 
 - name-code: EAIT28803
   name: Link GitHub Entry

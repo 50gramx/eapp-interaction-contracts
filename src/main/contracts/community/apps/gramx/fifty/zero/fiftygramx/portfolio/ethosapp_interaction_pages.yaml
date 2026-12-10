@@ -1020,13 +1020,6 @@
     children-components:
       - "EAIT27210"
 
-- name-code: EAIP28801
-  name: Agent Run
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIT28802
-
 - name-code: EAIP28802
   name: Link GitHub
   composition:

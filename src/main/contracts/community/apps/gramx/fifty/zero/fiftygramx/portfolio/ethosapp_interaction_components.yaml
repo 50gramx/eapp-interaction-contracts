@@ -11547,7 +11547,7 @@
     text: Say what you are building. Evo drafts the project, the first sprint and its stories for you to accept.
     tone: agent
 
-- name-code: EAIC28701
+- name-code: EAIC28840
   name: Sprint Health Card
   component:
     name-code: EIC1042
@@ -11716,35 +11716,7 @@
   component:
     name-code: EIC1006
     label: "Open the agent run"
-    on-click: "EALC28808"
-
-- name-code: EAIC28818
-  name: Run Card
-  component:
-    name-code: EIC1042
-    title: "Agent run"
-    subtitle: "Planned by Evo"
-    pill: "EAIV28812"
-    pill-tone: "neutral"
-    children-components:
-    - EAIC28819
-    - EAIC28820
-
-- name-code: EAIC28819
-  name: Run Message Banner
-  component:
-    name-code: EIC1041
-    title: "Status"
-    text: "EAIV28802"
-    tone: "info"
-
-- name-code: EAIC28820
-  name: Run Steps
-  component:
-    name-code: EIC1020
-    text: "EAIV28816"
-    variant: "body01"
-    color: "on-surface-subtle"
+    on-click: "EALC27680"
 
 - name-code: EAIC28821
   name: GitHub Intro Banner
