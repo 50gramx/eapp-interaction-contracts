@@ -4054,3 +4054,9 @@
   default: ""
   modelled: true
 
+# Design parity (11 Dec): the Reports product filter (reports.get product, EAMVT28746).
+- name-code: EAIV28881
+  name: Reports Product
+  type: ELVT1007
+  default: ""
+  modelled: true

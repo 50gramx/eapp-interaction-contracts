@@ -2535,3 +2535,13 @@
     - "EAIC28950"
     - "EAIC28951"
     - "EAIC28952"
+
+# Design parity (11 Dec): Reports filter tile.
+- name-code: "EAIT31206"
+  name: "Reports filter"
+  about: "The product the reports are for"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC28953"
+    - "EAIC28954"

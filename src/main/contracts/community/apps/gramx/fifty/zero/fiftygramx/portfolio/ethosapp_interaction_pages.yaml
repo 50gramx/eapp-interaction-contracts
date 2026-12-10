@@ -861,6 +861,7 @@
   composition:
     name-code: EIC1005
     children-components:
+    - "EAIT31206"
     - EAIT27148
     - "EAIT27904"
 
