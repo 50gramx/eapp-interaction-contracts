@@ -10896,6 +10896,19 @@
     name-code: EIC1004
     label: Research
 
+# Design parity (10 Dec): the board tile names its action, and Home's ceremony card has a heading.
+- name-code: EAIC28509
+  name: Move To Heading
+  component:
+    name-code: EIC1004
+    label: "Move to…"
+
+- name-code: EAIC28510
+  name: Next Ceremony Heading
+  component:
+    name-code: EIC1004
+    label: "Next ceremony"
+
 # Board: move a story (tile EAIT31100)
 - name-code: EAIC28500
   name: Move Pick List
