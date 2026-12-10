@@ -6792,6 +6792,10 @@
       name: runs
       type: ELVT1007
       default: ""
+    - name-code: EAMVT28667
+      name: steps
+      type: ELVT1007
+      default: ""
 
 # EAMV27383 - Run Answer: release 31, agent run detail (release31.go)
 - name-code: EAMV27383
