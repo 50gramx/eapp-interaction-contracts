@@ -674,6 +674,10 @@
 # Release 24, getting in: company spaces, first run and invitations on one page.
 - name-code: "EAIP27045"
   name: "Company spaces"
+  navigation:
+    section: "Portfolio"
+    label: "Company spaces"
+    order: 170
   on-appear: "EALC27559"
   composition:
     name-code: "EIC1005"
