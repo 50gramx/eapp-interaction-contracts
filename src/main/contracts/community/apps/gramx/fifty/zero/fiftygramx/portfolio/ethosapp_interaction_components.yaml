@@ -8075,6 +8075,7 @@
     source: "EAIV27501.eamvt28184"
     title-field: "title"
     subtitle-field: "sprint_title"
+    caption-field: "detail"
     trailing-text-field: "priority_label"
     on-item-tap: "EALC27538"
     empty-message: "The backlog is empty. Stories join it when a sprint is planned."
