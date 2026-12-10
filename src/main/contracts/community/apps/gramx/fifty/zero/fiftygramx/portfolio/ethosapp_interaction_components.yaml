@@ -11778,3 +11778,32 @@
     label: "Link GitHub"
     on-click: "EALC28807"
 
+- name-code: EAIC28850
+  name: Run Steps Heading
+  component:
+    name-code: EIC1004
+    label: Steps
+
+- name-code: EAIC28851
+  name: Run Steps List
+  component:
+    name-code: EIC1026
+    source: EAIV28850
+    title-field: title
+    subtitle-field: subtitle
+    empty-message: 'No steps yet.'
+
+- name-code: EAIC28852
+  name: Run Steps Note
+  component:
+    name-code: EIC1020
+    text: EAIV28851
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28853
+  name: Run Refresh Button
+  component:
+    name-code: EIC1006
+    label: Refresh
+    on-click: EALC27680

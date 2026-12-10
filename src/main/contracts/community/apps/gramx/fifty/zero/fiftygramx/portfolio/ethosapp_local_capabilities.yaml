@@ -12433,6 +12433,8 @@
         capability: EALC27632
       - command: call
         capability: EALC27679
+      - command: call
+        capability: EALC28820
 
 - name-code: EALC31001
   name: Open Strategic Themes
@@ -13855,3 +13857,38 @@
           target: EAIV28809
           value: "Checking"
 
+
+# Run steps (10 Dec 2026): reads Evo's steps for the run on the agent run page; a refusal or a missing
+# run leaves the note saying why, and the steps empty.
+- name-code: EALC28820
+  name: Load Run Steps
+  context:
+    steps:
+    - command: set
+      target: EAIV28852
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28852
+      key: EAMVT6046
+      value: EAIV27610.eamvt28500.run_id
+    - command: set-map-value
+      target-map: EAIV28852
+      key: EAMVT6047
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      app: epn/epn_agent_chat
+      error-to: EAIV28851
+      on-error:
+        - command: set
+          target: EAIV28850
+          value: []
+        - command: return
+      capability: EAMC6008
+      request: EAIV28852
+      assign-to: EAIV28853
+    - command: set
+      target: EAIV28850
+      value: EAIV28853.eamvt6050
+    - command: set
+      target: EAIV28851
+      value: EAIV28853.eamvt6051

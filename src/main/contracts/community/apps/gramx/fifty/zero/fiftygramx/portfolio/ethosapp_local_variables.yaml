@@ -3782,3 +3782,26 @@
   name: Run Amount Text
   type: ELVT1007
   default: ""
+
+# Run steps (10 Dec 2026): Evo's steps for the story's run, read through the chat app's Run Steps door.
+- name-code: EAIV28850
+  name: Run Steps
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV28851
+  name: Run Steps Note
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV28852
+  name: Run Steps Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV28853
+  name: Run Steps Answer
+  type: ELVT1021
+  modelled: true
+  default: {}

@@ -91,3 +91,13 @@
     method: EAMC6007
     expects: EAMV6013
     returns: EAMV6014
+
+# EAMC6008 - Run Steps: one durable run's steps (Evo's run store), by a person in the run's gramx.
+# The steps are rows {title, subtitle, status}; found is "yes" or "no" with tell_user saying why.
+- name-code: EAMC6008
+  name: Run Steps
+  mesh:
+    context: discover
+    method: EAMC6008
+    expects: EAMV6015
+    returns: EAMV6016
