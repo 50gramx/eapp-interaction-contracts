@@ -15,3 +15,15 @@
       - EAIT15002
       - EAIT15003
       - EAIT15004
+
+- name-code: EAIP15002
+  name: Licences Page
+  navigation:
+    heading: Gramx
+    label: Licences
+    order: 86
+  on-appear: EALC15055
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIT15008

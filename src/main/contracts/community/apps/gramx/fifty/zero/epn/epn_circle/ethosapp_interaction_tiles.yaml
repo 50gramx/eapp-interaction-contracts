@@ -70,3 +70,11 @@
     name-code: EIC1005
     children-components:
       - EAIC15080
+
+- name-code: EAIT15008
+  name: Licences Tile
+  about: The gramx's licences and the operators it may accept; admins only (the daemon sends no rows to anyone else)
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC15130

@@ -681,3 +681,155 @@
         capability: EAMC15005
         request: EAIV15033
         assign-to: EAIV15027
+
+# LICENCES (the Licences page; daemon licence_gramx.go). Every action is one change on
+# EAMC15005 with the open gramx as the request's gramx. The row picked on the page fills
+# EAIV15034 (Pick Owned Row, EALC15021): an owner row is "licensee|operator" (approve,
+# revoke); a row the gramx may accept is the operator id (accept). Accepting asks in the
+# gramx: the terms are on an Evo card there, and the acceptance is signed only when an
+# admin presses Accept on that card.
+
+# Refresh the rows of the open gramx on arrival (the Licences page's on-appear).
+- name-code: EALC15055
+  name: Open Licences
+  context:
+    steps:
+      - command: mesh-invoke
+        capability: EAMC15002
+        request: EAIV15026
+        assign-to: EAIV15027
+
+# Approve a pending licence (owner admin). Approval terms only; the daemon refuses paid.
+- name-code: EALC15050
+  name: Approve Licence
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: licence.approve
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Revoke a licence (owner admin). Copies already taken keep running; new installs stop.
+- name-code: EALC15051
+  name: Revoke Licence
+  context:
+    steps:
+      - command: confirm
+        title: Revoke this licence?
+        message: New installs of the operator for that gramx stop. Copies already taken keep running.
+        confirm-label: Revoke
+        destructive: true
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: licence.revoke
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Accept the terms for personal use (licensee admin): asks on an Evo card in the gramx.
+- name-code: EALC15052
+  name: Accept Terms Personal
+  context:
+    steps:
+      - command: confirm
+        title: Accept these terms for personal use?
+        message: The terms are on an Evo card in this gramx. Accept them there; this gram signs the acceptance then, not now.
+        confirm-label: Ask in the gramx
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: licence.accept.personal
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Accept the terms for commercial use (licensee admin): asks on an Evo card in the gramx.
+- name-code: EALC15053
+  name: Accept Terms Commercial
+  context:
+    steps:
+      - command: confirm
+        title: Accept these terms for commercial use?
+        message: The terms are on an Evo card in this gramx. Accept them there; this gram signs the acceptance then, not now.
+        confirm-label: Ask in the gramx
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: licence.accept.commercial
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# The licence summary for the owner gramx (owner admin): counts in the gramx summary.
+- name-code: EALC15054
+  name: Licence Summary
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: licence.state
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027

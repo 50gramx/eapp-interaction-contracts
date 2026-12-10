@@ -870,3 +870,94 @@
     title-field: title
     subtitle-field: subtitle
     trailing-text-field: trailing
+
+# LICENCES PAGE (EAIP15002 -> EAIT15008 -> EAIC15130 card). Rows are the gramx's
+# licences (owner admin) and the operators it may accept (licensee admin).
+- name-code: EAIC15120
+  name: Licence Header
+  component:
+    name-code: EIC1020
+    text: "Licences: admins accept terms before first use, and approve or revoke licences for the gramx. Tap a row to pick it."
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15121
+  name: Licence Rows List
+  component:
+    name-code: EIC1026
+    source: EAIV15027.eamvt15027
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC15021
+
+- name-code: EAIC15122
+  name: Licence Selected Label
+  component:
+    name-code: EIC1020
+    text: EAIV15034
+    variant: code01
+
+- name-code: EAIC15123
+  name: Accept Personal Button
+  component:
+    name-code: EIC1006
+    label: Accept terms for personal use
+    on-click: EALC15052
+
+- name-code: EAIC15124
+  name: Accept Commercial Button
+  component:
+    name-code: EIC1008
+    label: Accept terms for commercial use
+    on-click: EALC15053
+
+- name-code: EAIC15125
+  name: Approve Licence Button
+  component:
+    name-code: EIC1008
+    label: Approve selected
+    on-click: EALC15050
+
+- name-code: EAIC15126
+  name: Revoke Licence Button
+  component:
+    name-code: EIC1008
+    label: Revoke selected
+    on-click: EALC15051
+
+- name-code: EAIC15127
+  name: Licence Summary Button
+  component:
+    name-code: EIC1008
+    label: Licence summary
+    on-click: EALC15054
+
+- name-code: EAIC15128
+  name: Licence Buttons Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC15123
+      - EAIC15124
+      - EAIC15125
+      - EAIC15126
+      - EAIC15127
+
+- name-code: EAIC15129
+  name: Licence Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC15120
+      - EAIC15121
+      - EAIC15122
+      - EAIC15128
+
+- name-code: EAIC15130
+  name: Licence Card
+  component:
+    name-code: EIC1023
+    child: EAIC15129
+    color: layer-02
