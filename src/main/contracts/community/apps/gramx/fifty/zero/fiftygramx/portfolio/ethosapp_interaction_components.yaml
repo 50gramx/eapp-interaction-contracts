@@ -12020,3 +12020,212 @@
     name-code: "EIC1020"
     text: "Progress is the share of the stories serving a key result that are done. A key result no story serves shows no progress."
     variant: "body01"
+
+# Design parity (11 Dec): Home lists.
+- name-code: "EAIC28926"
+  name: "Home Agents working now Header"
+  component:
+    name-code: "EIC1004"
+    label: "Agents working now"
+
+- name-code: "EAIC28927"
+  name: "Home Agents working now List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV28855.eamvt28714"
+    title-field: "title"
+    subtitle-field: "detail"
+    empty-message: "Nothing here."
+
+- name-code: "EAIC28928"
+  name: "Home Agents working now Error"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV28856"
+    variant: "body01"
+    color: "negative"
+
+- name-code: "EAIC28929"
+  name: "Home Roadmap changes Header"
+  component:
+    name-code: "EIC1004"
+    label: "Roadmap changes"
+
+- name-code: "EAIC28930"
+  name: "Home Roadmap changes List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV28858.eamvt28727"
+    title-field: "title"
+    subtitle-field: "detail"
+    empty-message: "Nothing here."
+
+- name-code: "EAIC28931"
+  name: "Home Roadmap changes Error"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV28859"
+    variant: "body01"
+    color: "negative"
+
+- name-code: "EAIC28932"
+  name: "Home Themes off track Header"
+  component:
+    name-code: "EIC1004"
+    label: "Themes off track"
+
+- name-code: "EAIC28933"
+  name: "Home Themes off track List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV28861.eamvt28722"
+    title-field: "title"
+    subtitle-field: "detail"
+    empty-message: "Nothing here."
+
+- name-code: "EAIC28934"
+  name: "Home Themes off track Error"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV28862"
+    variant: "body01"
+    color: "negative"
+
+- name-code: "EAIC28935"
+  name: "Home Epics waiting for go / no-go Header"
+  component:
+    name-code: "EIC1004"
+    label: "Epics waiting for go / no-go"
+
+- name-code: "EAIC28936"
+  name: "Home Epics waiting for go / no-go List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV28864.eamvt28722"
+    title-field: "title"
+    subtitle-field: "detail"
+    empty-message: "Nothing here."
+
+- name-code: "EAIC28937"
+  name: "Home Epics waiting for go / no-go Error"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV28865"
+    variant: "body01"
+    color: "negative"
+
+- name-code: "EAIC28938"
+  name: "Home Waiting for your acceptance Header"
+  component:
+    name-code: "EIC1004"
+    label: "Waiting for your acceptance"
+
+- name-code: "EAIC28939"
+  name: "Home Waiting for your acceptance List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV28867.eamvt28722"
+    title-field: "title"
+    subtitle-field: "detail"
+    empty-message: "Nothing here."
+
+- name-code: "EAIC28940"
+  name: "Home Waiting for your acceptance Error"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV28868"
+    variant: "body01"
+    color: "negative"
+
+- name-code: "EAIC28941"
+  name: "Home Decisions proposed Header"
+  component:
+    name-code: "EIC1004"
+    label: "Decisions proposed"
+
+- name-code: "EAIC28942"
+  name: "Home Decisions proposed List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV28870.eamvt28722"
+    title-field: "title"
+    subtitle-field: "detail"
+    empty-message: "Nothing here."
+
+- name-code: "EAIC28943"
+  name: "Home Decisions proposed Error"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV28871"
+    variant: "body01"
+    color: "negative"
+
+- name-code: "EAIC28944"
+  name: "Home Runway behind features Header"
+  component:
+    name-code: "EIC1004"
+    label: "Runway behind features"
+
+- name-code: "EAIC28945"
+  name: "Home Runway behind features List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV28873.eamvt28722"
+    title-field: "title"
+    subtitle-field: "detail"
+    empty-message: "Nothing here."
+
+- name-code: "EAIC28946"
+  name: "Home Runway behind features Error"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV28874"
+    variant: "body01"
+    color: "negative"
+
+- name-code: "EAIC28947"
+  name: "Home Feedback in Header"
+  component:
+    name-code: "EIC1004"
+    label: "Feedback in"
+
+- name-code: "EAIC28948"
+  name: "Home Feedback in List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV28876.eamvt28722"
+    title-field: "title"
+    subtitle-field: "detail"
+    empty-message: "Nothing here."
+
+- name-code: "EAIC28949"
+  name: "Home Feedback in Error"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV28877"
+    variant: "body01"
+    color: "negative"
+
+- name-code: "EAIC28950"
+  name: "Home Spend against business cases Header"
+  component:
+    name-code: "EIC1004"
+    label: "Spend against business cases"
+
+- name-code: "EAIC28951"
+  name: "Home Spend against business cases List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV28879.eamvt28731"
+    title-field: "title"
+    subtitle-field: "detail"
+    empty-message: "Nothing here."
+
+- name-code: "EAIC28952"
+  name: "Home Spend against business cases Error"
+  component:
+    name-code: "EIC1020"
+    text: "EAIV28880"
+    variant: "body01"
+    color: "negative"
+

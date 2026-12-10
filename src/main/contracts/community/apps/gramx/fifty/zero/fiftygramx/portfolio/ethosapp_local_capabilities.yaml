@@ -9863,6 +9863,8 @@
         capability: "EALC31204"
       - command: "call"
         capability: "EALC27905"
+      - command: "call"
+        capability: "EALC28830"
 
 # Release 23, roles.
 - name-code: "EALC27551"
@@ -14149,3 +14151,223 @@
         capability: "EAMC27423"
         request: "EAIV27914"
         assign-to: "EAIV27906"
+
+# Design parity (11 Dec): Home lists (release 39): one loader per list; the root is called from Load home.
+- name-code: EALC28821
+  name: Load Home Agents working now
+  context:
+    steps:
+    - command: set
+      target: EAIV28854
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28854
+      key: EAMVT28713
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV28856
+      on-error:
+        - command: return
+      capability: EAMC28001
+      request: EAIV28854
+      assign-to: EAIV28855
+
+- name-code: EALC28822
+  name: Load Home Roadmap changes
+  context:
+    steps:
+    - command: set
+      target: EAIV28857
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28857
+      key: EAMVT28724
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV28859
+      on-error:
+        - command: return
+      capability: EAMC28003
+      request: EAIV28857
+      assign-to: EAIV28858
+
+- name-code: EALC28823
+  name: Load Home Themes off track
+  context:
+    steps:
+    - command: set
+      target: EAIV28860
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28860
+      key: EAMVT28719
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV28860
+      key: EAMVT28720
+      value: themes_off_track
+    - command: mesh-invoke
+      error-to: EAIV28862
+      on-error:
+        - command: return
+      capability: EAMC28002
+      request: EAIV28860
+      assign-to: EAIV28861
+
+- name-code: EALC28824
+  name: Load Home Epics waiting for go / no-go
+  context:
+    steps:
+    - command: set
+      target: EAIV28863
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28863
+      key: EAMVT28719
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV28863
+      key: EAMVT28720
+      value: epics_go_no_go
+    - command: mesh-invoke
+      error-to: EAIV28865
+      on-error:
+        - command: return
+      capability: EAMC28002
+      request: EAIV28863
+      assign-to: EAIV28864
+
+- name-code: EALC28825
+  name: Load Home Waiting for your acceptance
+  context:
+    steps:
+    - command: set
+      target: EAIV28866
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28866
+      key: EAMVT28719
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV28866
+      key: EAMVT28720
+      value: features_awaiting_acceptance
+    - command: mesh-invoke
+      error-to: EAIV28868
+      on-error:
+        - command: return
+      capability: EAMC28002
+      request: EAIV28866
+      assign-to: EAIV28867
+
+- name-code: EALC28826
+  name: Load Home Decisions proposed
+  context:
+    steps:
+    - command: set
+      target: EAIV28869
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28869
+      key: EAMVT28719
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV28869
+      key: EAMVT28720
+      value: decisions_proposed
+    - command: mesh-invoke
+      error-to: EAIV28871
+      on-error:
+        - command: return
+      capability: EAMC28002
+      request: EAIV28869
+      assign-to: EAIV28870
+
+- name-code: EALC28827
+  name: Load Home Runway behind features
+  context:
+    steps:
+    - command: set
+      target: EAIV28872
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28872
+      key: EAMVT28719
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV28872
+      key: EAMVT28720
+      value: runway_behind
+    - command: mesh-invoke
+      error-to: EAIV28874
+      on-error:
+        - command: return
+      capability: EAMC28002
+      request: EAIV28872
+      assign-to: EAIV28873
+
+- name-code: EALC28828
+  name: Load Home Feedback in
+  context:
+    steps:
+    - command: set
+      target: EAIV28875
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28875
+      key: EAMVT28719
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV28875
+      key: EAMVT28720
+      value: feedback_in
+    - command: mesh-invoke
+      error-to: EAIV28877
+      on-error:
+        - command: return
+      capability: EAMC28002
+      request: EAIV28875
+      assign-to: EAIV28876
+
+- name-code: EALC28829
+  name: Load Home Spend against business cases
+  context:
+    steps:
+    - command: set
+      target: EAIV28878
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28878
+      key: EAMVT28729
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV28880
+      on-error:
+        - command: return
+      capability: EAMC28004
+      request: EAIV28878
+      assign-to: EAIV28879
+
+- name-code: EALC28830
+  name: Load Home lists
+  context:
+    steps:
+    - command: call
+      capability: EALC28821
+    - command: call
+      capability: EALC28822
+    - command: call
+      capability: EALC28823
+    - command: call
+      capability: EALC28824
+    - command: call
+      capability: EALC28825
+    - command: call
+      capability: EALC28826
+    - command: call
+      capability: EALC28827
+    - command: call
+      capability: EALC28828
+    - command: call
+      capability: EALC28829
+

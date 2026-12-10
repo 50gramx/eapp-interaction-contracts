@@ -3890,3 +3890,167 @@
   type: ELVT1021
   modelled: true
   default: {}
+
+# Design parity (11 Dec): Home lists (release 39).
+- name-code: EAIV28854
+  name: Home Agents working now Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28855
+  name: Home Agents working now Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28856
+  name: Home Agents working now Error
+  type: ELVT1007
+  default: ""
+  modelled: true
+
+- name-code: EAIV28857
+  name: Home Roadmap changes Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28858
+  name: Home Roadmap changes Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28859
+  name: Home Roadmap changes Error
+  type: ELVT1007
+  default: ""
+  modelled: true
+
+- name-code: EAIV28860
+  name: Home Themes off track Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28861
+  name: Home Themes off track Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28862
+  name: Home Themes off track Error
+  type: ELVT1007
+  default: ""
+  modelled: true
+
+- name-code: EAIV28863
+  name: Home Epics waiting for go / no-go Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28864
+  name: Home Epics waiting for go / no-go Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28865
+  name: Home Epics waiting for go / no-go Error
+  type: ELVT1007
+  default: ""
+  modelled: true
+
+- name-code: EAIV28866
+  name: Home Waiting for your acceptance Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28867
+  name: Home Waiting for your acceptance Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28868
+  name: Home Waiting for your acceptance Error
+  type: ELVT1007
+  default: ""
+  modelled: true
+
+- name-code: EAIV28869
+  name: Home Decisions proposed Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28870
+  name: Home Decisions proposed Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28871
+  name: Home Decisions proposed Error
+  type: ELVT1007
+  default: ""
+  modelled: true
+
+- name-code: EAIV28872
+  name: Home Runway behind features Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28873
+  name: Home Runway behind features Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28874
+  name: Home Runway behind features Error
+  type: ELVT1007
+  default: ""
+  modelled: true
+
+- name-code: EAIV28875
+  name: Home Feedback in Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28876
+  name: Home Feedback in Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28877
+  name: Home Feedback in Error
+  type: ELVT1007
+  default: ""
+  modelled: true
+
+- name-code: EAIV28878
+  name: Home Spend against business cases Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28879
+  name: Home Spend against business cases Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28880
+  name: Home Spend against business cases Error
+  type: ELVT1007
+  default: ""
+  modelled: true
+
