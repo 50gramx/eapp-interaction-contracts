@@ -6768,6 +6768,10 @@
       name: by
       type: ELVT1007
       default: ""
+    - name-code: EAMVT28746
+      name: product
+      type: ELVT1007
+      default: ""
 
 # EAMV27381 - Reports Answer: release 30, reports (release30.go)
 - name-code: EAMV27381
@@ -7914,3 +7918,220 @@
       name: note
       type: ELVT1007
       default: ""
+
+# EAMV28001 - Agents Request: release 39, Home lists and reports export (release39.go)
+- name-code: EAMV28001
+  name: Agents Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28713
+      name: by
+      type: ELVT1007
+      default: ""
+
+# EAMV28002 - Agents Answer: release 39, Home lists and reports export (release39.go)
+- name-code: EAMV28002
+  name: Agents Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28714
+      name: items
+      type: EAMV28003
+      repeated: true
+    - name-code: EAMVT28715
+      name: count
+      type: ELVT1007
+      default: ""
+
+# EAMV28003 - Work Item: release 39, Home lists and reports export (release39.go)
+- name-code: EAMV28003
+  name: Work Item
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28716
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28717
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28718
+      name: detail
+      type: ELVT1007
+      default: ""
+
+# EAMV28004 - Queue Request: release 39, Home lists and reports export (release39.go)
+- name-code: EAMV28004
+  name: Queue Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28719
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28720
+      name: kind
+      type: ELVT1007
+      default: ""
+
+# EAMV28005 - Queue Answer: release 39, Home lists and reports export (release39.go)
+- name-code: EAMV28005
+  name: Queue Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28721
+      name: kind
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28722
+      name: items
+      type: EAMV28003
+      repeated: true
+    - name-code: EAMVT28723
+      name: count
+      type: ELVT1007
+      default: ""
+
+# EAMV28006 - Roadmap Request: release 39, Home lists and reports export (release39.go)
+- name-code: EAMV28006
+  name: Roadmap Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28724
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28725
+      name: since
+      type: ELVT1007
+      default: ""
+
+# EAMV28007 - Roadmap Answer: release 39, Home lists and reports export (release39.go)
+- name-code: EAMV28007
+  name: Roadmap Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28726
+      name: since
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28727
+      name: items
+      type: EAMV28003
+      repeated: true
+    - name-code: EAMVT28728
+      name: count
+      type: ELVT1007
+      default: ""
+
+# EAMV28008 - Cost Request: release 39, Home lists and reports export (release39.go)
+- name-code: EAMV28008
+  name: Cost Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28729
+      name: by
+      type: ELVT1007
+      default: ""
+
+# EAMV28009 - Cost Answer: release 39, Home lists and reports export (release39.go)
+- name-code: EAMV28009
+  name: Cost Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28730
+      name: currency
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28731
+      name: items
+      type: EAMV28010
+      repeated: true
+    - name-code: EAMVT28732
+      name: count
+      type: ELVT1007
+      default: ""
+
+# EAMV28010 - Cost Epic Item: release 39, Home lists and reports export (release39.go)
+- name-code: EAMV28010
+  name: Cost Epic Item
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28733
+      name: epic
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28734
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28735
+      name: state
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28736
+      name: currency
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28737
+      name: business_case
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28738
+      name: spent
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28739
+      name: open_receipts
+      type: ELVT1007
+      default: ""
+
+# EAMV28011 - Export Request: release 39, Home lists and reports export (release39.go)
+- name-code: EAMV28011
+  name: Export Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28740
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28741
+      name: pi
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28742
+      name: product
+      type: ELVT1007
+      default: ""
+
+# EAMV28012 - Export Answer: release 39, Home lists and reports export (release39.go)
+- name-code: EAMV28012
+  name: Export Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28743
+      name: filename
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28744
+      name: content_type
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28745
+      name: csv
+      type: ELVT1007
+      default: ""
+

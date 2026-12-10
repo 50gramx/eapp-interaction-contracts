@@ -2135,3 +2135,43 @@
     method: EAMC27423
     expects: EAMV27430
     returns: EAMV27432
+
+# EAMC28001 - Agents Runs: release 39, Agents working now (release39.go, 11 Dec 2026)
+- name-code: EAMC28001
+  name: Agents Runs
+  operator: portfolio.agents.runs
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC28001, expects: EAMV28001, returns: EAMV28002}
+
+# EAMC28002 - Queue List: release 39, One filtered Home list (release39.go, 11 Dec 2026)
+- name-code: EAMC28002
+  name: Queue List
+  operator: portfolio.queue.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC28002, expects: EAMV28004, returns: EAMV28005}
+
+# EAMC28003 - Roadmap Changes: release 39, Roadmap changes since a time (release39.go, 11 Dec 2026)
+- name-code: EAMC28003
+  name: Roadmap Changes
+  operator: portfolio.roadmap.changes
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC28003, expects: EAMV28006, returns: EAMV28007}
+
+# EAMC28004 - Cost Epics: release 39, Cost per epic (cost-of-work roles) (release39.go, 11 Dec 2026)
+- name-code: EAMC28004
+  name: Cost Epics
+  operator: portfolio.cost.epics
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC28004, expects: EAMV28008, returns: EAMV28009}
+
+# EAMC28005 - Reports Export: release 39, Reports as CSV text (release39.go, 11 Dec 2026)
+- name-code: EAMC28005
+  name: Reports Export
+  operator: portfolio.reports.export
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC28005, expects: EAMV28011, returns: EAMV28012}
