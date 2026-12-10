@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_home_themes_off_track_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Home Themes off track capability executes",
+  "capability": "EALC28823",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28861"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28861 is populated",
+    "state": "EAIV28861 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC28823 (Load Home Themes off track) is invoked": "EALC28823",
+    "Then EAIV28861 (Home Themes off track Answer) is not empty": "EAIV28861"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28823"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28861"
+    }
+  ]
+}
