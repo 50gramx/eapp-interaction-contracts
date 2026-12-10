@@ -1,0 +1,28 @@
+# Bridge tiles.
+
+- name-code: EAIT72001
+  name: Heading
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC72001
+    - EAIC72002
+
+- name-code: EAIT72002
+  name: Networks
+  about: Each outside network, and whether it is connected
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC72003
+    - EAIC72011
+    - EAIC72012
+    - EAIC72013
+    - EAIC72014
+    - EAIC72015
+    - EAIC72016
+    - EAIC72017
+    - EAIC72018
+    - EAIC72019
+    - EAIC72020
+

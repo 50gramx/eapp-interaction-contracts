@@ -1,0 +1,90 @@
+# Bridge components. Each network row says 'not connected' because its adapter is not built (operator fiftygramx.bridge.v1).
+
+- name-code: EAIC72001
+  name: Bridge Heading
+  component:
+    name-code: EIC1004
+    label: Bridge
+- name-code: EAIC72002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: 'Outside compute and storage networks this network could buy from.'
+    variant: body01
+- name-code: EAIC72003
+  name: Not Connected
+  component:
+    name-code: EIC1020
+    text: 'Not connected: no network below is connected yet. Nothing is quoted, placed or settled.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC72011
+  name: Akash
+  component:
+    name-code: EIC1020
+    text: 'Akash (GPU compute): not connected'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC72012
+  name: Arweave
+  component:
+    name-code: EIC1020
+    text: 'Arweave (permanent storage): not connected'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC72013
+  name: Filecoin
+  component:
+    name-code: EIC1020
+    text: 'Filecoin (storage): not connected'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC72014
+  name: Fluence
+  component:
+    name-code: EIC1020
+    text: 'Fluence (compute): not connected'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC72015
+  name: Helium
+  component:
+    name-code: EIC1020
+    text: 'Helium (wireless and coverage): not connected'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC72016
+  name: EP&N memory mesh
+  component:
+    name-code: EIC1020
+    text: 'EP&N memory mesh (shared RAM pools): not connected'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC72017
+  name: Meson
+  component:
+    name-code: EIC1020
+    text: 'Meson (bandwidth and compute): not connected'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC72018
+  name: Render
+  component:
+    name-code: EIC1020
+    text: 'Render (rendering compute): not connected'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC72019
+  name: Saturn
+  component:
+    name-code: EIC1020
+    text: 'Saturn (bandwidth): not connected'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC72020
+  name: Storj
+  component:
+    name-code: EIC1020
+    text: 'Storj (storage): not connected'
+    variant: body01
+    color: on-surface-subtle
