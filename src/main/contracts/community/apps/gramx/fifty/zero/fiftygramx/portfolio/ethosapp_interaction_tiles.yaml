@@ -189,6 +189,23 @@
     - EAIC27087
     - EAIC27088
 
+# Passkey first (10 Dec 2026): the identity eApp's passkey tile, shown above Google when this device
+# offers a passkey. Google stays as the second way in (EAIT27060).
+- name-code: EAIT27062
+  name: Sign In With Passkey
+  about: Sign in with a passkey on this device
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: true
+  - name-code: EAIV27050.passkey
+    value: true
+  uses:
+    app: fiftygramx/identity
+    tile: EAIT31005
+    gives:
+      EAIV31001: EAIV27050
+    then: EALC27001
+
 # Sign-in is the Sign-in eApp's own tile, placed here; it shows until the
 # person is signed in, and Themes load again once they are.
 - name-code: EAIT27060

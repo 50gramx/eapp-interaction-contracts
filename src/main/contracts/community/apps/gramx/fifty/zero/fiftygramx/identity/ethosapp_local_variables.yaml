@@ -250,3 +250,15 @@
   name: Typed Pair Code
   type: ELVT1007
   default: ''
+
+- name-code: EAIV31068
+  name: Authorize Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31069
+  name: Authorize Answer
+  type: ELVT1021
+  modelled: true
+  default: {}

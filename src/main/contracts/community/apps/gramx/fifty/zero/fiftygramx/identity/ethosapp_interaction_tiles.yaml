@@ -120,3 +120,21 @@
     - EAIC31027
     - EAIC31028
 
+
+# Consent: shown when the operator says the person has to decide (EAIP31002 is the page that holds it).
+- name-code: EAIT31009
+  name: Consent
+  about: "Allow an app to know it is you"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  - name-code: EAIV31069.eamvt31071
+    value: 'true'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31031
+    - EAIC31032
+    - EAIC31033
+    - EAIC31034
+    - EAIC31035

@@ -637,3 +637,82 @@
       value: ''
     - command: call
       capability: EALC31012
+
+# Consent to an app (Sign in with 50GRAMx). EALC31015 asks the operator what happens; the approve and deny
+# capabilities answer the consent card. Each ends in the browser: the app with a code, or with an OAuth error.
+- name-code: EALC31015
+  name: Authorize App
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV31002
+      on-error:
+        - command: notify
+          text: EAIV31002
+        - command: return
+      capability: EAMC31013
+      request: EAIV31068
+      assign-to: EAIV31069
+    - command: if
+      condition: [EAIV31069.eamvt31075, not-equals, '']
+      then:
+        - command: notify
+          text: EAIV31069.eamvt31075
+        - command: return
+    - command: if
+      condition: [EAIV31069.eamvt31070, not-equals, '']
+      then:
+        - command: platform-invoke
+          handler: browser.navigate
+          params:
+            url: EAIV31069.eamvt31070
+
+- name-code: EALC31016
+  name: Approve App
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV31068
+      key: EAMVT31069
+      value: 'yes'
+    - command: mesh-invoke
+      error-to: EAIV31002
+      on-error:
+        - command: notify
+          text: EAIV31002
+        - command: return
+      capability: EAMC31013
+      request: EAIV31068
+      assign-to: EAIV31069
+    - command: if
+      condition: [EAIV31069.eamvt31070, not-equals, '']
+      then:
+        - command: platform-invoke
+          handler: browser.navigate
+          params:
+            url: EAIV31069.eamvt31070
+
+- name-code: EALC31017
+  name: Deny App
+  context:
+    steps:
+    - command: set-map-value
+      target-map: EAIV31068
+      key: EAMVT31069
+      value: 'no'
+    - command: mesh-invoke
+      error-to: EAIV31002
+      on-error:
+        - command: notify
+          text: EAIV31002
+        - command: return
+      capability: EAMC31013
+      request: EAIV31068
+      assign-to: EAIV31069
+    - command: if
+      condition: [EAIV31069.eamvt31070, not-equals, '']
+      then:
+        - command: platform-invoke
+          handler: browser.navigate
+          params:
+            url: EAIV31069.eamvt31070

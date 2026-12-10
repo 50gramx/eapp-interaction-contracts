@@ -408,3 +408,87 @@
       name: error
       type: ELVT1007
       default: ''
+
+# EAMV31025 - Authorize App Request (Sign in with 50GRAMx consent, 10 Dec 2026). The host fills it from the
+# app's authorization request; the identity operator (identity.oidc.authorize) answers.
+- name-code: EAMV31025
+  name: Authorize App Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31061
+      name: client_id
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31062
+      name: redirect_uri
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31063
+      name: response_type
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31064
+      name: scope
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31065
+      name: state
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31066
+      name: nonce
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31067
+      name: code_challenge
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31068
+      name: code_challenge_method
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31069
+      name: approve
+      type: ELVT1007
+      default: ''
+
+# EAMV31026 - Authorize App Answer. consent_required is 'true' while the person has to decide;
+# redirect is where the browser goes next (the app with a code, or with an OAuth error).
+- name-code: EAMV31026
+  name: Authorize App Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31070
+      name: redirect
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31071
+      name: consent_required
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31072
+      name: client_name
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31073
+      name: scope
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31074
+      name: sign_in_required
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31075
+      name: page_error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31076
+      name: oauth_error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31077
+      name: error_description
+      type: ELVT1007
+      default: ''

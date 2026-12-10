@@ -212,3 +212,40 @@
     text: Or type this short code on the other device
     variant: body01
     color: on-surface-subtle
+
+- name-code: EAIC31031
+  name: Consent Heading
+  component:
+    name-code: EIC1020
+    text: EAIV31069.eamvt31072
+    variant: title01
+
+- name-code: EAIC31032
+  name: Consent Scopes
+  component:
+    name-code: EIC1020
+    text: EAIV31069.eamvt31073
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC31033
+  name: Consent Why
+  component:
+    name-code: EIC1020
+    text: The app learns only that it is you, and your company's membership if it asked for that. You can end its access any time in Devices and Apps.
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC31034
+  name: Allow App
+  component:
+    name-code: EIC1006
+    label: Allow
+    on-click: EALC31016
+
+- name-code: EAIC31035
+  name: Not Now App
+  component:
+    name-code: EIC1006
+    label: Not now
+    on-click: EALC31017

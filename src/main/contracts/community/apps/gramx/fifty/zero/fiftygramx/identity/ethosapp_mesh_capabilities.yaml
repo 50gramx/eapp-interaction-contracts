@@ -133,3 +133,14 @@
     method: EAMC31012
     expects: EAMV31023
     returns: EAMV31024
+
+- name-code: EAMC31013
+  name: Authorize App
+  operator: identity.oidc.authorize
+  mode: action
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31013
+    expects: EAMV31025
+    returns: EAMV31026

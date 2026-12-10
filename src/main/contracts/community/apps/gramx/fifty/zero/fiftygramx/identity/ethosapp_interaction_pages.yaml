@@ -15,3 +15,12 @@
     - EAIT31006
     - EAIT31007
     - EAIT31008
+
+# Authorize app: an app asked to sign the person in (OpenID Connect). Opened by the host with the app's request.
+- name-code: EAIP31002
+  name: Authorize App
+  on-appear: EALC31015
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT31009
