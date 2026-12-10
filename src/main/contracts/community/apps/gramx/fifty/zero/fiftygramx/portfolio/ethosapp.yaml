@@ -18,8 +18,10 @@ keywords:
   - story
   - epic
   - safe
-# The top bar (10 Dec, design parity): search or ask Evo with ctrl+k, the Evo
-# and New buttons. Counters and the avatar come when their variables exist.
+# The top bar (10 Dec, design parity): search or ask Evo with ctrl+k; the Evo button
+# opens Evo (EALC27590); counters: the waiting-on-you count (Home's needs_count)
+# and the inbox count; the avatar is the signed-in person. load: the capabilities
+# that fill the counters, run when the app opens.
 top-bar:
   search:
     placeholder: Search or ask Evo
@@ -28,8 +30,25 @@ top-bar:
     - id: evo
       icon: agent
       label: Evo
-      page: EAIP27003
+      capability: EALC27590
     - id: new
       icon: plus
       label: New
       page: EAIP27003
+  counters:
+    - id: waiting
+      icon: flag
+      label: Waiting on you
+      variable: EAIV27529
+      field: needs_count
+    - id: inbox
+      icon: bell
+      label: Inbox
+      variable: EAIV27113
+      field: meta.count
+  avatar:
+    variable: EAIV27050
+    field: name
+  load:
+    - EALC27547
+    - EALC27112
