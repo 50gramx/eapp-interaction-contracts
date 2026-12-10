@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_accept_portfolio_terms_personal_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Accept Portfolio Terms Personal capability executes",
+  "capability": "EALC27741",
+  "inputs": {
+    "EAIV27696": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27721"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27721 is populated",
+    "state": "EAIV27721 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27696 (New Company Id) is set to \"test-value\"": "EAIV27696",
+    "When capability EALC27741 (Accept Portfolio Terms Personal) is invoked": "EALC27741",
+    "Then EAIV27721 (Install Answer) is not empty": "EAIV27721"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27696",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27741"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27721"
+    }
+  ]
+}
