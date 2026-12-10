@@ -213,6 +213,7 @@
     name-code: EIC1005
     children-components:
     - EAIT27094
+    - EAIT27167
 
 
 # Release 5 (strategy documents): generated screens and pickers.
@@ -654,6 +655,7 @@
   composition:
     name-code: "EIC1005"
     children-components:
+    - "EAIT27166"
     - "EAIT27129"
     - "EAIT27123"
     - "EAIT27160"
@@ -951,3 +953,15 @@
     name-code: EIC1005
     children-components:
     - EAIT27159
+
+# Works with: the linked services page (Portfolio menu). Settings opens it too.
+- name-code: EAIP27069
+  name: Works with
+  navigation:
+    section: "Portfolio"
+    label: Works with
+    order: 175
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27165

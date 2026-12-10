@@ -11105,3 +11105,313 @@
     text: "Verified means a registry or tax record agreed with the company's details. Self-declared is what the company says about itself. Not verified means nothing has been checked."
     variant: body01
     color: on-surface-subtle
+
+# Works with (Portfolio map of linked services, 10 Dec 2026) and the Settings accounts entries.
+- name-code: EAIC28622
+  name: "Works With Heading"
+  component:
+    name-code: EIC1004
+    label: "Works with"
+
+- name-code: EAIC28623
+  name: "Works With Intro"
+  component:
+    name-code: EIC1020
+    text: "Portfolio is one product with the apps and operators below. Each row says whether it is in use here, available to open, or still coming."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28624
+  name: "Works With Sign-in Name"
+  component:
+    name-code: EIC1020
+    text: "Sign-in"
+    variant: heading03
+
+- name-code: EAIC28625
+  name: "Works With Sign-in Status"
+  component:
+    name-code: EIC1020
+    text: "Status: In use. Signs you in. Portfolio learns only who you are."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28626
+  name: "Works With Sign-in Open"
+  component:
+    name-code: EIC1006
+    label: "Open Sign-in"
+    on-click: EALC27715
+
+- name-code: EAIC28627
+  name: "Works With Evo, the concierge Name"
+  component:
+    name-code: EIC1020
+    text: "Evo, the concierge"
+    variant: heading03
+
+- name-code: EAIC28628
+  name: "Works With Evo, the concierge Status"
+  component:
+    name-code: EIC1020
+    text: "Status: In use. Ask Evo, and hand-offs from search and backlog planning."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28629
+  name: "Works With Evo, the concierge Open"
+  component:
+    name-code: EIC1006
+    label: "Open Evo, the concierge"
+    on-click: EALC27721
+
+- name-code: EAIC28630
+  name: "Works With Setup Name"
+  component:
+    name-code: EIC1020
+    text: "Setup"
+    variant: heading03
+
+- name-code: EAIC28631
+  name: "Works With Setup Status"
+  component:
+    name-code: EIC1020
+    text: "Status: In use. Set up Portfolio, and verify your identity before you open a company."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28632
+  name: "Works With Setup Open"
+  component:
+    name-code: EIC1006
+    label: "Open Setup"
+    on-click: EALC27722
+
+- name-code: EAIC28633
+  name: "Works With Calendar Name"
+  component:
+    name-code: EIC1020
+    text: "Calendar"
+    variant: heading03
+
+- name-code: EAIC28634
+  name: "Works With Calendar Status"
+  component:
+    name-code: EIC1020
+    text: "Status: Available. Ceremony booking with Evo. Not connected to Portfolio yet."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28635
+  name: "Works With Calendar Open"
+  component:
+    name-code: EIC1006
+    label: "Open Calendar"
+    on-click: EALC27716
+
+- name-code: EAIC28636
+  name: "Works With Mail Name"
+  component:
+    name-code: EIC1020
+    text: "Mail"
+    variant: heading03
+
+- name-code: EAIC28637
+  name: "Works With Mail Status"
+  component:
+    name-code: EIC1020
+    text: "Status: Available. Email invitations. Not connected to Portfolio yet."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28638
+  name: "Works With Mail Open"
+  component:
+    name-code: EIC1006
+    label: "Open Mail"
+    on-click: EALC27717
+
+- name-code: EAIC28639
+  name: "Works With Sites Name"
+  component:
+    name-code: EIC1020
+    text: "Sites"
+    variant: heading03
+
+- name-code: EAIC28640
+  name: "Works With Sites Status"
+  component:
+    name-code: EIC1020
+    text: "Status: Available. A roadmap page that can be shared without signing in. Not connected yet."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28641
+  name: "Works With Sites Open"
+  component:
+    name-code: EIC1006
+    label: "Open Sites"
+    on-click: EALC27718
+
+- name-code: EAIC28642
+  name: "Works With Pay Name"
+  component:
+    name-code: EIC1020
+    text: "Pay"
+    variant: heading03
+
+- name-code: EAIC28643
+  name: "Works With Pay Status"
+  component:
+    name-code: EIC1020
+    text: "Status: Available. Budget and supplier spend from payment receipts. Typed until Pay is connected; no real money moves."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28644
+  name: "Works With Pay Open"
+  component:
+    name-code: EIC1006
+    label: "Open Pay"
+    on-click: EALC27719
+
+- name-code: EAIC28645
+  name: "Works With Research Name"
+  component:
+    name-code: EIC1020
+    text: "Research"
+    variant: heading03
+
+- name-code: EAIC28646
+  name: "Works With Research Status"
+  component:
+    name-code: EIC1020
+    text: "Status: Available. Answers from sources. Portfolio keeps its own research log for now."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28647
+  name: "Works With Research Open"
+  component:
+    name-code: EIC1006
+    label: "Open Research"
+    on-click: EALC27720
+
+- name-code: EAIC28648
+  name: "Works With Vault Name"
+  component:
+    name-code: EIC1020
+    text: "Vault"
+    variant: heading03
+
+- name-code: EAIC28649
+  name: "Works With Vault Status"
+  component:
+    name-code: EIC1020
+    text: "Status: Coming. Keys lent to agents by your delegation. The vault app is not released yet."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28650
+  name: "Works With Call and ceremony room Name"
+  component:
+    name-code: EIC1020
+    text: "Call and ceremony room"
+    variant: heading03
+
+- name-code: EAIC28651
+  name: "Works With Call and ceremony room Status"
+  component:
+    name-code: EIC1020
+    text: "Status: Coming. Live ceremonies by voice. Not connected yet."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28652
+  name: "Works With Notify Name"
+  component:
+    name-code: EIC1020
+    text: "Notify"
+    variant: heading03
+
+- name-code: EAIC28653
+  name: "Works With Notify Status"
+  component:
+    name-code: EIC1020
+    text: "Status: Coming. Alerts outside the app. Not connected yet."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28654
+  name: "Works With Git and code Name"
+  component:
+    name-code: EIC1020
+    text: "Git and code"
+    variant: heading03
+
+- name-code: EAIC28655
+  name: "Works With Git and code Status"
+  component:
+    name-code: EIC1020
+    text: "Status: Coming. Pull requests for agent work on a story. Not connected yet."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28656
+  name: "Works With Recall Name"
+  component:
+    name-code: EIC1020
+    text: "Recall"
+    variant: heading03
+
+- name-code: EAIC28657
+  name: "Works With Recall Status"
+  component:
+    name-code: EIC1020
+    text: "Status: Coming. Search by meaning across items. Search is word-based for now."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28658
+  name: "Works With KYB Name"
+  component:
+    name-code: EIC1020
+    text: "KYB"
+    variant: heading03
+
+- name-code: EAIC28659
+  name: "Works With KYB Status"
+  component:
+    name-code: EIC1020
+    text: "Status: Coming. Company verification, India first. Not connected yet."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28666
+  name: "Accounts Heading"
+  component:
+    name-code: EIC1004
+    label: "Accounts and keys"
+
+- name-code: EAIC28667
+  name: "Sign-in and Security Button"
+  component:
+    name-code: EIC1006
+    label: "Sign-in and security"
+    on-click: EALC27715
+
+- name-code: EAIC28668
+  name: "Keys and Delegations Text"
+  component:
+    name-code: EIC1020
+    text: "Keys and delegations: the vault app is not released yet, so keys you lend to agents are not managed here yet."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28669
+  name: "Works With Button"
+  component:
+    name-code: EIC1006
+    label: "Works with"
+    on-click: EALC27723
+

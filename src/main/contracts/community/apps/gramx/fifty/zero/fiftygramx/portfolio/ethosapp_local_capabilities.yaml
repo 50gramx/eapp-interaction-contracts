@@ -13235,3 +13235,91 @@
       capability: EAMC62002
       request: EAIV28620
       assign-to: EAIV28621
+
+# Works with: Open actions (epn.nav.open to each linked app; EP&N apps use org epn).
+- name-code: EALC27715
+  name: "Open Sign-in"
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.nav.open
+        params:
+          org: fiftygramx
+          app: identity
+
+- name-code: EALC27716
+  name: "Open Calendar"
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.nav.open
+        params:
+          org: fiftygramx
+          app: calendar
+
+- name-code: EALC27717
+  name: "Open Mail"
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.nav.open
+        params:
+          org: fiftygramx
+          app: mail
+
+- name-code: EALC27718
+  name: "Open Sites"
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.nav.open
+        params:
+          org: fiftygramx
+          app: sites
+
+- name-code: EALC27719
+  name: "Open Pay"
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.nav.open
+        params:
+          org: fiftygramx
+          app: pay
+
+- name-code: EALC27720
+  name: "Open Research"
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.nav.open
+        params:
+          org: fiftygramx
+          app: research
+
+- name-code: EALC27721
+  name: "Open Evo"
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.nav.open
+        params:
+          org: epn
+          app: epn_agent_chat
+
+- name-code: EALC27722
+  name: "Open Setup"
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.nav.open
+        params:
+          org: epn
+          app: epn_settings
+
+- name-code: EALC27723
+  name: "Open Works with"
+  context:
+    steps:
+      - command: "open-page"
+        page: "EAIP27069"

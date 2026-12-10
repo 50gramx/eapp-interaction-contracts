@@ -2234,3 +2234,77 @@
     - EAMVT62082
     - EAMVT62083
     - EAMVT62084
+
+# Works with: every service Portfolio links to, with its status and an Open action
+# (epn.nav.open per row). Statuses are checked on 10 Dec 2026 (12_LINKED_SERVICES).
+- name-code: EAIT27165
+  name: Works with
+  about: The apps and operators Portfolio uses
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28622
+    - EAIC28623
+    - EAIC28624
+    - EAIC28625
+    - EAIC28626
+    - EAIC28627
+    - EAIC28628
+    - EAIC28629
+    - EAIC28630
+    - EAIC28631
+    - EAIC28632
+    - EAIC28633
+    - EAIC28634
+    - EAIC28635
+    - EAIC28636
+    - EAIC28637
+    - EAIC28638
+    - EAIC28639
+    - EAIC28640
+    - EAIC28641
+    - EAIC28642
+    - EAIC28643
+    - EAIC28644
+    - EAIC28645
+    - EAIC28646
+    - EAIC28647
+    - EAIC28648
+    - EAIC28649
+    - EAIC28650
+    - EAIC28651
+    - EAIC28652
+    - EAIC28653
+    - EAIC28654
+    - EAIC28655
+    - EAIC28656
+    - EAIC28657
+    - EAIC28658
+    - EAIC28659
+
+# Sign-in on Home: a signed-out person lands on Home, so the sign-in tile is here too.
+# Signed in, it reloads Home.
+- name-code: EAIT27166
+  name: Sign In Home
+  about: Sign in to see your company's work
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: true
+  uses:
+    app: fiftygramx/identity
+    tile: EAIT31001
+    gives:
+      EAIV31001: EAIV27050
+    then: EALC27547
+
+# Settings: accounts and keys. Sign-in and security opens the identity app; the keys
+# line says the vault app is not released yet; Works with opens the linked-services page.
+- name-code: EAIT27167
+  name: Accounts and keys
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28666
+    - EAIC28667
+    - EAIC28668
+    - EAIC28669
