@@ -1867,3 +1867,54 @@
   apps:
     - name: elastic
       live: true
+
+- organisation: fiftygramx
+  brand:
+    # The Identity app (founder, 12 Dec 2026): the one isolated app that holds the
+    # person key and passkeys. Other apps ask it for sign-in, consent and signatures
+    # through the handoff contract (docs/dev/APP_GRAM_IDENTITY_HANDOFF_2026-12-12.md).
+    id: identity
+    community-code: 50
+    display-name: "Identity"
+    product-name: "50GRAMx Identity"
+    window-title: "Identity"
+    home-app: identity
+    launch-environment: com.50gramx.50.fiftygramx.identity
+    app-icon: brands/identity/icon.png
+    ios:
+      # Bundle id by the usual nomenclature: com.fiftygramx.fifty.zero.identity.
+      # TestFlight takes the build once App Store Connect has an app record for it.
+      team-id: V9YYYP7GU9
+      display-name: "Identity"
+    site:
+      summary: "Holds your keys and passkeys, and answers other apps for sign-in, consent and signatures."
+      category: "Utilities"
+      developer: 50GRAMx
+      description: "Identity is the one place your keys and passkeys live. Other 50GRAMx apps ask it to sign you in, to confirm a consent, or to sign an action, and you approve each request here. Your keys never leave this app."
+      access: alpha
+      distribution: private
+    runtime:
+      session-file: identity_session.json
+      singleton-name: 50gramx_identity_singleton
+    surface:
+      tiles:
+        app-library: false
+        private-space: false
+        history: false
+        pane-switcher: false
+        spotlight: false
+        open-tabs-summary: false
+        open-communities-summary: false
+        user-details: false
+      open-pages:
+        page-tabs: false
+        clear-session-on-start: true
+      solution-nav:
+        unbounded: true
+      app-selector:
+        auto-visible: false
+      browser:
+        show-default-prompt: false
+  apps:
+    - name: identity
+      live: true
