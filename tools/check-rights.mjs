@@ -1,44 +1,46 @@
 #!/usr/bin/env node
-// Rights lint: every CONTROL platform handler an eApp calls must be declared in
-// its ethosapp.yaml `rights:` section. READ handlers need no declaration.
-// System eApps (identity, epn_*) may call any handler.
+// Rights lint: every platform handler an eApp calls must be in the platform handler
+// registry, and every CONTROL handler must be declared in the eApp's ethosapp.yaml
+// `rights.control`. READ handlers need no declaration. System eApps (identity, epn_*)
+// may call any control handler.
 //
-// The runtime (flow-bob's platform-invoke gate) enforces the same section; this
-// lint keeps the contract honest before it ships. Design: docs/dev/APP_GRAM_IDENTITY_HANDOFF_2026-12-12.md.
+// The registry is the single source of each handler's class (read | control) and owner.
+// It is exported from eapp-live (assets/platform_handlers.json, schema epn.platform_handlers.v1),
+// and the runtime (flow-bob's platform-invoke gate, via eapp-live) reads the same file. A
+// handler the registry does not list is an error: nothing is classed by its name.
+// Design: epn-daemon docs/dev/APP_GRAM_IDENTITY_HANDOFF_2026-12-12.md.
 //
-//   node tools/check-rights.mjs [contracts root] [--report]
+//   node tools/check-rights.mjs [contracts root] [--registry <file>] [--report]
 //
+// Default registry: ../eapp-live/assets/platform_handlers.json (a sibling checkout).
 // needs: npm install yaml
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 
-// Last dotted segment of a handler name that only reads. Anything else is a control handler.
-export const READ_SEGMENTS = new Set([
-    'list', 'latest', 'status', 'get', 'balance', 'summary', 'channels', 'history', 'search',
-    'capabilities', 'resources', 'capacity', 'claim_state', 'poll_kyc', 'find', 'familyStatus',
-    'keys_status', 'identity', 'open_mail_app', 'open_claim_link', 'navigate', 'open', 'take',
-    'wait', 'spoken', 'price_summary', 'list_offers', 'chat', 'run', 'show', 'read', 'count',
-]);
+export const REGISTRY_SCHEMA = 'epn.platform_handlers.v1';
 
-// Read handlers whose last segment is ambiguous, pinned here by name.
-export const CONTROL_OVERRIDES = new Set([
-    'epn.agent.run.dismiss', // dismisses a durable run: a change
-    'epn.identity.kyc',      // starts KYC
-    'person.scan',           // scans a person's proof
-    'person.assert',         // asserts a claim
-    'wasm.run',              // executes code
-    'epn.wallet.settle',
-]);
+const here = path.dirname(fileURLToPath(import.meta.url));
+export const DEFAULT_REGISTRY = path.join(here, '..', '..', 'eapp-live', 'assets', 'platform_handlers.json');
 
-export function isControl(handler) {
-    if (CONTROL_OVERRIDES.has(handler)) return true;
-    const last = handler.split('.').pop();
-    return !READ_SEGMENTS.has(last);
+// Reads the registry into a Map of handler name -> { class, owner }. Throws on a bad file.
+export function loadRegistry(file = DEFAULT_REGISTRY) {
+    if (!fs.existsSync(file)) {
+        throw new Error(`platform handler registry not found at ${file}; check out eapp-live beside this repo or pass --registry`);
+    }
+    const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (doc.schema !== REGISTRY_SCHEMA) throw new Error(`registry schema "${doc.schema}", expected ${REGISTRY_SCHEMA}`);
+    const out = new Map();
+    for (const [name, v] of Object.entries(doc.handlers || {})) {
+        if (v?.class !== 'read' && v?.class !== 'control') throw new Error(`handler "${name}" has class "${v?.class}"`);
+        if (!v.owner) throw new Error(`handler "${name}" has no owner`);
+        out.set(name, { class: v.class, owner: v.owner });
+    }
+    return out;
 }
 
-// Only identity and the epn_* system eApps may call any handler without a declaration.
+// Only identity and the epn_* system eApps may call any control handler without a declaration.
 export function isSystem(appName) {
     return appName === 'identity' || /^epn[_-]/.test(appName || '') || appName === 'epn';
 }
@@ -61,8 +63,10 @@ function listYaml(dir) {
     return out;
 }
 
-// Returns { app, dir, handlers:Set, declared:Set, system:boolean, problems:[] } per eApp directory.
-export function auditApps(root) {
+// Returns { app, dir, handlers:Set, declared:Set, system, problems:[] } per eApp directory.
+// A problem is `unknown:<handler>` (not in the registry), `undeclared:<handler>` (a control
+// handler the eApp does not declare), or `unknown-declared:<handler>` (declared, not in the registry).
+export function auditApps(root, registry) {
     const byDir = new Map();
     for (const file of listYaml(root)) {
         let doc;
@@ -82,8 +86,12 @@ export function auditApps(root) {
         const system = isSystem(appName);
         const problems = [];
         for (const h of [...handlers].sort()) {
-            if (!isControl(h) || system || declared.has(h)) continue;
-            problems.push(h);
+            const entry = registry.get(h);
+            if (!entry) { problems.push(`unknown:${h}`); continue; }
+            if (entry.class === 'control' && !system && !declared.has(h)) problems.push(`undeclared:${h}`);
+        }
+        for (const h of [...declared].sort()) {
+            if (!registry.has(h)) problems.push(`unknown-declared:${h}`);
         }
         apps.push({ app: appName, dir, handlers, declared, system, problems });
     }
@@ -91,29 +99,38 @@ export function auditApps(root) {
 }
 
 function main() {
-    const here = path.dirname(fileURLToPath(import.meta.url));
     const args = process.argv.slice(2);
     const report = args.includes('--report');
-    const root = args.find((a) => !a.startsWith('--')) || path.join(here, '..', 'src/main/contracts');
+    const regIdx = args.indexOf('--registry');
+    const registryFile = regIdx >= 0 ? args[regIdx + 1] : DEFAULT_REGISTRY;
+    const root = args.find((a, i) => !a.startsWith('--') && i !== regIdx + 1) || path.join(here, '..', 'src/main/contracts');
     if (!fs.existsSync(root)) {
         console.error(`::error::${root} not found: wrong contracts root`);
         process.exit(2);
     }
-    const apps = auditApps(root);
+    let registry;
+    try {
+        registry = loadRegistry(registryFile);
+    } catch (e) {
+        console.error(`::error::${e.message}`);
+        process.exit(2);
+    }
+    const apps = auditApps(root, registry);
     let count = 0;
     for (const a of apps) {
         if (report) {
-            const control = [...a.handlers].filter(isControl);
-            if (control.length) console.log(`${a.app}\tsystem=${a.system}\tcontrol=${control.length}\tundeclared=${a.problems.length}`);
+            const control = [...a.handlers].filter((h) => registry.get(h)?.class === 'control');
+            if (control.length) console.log(`${a.app}\tsystem=${a.system}\tcontrol=${control.length}\tproblems=${a.problems.length}`);
             continue;
         }
-        for (const h of a.problems) {
+        for (const p of a.problems) {
             count++;
-            console.log(`::error file=${path.relative(root, a.dir).split(path.sep).join('/')}::[rights-control] ${a.app} calls control handler "${h}" without declaring it in rights.control`);
+            const rel = path.relative(root, a.dir).split(path.sep).join('/');
+            console.log(`::error file=${rel}::[rights] ${a.app}: ${p}`);
         }
     }
     if (!report) {
-        console.log(count ? `${count} undeclared control handler(s)` : 'rights: no problems');
+        console.log(count ? `${count} rights problem(s)` : 'rights: no problems');
         process.exit(count ? 1 : 0);
     }
 }
