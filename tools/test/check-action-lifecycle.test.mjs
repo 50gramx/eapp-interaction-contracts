@@ -54,3 +54,15 @@ test('a command the flow language does not run is refused (unknown-command)', ()
   assert.deepEqual(rules(entry(`    - command: set-text-controller\n      controller: EAIV1\n`)), ['unknown-command']);
   assert.deepEqual(rules(entry(`    - command: set\n      target: EAIV1\n      value: x\n`)), []);
 });
+
+test('a success-message is accepted as text; an empty one is refused', () => {
+  const doc = (msg) => `- name-code: EALC1
+  feedback:
+    success: inline
+    success-message: ${msg}
+  context:
+    steps: []
+`;
+  assert.deepEqual(rules(doc('"Terms saved"')), []);
+  assert.deepEqual(rules(doc('""')), ['feedback-keys']);
+});

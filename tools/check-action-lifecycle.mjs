@@ -15,8 +15,8 @@
 //                     stops the caller on a failed callee).
 //   unknown-command  every step names a command the flow language runs (COMMANDS, below).
 //   feedback-keys     a capability's or interaction's `feedback:` block only names the
-//                     keys and values the engine reads (busy, success, failure, timeout,
-//                     retry).
+//                     keys and values the engine reads (busy, success, success-message,
+//                     failure, timeout, retry).
 //
 // usage: node tools/check-action-lifecycle.mjs [contracts-root]
 // needs: npm install yaml
@@ -70,6 +70,9 @@ function checkFeedback(fb, code, problems) {
       }
     } else if (key === 'timeout') {
       if (!TIMEOUT.test(String(value))) add(`feedback.timeout is "${value}"; expected e.g. 30s`);
+    } else if (key === 'success-message') {
+      // The text a success shows (success: toast or inline). Plain text, never empty.
+      if (typeof value !== 'string' || value.trim() === '') add('feedback.success-message must be non-empty text');
     } else if (key === 'retry') {
       if (!RETRY.test(String(value))) add(`feedback.retry is "${value}"; expected a whole number`);
     } else {
