@@ -716,3 +716,16 @@
           handler: browser.navigate
           params:
             url: EAIV31069.eamvt31070
+
+# Opens the Authorize App page when the home page was opened with an authorize request (its url-params
+# filled EAIV31068). Without a request the page stays the Account home.
+- name-code: EALC31018
+  name: Open Consent When Asked
+  context:
+    steps:
+    - command: if
+      condition: [EAIV31068.eamvt31061, not-equals, '']
+      then:
+        - command: open-page
+          page: EAIP31002
+          title: Authorize App

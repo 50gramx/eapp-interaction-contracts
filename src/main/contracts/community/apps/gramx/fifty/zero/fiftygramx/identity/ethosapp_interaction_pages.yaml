@@ -4,6 +4,19 @@
     heading: Account
     label: Account
     order: 90
+  # The home page reads the authorize request from the URL (the gram's consent_url is the identity
+  # route with the request's own query); each query key fills one field of the Authorize App Request
+  # map (EAIV31068, keys as EAMV31025 declares them). EALC31018 then opens the Authorize App page.
+  on-appear: EALC31018
+  url-params:
+    client_id: EAIV31068.EAMVT31061
+    redirect_uri: EAIV31068.EAMVT31062
+    response_type: EAIV31068.EAMVT31063
+    scope: EAIV31068.EAMVT31064
+    state: EAIV31068.EAMVT31065
+    nonce: EAIV31068.EAMVT31066
+    code_challenge: EAIV31068.EAMVT31067
+    code_challenge_method: EAIV31068.EAMVT31068
   composition:
     name-code: EIC1005
     children-components:
@@ -16,21 +29,11 @@
     - EAIT31007
     - EAIT31008
 
-# Authorize app: an app asked to sign the person in (OpenID Connect). Opened by the host with the app's request.
-# The page reads the authorize request from its URL (the gram's consent_url carries the request's own query):
-# each query key fills one field of the Authorize App Request map (EAIV31068, keys as EAMV31025 declares them).
+# Authorize app: an app asked to sign the person in (OpenID Connect). Opened by the home page (EAIP31001)
+# when the gram's consent_url carries an authorize request (EALC31018), so it is not in the navigation.
 - name-code: EAIP31002
   name: Authorize App
   on-appear: EALC31015
-  url-params:
-    client_id: EAIV31068.EAMVT31061
-    redirect_uri: EAIV31068.EAMVT31062
-    response_type: EAIV31068.EAMVT31063
-    scope: EAIV31068.EAMVT31064
-    state: EAIV31068.EAMVT31065
-    nonce: EAIV31068.EAMVT31066
-    code_challenge: EAIV31068.EAMVT31067
-    code_challenge_method: EAIV31068.EAMVT31068
   composition:
     name-code: EIC1005
     children-components:
@@ -48,6 +51,10 @@
 # and sees the passkeys already on them.
 - name-code: EAIP31004
   name: Add Passkey
+  navigation:
+    heading: Passkeys
+    label: Passkeys
+    order: 91
   composition:
     name-code: EIC1005
     children-components:
