@@ -13547,6 +13547,11 @@
   name: "Accept Portfolio Terms Personal"
   context:
     steps:
+      # The company must be chosen first: the card is asked for it (an empty id would
+      # otherwise be answered for the home gramx by the door).
+      - command: require
+        condition: [EAIV27696, not-equals, ""]
+        message: "Choose the company to accept Portfolio's terms in first."
       - command: "set"
         target: "EAIV27720"
         value: {}
@@ -13570,6 +13575,11 @@
         app: epn/epn_circle
         capability: EAMC15005
         request: EAIV27720
+        error-to: EAIV27046
+        on-error:
+          - command: notify
+            text: EAIV27046
+          - command: return
         assign-to: EAIV27721
       - command: "notify"
         text: "Asked in the company: accept the one card that appears in the company room. Then press Install Portfolio."
@@ -13580,6 +13590,11 @@
   name: "Accept Portfolio Terms Commercial"
   context:
     steps:
+      # The company must be chosen first: the card is asked for it (an empty id would
+      # otherwise be answered for the home gramx by the door).
+      - command: require
+        condition: [EAIV27696, not-equals, ""]
+        message: "Choose the company to accept Portfolio's terms in first."
       - command: "set"
         target: "EAIV27720"
         value: {}
@@ -13603,6 +13618,11 @@
         app: epn/epn_circle
         capability: EAMC15005
         request: EAIV27720
+        error-to: EAIV27046
+        on-error:
+          - command: notify
+            text: EAIV27046
+          - command: return
         assign-to: EAIV27721
       - command: "notify"
         text: "Asked in the company: accept the one card that appears in the company room. Then press Install Portfolio."
