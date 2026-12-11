@@ -1030,6 +1030,13 @@
 
 - name-code: "EAIP27080"
   name: "Portfolio Terms Page"
+  # Reachable any time, not only right after a company is created: after a reload the
+  # create flow is gone, and the terms and Install had no way in (founder, 12 Dec).
+  navigation:
+    section: ""
+    label: Terms and install
+    order: 305
+    pinned: true
   composition:
     name-code: "EIC1005"
     children-components:
