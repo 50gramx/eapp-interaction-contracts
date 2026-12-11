@@ -1036,7 +1036,9 @@
     section: ""
     label: Terms and install
     order: 305
+    bar: 4
     pinned: true
+  on-appear: "EALC28900"
   composition:
     name-code: "EIC1005"
     children-components:

@@ -13323,20 +13323,14 @@
   name: "Install Portfolio In Company"
   context:
     steps:
-      # The company to install into: as the terms, the working company after a reload (EAIV27696 is
-      # memory only). Empty, it stops here: an empty id would install into the home gramx.
-      - command: if
-        condition: [EAIV27696, equals, ""]
-        then:
-          - command: set
-            target: EAIV27696
-            value: EAIV27050.working_in
-      - command: if
-        condition: [EAIV27696, equals, ""]
-        then:
-          - command: notify
-            text: "Choose the company to install Portfolio in first."
-          - command: return
+      # The company to install into: the working company (the switcher at the top left). Empty, it stops
+      # here as a visible require: an empty id would install into the home gramx.
+      - command: set
+        target: EAIV27696
+        value: EAIV27050.working_in
+      - command: require
+        condition: [EAIV27696, not-equals, ""]
+        message: "No company is chosen. Pick one in the company switcher at the top left, then press Install Portfolio again."
       # Portfolio into the new company: the company's gramx installs it (EAMC15005, operator-install).
       # A licensed operator is a licence request to its owner (D120); the probe below says whether it arrived.
       - command: set
@@ -13560,11 +13554,15 @@
             assign-to: "EAIV27538"
           - command: "call"
             capability: "EALC27559"
+          - command: call
+            capability: EALC28900
         else:
           - command: notify
             text: "Portfolio is not in this company yet. Its owner has to license it to this company first; the request is with them. Your company is open; its space is created once Portfolio answers."
           - command: call
             capability: EALC27559
+          - command: call
+            capability: EALC28900
 
 # Accept the personal terms of Portfolio and the five role operators it ships with, for this company, as ONE
 # card in the company room that shows all six terms; the daemon signs one acceptance per operator on Accept.
@@ -13572,19 +13570,15 @@
   name: "Accept Portfolio Terms Personal"
   context:
     steps:
-      # The company these terms are accepted in. The create flow sets EAIV27696 in memory only, so after
-      # a reload or restart it is empty: then the working company (the one the create flow worked in)
-      # is used. Still empty, the reason is said on the screen: a failed require is returned to nobody.
-      - command: if
-        condition: [EAIV27696, equals, ""]
-        then:
-          - command: set
-            target: EAIV27696
-            value: EAIV27050.working_in
+      # The company these terms are accepted in: the working company (the switcher at the top left). The
+      # create flow no longer decides it, so a stale company is never used after a switch.
+      - command: set
+        target: EAIV27696
+        value: EAIV27050.working_in
       # A require: the block is a typed outcome, shown inline under the button (I5).
       - command: require
         condition: [EAIV27696, not-equals, ""]
-        message: "Choose the company to accept Portfolio's terms in first."
+        message: "No company is chosen. Pick one in the company switcher at the top left, then press this again."
       - command: "set"
         target: "EAIV27720"
         value: {}
@@ -13616,6 +13610,8 @@
         assign-to: EAIV27721
       - command: "notify"
         text: "Asked in the company: accept the one card that appears in the company room. Then press Install Portfolio."
+      - command: call
+        capability: EALC28900
 
 # Accept the commercial terms of Portfolio and the five role operators it ships with, for this company, as ONE
 # card in the company room that shows all six terms; the daemon signs one acceptance per operator on Accept.
@@ -13623,19 +13619,15 @@
   name: "Accept Portfolio Terms Commercial"
   context:
     steps:
-      # The company these terms are accepted in. The create flow sets EAIV27696 in memory only, so after
-      # a reload or restart it is empty: then the working company (the one the create flow worked in)
-      # is used. Still empty, the reason is said on the screen: a failed require is returned to nobody.
-      - command: if
-        condition: [EAIV27696, equals, ""]
-        then:
-          - command: set
-            target: EAIV27696
-            value: EAIV27050.working_in
+      # The company these terms are accepted in: the working company (the switcher at the top left). The
+      # create flow no longer decides it, so a stale company is never used after a switch.
+      - command: set
+        target: EAIV27696
+        value: EAIV27050.working_in
       # A require: the block is a typed outcome, shown inline under the button (I5).
       - command: require
         condition: [EAIV27696, not-equals, ""]
-        message: "Choose the company to accept Portfolio's terms in first."
+        message: "No company is chosen. Pick one in the company switcher at the top left, then press this again."
       - command: "set"
         target: "EAIV27720"
         value: {}
@@ -13667,6 +13659,8 @@
         assign-to: EAIV27721
       - command: "notify"
         text: "Asked in the company: accept the one card that appears in the company room. Then press Install Portfolio."
+      - command: call
+        capability: EALC28900
 
 - name-code: EALC28800
   name: Story Start
@@ -14436,3 +14430,126 @@
     - command: call
       capability: EALC28829
 
+
+# Terms and install status (12 Dec). Reads the company the person works in: which company, whether
+# Portfolio answers there (installed), and every licence row the company holds for Portfolio's
+# operators (accepted, or pending acceptance in the company room). It runs on appear and after each
+# terms or install press, and from "Check status again". With no company it says so and stops.
+- name-code: EALC28900
+  name: Read Terms And Install Status
+  context:
+    steps:
+      - command: set
+        target: EAIV28900
+        value: EAIV27050.working_in
+      - command: if
+        condition: [EAIV28900, equals, ""]
+        then:
+          - command: set
+            target: EAIV28900
+            value: EAIV27696
+      - command: set
+        target: EAIV28904
+        value: "no"
+      - command: set
+        target: EAIV28908
+        value: EAIV27050.working_in_name
+      - command: if
+        condition: [EAIV28900, equals, ""]
+        then:
+          - command: set
+            target: EAIV28908
+            value: "No company chosen"
+          - command: set
+            target: EAIV28909
+            value: "Portfolio is not installed: no company yet."
+          - command: set
+            target: EAIV28910
+            value: "Next: choose a company. Pick it in the company switcher at the top left, then come back here, or press Choose company."
+          - command: set
+            target: EAIV28905
+            value: "yes"
+          - command: set
+            target: EAIV28906
+            value: "yes"
+          - command: set
+            target: EAIV28907
+            value: "no"
+          - command: return
+      - command: set
+        target: EAIV28907
+        value: "yes"
+      - command: set
+        target: EAIV28901
+        value: {}
+      - command: set-map-value
+        target-map: EAIV28901
+        key: eamvt15006
+        value: EAIV28900
+      - command: mesh-invoke
+        app: epn/epn_circle
+        capability: EAMC15002
+        request: EAIV28901
+        error-to: EAIV28903
+        continues: true
+        on-error:
+          - command: set
+            target: EAIV28903
+            value: "The company's licence rows could not be read. Check again in a moment."
+        assign-to: EAIV28902
+      - command: set
+        target: EAIV28911
+        value: {}
+      - command: mesh-invoke
+        capability: EAMC27155
+        request: EAIV28911
+        error-to: EAIV28912
+        continues: true
+        on-error:
+          - command: set
+            target: EAIV28904
+            value: "no"
+        assign-to: EAIV28913
+      - command: if
+        condition: [EAIV28912, equals, ""]
+        then:
+          - command: set
+            target: EAIV28904
+            value: "yes"
+      - command: if
+        condition: [EAIV28904, equals, "yes"]
+        then:
+          - command: set
+            target: EAIV28909
+            value: "Installed. Portfolio answers in this company."
+          - command: set
+            target: EAIV28910
+            value: "Done. Open the Portfolio map from the side menu."
+          - command: set
+            target: EAIV28905
+            value: "yes"
+          - command: set
+            target: EAIV28906
+            value: "yes"
+        else:
+          - command: set
+            target: EAIV28909
+            value: "Not installed yet."
+          - command: set
+            target: EAIV28910
+            value: "Next: accept the terms for personal or commercial use. Accept the card that appears in the company room, then press Install Portfolio."
+          - command: set
+            target: EAIV28905
+            value: "no"
+          - command: set
+            target: EAIV28906
+            value: "no"
+
+# Open the company spaces page, where the company is created and chosen.
+- name-code: EALC28901
+  name: Choose Company
+  context:
+    steps:
+      - command: open-page
+        page: EAIP27045
+        title: Company spaces

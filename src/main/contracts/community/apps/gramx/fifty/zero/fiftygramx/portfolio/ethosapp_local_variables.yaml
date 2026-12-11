@@ -4060,3 +4060,76 @@
   type: ELVT1007
   default: ""
   modelled: true
+
+# Terms and install status (12 Dec, founder: the page must say which company, what is accepted,
+# and whether Portfolio is installed). Read on appear by EALC28900; "yes"/"no" flags drive the buttons.
+- name-code: EAIV28900
+  name: Terms Company Id
+  type: ELVT1007
+  default: ""
+  modelled: true
+- name-code: EAIV28901
+  name: Terms Open Gramx Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV28902
+  name: Terms Open Gramx Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV28903
+  name: Terms Read Error
+  type: ELVT1007
+  default: ""
+  modelled: true
+- name-code: EAIV28904
+  name: Terms Portfolio Installed
+  type: ELVT1007
+  default: "no"
+  modelled: true
+- name-code: EAIV28905
+  name: Terms Accept Disabled
+  type: ELVT1007
+  default: "yes"
+  modelled: true
+- name-code: EAIV28906
+  name: Terms Install Disabled
+  type: ELVT1007
+  default: "yes"
+  modelled: true
+- name-code: EAIV28907
+  name: Terms Choose Disabled
+  type: ELVT1007
+  default: "no"
+  modelled: true
+- name-code: EAIV28908
+  name: Terms Company Line
+  type: ELVT1007
+  default: ""
+  modelled: true
+- name-code: EAIV28909
+  name: Terms Portfolio Line
+  type: ELVT1007
+  default: ""
+  modelled: true
+- name-code: EAIV28910
+  name: Terms Next Step Line
+  type: ELVT1007
+  default: ""
+  modelled: true
+- name-code: EAIV28911
+  name: Terms Space List Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV28912
+  name: Terms Space List Error
+  type: ELVT1007
+  default: ""
+  modelled: true
+- name-code: EAIV28913
+  name: Terms Space List Answer
+  type: ELVT1021
+  default: {}
+  modelled: true

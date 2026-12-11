@@ -8564,27 +8564,28 @@
   component:
     name-code: "EIC1009"
     label: "Company name"
-    hint-text: "Up to 60 characters"
+    hint-text: "Required. Up to 60 characters, for example Kiln Studio"
     text-bind: "EAIV27545"
 - name-code: "EAIC28097"
   name: "Field Space Key"
   component:
     name-code: "EIC1009"
     label: "Key prefix"
-    hint-text: "3 to 5 letters, for example KLN"
+    hint-text: "Required. 3 to 5 letters, for example KLN"
     text-bind: "EAIV27546"
 - name-code: "EAIC28098"
   name: "Field Space Country"
   component:
     name-code: "EIC1009"
     label: "Country"
+    hint-text: "Optional. Where the company is based, for example India"
     text-bind: "EAIV27547"
 - name-code: "EAIC28099"
   name: "Field Team Size"
   component:
     name-code: "EIC1013"
     label: "Team size"
-    hint-text: "Choose a size"
+    hint-text: "Optional. Choose the size closest to your team"
     options: ["small", "medium", "large"]
     text-bind: "EAIV27548"
 - name-code: "EAIC28100"
@@ -11583,18 +11584,21 @@
   component:
     name-code: "EIC1006"
     label: "Accept terms for personal use"
+    disabled: "EAIV28905"
     on-click: "EALC27741"
 - name-code: "EAIC28722"
   name: "Accept Commercial Terms Button"
   component:
     name-code: "EIC1008"
     label: "Accept terms for commercial use"
+    disabled: "EAIV28905"
     on-click: "EALC27742"
 - name-code: "EAIC28723"
   name: "Install Portfolio Button"
   component:
     name-code: "EIC1008"
     label: "Install Portfolio"
+    disabled: "EAIV28906"
     on-click: "EALC27740"
 - name-code: "EAIC28724"
   name: "Portfolio Terms Column"
@@ -11602,9 +11606,16 @@
     name-code: "EIC1005"
     children-components:
       - "EAIC28720"
+      - "EAIC28970"
+      - "EAIC28971"
+      - "EAIC28974"
+      - "EAIC28972"
+      - "EAIC28973"
       - "EAIC28721"
       - "EAIC28722"
       - "EAIC28723"
+      - "EAIC28975"
+      - "EAIC28976"
 
 - name-code: EAIC28800
   name: Story Title
@@ -12243,3 +12254,67 @@
     name-code: "EIC1006"
     label: "Apply"
     on-click: "EALC27631"
+
+# Terms and install status (12 Dec, founder): the company, the state of each step, and the one next action.
+- name-code: "EAIC28970"
+  name: "Terms Company Heading"
+  component:
+    name-code: EIC1020
+    text: "Company"
+    variant: "caption01"
+    color: on-surface-subtle
+
+- name-code: "EAIC28971"
+  name: "Terms Company Name"
+  component:
+    name-code: EIC1020
+    text: EAIV28908
+    variant: "heading03"
+
+- name-code: "EAIC28972"
+  name: "Terms Portfolio Status"
+  component:
+    name-code: EIC1020
+    text: EAIV28909
+    variant: "body01"
+
+- name-code: "EAIC28973"
+  name: "Terms Next Step"
+  component:
+    name-code: EIC1020
+    text: EAIV28910
+    variant: "body01"
+
+- name-code: "EAIC28974"
+  name: "Choose Company Button"
+  component:
+    name-code: "EIC1006"
+    label: "Choose company"
+    disabled: "EAIV28907"
+    on-click: "EALC28901"
+
+- name-code: "EAIC28975"
+  name: "Terms Operators List"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV28902.eamvt15027"
+    title-field: "title"
+    subtitle-field: "subtitle"
+    trailing-text-field: "trailing"
+    empty-message: "No licences or installs in this company yet. Accept the terms above to start them."
+
+- name-code: "EAIC28976"
+  name: "Check Terms Status Button"
+  component:
+    name-code: "EIC1008"
+    label: "Check status again"
+    on-click: "EALC28900"
+
+# Create company form: say what each field is for and what is required (12 Dec, founder).
+- name-code: "EAIC28977"
+  name: "Create Company Help"
+  component:
+    name-code: EIC1020
+    text: "Name and key are required. The name is how people will see the company. The key is a short code of 3 to 5 letters. Country and team size you can change later."
+    variant: "body01"
+    color: on-surface-subtle
