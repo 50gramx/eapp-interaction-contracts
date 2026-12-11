@@ -2,12 +2,33 @@
   "contract": "epn.handoff.v1",
   "purpose": "App-to-app handoff between a 50GRAMx store app and the Identity app. Sign-in, consent and sign are asked of the Identity app, which alone holds the person key and passkeys. The answer returns the same way. Design: docs/dev/APP_GRAM_IDENTITY_HANDOFF_2026-12-12.md (section 5.2).",
   "actions": {
-    "sign-in": { "answer": "claims", "needs_rung": 1 },
-    "consent": { "answer": "decision", "needs_rung": 1 },
-    "sign":    { "answer": "signature", "needs_rung": 3 }
+    "sign-in": {
+      "answer": "claims",
+      "needs_rung": 1
+    },
+    "consent": {
+      "answer": "decision",
+      "needs_rung": 1
+    },
+    "sign": {
+      "answer": "signature",
+      "needs_rung": 3
+    }
   },
   "request": {
-    "required": ["v", "action", "requester", "subject", "scope", "nonce", "issued_at", "expires_at", "return_to", "signature", "payload_b64"],
+    "required": [
+      "v",
+      "action",
+      "requester",
+      "subject",
+      "scope",
+      "nonce",
+      "issued_at",
+      "expires_at",
+      "return_to",
+      "signature",
+      "payload_b64"
+    ],
     "fields": {
       "v": "integer, must be 1",
       "action": "one of the keys of actions",
@@ -18,20 +39,29 @@
       "issued_at": "RFC 3339 UTC",
       "expires_at": "RFC 3339 UTC, at most 300 seconds after issued_at",
       "return_to": "object: universal_link (iOS) or app_link (Android) on 50gramx.com, plus the app's own scheme as a second choice",
-      "signature": "requester gram key over payload_b64",
+      "signature": "requester gram key over payload_b64 (base64url, unpadded, Ed25519)",
       "payload_b64": "the signed bytes; a reader verifies these, never a rebuilt copy (BIBLE invariant 2)"
     }
   },
   "answer": {
-    "required": ["v", "action", "nonce", "decision", "issued_at", "signature", "payload_b64"],
+    "required": [
+      "v",
+      "action",
+      "nonce",
+      "decision",
+      "issued_at",
+      "signature",
+      "payload_b64"
+    ],
     "fields": {
       "v": "integer, must be 1",
       "action": "echoes the request action",
       "nonce": "echoes the request nonce",
       "decision": "one of approved, denied, expired",
       "claims": "object, present when action is sign-in and decision is approved",
-      "signature": "Identity app gram key over payload_b64",
-      "payload_b64": "the signed bytes"
+      "signature": "base64url, unpadded, over the payload_b64 bytes (Ed25519)",
+      "payload_b64": "base64url, unpadded; the signed bytes, JSON with the fields in delegation.payload_fields",
+      "kid": "optional: the Identity app gram key id in the issuer JWKS; when present the verifier uses only that key"
     }
   },
   "routes": {
@@ -48,6 +78,37 @@
     "The Identity app shows the consent sheet for every request, from every requester; no silent approval.",
     "A requester may only ask for scopes its capability manifest declares (rights check, increment R1).",
     "Keys never travel in a request or an answer; only signatures and claims do.",
-    "A web fallback answer is signed by the same Identity gram key as the app answer."
-  ]
+    "A web fallback answer is signed by the same Identity gram key as the app answer.",
+    "An identity-less gram holds no person key: it keeps a delegation in memory only and asks again when it expires.",
+    "An approved answer whose payload names another issuer, another nonce, or a lifetime over max_lifetime_seconds is refused."
+  ],
+  "delegation": {
+    "purpose": "The answer an identity-less app gram keeps. A sign-in, consent or sign answer that is approved becomes a delegation: a scoped, expiring grant the app may use for the person until exp. Held in memory only; the app asks again when it expires (APP_GRAM_IDENTITY_HANDOFF_2026-12-12.md, R4).",
+    "issuer": "https://50gramx.com",
+    "payload_fields": [
+      "iss",
+      "aud",
+      "sub",
+      "scope",
+      "exp",
+      "nonce",
+      "action",
+      "decision",
+      "claims"
+    ],
+    "payload_rules": {
+      "iss": "must equal issuer",
+      "aud": "the requester's bundle_id (com.fiftygramx.fifty.zero.<brand>); a delegation is for one app only",
+      "sub": "person_did or gramx, as in the request",
+      "scope": "non-empty array; a subset of the request scope",
+      "exp": "RFC 3339 UTC; at most max_lifetime_seconds after the answer is verified"
+    },
+    "max_lifetime_seconds": 3600,
+    "outer_fields_must_match_payload": [
+      "nonce",
+      "action",
+      "decision"
+    ],
+    "trust": "the issuer's JWKS (https://50gramx.com key set, OKP/Ed25519). The answer is refused unless it verifies against a key in that set (the kid, when given, must match)."
+  }
 }
