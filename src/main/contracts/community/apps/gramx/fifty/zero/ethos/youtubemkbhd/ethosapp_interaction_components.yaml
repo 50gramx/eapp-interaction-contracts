@@ -3,7 +3,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Review Item
+      - EAIC1002
 
 - name-code: EAIC1002
   name: Review Item
@@ -19,7 +19,7 @@
   component:
     name-code: EIC1005
     children-components:
-      - Review Analysis
+      - EAIC1004
 
 - name-code: EAIC1004
   name: Review Analysis
@@ -34,7 +34,7 @@
   component:
     name-code: EIC1005
     children-components:
-      - Comment Item
+      - EAIC1006
 
 - name-code: EAIC1006
   name: Comment Item
@@ -49,7 +49,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Video Item
+      - EAIC1008
 
 - name-code: EAIC1008
   name: Video Item
@@ -64,9 +64,9 @@
   component:
     name-code: EIC1026
     children-components:
-      - Video Item 1
-      - Video Item 2
-      - Video Item 3
+      - EAIC1010
+      - EAIC1011
+      - EAIC1012
 
 - name-code: EAIC1010
   name: Video Item 1

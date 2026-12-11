@@ -3,7 +3,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - New Feature Item
+      - EAIC1002
 
 - name-code: EAIC1002
   name: New Feature Item

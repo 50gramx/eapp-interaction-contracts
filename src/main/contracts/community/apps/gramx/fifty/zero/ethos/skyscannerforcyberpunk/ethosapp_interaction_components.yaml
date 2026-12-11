@@ -3,7 +3,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Location Item
+      - EAIC1002
 
 - name-code: EAIC1002
   name: Location Item
@@ -63,7 +63,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Event List Item
+      - EAIC1009
 
 - name-code: EAIC1009
   name: Event List Item
@@ -97,7 +97,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Artist List Item
+      - EAIC1013
 
 - name-code: EAIC1013
   name: Artist List Item
@@ -112,7 +112,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Experience List Item
+      - EAIC1015
 
 - name-code: EAIC1015
   name: Experience List Item

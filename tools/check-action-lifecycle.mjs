@@ -110,6 +110,81 @@ function walkCommands(node, code, problems) {
   for (const value of Object.values(node)) walkCommands(value, code, problems);
 }
 
+// A component's children-components list names the components it renders (EAIC codes). Each
+// must be defined in the same app (any contract file of that app's directory), or named under
+// the app's uses: block. A child that resolves nowhere renders as nothing on a screen
+// (flow-bob reports it at run time; this refuses it at build time). docs/dev/ACTION_LIFECYCLE.
+// docs: epn-daemon docs/dev/ACTION_LIFECYCLE_2026-12-12.md (I6, the children rule).
+// Returns [{ rule, entry, message }] for one app, given its parsed contract files.
+export function lintChildrenOfApp(appDir, docs, exceptions = []) {
+  const problems = [];
+  const defined = new Set();
+  const used = new Set();
+  const wanted = [];
+  for (const doc of docs) {
+    collectUses(doc, used);
+    if (!Array.isArray(doc)) continue;
+    for (const entry of doc) {
+      if (!entry || typeof entry !== 'object') continue;
+      if (entry['name-code']) defined.add(String(entry['name-code']));
+      const kids = entry.component?.['children-components'];
+      if (Array.isArray(kids)) {
+        for (const kid of kids) wanted.push({ code: String(kid), entry: String(entry['name-code'] ?? '') });
+      }
+    }
+  }
+  for (const w of wanted) {
+    if (exceptions.some((e) => appDir.endsWith(e.app) && e.child === w.code)) continue;
+    if (!/^EAI[CT]\d+$/.test(w.code)) {
+      problems.push({
+        rule: 'children-code',
+        entry: w.entry,
+        message: `child "${w.code}" is a name, not a code (EAIC…); a name never resolves, so it renders as nothing`,
+      });
+      continue;
+    }
+    if (!defined.has(w.code) && !used.has(w.code)) {
+      problems.push({
+        rule: 'children-resolve',
+        entry: w.entry,
+        message: `child ${w.code} is not defined in this app or named under uses:; it would render as nothing`,
+      });
+    }
+  }
+  return problems;
+}
+
+// Every code a uses: block names (tile or component), anywhere in a contract document.
+function collectUses(node, used) {
+  if (Array.isArray(node)) {
+    for (const item of node) collectUses(item, used);
+    return;
+  }
+  if (!node || typeof node !== 'object') return;
+  for (const [key, value] of Object.entries(node)) {
+    if (key === 'uses' && value && typeof value === 'object') {
+      for (const v of Object.values(value)) if (typeof v === 'string') used.add(v);
+    }
+    collectUses(value, used);
+  }
+}
+
+// tools/children-exceptions.txt: "<app directory suffix> <child as written> # why".
+function readChildExceptions() {
+  const file = path.join(path.dirname(fileURLToPath(import.meta.url)), 'children-exceptions.txt');
+  if (!fs.existsSync(file)) return [];
+  return fs
+    .readFileSync(file, 'utf8')
+    .split('\n')
+    .map((l) => l.replace(/#.*$/, '').trim())
+    .filter(Boolean)
+    .map((l) => {
+      const [suffix, ...rest] = l.split(/\s+/);
+      return { suffix, child: rest.join(' ') };
+    })
+    .map((e) => ({ app: e.suffix, child: e.child }));
+}
+
 function listYaml(dir) {
   const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -128,6 +203,26 @@ function main() {
     process.exit(2);
   }
   let count = 0;
+  const childExceptions = readChildExceptions();
+  const byApp = new Map();
+  for (const file of listYaml(root)) {
+    let parsed;
+    try {
+      parsed = YAML.parse(fs.readFileSync(file, 'utf8'));
+    } catch {
+      continue;
+    }
+    const dir = path.dirname(file);
+    if (!byApp.has(dir)) byApp.set(dir, []);
+    byApp.get(dir).push({ file, doc: parsed });
+  }
+  for (const [dir, files] of byApp) {
+    const appKey = dir.split(path.sep).join('/');
+    for (const p of lintChildrenOfApp(appKey, files.map((f) => f.doc), childExceptions)) {
+      count++;
+      console.log(`::error file=${path.relative(root, dir).split(path.sep).join('/')}::[${p.rule}] ${p.entry}: ${p.message}`);
+    }
+  }
   for (const file of listYaml(root)) {
     let doc;
     try {

@@ -70,7 +70,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Quiz List Item
+      - EAIC1011
 
 - name-code: EAIC1011
   name: Quiz List Item

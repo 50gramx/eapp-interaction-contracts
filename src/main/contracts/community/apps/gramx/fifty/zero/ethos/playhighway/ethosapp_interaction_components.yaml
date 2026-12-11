@@ -3,7 +3,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Recommended Game Item
+      - EAIC1002
 
 - name-code: EAIC1002
   name: Recommended Game Item
@@ -65,14 +65,14 @@
   component:
     name-code: EIC1026
     children-components:
-      - Game Item
+      - EAIC1011
 
 - name-code: EAIC1010
   name: Reviews List
   component:
     name-code: EIC1026
     children-components:
-      - Review Item
+      - EAIC1012
 
 - name-code: EAIC1011
   name: Game Item

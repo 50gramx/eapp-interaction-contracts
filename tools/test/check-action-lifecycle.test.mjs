@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
-import { lintEntries } from '../check-action-lifecycle.mjs';
+import { lintEntries, lintChildrenOfApp } from '../check-action-lifecycle.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const rules = (yaml) => lintEntries(YAML.parse(yaml)).map((p) => p.rule);
@@ -65,4 +65,30 @@ test('a success-message is accepted as text; an empty one is refused', () => {
 `;
   assert.deepEqual(rules(doc('"Terms saved"')), []);
   assert.deepEqual(rules(doc('""')), ['feedback-keys']);
+});
+
+// A child must be a code the app (or its uses:) defines; a name never resolves.
+const parent = (kids) => YAML.parse(`- name-code: EAIC1\n  name: Parent\n  component:\n    name-code: EIC1005\n    children-components:\n${kids.map((k) => `      - ${k}`).join('\n')}\n`);
+const child = `- name-code: EAIC2\n  name: Child\n  component:\n    name-code: EIC1033\n`;
+const childRules = (files, exceptions = []) => lintChildrenOfApp('x/app', files, exceptions).map((p) => p.rule);
+
+test('a child code defined in the app resolves', () => {
+  assert.deepEqual(childRules([parent(['EAIC2']), YAML.parse(child)]), []);
+});
+
+test('a child code defined nowhere is refused (children-resolve)', () => {
+  assert.deepEqual(childRules([parent(['EAIC9'])]), ['children-resolve']);
+});
+
+test('a child written as a name is refused (children-code)', () => {
+  assert.deepEqual(childRules([parent(['Child'])]), ['children-code']);
+});
+
+test('a child named under uses: resolves', () => {
+  const app = YAML.parse(`- name-code: EAMV1\n  uses:\n    app: other/app\n    tile: EAIC9\n`);
+  assert.deepEqual(childRules([parent(['EAIC9']), app]), []);
+});
+
+test('a reasoned exception passes a child that is not defined', () => {
+  assert.deepEqual(childRules([parent(['Child'])], [{ app: 'x/app', child: 'Child' }]), []);
 });

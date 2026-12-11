@@ -18,7 +18,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Show Item
+      - EAIC1004
 
 - name-code: EAIC1004
   name: Show Item
@@ -79,7 +79,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - List Item
+      - EAIC1012
 
 - name-code: EAIC1012
   name: List Item

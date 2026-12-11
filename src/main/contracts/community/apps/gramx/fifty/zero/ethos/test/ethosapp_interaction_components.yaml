@@ -10,7 +10,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Task List Item
+      - EAIC1003
 
 - name-code: EAIC1003
   name: Task List Item
@@ -55,7 +55,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Opportunity Item
+      - EAIC1009
 
 - name-code: EAIC1009
   name: Opportunity Item
@@ -86,7 +86,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Comment Item
+      - EAIC1013
 
 - name-code: EAIC1013
   name: Comment Item

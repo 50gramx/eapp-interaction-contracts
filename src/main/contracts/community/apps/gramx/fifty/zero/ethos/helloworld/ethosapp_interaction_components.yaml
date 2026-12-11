@@ -19,8 +19,8 @@
   component:
     name-code: EIC1005
     children-components:
-      - Navigation Button
-      - Other Navigation Element
+      - EAIC1004
+      - EAIC1005
 
 - name-code: EAIC1004
   name: Navigation Button
