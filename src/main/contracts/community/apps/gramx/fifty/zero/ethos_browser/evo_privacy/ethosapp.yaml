@@ -6,3 +6,9 @@ about: Privacy and ad-blocking controls — manage EvoShield from a dedicated pa
 icon: shield
 platform: core
 design-language: level
+
+# Control handlers this eApp may call through platform-invoke (flow-bob enforces; tools/check-rights.mjs lints).
+rights:
+  control:
+    - privacy.enable
+    - privacy.disable

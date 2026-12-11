@@ -52,3 +52,10 @@ top-bar:
   load:
     - EALC27547
     - EALC27112
+
+# Control handlers this eApp may call through platform-invoke (flow-bob enforces; tools/check-rights.mjs lints).
+rights:
+  control:
+    - person.work-in
+    - epn.gramx.create
+    - epn.gramx.work_in

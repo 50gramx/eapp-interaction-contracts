@@ -6,3 +6,9 @@ about: Browsing history — grouped by date, tap to revisit any page
 icon: history
 platform: core
 design-language: level
+
+# Control handlers this eApp may call through platform-invoke (flow-bob enforces; tools/check-rights.mjs lints).
+rights:
+  control:
+    - history.delete
+    - history.clear
