@@ -33,3 +33,9 @@
   type: ELVT1007
   default:
     value: ""
+
+- name-code: EAIV9029
+  name: Post Author
+  type: ELVT1007
+  default:
+    value: ""

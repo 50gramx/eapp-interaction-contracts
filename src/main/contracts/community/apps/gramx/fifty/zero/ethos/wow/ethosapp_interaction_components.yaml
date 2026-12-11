@@ -33,7 +33,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Friend Score Item
+      - EAIC9230
 
 - name-code: EAIC1006
   name: Friends Icon
@@ -89,3 +89,10 @@
     title: Share on Instagram
     subtitle: Post your achievement on Instagram
     on-tap: EALC1007
+
+- name-code: EAIC9230
+  name: Friend Score Item
+  component:
+    name-code: EIC1024
+    title: EAIV9027
+    subtitle: EAIV9028

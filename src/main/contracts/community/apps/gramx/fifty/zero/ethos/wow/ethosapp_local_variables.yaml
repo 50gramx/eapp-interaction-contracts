@@ -13,3 +13,15 @@
 - name-code: EAIV1003
   name: Friends Scores
   type: ELVT1018
+
+- name-code: EAIV9027
+  name: Friend Name
+  type: ELVT1007
+  default:
+    value: ""
+
+- name-code: EAIV9028
+  name: Friend Score
+  type: ELVT1007
+  default:
+    value: ""

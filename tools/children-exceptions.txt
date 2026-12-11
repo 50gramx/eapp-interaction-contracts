@@ -2,5 +2,3 @@
 # renders as nothing, and flow-bob reports it at run time. Listed here until the app defines it;
 # remove the line when it does. A new line is a decision to ship a silent gap, not a fix.
 # <app directory suffix> <child as written> # why
-ethos/wow Friend Score Item # the Friend Score row was never defined in this app
-ethos/mentalistquiz Post Item # the quiz's Post row was never defined in this app

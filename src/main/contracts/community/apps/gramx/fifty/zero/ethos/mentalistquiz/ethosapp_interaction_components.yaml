@@ -56,7 +56,7 @@
   component:
     name-code: EIC1026
     children-components:
-      - Post Item
+      - EAIC9231
 
 - name-code: EAIC1009
   name: Create Post Button
@@ -79,3 +79,10 @@
     title: EAIV1005
     subtitle: EAIV1006
     on-tap: EALC1005
+
+- name-code: EAIC9231
+  name: Post Item
+  component:
+    name-code: EIC1024
+    title: EAIV1003
+    subtitle: EAIV9029
