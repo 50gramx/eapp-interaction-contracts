@@ -1,7 +1,6 @@
-# Rights lint (tools/check-rights.mjs) and the drift check: the committed registry copy
-# tools/platform_handlers.json must equal eapp-live's assets/platform_handlers.json, which is the
-# source the flow-bob gate in the app reads. eapp-live is private, so it is checked out with the
-# same token as the other cross-repo checkouts (PROTOBUF_TOKEN, falling back to github.token).
+# Rights lint (tools/check-rights.mjs) against the vendored registry copy
+# tools/platform_handlers.json. This repo reads only itself: the drift check against eapp-live's
+# assets/platform_handlers.json runs where both repos are readable, not here.
 name: Check rights
 on:
   push:
@@ -14,19 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Checkout eapp-live (source of the registry)
-        uses: actions/checkout@v4
-        with:
-          repository: 50gramx/eapp-live
-          token: ${{ secrets.PROTOBUF_TOKEN || github.token }}
-          path: .ci/eapp-live
-      - name: Registry copy must equal eapp-live's (drift check)
-        run: |
-          if ! diff -u .ci/eapp-live/assets/platform_handlers.json tools/platform_handlers.json; then
-            echo "::error::tools/platform_handlers.json differs from eapp-live assets/platform_handlers.json; copy it over"
-            exit 1
-          fi
-          echo "registry copies match"
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
