@@ -1,0 +1,53 @@
+{
+  "contract": "epn.handoff.v1",
+  "purpose": "App-to-app handoff between a 50GRAMx store app and the Identity app. Sign-in, consent and sign are asked of the Identity app, which alone holds the person key and passkeys. The answer returns the same way. Design: docs/dev/APP_GRAM_IDENTITY_HANDOFF_2026-12-12.md (section 5.2).",
+  "actions": {
+    "sign-in": { "answer": "claims", "needs_rung": 1 },
+    "consent": { "answer": "decision", "needs_rung": 1 },
+    "sign":    { "answer": "signature", "needs_rung": 3 }
+  },
+  "request": {
+    "required": ["v", "action", "requester", "subject", "scope", "nonce", "issued_at", "expires_at", "return_to", "signature", "payload_b64"],
+    "fields": {
+      "v": "integer, must be 1",
+      "action": "one of the keys of actions",
+      "requester": "object: brand_id (string), bundle_id (string), gram_did (string, the requesting app's gram key)",
+      "subject": "object: person_did (string) or gramx (string), never both empty",
+      "scope": "array of strings, non-empty, each a capability name the requester's manifest must declare",
+      "nonce": "string, at least 16 bytes base64url, single use",
+      "issued_at": "RFC 3339 UTC",
+      "expires_at": "RFC 3339 UTC, at most 300 seconds after issued_at",
+      "return_to": "object: universal_link (iOS) or app_link (Android) on 50gramx.com, plus the app's own scheme as a second choice",
+      "signature": "requester gram key over payload_b64",
+      "payload_b64": "the signed bytes; a reader verifies these, never a rebuilt copy (BIBLE invariant 2)"
+    }
+  },
+  "answer": {
+    "required": ["v", "action", "nonce", "decision", "issued_at", "signature", "payload_b64"],
+    "fields": {
+      "v": "integer, must be 1",
+      "action": "echoes the request action",
+      "nonce": "echoes the request nonce",
+      "decision": "one of approved, denied, expired",
+      "claims": "object, present when action is sign-in and decision is approved",
+      "signature": "Identity app gram key over payload_b64",
+      "payload_b64": "the signed bytes"
+    }
+  },
+  "routes": {
+    "host": "50gramx.com",
+    "request_path": "/handoff/v1/{action}",
+    "universal_link_ios": "https://50gramx.com/handoff/v1/{action} (applinks, team V9YYYP7GU9, bundle com.fiftygramx.fifty.zero.identity)",
+    "app_link_android": "https://50gramx.com/handoff/v1/{action} (assetlinks, one signing key per app per decision D3)",
+    "web_fallback": "the same path opens the sign-in page on 50gramx.com when the Identity app is missing; the answer returns to return_to with the same signed answer"
+  },
+  "rules": [
+    "A requester refuses an answer whose nonce does not match its own request.",
+    "A request or answer past expires_at is refused.",
+    "A nonce is spent on first use; the Identity app and the requester both refuse a reused nonce.",
+    "The Identity app shows the consent sheet for every request, from every requester; no silent approval.",
+    "A requester may only ask for scopes its capability manifest declares (rights check, increment R1).",
+    "Keys never travel in a request or an answer; only signatures and claims do.",
+    "A web fallback answer is signed by the same Identity gram key as the app answer."
+  ]
+}
