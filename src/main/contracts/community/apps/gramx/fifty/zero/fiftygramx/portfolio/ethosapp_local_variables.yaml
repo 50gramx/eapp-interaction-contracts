@@ -4133,8 +4133,3 @@
   type: ELVT1021
   default: {}
   modelled: true
-- name-code: EAIV28914
-  name: Terms Probe Status
-  type: ELVT1007
-  default: "PROBE 3: not run yet"
-  modelled: true
