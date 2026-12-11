@@ -17,10 +17,38 @@
     - EAIT31008
 
 # Authorize app: an app asked to sign the person in (OpenID Connect). Opened by the host with the app's request.
+# The page reads the authorize request from its URL (the gram's consent_url carries the request's own query):
+# each query key fills one field of the Authorize App Request map (EAIV31068, keys as EAMV31025 declares them).
 - name-code: EAIP31002
   name: Authorize App
   on-appear: EALC31015
+  url-params:
+    client_id: EAIV31068.EAMVT31061
+    redirect_uri: EAIV31068.EAMVT31062
+    response_type: EAIV31068.EAMVT31063
+    scope: EAIV31068.EAMVT31064
+    state: EAIV31068.EAMVT31065
+    nonce: EAIV31068.EAMVT31066
+    code_challenge: EAIV31068.EAMVT31067
+    code_challenge_method: EAIV31068.EAMVT31068
   composition:
     name-code: EIC1005
     children-components:
     - EAIT31009
+
+# Passkey sign-in: the person signs in with a passkey on this device (gram /passkey/signin/*).
+- name-code: EAIP31003
+  name: Sign In With Passkey
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT31005
+
+# Add a passkey: the signed-in person adds a passkey for this device (gram /passkey/enrol/*),
+# and sees the passkeys already on them.
+- name-code: EAIP31004
+  name: Add Passkey
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT31006
