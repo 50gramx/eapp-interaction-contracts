@@ -13316,6 +13316,20 @@
   name: "Install Portfolio In Company"
   context:
     steps:
+      # The company to install into: as the terms, the working company after a reload (EAIV27696 is
+      # memory only). Empty, it stops here: an empty id would install into the home gramx.
+      - command: if
+        condition: [EAIV27696, equals, ""]
+        then:
+          - command: set
+            target: EAIV27696
+            value: EAIV27050.working_in
+      - command: if
+        condition: [EAIV27696, equals, ""]
+        then:
+          - command: notify
+            text: "Choose the company to install Portfolio in first."
+          - command: return
       # Portfolio into the new company: the company's gramx installs it (EAMC15005, operator-install).
       # A licensed operator is a licence request to its owner (D120); the probe below says whether it arrived.
       - command: set
@@ -13547,11 +13561,21 @@
   name: "Accept Portfolio Terms Personal"
   context:
     steps:
-      # The company must be chosen first: the card is asked for it (an empty id would
-      # otherwise be answered for the home gramx by the door).
-      - command: require
-        condition: [EAIV27696, not-equals, ""]
-        message: "Choose the company to accept Portfolio's terms in first."
+      # The company these terms are accepted in. The create flow sets EAIV27696 in memory only, so after
+      # a reload or restart it is empty: then the working company (the one the create flow worked in)
+      # is used. Still empty, the reason is said on the screen: a failed require is returned to nobody.
+      - command: if
+        condition: [EAIV27696, equals, ""]
+        then:
+          - command: set
+            target: EAIV27696
+            value: EAIV27050.working_in
+      - command: if
+        condition: [EAIV27696, equals, ""]
+        then:
+          - command: notify
+            text: "Choose the company to accept Portfolio's terms in first."
+          - command: return
       - command: "set"
         target: "EAIV27720"
         value: {}
@@ -13590,11 +13614,21 @@
   name: "Accept Portfolio Terms Commercial"
   context:
     steps:
-      # The company must be chosen first: the card is asked for it (an empty id would
-      # otherwise be answered for the home gramx by the door).
-      - command: require
-        condition: [EAIV27696, not-equals, ""]
-        message: "Choose the company to accept Portfolio's terms in first."
+      # The company these terms are accepted in. The create flow sets EAIV27696 in memory only, so after
+      # a reload or restart it is empty: then the working company (the one the create flow worked in)
+      # is used. Still empty, the reason is said on the screen: a failed require is returned to nobody.
+      - command: if
+        condition: [EAIV27696, equals, ""]
+        then:
+          - command: set
+            target: EAIV27696
+            value: EAIV27050.working_in
+      - command: if
+        condition: [EAIV27696, equals, ""]
+        then:
+          - command: notify
+            text: "Choose the company to accept Portfolio's terms in first."
+          - command: return
       - command: "set"
         target: "EAIV27720"
         value: {}
