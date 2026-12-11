@@ -14439,6 +14439,10 @@
   name: Read Terms And Install Status
   context:
     steps:
+      # PROBE (remove after the cause is found): proves the on-appear runs.
+      - command: set
+        target: EAIV28914
+        value: "PROBE 3: Checking status started"
       - command: set
         target: EAIV28900
         value: EAIV27050.working_in
@@ -14463,6 +14467,9 @@
           - command: set
             target: EAIV28909
             value: "Portfolio is not installed: no company yet."
+          - command: set
+            target: EAIV28914
+            value: "PROBE 3: no company chosen"
           - command: set
             target: EAIV28910
             value: "Next: choose a company. Pick it in the company switcher at the top left, then come back here, or press Choose company."
@@ -14516,6 +14523,9 @@
           - command: set
             target: EAIV28904
             value: "yes"
+      - command: set
+        target: EAIV28914
+        value: "PROBE 3: status read finished"
       - command: if
         condition: [EAIV28904, equals, "yes"]
         then:
