@@ -11600,25 +11600,6 @@
     label: "Install Portfolio"
     disabled: "EAIV28906"
     on-click: "EALC27740"
-- name-code: "EAIC28724"
-  name: "Portfolio Terms Column"
-  component:
-    name-code: "EIC1005"
-    children-components:
-      - "EAIC28720"
-      - "EAIC28979"
-      - "EAIC28980"
-      - "EAIC28970"
-      - "EAIC28971"
-      - "EAIC28974"
-      - "EAIC28972"
-      - "EAIC28973"
-      - "EAIC28721"
-      - "EAIC28722"
-      - "EAIC28723"
-      - "EAIC28975"
-      - "EAIC28976"
-
 # PROBE (12 Dec, remove after the cause is found): static text and a variable-bound text, old column and new block.
 - name-code: "EAIC28978"
   name: "Probe Static New Block"
@@ -11704,6 +11685,27 @@
     text: "Name and key are required. The name is how people will see the company. The key is a short code of 3 to 5 letters. Country and team size you can change later."
     variant: "body01"
     color: on-surface-subtle
+
+
+- name-code: "EAIC28724"
+  name: "Portfolio Terms Column"
+  component:
+    name-code: "EIC1005"
+    children-components:
+      - "EAIC28720"
+      - "EAIC28979"
+      - "EAIC28980"
+      - "EAIC28970"
+      - "EAIC28971"
+      - "EAIC28974"
+      - "EAIC28972"
+      - "EAIC28973"
+      - "EAIC28721"
+      - "EAIC28722"
+      - "EAIC28723"
+      - "EAIC28975"
+      - "EAIC28976"
+
 
 - name-code: EAIC28800
   name: Story Title
