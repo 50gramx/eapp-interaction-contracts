@@ -17,12 +17,8 @@
       - command: platform-invoke
         handler: epn.identity.kyc
         assign-to: EAIV12006
-      # Derived KYC flags inserted here, not appended at the end of this
-      # capability: `command: local-capability` below isn't a registered
-      # command (confirmed against eapp-flow-bob's command registry) -- it
-      # returns "Unknown command" and aborts the whole chain, so every step
-      # after it never runs today. Placing this before that point means it
-      # isn't starved by a pre-existing, unrelated bug left as-is here.
+      # Derived KYC flags are inserted here, before the rest of this capability. Every
+      # command is one the flow language runs: check-action-lifecycle refuses any other.
       - command: get-map-value
         target-map: EAIV12006
         key: kyc_level

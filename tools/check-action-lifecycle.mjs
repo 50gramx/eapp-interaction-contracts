@@ -13,6 +13,7 @@
 //   error-to-on-error a mesh-invoke with `error-to` has an `on-error` block to read it.
 //   call-on-failure   `on-failure` on a `call` is `continue` (the only value; the default
 //                     stops the caller on a failed callee).
+//   unknown-command  every step names a command the flow language runs (COMMANDS, below).
 //   feedback-keys     a capability's or interaction's `feedback:` block only names the
 //                     keys and values the engine reads (busy, success, failure, timeout,
 //                     retry).
@@ -23,6 +24,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import YAML from 'yaml';
+
+// The commands the flow language runs: flow-bob's LocalCapabilityComposer registers exactly
+// these (local_capability_composer.dart, the _commandProcessors table). A step naming any
+// other command is refused here, so it cannot abort a capability at runtime.
+const COMMANDS = new Set([
+  'require', 'set', 'if', 'get-map-value', 'set-map-value', 'call', 'string-concat',
+  'string-replace', 'string-substring', 'string-length', 'list-append', 'list-remove',
+  'list-get', 'list-length', 'return', 'platform-invoke', 'platform-subscribe', 'mesh-invoke',
+  'mesh-subscribe', 'list-filter', 'list-sort', 'open-page', 'close-page', 'confirm', 'copy',
+  'notify',
+]);
 
 const FEEDBACK_VALUES = {
   busy: ['control', 'none'],
@@ -76,6 +88,7 @@ function walkCommands(node, code, problems) {
   const add = (rule, message) => problems.push({ rule, entry: code, message });
   if (node.command !== undefined) {
     const cmd = String(node.command);
+    if (!COMMANDS.has(cmd)) add('unknown-command', `command "${cmd}" is not one the flow language runs`);
     if (cmd === 'require') {
       const msg = typeof node.message === 'string' ? node.message.trim() : '';
       if (msg === '') add('require-message', 'a require has no message; the person would see nothing useful');

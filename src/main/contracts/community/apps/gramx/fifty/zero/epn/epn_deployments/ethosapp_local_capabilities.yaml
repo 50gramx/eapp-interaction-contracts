@@ -100,8 +100,8 @@
       - status: ELVT1007
       - operator_id: ELVT1007
     steps:
-      - command: set-text-controller
-        controller: EAIV9004
+      - command: set
+        target: EAIV9004
         value: id
 
 # The board: the same answer, opened on its own page.

@@ -49,3 +49,8 @@ test('the Portfolio capability file passes every lint', () => {
   const doc = YAML.parse(fs.readFileSync(file, 'utf8'));
   assert.deepEqual(lintEntries(doc), []);
 });
+
+test('a command the flow language does not run is refused (unknown-command)', () => {
+  assert.deepEqual(rules(entry(`    - command: set-text-controller\n      controller: EAIV1\n`)), ['unknown-command']);
+  assert.deepEqual(rules(entry(`    - command: set\n      target: EAIV1\n      value: x\n`)), []);
+});
