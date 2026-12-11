@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "epn_deployments_select_deployment_capability_executes",
+  "app": "epn_deployments",
+  "org": "epn",
+  "community": 50,
+  "scenario": "Select Deployment capability executes",
+  "capability": "EALC9009",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV9004"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV9004 is populated",
+    "state": "EAIV9004 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Operators eApp is open": "EALC9009",
+    "When capability EALC9009 (Select Deployment) is invoked": "EALC9009",
+    "Then EAIV9004 (Target Deployment ID Controller) is not empty": "EAIV9004"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC9009"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV9004"
+    }
+  ]
+}
