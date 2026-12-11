@@ -12265,6 +12265,7 @@
       - command: require
         condition: [EAIV27666, not-equals, ""]
         message: "Write the capture first."
+        target: EAIV27666
       - command: set
         target: EAIV27677
         value: EAIV27050.working_in
@@ -12416,6 +12417,7 @@
       - command: require
         condition: [EAIV27617, not-equals, ""]
         message: "Name the ceremony first."
+        target: EAIV27617
       - command: call
         capability: EALC27676
       - command: string-concat
@@ -13579,12 +13581,10 @@
           - command: set
             target: EAIV27696
             value: EAIV27050.working_in
-      - command: if
-        condition: [EAIV27696, equals, ""]
-        then:
-          - command: notify
-            text: "Choose the company to accept Portfolio's terms in first."
-          - command: return
+      # A require: the block is a typed outcome, shown inline under the button (I5).
+      - command: require
+        condition: [EAIV27696, not-equals, ""]
+        message: "Choose the company to accept Portfolio's terms in first."
       - command: "set"
         target: "EAIV27720"
         value: {}
@@ -13632,12 +13632,10 @@
           - command: set
             target: EAIV27696
             value: EAIV27050.working_in
-      - command: if
-        condition: [EAIV27696, equals, ""]
-        then:
-          - command: notify
-            text: "Choose the company to accept Portfolio's terms in first."
-          - command: return
+      # A require: the block is a typed outcome, shown inline under the button (I5).
+      - command: require
+        condition: [EAIV27696, not-equals, ""]
+        message: "Choose the company to accept Portfolio's terms in first."
       - command: "set"
         target: "EAIV27720"
         value: {}
