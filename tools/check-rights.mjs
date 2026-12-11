@@ -12,7 +12,9 @@
 //
 //   node tools/check-rights.mjs [contracts root] [--registry <file>] [--report]
 //
-// Default registry: ../eapp-live/assets/platform_handlers.json (a sibling checkout).
+// Default registry: tools/platform_handlers.json, a committed copy of eapp-live's
+// assets/platform_handlers.json. CI fails if the two differ (.github/workflows/check-rights.yml),
+// so the copy cannot drift. Refresh it: cp <eapp-live>/assets/platform_handlers.json tools/
 // needs: npm install yaml
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,12 +24,12 @@ import YAML from 'yaml';
 export const REGISTRY_SCHEMA = 'epn.platform_handlers.v1';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-export const DEFAULT_REGISTRY = path.join(here, '..', '..', 'eapp-live', 'assets', 'platform_handlers.json');
+export const DEFAULT_REGISTRY = path.join(here, 'platform_handlers.json');
 
 // Reads the registry into a Map of handler name -> { class, owner }. Throws on a bad file.
 export function loadRegistry(file = DEFAULT_REGISTRY) {
     if (!fs.existsSync(file)) {
-        throw new Error(`platform handler registry not found at ${file}; check out eapp-live beside this repo or pass --registry`);
+        throw new Error(`platform handler registry not found at ${file}; restore tools/platform_handlers.json or pass --registry`);
     }
     const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (doc.schema !== REGISTRY_SCHEMA) throw new Error(`registry schema "${doc.schema}", expected ${REGISTRY_SCHEMA}`);

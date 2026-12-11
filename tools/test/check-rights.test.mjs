@@ -1,5 +1,5 @@
 // Tests for tools/check-rights.mjs. The class of each handler comes from the platform
-// handler registry (eapp-live assets/platform_handlers.json), never from its name.
+// handler registry (tools/platform_handlers.json, a copy of eapp-live's), never from its name.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

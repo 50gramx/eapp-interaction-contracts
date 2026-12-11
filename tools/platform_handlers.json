@@ -1,0 +1,582 @@
+{
+ "schema": "epn.platform_handlers.v1",
+ "rule": "read: returns data, or moves the person view (navigation, opening an app or link), with no write to data, keys, money, processes, devices or the session. control: anything else. Unknown names are denied by default.",
+ "handlers": {
+  "asset.open": {
+   "class": "read",
+   "owner": "engine.browser"
+  },
+  "browser.navigate": {
+   "class": "read",
+   "owner": "engine.browser"
+  },
+  "browser.openWasmDemo": {
+   "class": "read",
+   "owner": "engine.browser"
+  },
+  "clipboard.copy": {
+   "class": "control",
+   "owner": "platform.clipboard"
+  },
+  "device.state": {
+   "class": "read",
+   "owner": "engine.device"
+  },
+  "download.active": {
+   "class": "read",
+   "owner": "browser.downloads"
+  },
+  "download.all": {
+   "class": "read",
+   "owner": "browser.downloads"
+  },
+  "download.cancel": {
+   "class": "control",
+   "owner": "browser.downloads"
+  },
+  "download.completed": {
+   "class": "read",
+   "owner": "browser.downloads"
+  },
+  "download.failed": {
+   "class": "read",
+   "owner": "browser.downloads"
+  },
+  "download.locate": {
+   "class": "read",
+   "owner": "browser.downloads"
+  },
+  "download.open": {
+   "class": "read",
+   "owner": "browser.downloads"
+  },
+  "download.pause": {
+   "class": "control",
+   "owner": "browser.downloads"
+  },
+  "download.resume": {
+   "class": "control",
+   "owner": "browser.downloads"
+  },
+  "epn.agent.action.take": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.agent.approval.approve": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.agent.approval.deny": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.agent.approval.latest": {
+   "class": "read",
+   "owner": "epn.agent"
+  },
+  "epn.agent.chat.clear": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.agent.chat.conversationId": {
+   "class": "read",
+   "owner": "epn.agent"
+  },
+  "epn.agent.chat.history": {
+   "class": "read",
+   "owner": "epn.agent"
+  },
+  "epn.agent.chat.new": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.agent.chat.send": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.agent.conversations": {
+   "class": "read",
+   "owner": "epn.agent"
+  },
+  "epn.agent.personas": {
+   "class": "read",
+   "owner": "epn.agent"
+  },
+  "epn.agent.run.dismiss": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.agent.run.executeReadyChecks": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.agent.run.executeReadyChecks.chat": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.agent.run.latest": {
+   "class": "read",
+   "owner": "epn.agent"
+  },
+  "epn.agent.run.list": {
+   "class": "read",
+   "owner": "epn.agent"
+  },
+  "epn.agent.run.planRemoteInferenceReadiness": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.agent.run.planRemoteInferenceReadiness.chat": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.agent.send": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.agent.stream": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.bootPod": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.chat.input.set": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.chat.persona.set": {
+   "class": "control",
+   "owner": "epn.agent"
+  },
+  "epn.circle.add": {
+   "class": "control",
+   "owner": "epn.circle"
+  },
+  "epn.circle.disable": {
+   "class": "control",
+   "owner": "epn.circle"
+  },
+  "epn.circle.enable": {
+   "class": "control",
+   "owner": "epn.circle"
+  },
+  "epn.circle.notifications": {
+   "class": "read",
+   "owner": "epn.circle"
+  },
+  "epn.circle.notifications.dismiss": {
+   "class": "control",
+   "owner": "epn.circle"
+  },
+  "epn.circle.notifications.latest": {
+   "class": "read",
+   "owner": "epn.circle"
+  },
+  "epn.circle.remove": {
+   "class": "control",
+   "owner": "epn.circle"
+  },
+  "epn.circle.status": {
+   "class": "read",
+   "owner": "epn.circle"
+  },
+  "epn.deployments.install": {
+   "class": "control",
+   "owner": "epn.deployments"
+  },
+  "epn.deployments.list": {
+   "class": "read",
+   "owner": "epn.deployments"
+  },
+  "epn.deployments.logs": {
+   "class": "read",
+   "owner": "epn.deployments"
+  },
+  "epn.deployments.logs_snapshot": {
+   "class": "read",
+   "owner": "epn.deployments"
+  },
+  "epn.deployments.spindown": {
+   "class": "control",
+   "owner": "epn.deployments"
+  },
+  "epn.deployments.spinup": {
+   "class": "control",
+   "owner": "epn.deployments"
+  },
+  "epn.device.clean": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.grams.list": {
+   "class": "read",
+   "owner": "epn.grams"
+  },
+  "epn.grams.view": {
+   "class": "read",
+   "owner": "epn.grams"
+  },
+  "epn.gramx.create": {
+   "class": "control",
+   "owner": "gramx"
+  },
+  "epn.gramx.work_in": {
+   "class": "control",
+   "owner": "gramx"
+  },
+  "epn.identity.claim_code": {
+   "class": "control",
+   "owner": "epn.identity"
+  },
+  "epn.identity.claim_state": {
+   "class": "read",
+   "owner": "epn.identity"
+  },
+  "epn.identity.initiate_kyc": {
+   "class": "control",
+   "owner": "epn.identity"
+  },
+  "epn.identity.keys_status": {
+   "class": "read",
+   "owner": "epn.identity"
+  },
+  "epn.identity.kyc": {
+   "class": "read",
+   "owner": "epn.identity"
+  },
+  "epn.identity.open_claim_link": {
+   "class": "read",
+   "owner": "epn.identity"
+  },
+  "epn.identity.open_mail_app": {
+   "class": "read",
+   "owner": "epn.identity"
+  },
+  "epn.identity.poll_kyc": {
+   "class": "read",
+   "owner": "epn.identity"
+  },
+  "epn.identity.set_key": {
+   "class": "control",
+   "owner": "epn.identity"
+  },
+  "epn.identity.whoami": {
+   "class": "read",
+   "owner": "epn.identity"
+  },
+  "epn.market.list_offers": {
+   "class": "read",
+   "owner": "epn.market"
+  },
+  "epn.market.place_bid": {
+   "class": "control",
+   "owner": "epn.market"
+  },
+  "epn.market.post_offer": {
+   "class": "control",
+   "owner": "epn.market"
+  },
+  "epn.market.price_summary": {
+   "class": "read",
+   "owner": "epn.market"
+  },
+  "epn.market.select_offer": {
+   "class": "control",
+   "owner": "epn.market"
+  },
+  "epn.metering.stream": {
+   "class": "read",
+   "owner": "epn.metering"
+  },
+  "epn.metering.summary": {
+   "class": "read",
+   "owner": "epn.metering"
+  },
+  "epn.nav.open": {
+   "class": "read",
+   "owner": "epn.nav"
+  },
+  "epn.nav.take": {
+   "class": "read",
+   "owner": "epn.nav"
+  },
+  "epn.node.autostart.get": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.node.autostart.toggle": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.node.bootstrap": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.node.capabilities": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.node.capacity": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.node.check_update": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.node.create": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.node.identify": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.node.install": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.node.installed_sha": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.node.list": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.node.network_contribution": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.node.reachability": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.node.remove": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.node.resources": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.node.running": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.node.set_resources": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.node.start": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.node.status": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.node.stop": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.node.stop_instance": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.node.update": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.peers.connect": {
+   "class": "control",
+   "owner": "epn.peers"
+  },
+  "epn.peers.familyStatus": {
+   "class": "read",
+   "owner": "epn.peers"
+  },
+  "epn.peers.find": {
+   "class": "read",
+   "owner": "epn.peers"
+  },
+  "epn.peers.identity": {
+   "class": "read",
+   "owner": "epn.peers"
+  },
+  "epn.peers.list": {
+   "class": "read",
+   "owner": "epn.peers"
+  },
+  "epn.peers.watch": {
+   "class": "read",
+   "owner": "epn.peers"
+  },
+  "epn.settings.energy.get": {
+   "class": "read",
+   "owner": "epn.settings"
+  },
+  "epn.settings.energy.set": {
+   "class": "control",
+   "owner": "epn.settings"
+  },
+  "epn.settings.spend.get": {
+   "class": "read",
+   "owner": "epn.settings"
+  },
+  "epn.settings.spend.set": {
+   "class": "control",
+   "owner": "epn.settings"
+  },
+  "epn.tunnel.connect": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.tunnel.disconnect": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.tunnel.expose": {
+   "class": "control",
+   "owner": "epn.node"
+  },
+  "epn.tunnel.list": {
+   "class": "read",
+   "owner": "epn.node"
+  },
+  "epn.wait": {
+   "class": "read",
+   "owner": "gramx"
+  },
+  "epn.wallet.balance": {
+   "class": "read",
+   "owner": "epn.wallet"
+  },
+  "epn.wallet.channels": {
+   "class": "read",
+   "owner": "epn.wallet"
+  },
+  "epn.wallet.open_channel": {
+   "class": "control",
+   "owner": "epn.wallet"
+  },
+  "epn.wallet.settle": {
+   "class": "control",
+   "owner": "epn.wallet"
+  },
+  "history.clear": {
+   "class": "control",
+   "owner": "browser.history"
+  },
+  "history.delete": {
+   "class": "control",
+   "owner": "browser.history"
+  },
+  "history.recent": {
+   "class": "read",
+   "owner": "browser.history"
+  },
+  "history.search": {
+   "class": "read",
+   "owner": "browser.history"
+  },
+  "identity.activate": {
+   "class": "control",
+   "owner": "browser.identity"
+  },
+  "identity.createGuest": {
+   "class": "control",
+   "owner": "browser.identity"
+  },
+  "identity.reset": {
+   "class": "control",
+   "owner": "browser.identity"
+  },
+  "identity.status": {
+   "class": "read",
+   "owner": "browser.identity"
+  },
+  "identity.storeInput": {
+   "class": "control",
+   "owner": "browser.identity"
+  },
+  "language.choose": {
+   "class": "control",
+   "owner": "engine.language"
+  },
+  "language.spoken": {
+   "class": "read",
+   "owner": "engine.language"
+  },
+  "llm.chat": {
+   "class": "control",
+   "owner": "browser.llm"
+  },
+  "person.assert": {
+   "class": "control",
+   "owner": "engine.person"
+  },
+  "person.enrol": {
+   "class": "control",
+   "owner": "engine.person"
+  },
+  "person.link": {
+   "class": "control",
+   "owner": "engine.person"
+  },
+  "person.scan": {
+   "class": "control",
+   "owner": "engine.person"
+  },
+  "person.sign-in": {
+   "class": "control",
+   "owner": "engine.person"
+  },
+  "person.sign-out": {
+   "class": "control",
+   "owner": "engine.person"
+  },
+  "person.state": {
+   "class": "read",
+   "owner": "engine.person"
+  },
+  "person.work-in": {
+   "class": "control",
+   "owner": "engine.person"
+  },
+  "pod.call": {
+   "class": "control",
+   "owner": "browser.pods"
+  },
+  "pod.list": {
+   "class": "read",
+   "owner": "browser.pods"
+  },
+  "pod.stop": {
+   "class": "control",
+   "owner": "browser.pods"
+  },
+  "privacy.disable": {
+   "class": "control",
+   "owner": "browser.privacy"
+  },
+  "privacy.enable": {
+   "class": "control",
+   "owner": "browser.privacy"
+  },
+  "privacy.status": {
+   "class": "read",
+   "owner": "browser.privacy"
+  },
+  "surface.device": {
+   "class": "read",
+   "owner": "engine.surface"
+  },
+  "wasm.run": {
+   "class": "control",
+   "owner": "browser.pods"
+  }
+ }
+}
