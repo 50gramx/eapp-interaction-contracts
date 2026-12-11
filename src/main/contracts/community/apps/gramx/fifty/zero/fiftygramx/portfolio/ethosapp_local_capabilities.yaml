@@ -88,6 +88,7 @@
       value: EAIV27010
     - command: mesh-invoke
       error-to: EAIV27046
+      continues: true
       on-error:
       - command: set
         target: EAIV27054
@@ -173,6 +174,7 @@
       value: EAIV27010
     - command: mesh-invoke
       error-to: EAIV27046
+      continues: true
       on-error:
       - command: set
         target: EAIV27074
@@ -1075,6 +1077,7 @@
       assign-to: EAIV27064
     - command: mesh-invoke
       error-to: EAIV27046
+      continues: true
       on-error:
       - command: set
         target: EAIV27065
@@ -1105,6 +1108,7 @@
       value: true
     - command: mesh-invoke
       error-to: EAIV27046
+      continues: true
       on-error:
       - command: set
         target: EAIV27068
@@ -12579,6 +12583,7 @@
         value: EAIV27010
       - command: mesh-invoke
         error-to: EAIV27046
+        continues: true
         on-error:
           - command: set
             target: EAIV27074
@@ -13387,6 +13392,7 @@
             capability: EAMC27155
             request: EAIV27725
             error-to: EAIV27724
+            continues: true
             on-error:
               - command: notify
                 text: "Portfolio is not in this company yet. Trying again (1 of 4)."
@@ -13417,6 +13423,7 @@
             capability: EAMC27155
             request: EAIV27725
             error-to: EAIV27724
+            continues: true
             on-error:
               - command: notify
                 text: "Portfolio is not in this company yet. Trying again (2 of 4)."
@@ -13447,6 +13454,7 @@
             capability: EAMC27155
             request: EAIV27725
             error-to: EAIV27724
+            continues: true
             on-error:
               - command: notify
                 text: "Portfolio is not in this company yet. Trying again (3 of 4)."
@@ -13477,6 +13485,7 @@
             capability: EAMC27155
             request: EAIV27725
             error-to: EAIV27724
+            continues: true
             on-error:
               - command: notify
                 text: "Portfolio is not in this company yet. Trying again (4 of 4)."
