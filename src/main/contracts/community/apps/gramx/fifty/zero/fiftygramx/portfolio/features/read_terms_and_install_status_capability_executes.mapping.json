@@ -11,6 +11,7 @@
   },
   "expected": {
     "outputs": [
+      "EAIV28914",
       "EAIV28904",
       "EAIV28907",
       "EAIV28902",
@@ -18,8 +19,8 @@
     ]
   },
   "conformance": {
-    "behavioral": "EAIV28904 is populated; EAIV28907 is populated; EAIV28902 is populated; EAIV28913 is populated",
-    "state": "EAIV28904 populated, EAIV28907 populated, EAIV28902 populated, EAIV28913 populated",
+    "behavioral": "EAIV28914 is populated; EAIV28904 is populated; EAIV28907 is populated; EAIV28902 is populated; EAIV28913 is populated",
+    "state": "EAIV28914 populated, EAIV28904 populated, EAIV28907 populated, EAIV28902 populated, EAIV28913 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -27,6 +28,7 @@
   "textToCodeMapping": {
     "Given EAIV28900 (Terms Company Id) is set to \"test-value\"": "EAIV28900",
     "When capability EALC28900 (Read Terms And Install Status) is invoked": "EALC28900",
+    "Then EAIV28914 (Terms Probe Status) is not empty": "EAIV28914",
     "Then EAIV28904 (Terms Portfolio Installed) is not empty": "EAIV28904",
     "Then EAIV28907 (Terms Choose Disabled) is not empty": "EAIV28907",
     "Then EAIV28902 (Terms Open Gramx Answer) is not empty": "EAIV28902",
@@ -41,6 +43,11 @@
     {
       "type": "when",
       "capability": "EALC28900"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28914"
     },
     {
       "type": "then",
