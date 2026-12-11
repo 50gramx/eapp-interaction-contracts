@@ -8533,6 +8533,26 @@
     empty-message: "Nothing to show for your role yet."
 
 # Release 24, getting in.
+# Company spaces (12 Dec, founder): the companies the person may work in come from the person's own
+# gram (not from Portfolio), so they list even where Portfolio is not installed. Tap one to work in it.
+- name-code: "EAIC28991"
+  name: "Your Companies Header"
+  component:
+    name-code: EIC1020
+    text: "Your companies. Tap one to work in it; the spaces below are the ones in the company you work in."
+    variant: "body01"
+    color: on-surface-subtle
+
+- name-code: "EAIC28992"
+  name: "Your Companies List"
+  component:
+    name-code: EIC1026
+    source: "EAIV27050.companies"
+    title-field: "name"
+    trailing-text-field: "mark"
+    empty-message: "No company yet. Create one below."
+    on-item-tap: "EALC28902"
+
 - name-code: "EAIC28092"
   name: "Spaces Header"
   component:

@@ -14553,3 +14553,38 @@
       - command: open-page
         page: EAIP27045
         title: Company spaces
+
+# Work in a company from the Company spaces page (12 Dec): the person's own gram switches the key,
+# then the spaces of that company load and the terms status reads it. Pressing a company that is
+# already the working one changes nothing.
+- name-code: "EALC28902"
+  name: "Work In Company From Spaces"
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: platform-invoke
+      handler: person.work-in
+      params:
+        gramx: id
+      assign-to: EAIV28920
+    - command: get-map-value
+      target-map: EAIV28920
+      key: error
+      assign-to: EAIV28921
+    - command: if
+      condition: [EAIV28921, not-equals, '']
+      then:
+        - command: notify
+          text: EAIV28921
+      else:
+        - command: set
+          target: EAIV27050
+          value: EAIV28920
+        - command: set
+          target: EAIV27046
+          value: ''
+        - command: call
+          capability: EALC27559
+        - command: call
+          capability: EALC28900
