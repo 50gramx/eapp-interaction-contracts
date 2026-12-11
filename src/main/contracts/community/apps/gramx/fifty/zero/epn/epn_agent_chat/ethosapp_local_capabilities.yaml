@@ -512,7 +512,9 @@
 #
 # SAFE ON EVERY APP. The watching is EALC6037, reached through `call`, which
 # every engine has. An engine older than mesh-subscribe stops EALC6037 at that
-# step with exactly "Unknown command: mesh-subscribe" and `call` goes on, so the
+# step with exactly "Unknown command: mesh-subscribe". The call says
+# on-failure: continue (I1 of the action lifecycle: a call stops its caller on a
+# failed callee by default), so the
 # plain send (EALC6038) runs instead -- an older app sends as it always did. A
 # gram that does not serve the stream yet falls back the same way.
 - name-code: EALC6036
@@ -575,6 +577,7 @@
         value: ""
       - command: call
         capability: EALC6037
+        on-failure: continue
         assign-to: EAIV6060
       - command: if
         condition: [EAIV6060, equals, "Unknown command: mesh-subscribe"]
