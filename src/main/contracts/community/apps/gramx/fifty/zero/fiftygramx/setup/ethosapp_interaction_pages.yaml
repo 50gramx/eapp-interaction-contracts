@@ -1,0 +1,12 @@
+- name-code: EAIP67101
+  name: Setup
+  navigation:
+    heading: Setup
+    label: Setup
+    order: 11
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT67101
+    - EAIT67102
+    - EAIT67103

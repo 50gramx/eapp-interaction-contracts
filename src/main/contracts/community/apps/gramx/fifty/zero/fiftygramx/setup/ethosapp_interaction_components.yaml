@@ -1,0 +1,30 @@
+- name-code: EAIC67101
+  name: Setup Heading
+  component:
+    name-code: EIC1004
+    label: Setup
+- name-code: EAIC67102
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Puts a gram on a machine, claims it to your account, and keeps it set up. Your gram stays on your machine.
+    variant: body01
+- name-code: EAIC67110
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: 'Partly running: claim codes, install and the keepers that keep a gram running exist today.'
+    variant: body01
+- name-code: EAIC67111
+  name: Not There Yet
+  component:
+    name-code: EIC1020
+    text: 'Not there yet: device ordering for Stone and Hearth is not open, and the gram-serving control is not in this app yet (it is in the settings of your grams).'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC67120
+  name: Start Text
+  component:
+    name-code: EIC1020
+    text: Ask Evo to set a machine up, or open the settings of a gram you already run.
+    variant: body01
