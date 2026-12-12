@@ -12,9 +12,10 @@
 //
 //   node tools/check-rights.mjs [contracts root] [--registry <file>] [--report]
 //
-// Default registry: tools/platform_handlers.json, a committed copy of eapp-live's
-// assets/platform_handlers.json. CI fails if the two differ (.github/workflows/check-rights.yml),
-// so the copy cannot drift. Refresh it: cp <eapp-live>/assets/platform_handlers.json tools/
+// Default registry: tools/platform_handlers.json, the public projection of eapp-live's
+// assets/platform_handlers.json (schema, rule, and per handler class and owner). eapp-live's
+// Validate job checks the copy against its source. Regenerate it from eapp-live with
+// tool/ci/platform_handlers_projection.mjs --out <this file>.
 // needs: npm install yaml
 import fs from 'node:fs';
 import path from 'node:path';
