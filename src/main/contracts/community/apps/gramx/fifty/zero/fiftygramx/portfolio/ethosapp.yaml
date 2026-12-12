@@ -59,3 +59,4 @@ rights:
     - person.work-in
     - epn.gramx.create
     - epn.gramx.work_in
+    - identity.handoff.start

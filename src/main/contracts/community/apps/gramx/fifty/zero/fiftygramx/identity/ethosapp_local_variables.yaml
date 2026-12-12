@@ -262,3 +262,16 @@
   type: ELVT1021
   modelled: true
   default: {}
+
+# The request waiting for the person's decision (filled when the page opens), and the result of deciding it.
+- name-code: EAIV31070
+  name: Handoff Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31071
+  name: Handoff Result
+  type: ELVT1021
+  modelled: true
+  default: {}

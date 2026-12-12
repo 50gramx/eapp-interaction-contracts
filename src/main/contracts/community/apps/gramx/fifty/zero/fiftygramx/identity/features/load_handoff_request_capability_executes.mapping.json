@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_load_handoff_request_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Handoff Request capability executes",
+  "capability": "EALC31021",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31070"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31070 is populated",
+    "state": "EAIV31070 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31021",
+    "When capability EALC31021 (Load Handoff Request) is invoked": "EALC31021",
+    "Then EAIV31070 (Handoff Request) is not empty": "EAIV31070"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31021"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31070"
+    }
+  ]
+}

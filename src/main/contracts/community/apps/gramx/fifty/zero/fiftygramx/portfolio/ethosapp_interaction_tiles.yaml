@@ -2548,3 +2548,30 @@
     children-components:
     - "EAIC28953"
     - "EAIC28954"
+
+# The phone and tablet sign-in: a handoff to the Identity app (the passkey tile is for the desktop).
+- name-code: EAIT27760
+  name: Sign In On Phone
+  about: Sign in with the Identity app on this phone
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: true
+  - name-code: EAIV27576.class
+    value: phone
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31041
+
+- name-code: EAIT27761
+  name: Sign In On Tablet
+  about: Sign in with the Identity app on this tablet
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: true
+  - name-code: EAIV27576.class
+    value: tablet
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31041

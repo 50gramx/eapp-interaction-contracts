@@ -492,3 +492,54 @@
       name: error_description
       type: ELVT1007
       default: ''
+
+# EAMV31027 - Handoff Result. What the holder's approval answered: reason (ok, refused), error (a plain
+# sentence when refused) and return_to (the caller's link with the signed answer, when approved or declined).
+- name-code: EAMV31027
+  name: Handoff Result
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31078
+      name: reason
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31079
+      name: error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31080
+      name: return_to
+      type: ELVT1007
+      default: ''
+
+# EAMV31028 - Handoff Request. The request the Identity app was asked to decide on: who asks, for what, until when.
+- name-code: EAMV31028
+  name: Handoff Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31081
+      name: reason
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31082
+      name: error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31083
+      name: caller
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31084
+      name: action
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31085
+      name: scope
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31086
+      name: expires_at
+      type: ELVT1007
+      default: ''

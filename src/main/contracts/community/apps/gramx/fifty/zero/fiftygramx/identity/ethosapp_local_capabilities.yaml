@@ -729,3 +729,55 @@
         - command: open-page
           page: EAIP31002
           title: Authorize App
+
+# Approve request: the person approves the waiting handoff on this device. The holder signs the answer with
+# the person's key, after this device's passkey proves it is them; then the browser goes back to the caller.
+- name-code: EALC31019
+  name: Approve Request
+  context:
+    steps:
+    - command: platform-invoke
+      handler: identity.handoff.approve
+      params:
+        decision: approved
+      assign-to: EAIV31071
+    - command: if
+      condition: [EAIV31071.eamvt31079, not-equals, '']
+      then:
+        - command: notify
+          text: EAIV31071.eamvt31079
+        - command: return
+    - command: platform-invoke
+      handler: browser.navigate
+      params:
+        url: EAIV31071.eamvt31080
+
+# Decline request: the caller gets a signed refusal, and no presence proof is asked for.
+- name-code: EALC31020
+  name: Decline Request
+  context:
+    steps:
+    - command: platform-invoke
+      handler: identity.handoff.approve
+      params:
+        decision: denied
+      assign-to: EAIV31071
+    - command: if
+      condition: [EAIV31071.eamvt31079, not-equals, '']
+      then:
+        - command: notify
+          text: EAIV31071.eamvt31079
+        - command: return
+    - command: platform-invoke
+      handler: browser.navigate
+      params:
+        url: EAIV31071.eamvt31080
+
+# Opening the Approve request page: read the waiting request.
+- name-code: EALC31021
+  name: Load Handoff Request
+  context:
+    steps:
+    - command: platform-invoke
+      handler: identity.handoff.pending
+      assign-to: EAIV31070

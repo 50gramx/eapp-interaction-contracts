@@ -138,3 +138,19 @@
     - EAIC31033
     - EAIC31034
     - EAIC31035
+
+# The request the Identity app was asked to decide: the caller, the action and the scope, with Approve and Decline.
+- name-code: EAIT31010
+  name: Approve Request
+  about: "Approve or decline a request from another app"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31036
+    - EAIC31037
+    - EAIC31038
+    - EAIC31039
+    - EAIC31040

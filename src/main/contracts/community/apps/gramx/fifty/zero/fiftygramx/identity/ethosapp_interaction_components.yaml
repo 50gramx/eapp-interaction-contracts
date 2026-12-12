@@ -249,3 +249,39 @@
     name-code: EIC1006
     label: Not now
     on-click: EALC31017
+
+- name-code: EAIC31036
+  name: Request Heading
+  component:
+    name-code: EIC1020
+    text: EAIV31070.eamvt31083
+    variant: title01
+
+- name-code: EAIC31037
+  name: Request Action
+  component:
+    name-code: EIC1020
+    text: EAIV31070.eamvt31084
+    variant: body01
+
+- name-code: EAIC31038
+  name: Request Scope
+  component:
+    name-code: EIC1020
+    text: EAIV31070.eamvt31085
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC31039
+  name: Approve Request
+  component:
+    name-code: EIC1006
+    label: Approve
+    on-click: EALC31019
+
+- name-code: EAIC31040
+  name: Decline Request
+  component:
+    name-code: EIC1006
+    label: Decline
+    on-click: EALC31020

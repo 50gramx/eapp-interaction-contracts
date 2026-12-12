@@ -59,3 +59,13 @@
     name-code: EIC1005
     children-components:
     - EAIT31006
+
+# Approve request: opened by an inbound handoff request link. It shows the waiting request and lets the
+# person approve or decline it; the answer goes back to the calling app.
+- name-code: EAIP31005
+  name: Approve Request
+  on-appear: EALC31021
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT31010

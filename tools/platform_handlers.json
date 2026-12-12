@@ -494,6 +494,18 @@
    "class": "control",
    "owner": "browser.identity"
   },
+  "identity.handoff.approve": {
+   "class": "control",
+   "owner": "identity"
+  },
+  "identity.handoff.pending": {
+   "class": "read",
+   "owner": "identity"
+  },
+  "identity.handoff.start": {
+   "class": "control",
+   "owner": "identity"
+  },
   "identity.status": {
    "class": "read",
    "owner": "browser.identity"

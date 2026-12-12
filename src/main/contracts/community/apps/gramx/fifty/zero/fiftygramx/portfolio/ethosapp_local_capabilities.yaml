@@ -14588,3 +14588,29 @@
           capability: EALC27559
         - command: call
           capability: EALC28900
+
+# Sign in on this device (phone and tablet): the Identity app signs the person in through a handoff, and
+# its answer comes back on the return link. The web keeps its passkey tile; the handler refuses on web.
+- name-code: EALC27760
+  name: Sign In On This Device
+  context:
+    steps:
+    - command: platform-invoke
+      handler: identity.handoff.start
+      params:
+        action: sign-in
+        scope:
+          - sign-in.basic
+        brand_id: portfolio
+        bundle_id: com.fiftygramx.fifty.zero.portfolio
+        app_scheme: fiftygramx-portfolio
+      assign-to: EAIV27760
+    - command: get-map-value
+      target-map: EAIV27760
+      key: error
+      assign-to: EAIV27761
+    - command: if
+      condition: [EAIV27761, not-equals, '']
+      then:
+        - command: notify
+          text: EAIV27761

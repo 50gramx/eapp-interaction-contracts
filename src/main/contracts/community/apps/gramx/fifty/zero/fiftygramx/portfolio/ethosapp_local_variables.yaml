@@ -4143,3 +4143,16 @@
   type: ELVT1007
   default: ""
   modelled: true
+
+# Sign in on this device: the Identity app's answer to the handoff start (the gram's reason and error),
+# and the plain sentence to show when the handoff did not start.
+- name-code: EAIV27760
+  name: Handoff Start Result
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV27761
+  name: Handoff Start Error
+  type: ELVT1007
+  default: ''
