@@ -1,0 +1,10 @@
+# Gram serving: the gram-settings door (EAMC17002, epn_my_grams) with the setting "gramx".
+# Setup declares its own capability on the same door, so the owner's grams take the change
+# through the one owner-checked path the settings page already uses.
+- name-code: EAMC67101
+  name: Gram Serving
+  mesh:
+    context: discover
+    method: EAMC17002
+    expects: EAMV67101
+    returns: EAMV67102

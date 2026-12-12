@@ -14,10 +14,18 @@
     children-components:
     - EAIC67110
     - EAIC67111
-- name-code: EAIT67103
-  name: Start
-  about: Ask Evo, or read how it works
+# The gram-serving control. The same tile can be embedded in other apps (the 50GRAMx Gram and
+# GramX apps) once those apps reference it; it is built here first.
+- name-code: EAIT67104
+  name: Gram Serving
+  about: Which gramx each of your grams serves
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC67120
+    - EAIC67130
+    - EAIC67131
+    - EAIC67132
+    - EAIC67133
+    - EAIC67134
+    - EAIC67135
+    - EAIC67136

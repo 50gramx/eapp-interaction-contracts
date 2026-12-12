@@ -19,12 +19,54 @@
   name: Not There Yet
   component:
     name-code: EIC1020
-    text: 'Not there yet: device ordering for Stone and Hearth is not open, and the gram-serving control is not in this app yet (it is in the settings of your grams).'
+    text: 'Not there yet: device ordering for Stone and Hearth is not open.'
     variant: body01
     color: on-surface-subtle
-- name-code: EAIC67120
-  name: Start Text
+
+- name-code: EAIC67130
+  name: Gram Serving Heading
+  component:
+    name-code: EIC1004
+    label: Gram serving
+- name-code: EAIC67131
+  name: Gram Serving Intro
   component:
     name-code: EIC1020
-    text: Ask Evo to set a machine up, or open the settings of a gram you already run.
+    text: Tap a gram, type the gramx and on or off, then save. A gram serves the gramxes your claim admits unless you turn one off here.
+    variant: body01
+    color: on-surface-subtle
+# Tap a gram in the list: it becomes the gram the save applies to.
+- name-code: EAIC67132
+  name: Gram List
+  component:
+    name-code: EIC1026
+    source: EAIV67102.eamvt67104
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC67102
+- name-code: EAIC67133
+  name: Gramx Field
+  component:
+    name-code: EIC1009
+    hint-text: "gramx id"
+    text-controller: EALC67103
+- name-code: EAIC67134
+  name: On Or Off Field
+  component:
+    name-code: EIC1009
+    hint-text: "on or off"
+    text-controller: EALC67104
+- name-code: EAIC67135
+  name: Save Button
+  component:
+    name-code: EIC1006
+    label: Save
+    on-click: EALC67105
+- name-code: EAIC67136
+  name: Outcome Text
+  component:
+    name-code: EIC1020
+    text: EAIV67107
     variant: body01
