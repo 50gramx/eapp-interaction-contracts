@@ -36,3 +36,12 @@
     children-components:
       - EAIC14334
       - EAIC14342
+
+# The gram-serving control, shared from the Setup eApp (13 Dec 2026): the tile is Setup's,
+# placed here through uses:, so the control is the same wherever it appears.
+- name-code: EAIT14050
+  name: Gram Serving
+  about: Which gramx each of your grams serves, from Setup
+  uses:
+    app: fiftygramx/setup
+    tile: EAIT67104
