@@ -29,8 +29,8 @@ jobs:
       - name: Checkout System Contracts (Target Repo for Protos)
         uses: actions/checkout@v4
         with:
+          # Public repo: a read needs no token. (The later push and dispatch still need a write credential.)
           repository: 50gramx/eapp-system-contracts
-          token: ${{ secrets.PROTOBUF_TOKEN || github.token }}
           path: .ci/eapp-system-contracts
 
       - name: Setup Node.js
