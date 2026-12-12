@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "setup_select_gram_capability_executes",
+  "app": "setup",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Select Gram capability executes",
+  "capability": "EALC67102",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV67103"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV67103 is populated",
+    "state": "EAIV67103 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Setup eApp is open": "EALC67102",
+    "When capability EALC67102 (Select Gram) is invoked": "EALC67102",
+    "Then EAIV67103 (Chosen Gram) is not empty": "EAIV67103"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC67102"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV67103"
+    }
+  ]
+}

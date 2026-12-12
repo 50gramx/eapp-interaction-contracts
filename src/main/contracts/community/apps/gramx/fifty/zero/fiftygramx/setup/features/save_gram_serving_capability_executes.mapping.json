@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "setup_save_gram_serving_capability_executes",
+  "app": "setup",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Gram Serving capability executes",
+  "capability": "EALC67105",
+  "inputs": {
+    "EAIV67103": "test-value",
+    "EAIV67106": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV67102"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV67102 is populated",
+    "state": "EAIV67102 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV67103 (Chosen Gram) is set to \"test-value\"": "EAIV67103",
+    "And EAIV67106 (Serving Value) is set to \"test-value\"": "EAIV67106",
+    "When capability EALC67105 (Save Gram Serving) is invoked": "EALC67105",
+    "Then EAIV67102 (Gram Serving Answer) is not empty": "EAIV67102"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV67103",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV67106",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC67105"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV67102"
+    }
+  ]
+}
