@@ -118,6 +118,9 @@ jobs:
             echo "ℹ  No feature file changes detected."
           else
             git commit -m "chore: auto-derive bdd feature files from contracts [skip ci]"
+            # Rebase onto main first: a run for a later commit may have pushed its features
+            # meanwhile, and a plain push is then rejected (4691b5d's run, 13 Dec 2026).
+            git pull --rebase -q origin main
             git push origin main
             echo "✓ Derived feature files committed."
           fi
