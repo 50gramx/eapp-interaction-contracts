@@ -125,11 +125,14 @@
   type: ELVT1007
   default: ''
 
-# The person signed in, given by the Sign-in eApp's tile (EAIT27060 uses:).
+# The person signed in. Portfolio follows the person state itself (14 Dec 2026): the Sign-in
+# tile (EAIT27060 uses:) gave it only while the tile showed, so the companies the person key
+# brought a moment after sign-in never arrived and Company spaces said "No company yet".
 - name-code: EAIV27050
   name: Person
-  type: ELVT1021
-  default: {}
+  type: ELVT1020
+  default:
+    platform-stream: person.state
 
 - name-code: EAIV27052
   name: Needs Setup

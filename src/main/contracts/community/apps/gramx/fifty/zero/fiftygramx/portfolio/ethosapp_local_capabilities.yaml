@@ -13330,7 +13330,7 @@
         value: EAIV27050.working_in
       - command: require
         condition: [EAIV27696, not-equals, ""]
-        message: "No company is chosen. Pick one in the company switcher at the top left, then press Install Portfolio again."
+        message: "No company is chosen. Press Choose company and pick one, then press Install Portfolio again."
       # Portfolio into the new company: the company's gramx installs it (EAMC15005, operator-install).
       # A licensed operator is a licence request to its owner (D120); the probe below says whether it arrived.
       - command: set
@@ -13578,7 +13578,7 @@
       # A require: the block is a typed outcome, shown inline under the button (I5).
       - command: require
         condition: [EAIV27696, not-equals, ""]
-        message: "No company is chosen. Pick one in the company switcher at the top left, then press this again."
+        message: "No company is chosen. Press Choose company and pick one, then press this again."
       - command: "set"
         target: "EAIV27720"
         value: {}
@@ -13627,7 +13627,7 @@
       # A require: the block is a typed outcome, shown inline under the button (I5).
       - command: require
         condition: [EAIV27696, not-equals, ""]
-        message: "No company is chosen. Pick one in the company switcher at the top left, then press this again."
+        message: "No company is chosen. Press Choose company and pick one, then press this again."
       - command: "set"
         target: "EAIV27720"
         value: {}
@@ -14465,7 +14465,7 @@
             value: "Portfolio is not installed: no company yet."
           - command: set
             target: EAIV28910
-            value: "Next: choose a company. Pick it in the company switcher at the top left, then come back here, or press Choose company."
+            value: "Next: press Choose company and pick the company to work in."
           - command: set
             target: EAIV28905
             value: "yes"
