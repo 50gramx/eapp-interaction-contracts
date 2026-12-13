@@ -12345,5 +12345,5 @@
   name: Sign In On This Device
   component:
     name-code: EIC1006
-    label: Sign in
+    label: Sign in with Identity
     on-click: EALC27760

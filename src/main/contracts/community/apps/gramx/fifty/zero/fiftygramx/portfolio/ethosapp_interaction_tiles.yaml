@@ -206,6 +206,23 @@
       EAIV31001: EAIV27050
     then: EALC27001
 
+# Sign in with Identity (phone and tablet, native only; EAIV27050.handoff comes from the person
+# state): the Identity app signs the person in through the epn.handoff.v1 handoff (EALC27760), and its
+# answer comes back on the return link. Replaces the embedded Identity tile on native (EAIT27060 below),
+# which opened Identity beside Portfolio. Web keeps the passkey and Google tiles.
+- name-code: EAIT27170
+  name: Sign In With Identity
+  about: Sign in with the Identity app on this device
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: true
+  - name-code: EAIV27050.handoff
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31041
+
 # Sign-in is the Sign-in eApp's own tile, placed here; it shows until the
 # person is signed in, and Themes load again once they are.
 - name-code: EAIT27060
@@ -213,6 +230,8 @@
   about: Sign in to see your company's themes
   conditions:
   - name-code: EAIV27050.signed_in
+    not: true
+  - name-code: EAIV27050.handoff
     not: true
   uses:
     app: fiftygramx/identity

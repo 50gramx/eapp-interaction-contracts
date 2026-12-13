@@ -12,6 +12,7 @@
     name-code: EIC1005
     children-components:
     - EAIT27162
+    - EAIT27170
     - EAIT27060
     - EAIT27063
     - EAIT27061
@@ -112,6 +113,7 @@
     name-code: EIC1005
     children-components:
     - EAIT27162
+    - EAIT27170
     - EAIT27060
     - EAIT27052
 
@@ -209,6 +211,7 @@
     visible: false
     heading: Shared with you
     label: Shared with you
+    icon: share
     order: 19
   composition:
     name-code: EIC1005
@@ -360,6 +363,7 @@
     visible: false
     heading: "Solution vision"
     label: "Solution vision"
+    icon: runway
     order: 28
   on-appear: "EALC27212"
   composition:
@@ -375,6 +379,7 @@
     visible: false
     heading: "Solution context"
     label: "Solution context"
+    icon: map
     order: 29
   on-appear: "EALC27212"
   composition:
@@ -390,6 +395,7 @@
     visible: false
     heading: "Solution intent"
     label: "Solution intent"
+    icon: decision
     order: 30
   on-appear: "EALC31002"
   composition:
@@ -405,6 +411,7 @@
     visible: false
     heading: "Product"
     label: "Product vision"
+    icon: runway
     order: 31
   on-appear: "EALC27263"
   composition:
@@ -421,6 +428,7 @@
     visible: false
     heading: "Product"
     label: "Personas"
+    icon: person
     order: 32
   on-appear: "EALC27280"
   composition:
@@ -437,6 +445,7 @@
     visible: false
     heading: "Product"
     label: "Empathy map"
+    icon: person
     order: 33
   on-appear: "EALC27300"
   composition:
@@ -452,6 +461,7 @@
     visible: false
     heading: "Product"
     label: "Journey map"
+    icon: roadmap
     order: 34
   on-appear: "EALC27318"
   composition:
@@ -466,6 +476,7 @@
   navigation:
     section: ""
     label: Roadmap
+    icon: roadmap
     order: 50
   on-appear: "EALC27336"
   composition:
@@ -482,6 +493,7 @@
     visible: false
     heading: "Product"
     label: "Research"
+    icon: search
     order: 33
   on-appear: "EALC27356"
   composition:
@@ -497,6 +509,7 @@
     visible: false
     heading: "Product"
     label: "Business figures"
+    icon: cost
     order: 34
   on-appear: "EALC27372"
   composition:
@@ -512,6 +525,7 @@
     visible: false
     heading: "Solution"
     label: "Suppliers and contracts"
+    icon: link
     order: 35
   on-appear: "EALC27391"
   composition:
@@ -527,6 +541,7 @@
     visible: false
     heading: "Product"
     label: "Lean UX hypothesis"
+    icon: checks
     order: 36
   on-appear: "EALC27407"
   composition:
@@ -542,6 +557,7 @@
     visible: false
     heading: "Product"
     label: "Definition of Done"
+    icon: gate
     order: 37
   on-appear: "EALC27429"
   composition:
@@ -557,6 +573,7 @@
     visible: false
     heading: "Product"
     label: "Team charter"
+    icon: team
     order: 38
   on-appear: "EALC27446"
   composition:
@@ -572,6 +589,7 @@
     visible: false
     heading: "Product"
     label: "Value streams"
+    icon: branch
     order: 38
   on-appear: "EALC27464"
   composition:
@@ -587,6 +605,7 @@
     visible: false
     heading: "Portfolio"
     label: "Budgets and guardrails"
+    icon: cost
     order: 36
   on-appear: "EALC27481"
   composition:
@@ -602,6 +621,7 @@
     visible: false
     heading: "Portfolio"
     label: "Portfolio metrics"
+    icon: report
     order: 37
   on-appear: "EALC27497"
   composition:
@@ -617,6 +637,7 @@
     visible: false
     heading: "Portfolio"
     label: "TOWS strategies"
+    icon: decision
     order: 35
   on-appear: "EALC27513"
   composition:
@@ -630,6 +651,7 @@
   navigation:
     section: ""
     label: Backlog
+    icon: backlog
     order: 40
   on-appear: "EALC27530"
   composition:
@@ -642,6 +664,7 @@
   navigation:
     section: ""
     label: Search
+    icon: search
     order: 1
     search: true
     query: "EAIV27513"
@@ -659,6 +682,7 @@
   navigation:
     section: ""
     label: Approvals
+    icon: approve
     order: 310
     bar: 3
     pinned: true
@@ -707,6 +731,7 @@
   navigation:
     section: "Portfolio"
     label: "Company spaces"
+    icon: team
     order: 170
   on-appear: "EALC27559"
   composition:
@@ -737,6 +762,7 @@
   navigation:
     section: "Strategy and product"
     label: Cost of work
+    icon: cost
     order: 260
   on-appear: "EALC27573"
   composition:
@@ -749,6 +775,7 @@
   navigation:
     section: ""
     label: Team
+    icon: team
     order: 70
   on-appear: "EALC27574"
   composition:
@@ -761,6 +788,7 @@
   navigation:
     section: "Strategy and product"
     label: Discussions
+    icon: comment
     order: 220
   on-appear: "EALC27575"
   composition:
@@ -798,6 +826,7 @@
     visible: false
     heading: Share
     label: Share
+    icon: share
     order: 22
   on-appear: EALC27115
   composition:
@@ -811,6 +840,7 @@
   navigation:
     section: "Portfolio"
     label: PI planning
+    icon: pi
     order: 130
   on-appear: EALC27606
   composition:
@@ -824,6 +854,7 @@
     visible: false
     heading: PI objectives
     label: PI objectives
+    icon: pi
     order: 25
   on-appear: EALC27607
   composition:
@@ -837,6 +868,7 @@
   navigation:
     section: "Portfolio"
     label: Runway
+    icon: runway
     order: 150
   on-appear: EALC27620
   composition:
@@ -858,6 +890,7 @@
   navigation:
     section: "Portfolio"
     label: Reports
+    icon: report
     order: 160
   on-appear: EALC27631
   composition:
@@ -882,6 +915,7 @@
   navigation:
     section: ""
     label: Ceremonies
+    icon: ceremony
     order: 60
   on-appear: EALC27634
   composition:
@@ -903,6 +937,7 @@
   navigation:
     section: "Strategy and product"
     label: Inputs asked of me
+    icon: mention
     order: 230
   on-appear: EALC27642
   composition:
@@ -916,6 +951,7 @@
     visible: false
     heading: Market
     label: Market
+    icon: share
     order: 35
   on-appear: EALC27650
   composition:
@@ -930,6 +966,7 @@
     visible: false
     heading: Problem solving
     label: Problem solving
+    icon: checks
     order: 36
   composition:
     name-code: EIC1005
@@ -941,6 +978,7 @@
   navigation:
     section: "Strategy and product"
     label: Strategy
+    icon: decision
     order: 210
   on-appear: EALC27660
   composition:
@@ -955,6 +993,7 @@
     visible: false
     heading: Capture
     label: Capture
+    icon: mic
     order: 39
   on-appear: EALC27670
   composition:
@@ -967,6 +1006,7 @@
   navigation:
     section: "Strategy and product"
     label: Product
+    icon: release
     order: 240
   composition:
     name-code: EIC1005
@@ -978,6 +1018,7 @@
   navigation:
     section: "Strategy and product"
     label: Research
+    icon: search
     order: 250
   composition:
     name-code: EIC1005
@@ -990,6 +1031,7 @@
   navigation:
     section: "Portfolio"
     label: Works with
+    icon: link
     order: 175
   composition:
     name-code: EIC1005
@@ -1023,6 +1065,7 @@
   navigation:
     section: "Portfolio"
     label: Pilot scorecard
+    icon: report
     order: 111
   on-appear: EALC31204
   composition:
@@ -1037,6 +1080,7 @@
   navigation:
     section: ""
     label: Terms and install
+    icon: deploy
     order: 305
     bar: 4
     pinned: true
