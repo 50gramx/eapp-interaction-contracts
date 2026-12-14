@@ -297,7 +297,7 @@
     product-name: "50GRAMx Portfolio"
     window-title: "Portfolio"
     home-app: portfolio
-    launch-environment: com.50gramx.50.fiftygramx.*
+    launch-environment: com.50gramx.50.fiftygramx.portfolio
     app-icon: brands/portfolio/icon.png
     ios:
       # iPhone and iPad (and Apple Silicon Macs, which run iPad apps from TestFlight
