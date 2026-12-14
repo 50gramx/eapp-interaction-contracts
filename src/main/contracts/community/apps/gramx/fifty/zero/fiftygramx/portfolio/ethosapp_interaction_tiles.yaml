@@ -2402,6 +2402,9 @@
     name-code: "EIC1005"
     children-components:
     - "EAIC28700"
+    # The banner invites; this opens Evo's draft (scope -> Draft my board -> review). Without it the
+    # first-run path was unreachable once a company was chosen (14 Dec 2026).
+    - "EAIC28703"
     - "EAIC28840"
 
 - name-code: "EAIT27210"
