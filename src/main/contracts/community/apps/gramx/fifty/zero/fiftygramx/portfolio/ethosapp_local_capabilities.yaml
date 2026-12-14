@@ -13384,6 +13384,11 @@
           - command: set
             target: EAIV27725
             value: {}
+          # The space list answers for a person: by is who asks (the operator refuses without it).
+          - command: set-map-value
+            target-map: EAIV27725
+            key: eamvt28294
+            value: EAIV27050.uid
           - command: mesh-invoke
             capability: EAMC27155
             request: EAIV27725
@@ -13415,6 +13420,11 @@
           - command: set
             target: EAIV27725
             value: {}
+          # The space list answers for a person: by is who asks (the operator refuses without it).
+          - command: set-map-value
+            target-map: EAIV27725
+            key: eamvt28294
+            value: EAIV27050.uid
           - command: mesh-invoke
             capability: EAMC27155
             request: EAIV27725
@@ -13446,6 +13456,11 @@
           - command: set
             target: EAIV27725
             value: {}
+          # The space list answers for a person: by is who asks (the operator refuses without it).
+          - command: set-map-value
+            target-map: EAIV27725
+            key: eamvt28294
+            value: EAIV27050.uid
           - command: mesh-invoke
             capability: EAMC27155
             request: EAIV27725
@@ -13477,6 +13492,11 @@
           - command: set
             target: EAIV27725
             value: {}
+          # The space list answers for a person: by is who asks (the operator refuses without it).
+          - command: set-map-value
+            target-map: EAIV27725
+            key: eamvt28294
+            value: EAIV27050.uid
           - command: mesh-invoke
             capability: EAMC27155
             request: EAIV27725
@@ -14500,6 +14520,11 @@
       - command: set
         target: EAIV28911
         value: {}
+      # The space list answers for a person: by is who asks (the operator refuses without it).
+      - command: set-map-value
+        target-map: EAIV28911
+        key: eamvt28294
+        value: EAIV27050.uid
       - command: mesh-invoke
         capability: EAMC27155
         request: EAIV28911
