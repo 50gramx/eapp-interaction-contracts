@@ -3712,6 +3712,17 @@
   type: ELVT1021
   default: {}
 
+# Company create guard: at most one company per name per visit (a repeat tap must not create a second).
+- name-code: EAIV31216
+  name: Company Create In Flight
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31217
+  name: Company Created Name
+  type: ELVT1007
+  default: ''
+
 # Stage 3, an agent does a story (10 Dec 2026): local state for the story panel, the run page and the GitHub sheet.
 - name-code: EAIV28800
   name: Story Request

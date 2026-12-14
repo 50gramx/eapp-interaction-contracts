@@ -10006,11 +10006,30 @@
         value: {}
       # Make the company itself first: a real private gramx for the signed-in, verified
       # person (platform handler epn.gramx.create). Nothing below runs if it is refused.
-      - command: platform-invoke
-        handler: epn.gramx.create
-        params:
-          name: EAIV27545
-        assign-to: EAIV27695
+      # One company per name per visit: a tap while a create runs is ignored, and the same name
+      # already created this visit reuses the earlier answer (EAIV27695) instead of creating again.
+      - command: if
+        condition: [EAIV31216, equals, "creating"]
+        then:
+          - command: return
+      - command: if
+        condition: [EAIV31217, equals, EAIV27545]
+        then:
+          - command: set
+            target: EAIV31216
+            value: ''
+        else:
+          - command: set
+            target: EAIV31216
+            value: creating
+          - command: platform-invoke
+            handler: epn.gramx.create
+            params:
+              name: EAIV27545
+            assign-to: EAIV27695
+          - command: set
+            target: EAIV31216
+            value: ''
       - command: get-map-value
         target-map: EAIV27695
         key: reason
@@ -10044,6 +10063,9 @@
           - command: notify
             text: EAIV27046
           - command: return
+      - command: set
+        target: EAIV31217
+        value: EAIV27545
       - command: get-map-value
         target-map: EAIV27695
         key: gramx_id
