@@ -13178,6 +13178,11 @@
   name: Draft My Board
   context:
     steps:
+    # Say why nothing happens when the project is not described (the tap shows this text).
+    - command: require
+      condition: [EAIV31203, not-equals, ""]
+      message: "Say what the project is first, for example: a clinic booking app."
+      target: EAIV31203
     - command: set-map-value
       target-map: EAIV31201
       key: EAMVT28601
@@ -13195,6 +13200,10 @@
       capability: EAMC27211
       request: EAIV31201
       assign-to: EAIV31202
+    # Evo's draft is shown on Check Evo's draft (the design's draft review), where it is accepted or changed.
+    - command: open-page
+      page: EAIP27072
+      title: Check Evo's draft
 
 - name-code: EALC31202
   name: Start Empty From Draft
