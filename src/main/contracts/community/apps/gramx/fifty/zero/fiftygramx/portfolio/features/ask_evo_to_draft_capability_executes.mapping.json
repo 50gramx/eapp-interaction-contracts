@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_ask_evo_to_draft_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Ask Evo To Draft capability executes",
+  "capability": "EALC31208",
+  "inputs": {
+    "EAIV27678": "test-value",
+    "EAIV31212": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27681"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27681 is populated",
+    "state": "EAIV27681 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27678 (Room Conversation) is set to \"test-value\"": "EAIV27678",
+    "And EAIV31212 (Draft Request Text) is set to \"hello from scenario test\"": "EAIV31212",
+    "When capability EALC31208 (Ask Evo To Draft) is invoked": "EALC31208",
+    "Then EAIV27681 (Chat Reply) is not empty": "EAIV27681"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27678",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31212",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31208"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27681"
+    }
+  ]
+}

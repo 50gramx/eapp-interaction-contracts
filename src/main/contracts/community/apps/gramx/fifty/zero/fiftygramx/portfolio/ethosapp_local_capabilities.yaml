@@ -12266,50 +12266,8 @@
         condition: [EAIV27666, not-equals, ""]
         message: "Write the capture first."
         target: EAIV27666
-      - command: set
-        target: EAIV27677
-        value: EAIV27050.working_in
-      - command: set
-        target: EAIV27678
-        value: ""
-      - command: if
-        condition: [EAIV27677, not-equals, ""]
-        then:
-          - command: set
-            target: EAIV27672
-            value: {}
-          - command: mesh-invoke
-            app: epn/epn_agent_chat
-            error-to: EAIV27665
-            on-error:
-              - command: notify
-                text: EAIV27665
-              - command: return
-            capability: EAMC6005
-            request: EAIV27672
-            assign-to: EAIV27673
-          - command: set
-            target: EAIV27674
-            value: EAIV27673.eamvt6037
-          - command: list-filter
-            source: EAIV27674
-            by-field: gramx_id
-            equals: EAIV27677
-            assign-to: EAIV27675
-          - command: list-length
-            source: EAIV27675
-            assign-to: EAIV27683
-          - command: if
-            condition: [EAIV27683, not-equals, 0]
-            then:
-              - command: list-get
-                source: EAIV27675
-                index: 0
-                assign-to: EAIV27679
-              - command: get-map-value
-                target-map: EAIV27679
-                key: id
-                assign-to: EAIV27678
+      - command: call
+        capability: EALC31209
       - command: string-concat
         target: EAIV27668
         values: ["Capture for my Portfolio: ", EAIV27666]
@@ -13200,6 +13158,10 @@
       capability: EAMC27211
       request: EAIV31201
       assign-to: EAIV31202
+    # The scope session is open; Evo drafts in the company room and keeps the draft on the session
+    # (portfolio.scope.evo, a proposal: nothing is saved until the person accepts it, 14 Dec 2026).
+    - command: call
+      capability: EALC31208
     # Evo's draft is shown on Check Evo's draft (the design's draft review), where it is accepted or changed.
     - command: open-page
       page: EAIP27072
@@ -13293,9 +13255,149 @@
   name: Open Draft Review
   context:
     steps:
+    # Read the session again: Evo keeps its draft on it while the person waits (EAMC27214).
+    - command: set
+      target: EAIV31211
+      value: EAIV31202.eamvt28618.id
+    - command: if
+      condition: [EAIV31211, not-equals, ""]
+      then:
+      - command: set-map-value
+        target-map: EAIV31201
+        key: EAMVT28601
+        value: EAIV27050.uid
+      - command: set-map-value
+        target-map: EAIV31201
+        key: EAMVT28602
+        value: EAIV31211
+      - command: mesh-invoke
+        error-to: EAIV27046
+        on-error:
+        - command: notify
+          text: EAIV27046
+        - command: return
+        capability: EAMC27214
+        request: EAIV31201
+        assign-to: EAIV31213
+      - command: set
+        target: EAIV31214
+        value: EAIV31213.eamvt28618
+      - command: set
+        target: EAIV31215
+        value: EAIV31214.proposal
+      - command: set-map-value
+        target-map: EAIV31202
+        key: EAMVT28618
+        value: EAIV31214
+      - command: set-map-value
+        target-map: EAIV31202
+        key: EAMVT28613
+        value: EAIV31213.eamvt28613
+      - command: set-map-value
+        target-map: EAIV31202
+        key: EAMVT28621
+        value: EAIV31215.stories
+      - command: if
+        condition: [EAIV31213.eamvt28613, not-equals, "review"]
+        then:
+        - command: notify
+          text: "Evo is still drafting. Check again in a minute."
     - command: open-page
       page: EAIP27072
       title: Check Evo's draft
+
+# Draft my board hands the scope session to Evo in the company room. Evo plans it, the Portfolio
+# specialist keeps the draft on the session (portfolio.scope.evo, mode propose), and the person
+# accepts it on Check Evo's draft. The turn goes on after the call returns, so a slow draft is
+# not a failure: the draft page reads the session again.
+- name-code: EALC31208
+  name: Ask Evo To Draft
+  context:
+    steps:
+    - command: call
+      capability: EALC31209
+    - command: set
+      target: EAIV31211
+      value: EAIV31202.eamvt28618.id
+    - command: string-concat
+      target: EAIV31212
+      values: ["Draft my Portfolio board in this company. Scope session ", EAIV31211, " (by ", EAIV27050.uid, "). The project: ", EAIV31203, ". Keep the draft on the session with portfolio.scope.evo: a proposal with the project (name and a key of 3 to 5 capital letters), Sprint 1 with a goal, and the first stories with estimates. Nothing is saved until I accept it."]
+    - command: set
+      target: EAIV27680
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27680
+      key: EAMVT6001
+      value: ""
+    - command: set-map-value
+      target-map: EAIV27680
+      key: EAMVT6002
+      value: EAIV27678
+    - command: set-map-value
+      target-map: EAIV27680
+      key: EAMVT6003
+      value: EAIV31212
+    - command: mesh-invoke
+      app: epn/epn_agent_chat
+      error-to: EAIV27665
+      on-error:
+      - command: notify
+        text: "Evo has the request and is still drafting. Check Evo's draft in a minute."
+      - command: return
+      capability: EAMC6002
+      request: EAIV27680
+      assign-to: EAIV27681
+
+# The company room (EAIV27678): the chat EAMC6005 lists with the working company's gramx_id, or ""
+# when there is none yet (the next turn opens one). Shared by every hand-off to Evo in the room.
+- name-code: EALC31209
+  name: Company Room
+  context:
+    steps:
+      - command: set
+        target: EAIV27677
+        value: EAIV27050.working_in
+      - command: set
+        target: EAIV27678
+        value: ""
+      - command: if
+        condition: [EAIV27677, not-equals, ""]
+        then:
+          - command: set
+            target: EAIV27672
+            value: {}
+          - command: mesh-invoke
+            app: epn/epn_agent_chat
+            error-to: EAIV27665
+            on-error:
+              - command: notify
+                text: EAIV27665
+              - command: return
+            capability: EAMC6005
+            request: EAIV27672
+            assign-to: EAIV27673
+          - command: set
+            target: EAIV27674
+            value: EAIV27673.eamvt6037
+          - command: list-filter
+            source: EAIV27674
+            by-field: gramx_id
+            equals: EAIV27677
+            assign-to: EAIV27675
+          - command: list-length
+            source: EAIV27675
+            assign-to: EAIV27683
+          - command: if
+            condition: [EAIV27683, not-equals, 0]
+            then:
+              - command: list-get
+                source: EAIV27675
+                index: 0
+                assign-to: EAIV27679
+              - command: get-map-value
+                target-map: EAIV27679
+                key: id
+                assign-to: EAIV27678
 
 - name-code: EALC31207
   name: Start Empty Space
