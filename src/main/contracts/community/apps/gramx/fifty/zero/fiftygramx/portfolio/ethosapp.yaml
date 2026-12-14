@@ -1,7 +1,7 @@
 name-code: portfolio
 name: Portfolio
 org: fiftygramx
-version: 1.0.23
+version: 1.0.24
 about: Plan software from strategy to story, give each story an owner, and start work only from a committed sprint.
 icon: work
 platform: core
@@ -34,7 +34,9 @@ top-bar:
     - id: new
       icon: plus
       label: New
-      page: EAIP27003
+      # New Theme sets where the new item goes (none: a theme) before the page opens; opening
+      # the page alone kept a stale level, so no Create button matched (14 Dec 2026).
+      capability: EALC27020
   counters:
     - id: waiting
       icon: flag
