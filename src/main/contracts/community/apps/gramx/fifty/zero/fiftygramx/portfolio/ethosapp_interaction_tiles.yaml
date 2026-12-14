@@ -1696,6 +1696,8 @@
     children-components:
     - "EAIC28991"
     - "EAIC28992"
+    - "EAIC28993"
+    - "EAIC28994"
     - "EAIC28092"
     - "EAIC28093"
     - "EAIC28094"

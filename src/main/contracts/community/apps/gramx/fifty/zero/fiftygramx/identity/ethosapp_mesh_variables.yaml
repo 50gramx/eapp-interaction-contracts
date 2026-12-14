@@ -543,3 +543,145 @@
       name: expires_at
       type: ELVT1007
       default: ''
+
+# EAMV31029 - Archive Company Request. gramx is the company, reason is why. Only an owner of the company may archive it.
+- name-code: EAMV31029
+  name: Archive Company Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31087
+      name: gramx
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31088
+      name: reason
+      type: ELVT1007
+      default: ''
+
+# EAMV31030 - Archive Company Answer. archived is true or false after the call; unchanged is true when it was already so; by, at and why are the archive record.
+- name-code: EAMV31030
+  name: Archive Company Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31089
+      name: gramx
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31090
+      name: archived
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31091
+      name: unchanged
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31092
+      name: by
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31093
+      name: at
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31094
+      name: why
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31095
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31031 - Company Archive Read Request. Which company to read.
+- name-code: EAMV31031
+  name: Company Archive Read Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31096
+      name: gramx
+      type: ELVT1007
+      default: ''
+
+# EAMV31032 - Company Archive Read Answer. Whether the company is archived, and the record of who, when and why.
+- name-code: EAMV31032
+  name: Company Archive Read Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31097
+      name: gramx
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31098
+      name: archived
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31099
+      name: by
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31100
+      name: at
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31101
+      name: why
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31102
+      name: error
+      type: ELVT1007
+      default: ''
+
+# EAMV31033 - Restore Company Request. gramx is the company, reason is why. Only an owner of the company may restore it.
+- name-code: EAMV31033
+  name: Restore Company Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31103
+      name: gramx
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31104
+      name: reason
+      type: ELVT1007
+      default: ''
+
+# EAMV31034 - Restore Company Answer. archived is false after a restore; unchanged is true when it was not archived.
+- name-code: EAMV31034
+  name: Restore Company Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31105
+      name: gramx
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31106
+      name: archived
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31107
+      name: unchanged
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31108
+      name: by
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31109
+      name: at
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31110
+      name: why
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31111
+      name: error
+      type: ELVT1007
+      default: ''

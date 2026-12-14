@@ -144,3 +144,36 @@
     method: EAMC31013
     expects: EAMV31025
     returns: EAMV31026
+
+- name-code: EAMC31014
+  name: Archive Company
+  operator: identity.company.archive
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC31014
+    expects: EAMV31029
+    returns: EAMV31030
+
+- name-code: EAMC31015
+  name: Restore Company
+  operator: identity.company.restore
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC31015
+    expects: EAMV31033
+    returns: EAMV31034
+
+- name-code: EAMC31016
+  name: Company Archive
+  operator: identity.company.archived
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC31016
+    expects: EAMV31031
+    returns: EAMV31032

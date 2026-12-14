@@ -4197,3 +4197,42 @@
   name: Handoff Start Error
   type: ELVT1007
   default: ''
+
+# Archive a company from Company spaces (15 Dec, EALC28905; mesh EAMC31014 of the identity app).
+- name-code: EAIV28930
+  name: Archive Company Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28931
+  name: Archive Company Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28932
+  name: Archive Company Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV28933
+  name: Archive Company Question
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV28934
+  name: Archive Company Done
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV28935
+  name: Archive Company Person
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28936
+  name: Archive Company Person Error
+  type: ELVT1007
+  default: ''

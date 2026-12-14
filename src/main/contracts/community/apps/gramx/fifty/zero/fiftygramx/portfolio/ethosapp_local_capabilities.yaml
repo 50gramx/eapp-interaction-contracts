@@ -14772,3 +14772,68 @@
       then:
         - command: notify
           text: EAIV27761
+
+# Archive a company from Company spaces (15 Dec 2026). An owner of the company archives it: it is hidden
+# from every member's list, nothing is deleted, and an owner can restore it. The identity operator decides
+# who may (identity.company.archive, mesh EAMC31014 of the Identity app); a member or admin is told so.
+# Nothing is asked of the operator until the person confirms.
+- name-code: EALC28905
+  name: Archive Company From Spaces
+  context:
+    expects:
+    - id: ELVT1007
+    - name: ELVT1007
+    steps:
+    - command: string-concat
+      target: EAIV28933
+      values: ["Archive ", name, "?"]
+    - command: confirm
+      title: EAIV28933
+      message: It is hidden from every member and can be restored. Nothing is deleted.
+      confirm-label: Archive
+    - command: set
+      target: EAIV28930
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28930
+      key: EAMVT31087
+      value: id
+    - command: set-map-value
+      target-map: EAIV28930
+      key: EAMVT31088
+      value: Archived from Company spaces.
+    - command: mesh-invoke
+      error-to: EAIV28932
+      on-error:
+        - command: notify
+          text: EAIV28932
+        - command: return
+      capability: EAMC31014
+      request: EAIV28930
+      assign-to: EAIV28931
+    - command: string-concat
+      target: EAIV28934
+      values: [name, " is archived. It is hidden from every member and can be restored."]
+    - command: notify
+      text: EAIV28934
+    # Refresh the person's companies from their own gram. The company they work in is left as it is.
+    - command: if
+      condition: [EAIV27050.working_in, not-equals, ""]
+      then:
+        - command: platform-invoke
+          handler: person.work-in
+          params:
+            gramx: EAIV27050.working_in
+          assign-to: EAIV28935
+        - command: get-map-value
+          target-map: EAIV28935
+          key: error
+          assign-to: EAIV28936
+        - command: if
+          condition: [EAIV28936, equals, '']
+          then:
+            - command: set
+              target: EAIV27050
+              value: EAIV28935
+    - command: call
+      capability: EALC27559
