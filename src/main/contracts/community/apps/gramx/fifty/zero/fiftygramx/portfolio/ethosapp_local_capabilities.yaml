@@ -1000,6 +1000,16 @@
       capability: EAMC27015
       request: EAIV27069
       assign-to: EAIV27072
+    # The re-plan answer (EAMV31039) carries its error as eamvt31143; the planning text
+    # (EAIC27132) reads eamvt27038, so the error is copied across.
+    - command: get-map-value
+      target-map: EAIV27072
+      key: eamvt31143
+      assign-to: EAIV27046
+    - command: set-map-value
+      target-map: EAIV27072
+      key: eamvt27038
+      value: EAIV27046
     - command: call
       capability: EALC27011
 - name-code: EALC27084
@@ -1038,6 +1048,16 @@
       capability: EAMC27015
       request: EAIV27069
       assign-to: EAIV27072
+    # The re-plan answer (EAMV31039) carries its error as eamvt31143; the planning text
+    # (EAIC27132) reads eamvt27038, so the error is copied across.
+    - command: get-map-value
+      target-map: EAIV27072
+      key: eamvt31143
+      assign-to: EAIV27046
+    - command: set-map-value
+      target-map: EAIV27072
+      key: eamvt27038
+      value: EAIV27046
     - command: call
       capability: EALC27011
 - name-code: EALC27086
@@ -1080,6 +1100,16 @@
       capability: EAMC27015
       request: EAIV27069
       assign-to: EAIV27072
+    # The re-plan answer (EAMV31039) carries its error as eamvt31143; the planning text
+    # (EAIC27132) reads eamvt27038, so the error is copied across.
+    - command: get-map-value
+      target-map: EAIV27072
+      key: eamvt31143
+      assign-to: EAIV27046
+    - command: set-map-value
+      target-map: EAIV27072
+      key: eamvt27038
+      value: EAIV27046
     - command: mesh-invoke
       error-to: EAIV27046
       on-error:
@@ -10558,6 +10588,16 @@
       capability: EAMC27015
       request: EAIV27069
       assign-to: EAIV27072
+    # The re-plan answer (EAMV31039) carries its error as eamvt31143; the planning text
+    # (EAIC27132) reads eamvt27038, so the error is copied across.
+    - command: get-map-value
+      target-map: EAIV27072
+      key: eamvt31143
+      assign-to: EAIV27046
+    - command: set-map-value
+      target-map: EAIV27072
+      key: eamvt27038
+      value: EAIV27046
     - command: call
       capability: EALC27011
 
