@@ -416,6 +416,7 @@
     name-code: EIC1005
     children-components:
     - EAIC27134
+    - EAIC28998
     - EAIC27139
     - EAIC27135
 
@@ -426,6 +427,7 @@
     name-code: EIC1005
     children-components:
     - EAIC27136
+    - EAIC28999
     - EAIC27137
     - EAIC27138
     - EAIC27065
@@ -437,6 +439,7 @@
     name-code: EIC1005
     children-components:
     - EAIC27140
+    - EAIC28995
     - EAIC27142
     - EAIC27141
     - EAIC27132
@@ -2599,3 +2602,28 @@
     name-code: EIC1005
     children-components:
     - EAIC31041
+
+# Portfolio 1.0.30: the plan's capacity per sprint, and taking a story's commitment back.
+- name-code: EAIT28995
+  name: Plan Capacity
+  about: Each sprint's load against capacity, people and agents
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28996
+    - EAIC28997
+
+- name-code: EAIT28996
+  name: Take Back
+  about: Take the story's commitment back, saying why
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC29000
+    - EAIC29001
+    - EAIC29002
+    - EAIC29003
+    - EAIC29004

@@ -36,6 +36,7 @@
     - EAIT27147
     - EAIT27150
     - EAIT27045
+    - EAIT28996
     - EAIT27006
     - EAIT27044
     - EAIT27041
@@ -72,6 +73,7 @@
     name-code: EIC1005
     children-components:
     - EAIT27030
+    - EAIT28995
     - EAIT27032
     - EAIT27031
 

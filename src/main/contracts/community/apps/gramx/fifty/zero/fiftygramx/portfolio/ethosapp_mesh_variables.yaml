@@ -228,6 +228,10 @@
       name: error
       type: ELVT1007
       default: ""
+    - name-code: EAMVT31147
+      name: capacity
+      type: ELVT1018
+      default: []
 
 # EAMV27011 - Sprint Request: a sprint id.
 - name-code: EAMV27011
@@ -258,6 +262,14 @@
       name: error
       type: ELVT1007
       default: ""
+    - name-code: EAMVT31145
+      name: warnings
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT31146
+      name: capacity
+      type: ELVT1034
+      default: {}
 
 # EAMV27020 - Item Request: an item id (R7).
 - name-code: EAMV27020
@@ -459,6 +471,22 @@
       name: error
       type: ELVT1007
       default: ""
+    - name-code: EAMVT31148
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31149
+      name: capacity
+      type: ELVT1004
+      default: 0
+    - name-code: EAMVT31150
+      name: over_by
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT31151
+      name: tell_user
+      type: ELVT1007
+      default: ""
 
 # EAMV27029 - Board: columns: [{status, stories: [{id, title, status, owner, estimate, cost, gate_open}]}], and the same stories as rows for a table (R7).
 - name-code: EAMV27029
@@ -484,6 +512,10 @@
       default: ""
     - name-code: EAMVT27080
       name: error
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31144
+      name: status
       type: ELVT1007
       default: ""
 
@@ -8135,3 +8167,167 @@
       type: ELVT1007
       default: ""
 
+# ── v63 (15 Dec 2026): stored PI proposals, uncommit, sprint status, capacity ────────────
+
+# EAMV31035 - Proposal List Request: epic or story, and status (proposed by default, accepted, overridden or all).
+- name-code: EAMV31035
+  name: Proposal List Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31112
+      name: epic
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31113
+      name: story
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31114
+      name: status
+      type: ELVT1007
+      default: ""
+
+# EAMV31036 - Take Back Request: story, who takes the commitment back (by) and why (required).
+- name-code: EAMV31036
+  name: Take Back Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31115
+      name: story
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31116
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31117
+      name: why
+      type: ELVT1007
+      default: ""
+
+# EAMV31037 - Commitment Taken Back: the story, its sprint (planned again), who and why, and what to tell the person.
+- name-code: EAMV31037
+  name: Commitment Taken Back
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31118
+      name: story
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31119
+      name: sprint_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31120
+      name: status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31121
+      name: uncommitted_by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31122
+      name: why
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31123
+      name: tell_user
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31124
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV31038 - Sprint Status: status computed from the stories; counts per status; stories [{id, title, status}].
+- name-code: EAMV31038
+  name: Sprint Status
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31125
+      name: sprint
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31126
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31127
+      name: status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31128
+      name: stories
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT31129
+      name: done
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT31130
+      name: in_review
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT31131
+      name: in_progress
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT31132
+      name: blocked
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT31133
+      name: failed
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT31134
+      name: cancelled
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT31135
+      name: story_count
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT31136
+      name: tell_user
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31137
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV31039 - Re-plan Answer: the plan answer of one re-planned story, with the sprint capacity after it.
+- name-code: EAMV31039
+  name: Re-plan Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31138
+      name: epic_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT31139
+      name: committed
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT31140
+      name: unowned
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT31141
+      name: already_committed
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT31142
+      name: capacity
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT31143
+      name: error
+      type: ELVT1007
+      default: ""

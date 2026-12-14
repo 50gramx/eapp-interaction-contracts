@@ -4236,3 +4236,65 @@
   name: Archive Company Person Error
   type: ELVT1007
   default: ''
+
+# Portfolio 1.0.30 (15 Dec 2026): open proposals, take back a commitment, sprint status, capacity at commit (operator v63).
+
+- name-code: EAIV28937
+  name: Open Proposals Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28938
+  name: Take Back Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28939
+  name: Take Back Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28940
+  name: Take Back Why
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV28941
+  name: Take Back Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV28942
+  name: Sprint Status
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28943
+  name: Commit Capacity Before
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV28944
+  name: Commit Question
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV28945
+  name: Commit Warnings
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV28946
+  name: Commit Warnings Count
+  type: ELVT1006
+  default: 0
+
+- name-code: EAIV28947
+  name: Commit Warning
+  type: ELVT1007
+  default: ''

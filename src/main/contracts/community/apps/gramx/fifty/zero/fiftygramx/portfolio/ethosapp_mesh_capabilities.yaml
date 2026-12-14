@@ -132,7 +132,7 @@
   operator: portfolio.pi.replan
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27015, expects: EAMV27027, returns: EAMV27010}
+  mesh: {context: discover, method: EAMC27015, expects: EAMV27027, returns: EAMV31039}
 
 # EAMC27016 - Capacity: a sprint's estimates per owner against capacity (gap 6).
 - name-code: EAMC27016
@@ -2175,3 +2175,29 @@
   mode: read_only
   scope: gramx
   mesh: {context: discover, method: EAMC28005, expects: EAMV28011, returns: EAMV28012}
+
+# ── v63 (15 Dec 2026): stored PI proposals, uncommit, sprint status ──────────────────────
+
+# EAMC31017 - Proposal List: the proposed owners kept for an epic or a story: who proposed, owner, why, evidence.
+- name-code: EAMC31017
+  name: Proposal List
+  operator: portfolio.pi.proposal.list
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC31017, expects: EAMV31035, returns: EAMV27026}
+
+# EAMC31018 - Take Back Commitment: a story's commitment taken back, saying who and why; refused once in progress.
+- name-code: EAMC31018
+  name: Take Back Commitment
+  operator: portfolio.pi.uncommit
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC31018, expects: EAMV31036, returns: EAMV31037}
+
+# EAMC31019 - Sprint Status: a sprint's status computed from its stories; writes nothing.
+- name-code: EAMC31019
+  name: Sprint Status
+  operator: portfolio.sprint.status
+  mode: read_only
+  scope: gramx
+  mesh: {context: discover, method: EAMC31019, expects: EAMV27011, returns: EAMV31038}

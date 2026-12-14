@@ -786,7 +786,7 @@
   name: Proposals Note
   component:
     name-code: EIC1020
-    text: Tap a proposal to accept it; the story is then committed to that owner.
+    text: The table says who proposed which owner and why. Tap a proposal in the list to accept it; the story is then committed to that owner.
     variant: caption01
     color: on-surface-subtle
 
@@ -12365,3 +12365,78 @@
     name-code: EIC1006
     label: Sign in with Identity
     on-click: EALC27760
+
+# Portfolio 1.0.30 (15 Dec 2026): open proposals, capacity on the plan and the board, sprint status, take back a commitment.
+- name-code: EAIC28995
+  name: Open Proposals Table
+  component:
+    name-code: EIC1032
+    source: EAIV27074.eamvt27065
+    columns: [Story, Proposed owner, Kind, Proposed by, Why]
+    fields: [title, owner, owner_kind, proposed_by, why]
+    empty-message: No open proposal. Ask Evo to plan this epic.
+
+- name-code: EAIC28996
+  name: Plan Capacity Header
+  component:
+    name-code: EIC1004
+    label: Capacity per sprint
+
+- name-code: EAIC28997
+  name: Plan Capacity List
+  component:
+    name-code: EIC1026
+    source: EAIV27041.eamvt31147
+    title-field: title
+    subtitle-field: tell_user
+    empty-message: No sprint is planned yet.
+
+- name-code: EAIC28998
+  name: Sprint Status Sentence
+  component:
+    name-code: EIC1020
+    text: EAIV28942.eamvt31136
+    variant: body01
+
+- name-code: EAIC28999
+  name: Capacity Sentence
+  component:
+    name-code: EIC1020
+    text: EAIV27065.eamvt31151
+    variant: body01
+
+- name-code: EAIC29000
+  name: Take Back Header
+  component:
+    name-code: EIC1004
+    label: Take back the commitment
+
+- name-code: EAIC29001
+  name: Take Back Note
+  component:
+    name-code: EIC1020
+    text: The owner stops being committed and its sprint is planned again until the story has an owner. The reason is kept. Not possible once the story is in progress.
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC29002
+  name: Take Back Why Field
+  component:
+    name-code: EIC1009
+    label: Why the commitment is taken back
+    text-bind: EAIV28940
+
+- name-code: EAIC29003
+  name: Take Back Button
+  component:
+    name-code: EIC1008
+    label: Take back commitment
+    on-click: EALC28906
+
+- name-code: EAIC29004
+  name: Take Back Error
+  component:
+    name-code: EIC1020
+    text: EAIV28941
+    variant: body01
+    color: negative

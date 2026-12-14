@@ -170,7 +170,7 @@
       value: {}
     - command: set-map-value
       target-map: EAIV27073
-      key: EAMVT27063
+      key: EAMVT31112
       value: EAIV27010
     - command: mesh-invoke
       error-to: EAIV27046
@@ -179,7 +179,7 @@
       - command: set
         target: EAIV27074
         value: {}
-      capability: EAMC27014
+      capability: EAMC31017
       request: EAIV27073
       assign-to: EAIV27074
     - command: open-page
@@ -189,9 +189,27 @@
   name: Commit Sprint
   context:
     steps:
+    # Before the commit the person is told how the sprint stands against capacity (backlog/over-capacity).
+    - command: set-map-value
+      target-map: EAIV27042
+      key: EAMVT27039
+      value: EAIV27010
+    - command: mesh-invoke
+      error-to: EAIV27046
+      continues: true
+      on-error:
+      - command: set
+        target: EAIV28943
+        value: {}
+      capability: EAMC27016
+      request: EAIV27042
+      assign-to: EAIV28943
+    - command: string-concat
+      target: EAIV28944
+      values: [EAIV28943.eamvt31151, " Work can start on its stories once it is committed. Every story needs an owner first."]
     - command: confirm
       title: Commit this sprint?
-      message: Work can start on its stories once it is committed. Every story needs an owner first.
+      message: EAIV28944
       confirm-label: Commit
     - command: set-map-value
       target-map: EAIV27042
@@ -206,6 +224,22 @@
       capability: EAMC27006
       request: EAIV27042
       assign-to: EAIV27043
+    # Over capacity warns and still commits: the operator's warning is shown after the commit.
+    - command: set
+      target: EAIV28945
+      value: EAIV27043.eamvt31145
+    - command: list-length
+      source: EAIV28945
+      assign-to: EAIV28946
+    - command: if
+      condition: [EAIV28946, greater-than, 0]
+      then:
+        - command: list-get
+          source: EAIV28945
+          index: 0
+          assign-to: EAIV28947
+        - command: notify
+          text: EAIV28947
     - command: set-map-value
       target-map: EAIV27032
       key: EAMVT27021
@@ -1052,7 +1086,7 @@
       - command: notify
         text: EAIV27046
       - command: return
-      capability: EAMC27014
+      capability: EAMC31017
       request: EAIV27073
       assign-to: EAIV27074
 - name-code: EALC27085
@@ -1085,6 +1119,16 @@
       capability: EAMC27016
       request: EAIV27063
       assign-to: EAIV27065
+    - command: mesh-invoke
+      error-to: EAIV27046
+      continues: true
+      on-error:
+      - command: set
+        target: EAIV28942
+        value: {}
+      capability: EAMC31019
+      request: EAIV27063
+      assign-to: EAIV28942
     - command: open-page
       page: EAIP27006
       title: EAIV27011.eamvt27023.title
@@ -9685,6 +9729,21 @@
         capability: "EAMC27006"
         request: "EAIV27522"
         assign-to: "EAIV27519"
+      - command: "set"
+        target: "EAIV28945"
+        value: "EAIV27519.eamvt31145"
+      - command: "list-length"
+        source: "EAIV28945"
+        assign-to: "EAIV28946"
+      - command: "if"
+        condition: ["EAIV28946", "greater-than", 0]
+        then:
+          - command: "list-get"
+            source: "EAIV28945"
+            index: 0
+            assign-to: "EAIV28947"
+          - command: "notify"
+            text: "EAIV28947"
       - command: "call"
         capability: "EALC27530"
 - name-code: "EALC27542"
@@ -12561,7 +12620,7 @@
         value: {}
       - command: set-map-value
         target-map: EAIV27073
-        key: EAMVT27063
+        key: EAMVT31112
         value: EAIV27010
       - command: mesh-invoke
         error-to: EAIV27046
@@ -12570,7 +12629,7 @@
           - command: set
             target: EAIV27074
             value: {}
-        capability: EAMC27014
+        capability: EAMC31017
         request: EAIV27073
         assign-to: EAIV27074
 
@@ -14837,3 +14896,45 @@
               value: EAIV28935
     - command: call
       capability: EALC27559
+
+# Take back a story's commitment (operator v63, portfolio.pi.uncommit, mesh EAMC31018). Who takes it back is the
+# signed-in person; why is required and asked for first. A refusal (in progress, no commitment, no why) is shown
+# as the operator wrote it, in the notice and under the button. The sprint is planned again until the story has an owner.
+- name-code: EALC28906
+  name: Take Back Commitment
+  context:
+    steps:
+    - command: set
+      target: EAIV28941
+      value: ''
+    - command: set
+      target: EAIV28938
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28938
+      key: EAMVT31115
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV28938
+      key: EAMVT31116
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV28938
+      key: EAMVT31117
+      value: EAIV28940
+    - command: mesh-invoke
+      error-to: EAIV28941
+      on-error:
+        - command: notify
+          text: EAIV28941
+        - command: return
+      capability: EAMC31018
+      request: EAIV28938
+      assign-to: EAIV28939
+    - command: notify
+      text: EAIV28939.eamvt31123
+    - command: set
+      target: EAIV28940
+      value: ''
+    - command: call
+      capability: EALC27011
