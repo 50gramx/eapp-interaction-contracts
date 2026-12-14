@@ -1479,7 +1479,7 @@
       name: x
       type: ELVT1007
     - name-code: EAMVT27303
-      name: y
+      name: "y"
       type: ELVT1007
     - name-code: EAMVT27304
       name: revision
@@ -1848,7 +1848,7 @@
       name: x
       type: ELVT1007
     - name-code: EAMVT27379
-      name: y
+      name: "y"
       type: ELVT1007
     - name-code: EAMVT27380
       name: by
@@ -1882,7 +1882,7 @@
       name: x
       type: ELVT1007
     - name-code: EAMVT27388
-      name: y
+      name: "y"
       type: ELVT1007
     - name-code: EAMVT27389
       name: by
@@ -7711,7 +7711,7 @@
       type: ELVT1007
       default: ""
     - name-code: EAMVT28675
-      name: off
+      name: "off"
       type: ELVT1007
       default: ""
 
@@ -7771,7 +7771,7 @@
       type: ELVT1007
       default: ""
     - name-code: EAMVT28685
-      name: off
+      name: "off"
       type: ELVT1007
       default: ""
 
