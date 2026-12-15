@@ -13279,6 +13279,24 @@
       capability: EAMC27211
       request: EAIV31201
       assign-to: EAIV31202
+    # The operator refuses in its answer (a person with no role in the company, empty text) with an
+    # error and no session. That is an answer, not a failed call, so without this check the empty
+    # session id went to Evo ("Scope session  (by ...)") and Check Evo's draft found nothing (15 Dec 2026).
+    - command: set
+      target: EAIV31211
+      value: EAIV31202.eamvt28618.id
+    - command: if
+      condition: [EAIV31211, equals, ""]
+      then:
+      - command: set
+        target: EAIV27046
+        value: EAIV31202.eamvt28630
+      - command: string-concat
+        target: EAIV27046
+        values: ["Draft my board could not open the session. ", EAIV27046]
+      - command: notify
+        text: EAIV27046
+      - command: return
     # The scope session is open; Evo drafts in the company room and keeps the draft on the session
     # (portfolio.scope.evo, a proposal: nothing is saved until the person accepts it, 14 Dec 2026).
     # A draft that takes longer than the door waits is not a failure (Evo goes on, the reply lands in the
