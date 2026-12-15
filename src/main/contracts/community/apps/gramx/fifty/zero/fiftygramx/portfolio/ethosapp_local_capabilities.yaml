@@ -13434,15 +13434,15 @@
         value: EAIV31214.proposal
       - command: set-map-value
         target-map: EAIV31202
-        key: EAMVT28618
+        key: eamvt28618
         value: EAIV31214
       - command: set-map-value
         target-map: EAIV31202
-        key: EAMVT28613
+        key: eamvt28613
         value: EAIV31213.eamvt28613
       - command: set-map-value
         target-map: EAIV31202
-        key: EAMVT28621
+        key: eamvt28621
         value: EAIV31215.stories
       - command: if
         condition: [EAIV31213.eamvt28613, not-equals, "review"]
