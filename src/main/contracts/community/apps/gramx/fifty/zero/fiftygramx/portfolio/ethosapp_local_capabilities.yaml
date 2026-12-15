@@ -13281,8 +13281,11 @@
       assign-to: EAIV31202
     # The scope session is open; Evo drafts in the company room and keeps the draft on the session
     # (portfolio.scope.evo, a proposal: nothing is saved until the person accepts it, 14 Dec 2026).
+    # A draft that takes longer than the door waits is not a failure (Evo goes on, the reply lands in the
+    # thread): the page opens either way and Check Evo's draft reads the session.
     - command: call
       capability: EALC31208
+      on-failure: continue
     # Evo's draft is shown on Check Evo's draft (the design's draft review), where it is accepted or changed.
     - command: open-page
       page: EAIP27072
@@ -13377,9 +13380,14 @@
   context:
     steps:
     # Read the session again: Evo keeps its draft on it while the person waits (EAMC27214).
-    - command: set
-      target: EAIV31211
-      value: EAIV31202.eamvt28618.id
+    # The id Draft my board kept (EALC31208) is used as it is; only when it is empty is it read from the
+    # scope answer, so a later read of that answer cannot blank it.
+    - command: if
+      condition: [EAIV31211, equals, ""]
+      then:
+      - command: set
+        target: EAIV31211
+        value: EAIV31202.eamvt28618.id
     - command: if
       condition: [EAIV31211, not-equals, ""]
       then:
@@ -13423,6 +13431,9 @@
         then:
         - command: notify
           text: "Evo is still drafting. Check again in a minute."
+      else:
+      - command: notify
+        text: "There is no draft yet. Say what the project is and tap Draft my board."
     - command: open-page
       page: EAIP27072
       title: Check Evo's draft
