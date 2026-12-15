@@ -2619,6 +2619,8 @@
   conditions:
   - name-code: EAIV27017
     value: story
+  - name-code: EAIV27011.eamvt27023.status
+    value: committed
   composition:
     name-code: EIC1005
     children-components:
