@@ -14885,8 +14885,7 @@
       handler: identity.handoff.start
       params:
         action: sign-in
-        scope:
-          - sign-in.basic
+        scope: sign-in.basic
         brand_id: portfolio
         bundle_id: com.fiftygramx.fifty.zero.portfolio
         app_scheme: fiftygramx-portfolio
