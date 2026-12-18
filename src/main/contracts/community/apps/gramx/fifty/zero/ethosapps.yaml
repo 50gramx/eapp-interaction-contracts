@@ -1914,6 +1914,10 @@
     product-name: "50GRAMx Identity"
     window-title: "Identity"
     home-app: identity
+    # The one app on a device that holds the person key and the device's Google
+    # sign-in (founder 12 Dec, plan B). Other store apps send the person here to
+    # sign in once; they read the session it shares. Default false.
+    sign-in-holder: true
     launch-environment: com.50gramx.50.fiftygramx.identity
     app-icon: brands/identity/icon.png
     ios:
@@ -1921,6 +1925,8 @@
       # TestFlight takes the build once App Store Connect has an app record for it.
       team-id: V9YYYP7GU9
       display-name: "Identity"
+      # Public iOS OAuth client id of Firebase's iOS app com.fiftygramx.fifty.zero.identity.
+      google-client-id: 487241136343-jfsbmgmmg9lbtpdv0nnol2g1b6bif1tc.apps.googleusercontent.com
     site:
       summary: "Holds your keys and passkeys, and answers other apps for sign-in, consent and signatures."
       category: "Utilities"
