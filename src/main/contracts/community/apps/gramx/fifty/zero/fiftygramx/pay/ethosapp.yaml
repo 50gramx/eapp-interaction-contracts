@@ -5,7 +5,7 @@ name-code: pay
 name: Pay
 org: fiftygramx
 version: 1.0.0
-about: Meters every piece of work, signs a receipt for it, and settles what each gram is owed.
+about: Shows this period's bill from Meter's signed statements, with the network take on each line once it is decided. Test mode, no money moves.
 icon: account_balance_wallet
 platform: core
 design-language: 50gramx

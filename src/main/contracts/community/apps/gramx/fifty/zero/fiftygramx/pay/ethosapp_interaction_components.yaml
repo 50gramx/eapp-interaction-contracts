@@ -71,10 +71,10 @@
     on-click: EALC64407
 
 - name-code: EAIC64609
-  name: Home Credits
+  name: Home credit notes
   component:
     name-code: EIC1008
-    label: "Credits"
+    label: "Credit notes"
     on-click: EALC64409
 
 - name-code: EAIC64611
@@ -359,7 +359,7 @@
   component:
     name-code: EIC1031
     value: EAIV64209.eamvt64391
-    label: "Balance"
+    label: "Open credit notes"
     status: "neutral"
 
 - name-code: EAIC64393
@@ -923,10 +923,10 @@
     on-click: EALC64407
 
 - name-code: EAIC64609
-  name: Home Credits
+  name: Home credit notes
   component:
     name-code: EIC1008
-    label: "Credits"
+    label: "Credit notes"
     on-click: EALC64409
 
 - name-code: EAIC64611
@@ -1211,7 +1211,7 @@
   component:
     name-code: EIC1031
     value: EAIV64209.eamvt64391
-    label: "Balance"
+    label: "Open credit notes"
     status: "neutral"
 
 - name-code: EAIC64393
