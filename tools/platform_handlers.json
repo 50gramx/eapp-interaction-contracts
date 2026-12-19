@@ -502,6 +502,10 @@
       "class": "read",
       "owner": "identity"
     },
+    "identity.handoff.requests": {
+      "class": "read",
+      "owner": "identity"
+    },
     "identity.handoff.start": {
       "class": "control",
       "owner": "identity"

@@ -275,3 +275,10 @@
   type: ELVT1021
   modelled: true
   default: {}
+
+# A request link another app opened Identity with (identity.handoff.requests): set as it arrives, then
+# the Approve page opens for it.
+- name-code: EAIV31072
+  name: Handoff Request Arrived
+  type: ELVT1021
+  default: {}

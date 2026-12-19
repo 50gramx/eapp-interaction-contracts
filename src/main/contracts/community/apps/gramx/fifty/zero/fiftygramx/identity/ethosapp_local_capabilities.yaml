@@ -719,10 +719,21 @@
 
 # Opens the Authorize App page when the home page was opened with an authorize request (its url-params
 # filled EAIV31068). Without a request the page stays the Account home.
+# Another app on this device asking to sign in (19 Dec 2026): its request link (fiftygramxidentity://handoff,
+# or the universal link) arrives on identity.handoff.requests, whether Identity was closed or open, and the
+# Approve Request page opens for it.
 - name-code: EALC31018
   name: Open Consent When Asked
   context:
     steps:
+    - command: platform-subscribe
+      handler: identity.handoff.requests
+      assign-to: EAIV31072
+      value: as-is
+      on-item:
+        - command: open-page
+          page: EAIP31005
+          title: Approve Request
     - command: if
       condition: [EAIV31068.eamvt31061, not-equals, '']
       then:
