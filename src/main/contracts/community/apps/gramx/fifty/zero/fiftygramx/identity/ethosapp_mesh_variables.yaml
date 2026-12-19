@@ -30,6 +30,10 @@
       name: error
       type: ELVT1007
       default: ''
+    - name-code: EAMVT31152
+      name: code
+      type: ELVT1007
+      default: ''
 
 # EAMV31003 - Enrol Passkey Finish Request
 - name-code: EAMV31003
@@ -64,6 +68,10 @@
       name: error
       type: ELVT1007
       default: ''
+    - name-code: EAMVT31153
+      name: code
+      type: ELVT1007
+      default: ''
 
 # EAMV31005 - Sign In Passkey Begin Request
 - name-code: EAMV31005
@@ -92,6 +100,10 @@
       default: ''
     - name-code: EAMVT31013
       name: error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31154
+      name: code
       type: ELVT1007
       default: ''
 
@@ -126,6 +138,10 @@
       default: ''
     - name-code: EAMVT31018
       name: error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31155
+      name: code
       type: ELVT1007
       default: ''
 
@@ -204,6 +220,10 @@
       name: error
       type: ELVT1007
       default: ''
+    - name-code: EAMVT31156
+      name: code
+      type: ELVT1007
+      default: ''
 
 # EAMV31013 - Pair Status Request
 - name-code: EAMV31013
@@ -232,6 +252,10 @@
       default: ''
     - name-code: EAMVT31032
       name: error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31157
+      name: code
       type: ELVT1007
       default: ''
 
@@ -288,6 +312,10 @@
       name: error
       type: ELVT1007
       default: ''
+    - name-code: EAMVT31158
+      name: code
+      type: ELVT1007
+      default: ''
 
 # EAMV31017 - Step-Up Begin Request
 - name-code: EAMV31017
@@ -312,6 +340,10 @@
       default: ''
     - name-code: EAMVT31045
       name: error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31159
+      name: code
       type: ELVT1007
       default: ''
 
@@ -348,6 +380,10 @@
       name: error
       type: ELVT1007
       default: ''
+    - name-code: EAMVT31160
+      name: code
+      type: ELVT1007
+      default: ''
 
 # EAMV31021 - Link Begin Request
 - name-code: EAMV31021
@@ -378,6 +414,10 @@
       name: error
       type: ELVT1007
       default: ''
+    - name-code: EAMVT31161
+      name: code
+      type: ELVT1007
+      default: ''
 
 # EAMV31023 - Link Finish Request
 - name-code: EAMV31023
@@ -406,6 +446,10 @@
       default: ''
     - name-code: EAMVT31058
       name: error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31162
+      name: code
       type: ELVT1007
       default: ''
 
@@ -593,6 +637,10 @@
       name: error
       type: ELVT1007
       default: ''
+    - name-code: EAMVT31163
+      name: code
+      type: ELVT1007
+      default: ''
 
 # EAMV31031 - Company Archive Read Request. Which company to read.
 - name-code: EAMV31031
@@ -633,6 +681,10 @@
       default: ''
     - name-code: EAMVT31102
       name: error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31164
+      name: code
       type: ELVT1007
       default: ''
 
@@ -683,5 +735,9 @@
       default: ''
     - name-code: EAMVT31111
       name: error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31165
+      name: code
       type: ELVT1007
       default: ''

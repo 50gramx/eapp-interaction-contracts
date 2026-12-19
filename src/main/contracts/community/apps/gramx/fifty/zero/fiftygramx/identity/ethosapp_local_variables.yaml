@@ -282,3 +282,32 @@
   name: Handoff Request Arrived
   type: ELVT1021
   default: {}
+
+# Sign-in notices (contract v2.0.3): the operator answers a stable key (its "code") beside its
+# text; the app shows the plain notice for the key. Keys are the operator's (identity/v1 Code* constants).
+- name-code: EAIV31218
+  name: Notice Key
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31219
+  name: Sign-in Notices
+  type: ELVT1021
+  default:
+    Other: 'Something went wrong. Try again. If it keeps failing, sign in with Google.'
+    SignInFirst: 'Sign in first, then try again.'
+    SignInStepInvalid: 'That sign-in did not finish. Start again.'
+    SignInTooLong: 'That sign-in took too long. Start again.'
+    SignInStartedElsewhere: 'This sign-in was started somewhere else. Start again here.'
+    PasskeyNotConfirmed: 'This device did not confirm the passkey. Try again.'
+    PasskeyNotAdded: 'We could not add a passkey on this device. Try again. If it keeps failing, sign in with Google for now.'
+    PasskeyNotLinked: 'This passkey is not linked to your account. Add a passkey from this device.'
+    NotOpen: 'That code is not active. Ask for a new code on the new device.'
+    AlreadyUsed: 'That code was already used. Ask for a new code.'
+    Expired: 'That code has expired. Ask for a new code.'
+    NoPasskeyYet: 'There is no passkey on this device yet. Add one first.'
+    LastPasskey: 'This is your only way to sign in. Link a Google account or add another passkey first.'
+    AccountLinkRefused: 'We could not link that account. Try again or choose another.'
+    LinkStartedElsewhere: 'This link was started somewhere else. Start again here.'
+    AccountNotConfirmed: 'We could not confirm that account. Try again.'
+    AccountAlreadyLinked: 'That account is already linked to your 50GRAMx account.'

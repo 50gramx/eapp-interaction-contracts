@@ -41,6 +41,17 @@
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
+        - command: get-map-value
+          target-map: EAIV31015
+          key: eamvt31154
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
         - command: notify
           text: EAIV31002
         - command: return
@@ -93,6 +104,17 @@
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
+        - command: get-map-value
+          target-map: EAIV31017
+          key: eamvt31155
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
         - command: notify
           text: EAIV31002
         - command: return
@@ -138,6 +160,17 @@
     - command: set
       target: EAIV31002
       value: EAIV31011.eamvt31004
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
+        - command: get-map-value
+          target-map: EAIV31011
+          key: eamvt31152
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
@@ -196,6 +229,17 @@
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
+        - command: get-map-value
+          target-map: EAIV31013
+          key: eamvt31153
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
         - command: notify
           text: EAIV31002
         - command: return
@@ -222,6 +266,17 @@
     - command: set
       target: EAIV31002
       value: EAIV31019.eamvt31023
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
+        - command: get-map-value
+          target-map: EAIV31019
+          key: eamvt31021
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
@@ -263,6 +318,17 @@
     - command: set
       target: EAIV31002
       value: EAIV31023.eamvt31032
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
+        - command: get-map-value
+          target-map: EAIV31023
+          key: eamvt31157
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
@@ -309,6 +375,17 @@
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
+        - command: get-map-value
+          target-map: EAIV31025
+          key: eamvt31158
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
         - command: notify
           text: EAIV31002
         - command: return
@@ -334,6 +411,17 @@
     - command: set
       target: EAIV31002
       value: EAIV31027.eamvt31045
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
+        - command: get-map-value
+          target-map: EAIV31027
+          key: eamvt31159
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
@@ -396,6 +484,17 @@
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
+        - command: get-map-value
+          target-map: EAIV31029
+          key: eamvt31160
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
         - command: notify
           text: EAIV31002
         - command: return
@@ -425,6 +524,17 @@
     - command: set
       target: EAIV31002
       value: EAIV31031.eamvt31054
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
+        - command: get-map-value
+          target-map: EAIV31031
+          key: eamvt31161
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
@@ -480,6 +590,17 @@
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
+        - command: get-map-value
+          target-map: EAIV31033
+          key: eamvt31162
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
         - command: notify
           text: EAIV31002
         - command: return
@@ -502,6 +623,17 @@
     - command: set
       target: EAIV31002
       value: EAIV31027.eamvt31045
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
+        - command: get-map-value
+          target-map: EAIV31027
+          key: eamvt31159
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
@@ -561,6 +693,17 @@
     - command: set
       target: EAIV31002
       value: EAIV31021.eamvt31028
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
+        - command: get-map-value
+          target-map: EAIV31021
+          key: eamvt31156
+          assign-to: EAIV31218
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
