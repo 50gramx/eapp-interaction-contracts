@@ -1,1 +1,852 @@
-[]
+# Pay messages. Every property carries its name-code (EAMVT64nnn); answers are read by lowercased code.
+- name-code: EAMV64101
+  name: "Gate Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64011
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64201
+  name: "Gate Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64311
+      name: gate_status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64312
+      name: test_mode
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64313
+      name: terms_version
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64314
+      name: terms_accepted
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64102
+  name: "Overview Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64021
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64202
+  name: "Overview Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64321
+      name: charged
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64322
+      name: credited
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64323
+      name: owed
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64324
+      name: period
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64325
+      name: gate_status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64326
+      name: latest
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64103
+  name: "Activity Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64031
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64032
+      name: gram
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64033
+      name: kind
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64203
+  name: "Activity Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64331
+      name: rows
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64104
+  name: "Activity detail Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64041
+      name: id
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64204
+  name: "Activity detail Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64341
+      name: work
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64342
+      name: gram
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64343
+      name: units
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64344
+      name: unit_price
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64345
+      name: amount
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64346
+      name: receipt_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64347
+      name: period
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64105
+  name: "Receipts Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64051
+      name: gram
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64052
+      name: kind
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64205
+  name: "Receipts Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64351
+      name: rows
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64106
+  name: "Receipt detail Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64061
+      name: id
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64206
+  name: "Receipt detail Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64361
+      name: receipt
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64362
+      name: signed_record
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64363
+      name: beneficiary
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64364
+      name: take_line
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64365
+      name: verify_status
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64107
+  name: "Statements Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64071
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64207
+  name: "Statements Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64371
+      name: rows
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64108
+  name: "Statement detail Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64081
+      name: id
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64208
+  name: "Statement detail Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64381
+      name: header
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64382
+      name: lines
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64383
+      name: period_total
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64384
+      name: running_total
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64109
+  name: "Credits Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64091
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64209
+  name: "Credits Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64391
+      name: balance
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64392
+      name: expiry_copy
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64393
+      name: lines
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64394
+      name: topup_state
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64111
+  name: "Licences Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64111
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64211
+  name: "Licences Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64411
+      name: rows
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64412
+      name: break_even
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64112
+  name: "Licence detail Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64121
+      name: id
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64212
+  name: "Licence detail Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64421
+      name: licence
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64422
+      name: scope
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64423
+      name: holder
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64424
+      name: status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64425
+      name: terms_version
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64426
+      name: pending
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64113
+  name: "Allowances Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64131
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64213
+  name: "Allowances Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64431
+      name: rows
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64114
+  name: "Terms Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64141
+      name: version
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64142
+      name: accept
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64214
+  name: "Terms Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64441
+      name: version
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64442
+      name: accepted_version
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64443
+      name: accepted_at
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64444
+      name: text
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64115
+  name: "Settings Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64151
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64152
+      name: receipts_email
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64153
+      name: name
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64154
+      name: address
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64155
+      name: gstin
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64215
+  name: "Settings Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64451
+      name: saved
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64452
+      name: gstin_status
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64116
+  name: "Top up: choose a way Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64161
+      name: amount
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64162
+      name: way
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64216
+  name: "Top up: choose a way Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64461
+      name: way
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64462
+      name: fee_to_us
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64463
+      name: route_note
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64464
+      name: invoice_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64465
+      name: offers
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64117
+  name: "Top up: UPI QR Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64171
+      name: invoice_id
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64217
+  name: "Top up: UPI QR Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64471
+      name: qr_payload
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64472
+      name: amount
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64473
+      name: invoice_number
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64474
+      name: expires_at
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64475
+      name: status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64476
+      name: held_note
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64118
+  name: "Top up: bank virtual account Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64181
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64218
+  name: "Top up: bank virtual account Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64481
+      name: account_number
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64482
+      name: ifsc
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64483
+      name: reference
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64484
+      name: status
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64119
+  name: "Top up: gateway checkout Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64191
+      name: invoice_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64192
+      name: gateway
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64193
+      name: save_way
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64219
+  name: "Top up: gateway checkout Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64491
+      name: checkout_url
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64492
+      name: gateway
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64493
+      name: status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64494
+      name: retry_gateway
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64120
+  name: "Pay ways Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64201
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64220
+  name: "Pay ways Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64501
+      name: rows
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64502
+      name: token_note
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64503
+      name: p2_status
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64121
+  name: "Invoices Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64211
+      name: period
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64221
+  name: "Invoices Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64511
+      name: rows
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64122
+  name: "Invoice detail Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64221
+      name: id
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64222
+  name: "Invoice detail Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64521
+      name: invoice
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64522
+      name: lines
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64523
+      name: gst
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64524
+      name: status
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64123
+  name: "Rate card Request"
+  type: ELVT1021
+  modelled: true
+  properties: []
+
+- name-code: EAMV64223
+  name: "Rate card Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64531
+      name: bands
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64532
+      name: formula
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64533
+      name: signed_by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64534
+      name: signed_version
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64535
+      name: your_take
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64124
+  name: "Offers Request"
+  type: ELVT1021
+  modelled: true
+  properties: []
+
+- name-code: EAMV64224
+  name: "Offers Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64541
+      name: campaigns
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64542
+      name: bank
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64543
+      name: brands
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64125
+  name: "Payouts (provider) Request"
+  type: ELVT1021
+  modelled: true
+  properties: []
+
+- name-code: EAMV64225
+  name: "Payouts (provider) Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64551
+      name: owed
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64552
+      name: next_date
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64553
+      name: onboarding_status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64554
+      name: rows
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64126
+  name: "Payout onboarding Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64261
+      name: step
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64262
+      name: pan
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64263
+      name: gstin
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64264
+      name: bank_ref
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64265
+      name: accept
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64226
+  name: "Payout onboarding Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64561
+      name: step
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64562
+      name: status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64563
+      name: next_step
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64127
+  name: "Approvals and delegations Request"
+  type: ELVT1021
+  modelled: true
+  properties: []
+
+- name-code: EAMV64227
+  name: "Approvals and delegations Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64571
+      name: asked
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64572
+      name: given
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV64128
+  name: "Gateways and routing Request"
+  type: ELVT1021
+  modelled: true
+  properties: []
+
+- name-code: EAMV64228
+  name: "Gateways and routing Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT64581
+      name: rows
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64582
+      name: routing_order
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT64583
+      name: mode
+      type: ELVT1007
+      default: ""

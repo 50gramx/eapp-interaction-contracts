@@ -1,1 +1,298 @@
-[]
+# Pay, release 1: the doors the operators answer (fiftygramx.pay.* operators, epn-operators-private operators/pay/v1).
+# Test mode only: no door moves money; the gate (pay.gate) answers PaymentsClosed until the founder opens it.
+- name-code: EAMC64001
+  name: "Gate"
+  operator: pay.gate
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64001
+    expects: EAMV64101
+    returns: EAMV64201
+
+- name-code: EAMC64002
+  name: "Overview"
+  operator: pay.overview
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64002
+    expects: EAMV64102
+    returns: EAMV64202
+
+- name-code: EAMC64003
+  name: "Activity"
+  operator: pay.activity.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64003
+    expects: EAMV64103
+    returns: EAMV64203
+
+- name-code: EAMC64004
+  name: "Activity detail"
+  operator: pay.activity.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64004
+    expects: EAMV64104
+    returns: EAMV64204
+
+- name-code: EAMC64005
+  name: "Receipts"
+  operator: pay.receipts.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64005
+    expects: EAMV64105
+    returns: EAMV64205
+
+- name-code: EAMC64006
+  name: "Receipt detail"
+  operator: pay.receipt.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64006
+    expects: EAMV64106
+    returns: EAMV64206
+
+- name-code: EAMC64007
+  name: "Statements"
+  operator: pay.statements.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64007
+    expects: EAMV64107
+    returns: EAMV64207
+
+- name-code: EAMC64008
+  name: "Statement detail"
+  operator: pay.statement.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64008
+    expects: EAMV64108
+    returns: EAMV64208
+
+- name-code: EAMC64009
+  name: "Credits"
+  operator: pay.credits.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64009
+    expects: EAMV64109
+    returns: EAMV64209
+
+- name-code: EAMC64011
+  name: "Licences"
+  operator: pay.licences.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64011
+    expects: EAMV64111
+    returns: EAMV64211
+
+- name-code: EAMC64012
+  name: "Licence detail"
+  operator: pay.licence.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64012
+    expects: EAMV64112
+    returns: EAMV64212
+
+- name-code: EAMC64013
+  name: "Allowances"
+  operator: pay.allowances.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64013
+    expects: EAMV64113
+    returns: EAMV64213
+
+- name-code: EAMC64014
+  name: "Terms"
+  operator: pay.terms
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64014
+    expects: EAMV64114
+    returns: EAMV64214
+
+- name-code: EAMC64015
+  name: "Settings"
+  operator: pay.settings.save
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64015
+    expects: EAMV64115
+    returns: EAMV64215
+
+- name-code: EAMC64016
+  name: "Top up: choose a way"
+  operator: pay.topup.quote
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64016
+    expects: EAMV64116
+    returns: EAMV64216
+
+- name-code: EAMC64017
+  name: "Top up: UPI QR"
+  operator: pay.topup.upi
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64017
+    expects: EAMV64117
+    returns: EAMV64217
+
+- name-code: EAMC64018
+  name: "Top up: bank virtual account"
+  operator: pay.topup.va
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64018
+    expects: EAMV64118
+    returns: EAMV64218
+
+- name-code: EAMC64019
+  name: "Top up: gateway checkout"
+  operator: pay.topup.gateway
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64019
+    expects: EAMV64119
+    returns: EAMV64219
+
+- name-code: EAMC64020
+  name: "Pay ways"
+  operator: pay.ways.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64020
+    expects: EAMV64120
+    returns: EAMV64220
+
+- name-code: EAMC64021
+  name: "Invoices"
+  operator: pay.invoices.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64021
+    expects: EAMV64121
+    returns: EAMV64221
+
+- name-code: EAMC64022
+  name: "Invoice detail"
+  operator: pay.invoice.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64022
+    expects: EAMV64122
+    returns: EAMV64222
+
+- name-code: EAMC64023
+  name: "Rate card"
+  operator: pay.ratecard.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64023
+    expects: EAMV64123
+    returns: EAMV64223
+
+- name-code: EAMC64024
+  name: "Offers"
+  operator: pay.offers.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64024
+    expects: EAMV64124
+    returns: EAMV64224
+
+- name-code: EAMC64025
+  name: "Payouts (provider)"
+  operator: pay.payouts.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64025
+    expects: EAMV64125
+    returns: EAMV64225
+
+- name-code: EAMC64026
+  name: "Payout onboarding"
+  operator: pay.payout.onboard
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64026
+    expects: EAMV64126
+    returns: EAMV64226
+
+- name-code: EAMC64027
+  name: "Approvals and delegations"
+  operator: pay.approvals.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64027
+    expects: EAMV64127
+    returns: EAMV64227
+
+- name-code: EAMC64028
+  name: "Gateways and routing"
+  operator: pay.gateways.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC64028
+    expects: EAMV64128
+    returns: EAMV64228

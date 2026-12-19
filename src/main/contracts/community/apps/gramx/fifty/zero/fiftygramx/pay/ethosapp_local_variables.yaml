@@ -1,1 +1,338 @@
-[]
+- name-code: EAIV64101
+  name: "Gate Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64201
+  name: "Gate Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64102
+  name: "Overview Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64202
+  name: "Overview Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64103
+  name: "Activity Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64203
+  name: "Activity Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64104
+  name: "Activity detail Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64204
+  name: "Activity detail Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64105
+  name: "Receipts Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64205
+  name: "Receipts Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64106
+  name: "Receipt detail Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64206
+  name: "Receipt detail Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64107
+  name: "Statements Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64207
+  name: "Statements Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64108
+  name: "Statement detail Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64208
+  name: "Statement detail Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64109
+  name: "Credits Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64209
+  name: "Credits Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64111
+  name: "Licences Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64211
+  name: "Licences Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64112
+  name: "Licence detail Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64212
+  name: "Licence detail Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64113
+  name: "Allowances Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64213
+  name: "Allowances Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64114
+  name: "Terms Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64214
+  name: "Terms Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64115
+  name: "Settings Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64215
+  name: "Settings Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64116
+  name: "Top up: choose a way Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64216
+  name: "Top up: choose a way Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64117
+  name: "Top up: UPI QR Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64217
+  name: "Top up: UPI QR Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64118
+  name: "Top up: bank virtual account Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64218
+  name: "Top up: bank virtual account Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64119
+  name: "Top up: gateway checkout Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64219
+  name: "Top up: gateway checkout Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64120
+  name: "Pay ways Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64220
+  name: "Pay ways Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64121
+  name: "Invoices Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64221
+  name: "Invoices Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64122
+  name: "Invoice detail Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64222
+  name: "Invoice detail Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64123
+  name: "Rate card Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64223
+  name: "Rate card Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64124
+  name: "Offers Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64224
+  name: "Offers Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64125
+  name: "Payouts (provider) Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64225
+  name: "Payouts (provider) Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64126
+  name: "Payout onboarding Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64226
+  name: "Payout onboarding Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64127
+  name: "Approvals and delegations Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64227
+  name: "Approvals and delegations Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64128
+  name: "Gateways and routing Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64228
+  name: "Gateways and routing Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV64001
+  name: Load Error
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV64890
+  name: Selected Id
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV64891
+  name: Gate Status
+  type: ELVT1007
+  default: "PaymentsClosed"
