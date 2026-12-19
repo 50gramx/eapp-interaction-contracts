@@ -752,6 +752,11 @@
       params:
         decision: approved
       assign-to: EAIV31071
+    # No passkey on this device: the page shows the step and "Add a passkey to this device" (EAIT31011).
+    - command: if
+      condition: [EAIV31071.eamvt31078, equals, no_passkey]
+      then:
+        - command: return
     - command: if
       condition: [EAIV31071.eamvt31079, not-equals, '']
       then:

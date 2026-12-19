@@ -140,6 +140,14 @@
     name-code: EIC1004
     label: Devices and passkeys
 
+- name-code: EAIC31042
+  name: Devices Explanation
+  component:
+    name-code: EIC1020
+    text: A passkey lets this device prove it's you. Add one to approve sign-ins from your other 50GRAMx apps.
+    variant: body01
+    color: on-surface-subtle
+
 - name-code: EAIC31021
   name: Devices List
   component:
@@ -154,6 +162,14 @@
   component:
     name-code: EIC1004
     label: Linked accounts
+
+- name-code: EAIC31043
+  name: Linked Explanation
+  component:
+    name-code: EIC1020
+    text: Google is one more way in; your identity stays your own key.
+    variant: body01
+    color: on-surface-subtle
 
 - name-code: EAIC31023
   name: Linked List
@@ -175,6 +191,14 @@
   component:
     name-code: EIC1004
     label: Approve a new device
+
+- name-code: EAIC31044
+  name: Approve Explanation
+  component:
+    name-code: EIC1020
+    text: When you sign in on another phone or computer, approve it here.
+    variant: body01
+    color: on-surface-subtle
 
 - name-code: EAIC31026
   name: Scan Button
@@ -285,3 +309,10 @@
     name-code: EIC1006
     label: Decline
     on-click: EALC31020
+
+- name-code: EAIC31045
+  name: No Passkey To Approve
+  component:
+    name-code: EIC1020
+    text: Approving needs a passkey on this device. Add one here, then approve.
+    variant: body01

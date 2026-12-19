@@ -4298,3 +4298,15 @@
   name: Commit Warning
   type: ELVT1007
   default: ''
+
+# Whether the sign-in step (EAIP27770) is open: 'yes' while it is, so it opens once however many pages ask.
+- name-code: EAIV27770
+  name: Sign In First Open
+  type: ELVT1007
+  default: ''
+
+# The person state as the sign-in step watches it (person.state, each change).
+- name-code: EAIV27771
+  name: Sign In First Person
+  type: ELVT1021
+  default: {}

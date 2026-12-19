@@ -7,6 +7,17 @@
   name: Load Themes
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: mesh-invoke
       error-to: EAIV27046
       on-error:
@@ -38,6 +49,17 @@
   name: Reload Item
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -1166,6 +1188,17 @@
   name: Load My Work
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -1197,6 +1230,17 @@
   name: Load Kanban
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -1238,6 +1282,17 @@
   name: Load Business Case
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -1402,6 +1457,17 @@
   name: Load Releases
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -1422,6 +1488,17 @@
   name: Load Release
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -1681,6 +1758,17 @@
   name: Load Inbox
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -1729,6 +1817,17 @@
   name: Load Shares
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -1835,6 +1934,17 @@
   name: Show Shared With Me
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -1900,6 +2010,17 @@
   name: Load Settings
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -2045,6 +2166,17 @@
   context:
 
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -2556,6 +2688,17 @@
   context:
 
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -3174,6 +3317,17 @@
   context:
 
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -3615,6 +3769,17 @@
   context:
 
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -4342,6 +4507,17 @@
   name: "Open Solution Vision"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -5128,6 +5304,17 @@
   name: "Open Product Vision"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -5418,6 +5605,17 @@
   name: "Open Personas"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -5734,6 +5932,17 @@
   name: "Open Empathy map"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -5951,6 +6160,17 @@
   name: "Open Journey map"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -6168,6 +6388,17 @@
   name: "Open Roadmap"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -6397,6 +6628,17 @@
   name: "Open Research log"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -6687,6 +6929,17 @@
   name: "Open Business figures"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -7045,6 +7298,17 @@
   name: "Open Suppliers and contracts"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -7335,6 +7599,17 @@
   name: "Open Lean UX hypothesis"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -7707,6 +7982,17 @@
   name: "Open Definition of Done"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -7964,6 +8250,17 @@
   name: "Open Team charter"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -8254,6 +8551,17 @@
   name: "Open Value streams"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -8544,6 +8852,17 @@
   name: "Open Budgets and guardrails"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -8883,6 +9202,17 @@
   name: "Open Portfolio metrics"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -9133,6 +9463,17 @@
   name: "Open TOWS strategies"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -9529,6 +9870,17 @@
   name: "Load backlog"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -9572,6 +9924,17 @@
   name: "Load saved views"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -9672,6 +10035,17 @@
   name: "Load approvals"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -9929,6 +10303,17 @@
   name: "Load home"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -10038,6 +10423,17 @@
   name: "Refresh roles page"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -10066,6 +10462,17 @@
   name: "Load company spaces"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -10319,6 +10726,17 @@
   name: "Load general settings"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -10636,6 +11054,17 @@
   name: "Load cost of work"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -10662,6 +11091,17 @@
   name: "Load team"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -10688,6 +11128,17 @@
   name: "Load discussions"
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -10890,6 +11341,17 @@
   name: Load PI Board
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -10914,6 +11376,17 @@
   name: Load PI Objectives
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -11130,6 +11603,17 @@
   name: Load Runway
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -11152,6 +11636,17 @@
   name: Load Decision
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -11434,6 +11929,17 @@
   name: Load Reports
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -11501,6 +12007,17 @@
   name: Load Ceremonies
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -11564,6 +12081,17 @@
   name: Load Ceremony
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -11737,6 +12265,17 @@
   name: Load Inputs
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -11905,6 +12444,17 @@
   name: Load Market
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -12076,6 +12626,17 @@
   name: Load Problem
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -12213,6 +12774,17 @@
   name: Load Overview
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -12262,6 +12834,17 @@
   name: Load Drafts
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: "set"
       target: "EAIV27046"
       value: ""
@@ -12566,6 +13149,17 @@
   name: Open Agent Run
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -12580,6 +13174,17 @@
   name: Open Strategic Themes
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -12608,6 +13213,17 @@
   name: Open Solution Intent
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -12636,6 +13252,17 @@
   name: Load Plan Epic
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: "set"
         target: "EAIV27046"
         value: ""
@@ -13371,6 +13998,17 @@
   name: Load Pilot Scorecard
   context:
     steps:
+    # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+    # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
     - command: set-map-value
       target-map: EAIV31201
       key: EAMVT28601
@@ -14720,6 +15358,17 @@
   name: Read Terms And Install Status
   context:
     steps:
+      # Sign in first (native; design 14 (d), plan B): nothing loads before the person is signed in
+      # through the Identity app. The sign-in step opens instead (EALC27770); on the web handoff is false.
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: call
+                capability: EALC27770
+              - command: return
       - command: set
         target: EAIV28900
         value: EAIV27050.working_in
@@ -15006,3 +15655,47 @@
       value: ''
     - command: call
       capability: EALC27011
+
+# SIGN IN FIRST (native, 19 Dec 2026; design 14 (d) steps 2-3, plan B of APP_GRAM_IDENTITY_HANDOFF).
+# Every page's loader starts with a guard: on phone and tablet (EAIV27050.handoff), until the app's own gram
+# holds a sign-in delegation from the Identity app (EAIV27050.signed_in), nothing loads and this step opens.
+# The web never takes this path: handoff is false there and the web keeps its own sign-in tiles.
+- name-code: EALC27770
+  name: Open Sign In First
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27770, not-equals, 'yes']
+      then:
+        - command: set
+          target: EAIV27770
+          value: 'yes'
+        - command: open-page
+          page: EAIP27770
+          title: Sign in
+
+# The sign-in step watches the person state; when the Identity app's answer has signed the person in, the
+# step closes and the way in loads (Themes and My work). Another page loads when it is opened.
+- name-code: EALC27771
+  name: Wait For Sign In
+  context:
+    steps:
+    - command: platform-subscribe
+      handler: person.state
+      assign-to: EAIV27771
+      value: as-is
+      on-item:
+        - command: if
+          condition: [EAIV27771.signed_in, equals, true]
+          then:
+            - command: if
+              condition: [EAIV27770, equals, 'yes']
+              then:
+                - command: set
+                  target: EAIV27770
+                  value: 'no'
+                - command: close-page
+                - command: call
+                  capability: EALC27001
+                - command: call
+                  capability: EALC27090

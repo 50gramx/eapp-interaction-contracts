@@ -88,6 +88,7 @@
     name-code: EIC1005
     children-components:
     - EAIC31020
+    - EAIC31042
     - EAIC31013
     - EAIC31021
 
@@ -102,6 +103,7 @@
     name-code: EIC1005
     children-components:
     - EAIC31022
+    - EAIC31043
     - EAIC31023
     - EAIC31024
 
@@ -116,6 +118,7 @@
     name-code: EIC1005
     children-components:
     - EAIC31025
+    - EAIC31044
     - EAIC31026
     - EAIC31027
     - EAIC31028
@@ -154,3 +157,17 @@
     - EAIC31038
     - EAIC31039
     - EAIC31040
+
+# Approving needs a passkey on this device (19 Dec 2026): when the Approve step answers no_passkey, the page
+# says so plainly and offers to add one right here; the person then taps Approve again.
+- name-code: EAIT31011
+  name: Add Passkey To Approve
+  about: "This device has no passkey yet: add one here, then approve"
+  conditions:
+  - name-code: EAIV31071.eamvt31078
+    value: no_passkey
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31045
+    - EAIC31013

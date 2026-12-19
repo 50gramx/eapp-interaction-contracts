@@ -1099,3 +1099,14 @@
     children-components:
     - EAIT28801
 
+
+# Sign in first (native): the only screen before a confirmed sign-in. No menu entry: every page's loader
+# opens it while the person is signed out (EALC27770), and it closes itself once they are (EALC27771).
+- name-code: EAIP27770
+  name: Sign In First
+  on-appear: EALC27771
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT27770
+    - EAIT27170

@@ -210,6 +210,21 @@
 # state): the Identity app signs the person in through the epn.handoff.v1 handoff (EALC27760), and its
 # answer comes back on the return link. Replaces the embedded Identity tile on native (EAIT27060 below),
 # which opened Identity beside Portfolio. Web keeps the passkey and Google tiles.
+# What the sign-in step says (native, signed out). The button below it is EAIT27170.
+- name-code: EAIT27770
+  name: Sign In First
+  about: Sign in with the Identity app before Portfolio opens
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: true
+  - name-code: EAIV27050.handoff
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC29005
+    - EAIC29006
+
 - name-code: EAIT27170
   name: Sign In With Identity
   about: Sign in with the Identity app on this device

@@ -12440,3 +12440,17 @@
     text: EAIV28941
     variant: body01
     color: negative
+
+- name-code: EAIC29005
+  name: Sign In First Heading
+  component:
+    name-code: EIC1004
+    label: Sign in to open Portfolio
+
+- name-code: EAIC29006
+  name: Sign In First Text
+  component:
+    name-code: EIC1020
+    text: Portfolio signs you in through the Identity app on this device. Tap Sign in with Identity, approve there, and you come straight back here.
+    variant: body01
+    color: on-surface-subtle
