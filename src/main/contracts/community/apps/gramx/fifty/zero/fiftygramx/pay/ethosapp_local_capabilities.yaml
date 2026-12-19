@@ -638,3 +638,627 @@
       handler: browser.navigate
       params:
         url: https://50gramx.com/fabric/identity
+- name-code: EALC64101
+  name: "Load Gate"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64001
+      request: EAIV64101
+      assign-to: EAIV64201
+
+- name-code: EALC64401
+  name: "Open Gate"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64001
+      title: "Gate"
+
+- name-code: EALC64102
+  name: "Load Overview"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64002
+      request: EAIV64102
+      assign-to: EAIV64202
+
+- name-code: EALC64402
+  name: "Open Overview"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64002
+      title: "Overview"
+
+- name-code: EALC64103
+  name: "Load Activity"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64003
+      request: EAIV64103
+      assign-to: EAIV64203
+
+- name-code: EALC64403
+  name: "Open Activity"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64003
+      title: "Activity"
+
+- name-code: EALC64104
+  name: "Load Activity detail"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64004
+      request: EAIV64104
+      assign-to: EAIV64204
+
+- name-code: EALC64404
+  name: "Open Activity detail"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64004
+      title: "Activity detail"
+
+- name-code: EALC64105
+  name: "Load Receipts"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64005
+      request: EAIV64105
+      assign-to: EAIV64205
+
+- name-code: EALC64405
+  name: "Open Receipts"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64005
+      title: "Receipts"
+
+- name-code: EALC64106
+  name: "Load Receipt detail"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64006
+      request: EAIV64106
+      assign-to: EAIV64206
+
+- name-code: EALC64406
+  name: "Open Receipt detail"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64006
+      title: "Receipt detail"
+
+- name-code: EALC64107
+  name: "Load Statements"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64007
+      request: EAIV64107
+      assign-to: EAIV64207
+
+- name-code: EALC64407
+  name: "Open Statements"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64007
+      title: "Statements"
+
+- name-code: EALC64108
+  name: "Load Statement detail"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64008
+      request: EAIV64108
+      assign-to: EAIV64208
+
+- name-code: EALC64408
+  name: "Open Statement detail"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64008
+      title: "Statement detail"
+
+- name-code: EALC64109
+  name: "Load Credits"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64009
+      request: EAIV64109
+      assign-to: EAIV64209
+
+- name-code: EALC64409
+  name: "Open Credits"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64009
+      title: "Credits"
+
+- name-code: EALC64111
+  name: "Load Licences"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64011
+      request: EAIV64111
+      assign-to: EAIV64211
+
+- name-code: EALC64411
+  name: "Open Licences"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64011
+      title: "Licences"
+
+- name-code: EALC64112
+  name: "Load Licence detail"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64012
+      request: EAIV64112
+      assign-to: EAIV64212
+
+- name-code: EALC64412
+  name: "Open Licence detail"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64012
+      title: "Licence detail"
+
+- name-code: EALC64113
+  name: "Load Allowances"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64013
+      request: EAIV64113
+      assign-to: EAIV64213
+
+- name-code: EALC64413
+  name: "Open Allowances"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64013
+      title: "Allowances"
+
+- name-code: EALC64114
+  name: "Load Terms"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64014
+      request: EAIV64114
+      assign-to: EAIV64214
+
+- name-code: EALC64414
+  name: "Open Terms"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64014
+      title: "Terms"
+
+- name-code: EALC64115
+  name: "Load Settings"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64015
+      request: EAIV64115
+      assign-to: EAIV64215
+
+- name-code: EALC64415
+  name: "Open Settings"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64015
+      title: "Settings"
+
+- name-code: EALC64116
+  name: "Load Top up: choose a way"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64016
+      request: EAIV64116
+      assign-to: EAIV64216
+
+- name-code: EALC64416
+  name: "Open Top up: choose a way"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64016
+      title: "Top up: choose a way"
+
+- name-code: EALC64117
+  name: "Load Top up: UPI QR"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64017
+      request: EAIV64117
+      assign-to: EAIV64217
+
+- name-code: EALC64417
+  name: "Open Top up: UPI QR"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64017
+      title: "Top up: UPI QR"
+
+- name-code: EALC64118
+  name: "Load Top up: bank virtual account"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64018
+      request: EAIV64118
+      assign-to: EAIV64218
+
+- name-code: EALC64418
+  name: "Open Top up: bank virtual account"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64018
+      title: "Top up: bank virtual account"
+
+- name-code: EALC64119
+  name: "Load Top up: gateway checkout"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64019
+      request: EAIV64119
+      assign-to: EAIV64219
+
+- name-code: EALC64419
+  name: "Open Top up: gateway checkout"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64019
+      title: "Top up: gateway checkout"
+
+- name-code: EALC64120
+  name: "Load Pay ways"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64020
+      request: EAIV64120
+      assign-to: EAIV64220
+
+- name-code: EALC64420
+  name: "Open Pay ways"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64020
+      title: "Pay ways"
+
+- name-code: EALC64121
+  name: "Load Invoices"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64021
+      request: EAIV64121
+      assign-to: EAIV64221
+
+- name-code: EALC64421
+  name: "Open Invoices"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64021
+      title: "Invoices"
+
+- name-code: EALC64122
+  name: "Load Invoice detail"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64022
+      request: EAIV64122
+      assign-to: EAIV64222
+
+- name-code: EALC64422
+  name: "Open Invoice detail"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64022
+      title: "Invoice detail"
+
+- name-code: EALC64123
+  name: "Load Rate card"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64023
+      request: EAIV64123
+      assign-to: EAIV64223
+
+- name-code: EALC64423
+  name: "Open Rate card"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64023
+      title: "Rate card"
+
+- name-code: EALC64124
+  name: "Load Offers"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64024
+      request: EAIV64124
+      assign-to: EAIV64224
+
+- name-code: EALC64424
+  name: "Open Offers"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64024
+      title: "Offers"
+
+- name-code: EALC64125
+  name: "Load Payouts (provider)"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64025
+      request: EAIV64125
+      assign-to: EAIV64225
+
+- name-code: EALC64425
+  name: "Open Payouts (provider)"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64025
+      title: "Payouts (provider)"
+
+- name-code: EALC64126
+  name: "Load Payout onboarding"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64026
+      request: EAIV64126
+      assign-to: EAIV64226
+
+- name-code: EALC64426
+  name: "Open Payout onboarding"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64026
+      title: "Payout onboarding"
+
+- name-code: EALC64127
+  name: "Load Approvals and delegations"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64027
+      request: EAIV64127
+      assign-to: EAIV64227
+
+- name-code: EALC64427
+  name: "Open Approvals and delegations"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64027
+      title: "Approvals and delegations"
+
+- name-code: EALC64128
+  name: "Load Gateways and routing"
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV64001
+      on-error:
+      - command: return
+      capability: EAMC64028
+      request: EAIV64128
+      assign-to: EAIV64228
+
+- name-code: EALC64428
+  name: "Open Gateways and routing"
+  context:
+    steps:
+    - command: open-page
+      page: EAIP64028
+      title: "Gateways and routing"
+
+- name-code: EALC64502
+  name: "Open row of Overview"
+  context:
+    steps:
+    - command: set
+      target: EAIV64890
+      value: id
+    - command: open-page
+      page: EAIP64004
+      title: "Activity detail"
+
+- name-code: EALC64503
+  name: "Open row of Activity"
+  context:
+    steps:
+    - command: set
+      target: EAIV64890
+      value: id
+    - command: open-page
+      page: EAIP64004
+      title: "Activity detail"
+
+- name-code: EALC64505
+  name: "Open row of Receipts"
+  context:
+    steps:
+    - command: set
+      target: EAIV64890
+      value: id
+    - command: open-page
+      page: EAIP64006
+      title: "Receipt detail"
+
+- name-code: EALC64507
+  name: "Open row of Statements"
+  context:
+    steps:
+    - command: set
+      target: EAIV64890
+      value: id
+    - command: open-page
+      page: EAIP64008
+      title: "Statement detail"
+
+- name-code: EALC64508
+  name: "Open row of Statement detail"
+  context:
+    steps:
+    - command: set
+      target: EAIV64890
+      value: id
+    - command: open-page
+      page: EAIP64006
+      title: "Receipt detail"
+
+- name-code: EALC64511
+  name: "Open row of Licences"
+  context:
+    steps:
+    - command: set
+      target: EAIV64890
+      value: id
+    - command: open-page
+      page: EAIP64012
+      title: "Licence detail"
+
+- name-code: EALC64521
+  name: "Open row of Invoices"
+  context:
+    steps:
+    - command: set
+      target: EAIV64890
+      value: id
+    - command: open-page
+      page: EAIP64022
+      title: "Invoice detail"
+- name-code: EALC64050
+  name: Revoke In Identity
+  context:
+    steps:
+    - command: platform-invoke
+      handler: browser.navigate
+      params:
+        url: https://50gramx.com/fabric/identity
