@@ -20,13 +20,13 @@
   name: Where It Stands
   component:
     name-code: EIC1020
-    text: 'Partly running: some of it works today.'
+    text: 'Partly running: measuring and signed receipts work. Real money does not yet.'
     variant: body01
 - name-code: EAIC64011
   name: Not There Yet
   component:
     name-code: EIC1020
-    text: 'Not there yet: Real money (taking payments and paying out) is switched off until the founder opens it.'
+    text: 'Not on yet: taking payments and paying out. Nothing is charged or paid out until it opens.'
     variant: body01
     color: on-surface-subtle
 - name-code: EAIC64020
@@ -144,7 +144,7 @@
   name: Home Gateways
   component:
     name-code: EIC1008
-    label: "Gateways"
+    label: "Payment providers"
     on-click: EALC64428
 
 - name-code: EAIC64321
@@ -344,7 +344,7 @@
     subtitle-field: "gram"
     trailing-text-field: "amount"
     on-item-tap: EALC64508
-    empty-message: "No lines."
+    empty-message: "No entries in this period."
 
 - name-code: EAIC64391
   name: "Credits 1"
@@ -377,7 +377,7 @@
     title-field: "work"
     subtitle-field: "gram"
     trailing-text-field: "amount"
-    empty-message: "No lines yet."
+    empty-message: "No entries yet."
 
 - name-code: EAIC64395
   name: "Credits 5"
@@ -698,7 +698,7 @@
   name: "Invoice detail 5"
   component:
     name-code: EIC1008
-    label: "Open receipts covered"
+    label: "Receipts behind this total"
     on-click: EALC64405
 
 - name-code: EAIC64531
@@ -748,7 +748,7 @@
     title-field: "name"
     subtitle-field: "eligibility"
     trailing-text-field: "ends"
-    empty-message: "No campaigns now."
+    empty-message: "No campaigns running now."
 
 - name-code: EAIC64543
   name: "Offers 3"
@@ -843,7 +843,7 @@
     title-field: "what"
     subtitle-field: "amount"
     trailing-text-field: "status"
-    empty-message: "Nothing is waiting."
+    empty-message: "Nothing needs you right now."
 
 - name-code: EAIC64572
   name: "Approvals and delegations 2"
@@ -853,13 +853,13 @@
     title-field: "capability"
     subtitle-field: "cap"
     trailing-text-field: "expires"
-    empty-message: "No delegations."
+    empty-message: "No apps have asked to charge you."
 
 - name-code: EAIC64573
   name: "Approvals and delegations 3"
   component:
     name-code: EIC1008
-    label: "Revoke in Identity"
+    label: "Stop access in Sign-in"
     on-click: EALC64050
 
 - name-code: EAIC64581
@@ -878,7 +878,7 @@
     title-field: "name"
     subtitle-field: "mode"
     trailing-text-field: "status"
-    empty-message: "No gateways connected."
+    empty-message: "No payment providers connected."
 
 - name-code: EAIC64583
   name: "Gateways and routing 3"
@@ -891,7 +891,7 @@
   name: "Gateways and routing 4"
   component:
     name-code: EIC1008
-    label: "Connect a gateway (through Evo)"
+    label: "Connect a payment provider (through Evo)"
     on-click: EALC64001
 
 - name-code: EAIC64602

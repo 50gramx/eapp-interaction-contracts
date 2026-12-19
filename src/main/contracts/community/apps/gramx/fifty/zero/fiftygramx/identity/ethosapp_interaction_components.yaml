@@ -8,7 +8,7 @@
   name: Sign-in Why
   component:
     name-code: EIC1020
-    text: Sign in to work in your company's spaces. The app learns only that it is you.
+    text: Sign in to work in your company's spaces. Sign-in tells the app only that it is you.
     variant: body01
     color: on-surface-subtle
 
@@ -144,7 +144,7 @@
   name: Devices Explanation
   component:
     name-code: EIC1020
-    text: A passkey lets this device prove it's you. Add one to approve sign-ins from your other 50GRAMx apps.
+    text: A passkey lets this device prove it is you. Add one here to approve sign-ins from your other 50GRAMx apps.
     variant: body01
     color: on-surface-subtle
 
@@ -167,7 +167,7 @@
   name: Linked Explanation
   component:
     name-code: EIC1020
-    text: Google is one more way in; your identity stays your own key.
+    text: Google is one more way in. Your 50GRAMx account stays yours.
     variant: body01
     color: on-surface-subtle
 
@@ -211,7 +211,7 @@
   name: Typed Code Input
   component:
     name-code: EIC1009
-    hint-text: "Or type the short code"
+    hint-text: "Type the short code shown on the new device"
     text-bind: EAIV31067
     on-submit: EALC31014
 
@@ -233,7 +233,7 @@
   name: Short Code Label
   component:
     name-code: EIC1020
-    text: Or type this short code on the other device
+    text: Or type the short code shown on the new device
     variant: body01
     color: on-surface-subtle
 
@@ -256,7 +256,7 @@
   name: Consent Why
   component:
     name-code: EIC1020
-    text: The app learns only that it is you, and your company's membership if it asked for that. You can end its access any time in Devices and Apps.
+    text: Sign-in tells the app only that it is you, and your company if the app asks for that. You can remove an app's access any time in Devices and passkeys.
     variant: body01
     color: on-surface-subtle
 
@@ -314,5 +314,5 @@
   name: No Passkey To Approve
   component:
     name-code: EIC1020
-    text: Approving needs a passkey on this device. Add one here, then approve.
+    text: To approve from here, this device needs a passkey first. Add one, then approve again.
     variant: body01
