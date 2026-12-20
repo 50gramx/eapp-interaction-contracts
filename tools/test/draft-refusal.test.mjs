@@ -43,3 +43,49 @@ test('the refusal reason is read from the answer, not a transport error', () => 
   const set = refusal.then.find((s) => s.command === 'set' && s.target === 'EAIV27046');
   assert.equal(set.value, 'EAIV31202.eamvt28630', 'the operator error field is the reason');
 });
+
+// Release 41: the company's gramx is named on every scope request. The operator judges the session
+// against the gramx on the request; without it the daemon used the person's home gramx, where the
+// person holds no role, and refused ("holds no role") (the founder's Kiln Studio, 20 Dec 2026).
+const portfolioVars = parse(readFileSync(join(here, '..', '..', 'src', 'main', 'contracts', 'community', 'apps', 'gramx', 'fifty', 'zero',
+  'fiftygramx', 'portfolio', 'ethosapp_mesh_variables.yaml'), 'utf8'));
+const scopeRequestCode = 'EAMVT31166';
+
+test('every scope request names the company gramx', () => {
+  // Each step list that sets the person (by) on the scope request must also set the gramx next to it.
+  const isSet = (s, key) => s && s.command === 'set-map-value' && s['target-map'] === 'EAIV31201' && s.key === key;
+  let byCount = 0;
+  const walk = (node) => {
+    if (Array.isArray(node)) {
+      for (const s of node) {
+        if (isSet(s, 'EAMVT28601')) {
+          byCount += 1;
+          assert.ok(node.some((o) => isSet(o, scopeRequestCode) && o.value === 'EAIV27126.eamvt27182.gramx'),
+            'the step list that sets by also sets the company gramx');
+        }
+      }
+    }
+    if (node && typeof node === 'object') Object.values(node).forEach(walk);
+  };
+  walk(caps);
+  assert.ok(byCount >= 5, `found ${byCount} scope request set sites`);
+});
+
+test('the scope request declares a gramx property', () => {
+  const req = portfolioVars.find((v) => v['name-code'] === 'EAMV27396');
+  assert.ok(req, 'EAMV27396 exists');
+  assert.ok(req.properties.some((p) => p['name-code'] === scopeRequestCode && p.name === 'gramx'), 'gramx property on the scope request');
+});
+
+test('a refusal reason shows inline on the Tell Evo page, not only under Needs you', () => {
+  const pages = readFileSync(join(here, '..', '..', 'src', 'main', 'contracts', 'community', 'apps', 'gramx', 'fifty', 'zero',
+    'fiftygramx', 'portfolio', 'ethosapp_interaction_pages.yaml'), 'utf8');
+  const tiles = readFileSync(join(here, '..', '..', 'src', 'main', 'contracts', 'community', 'apps', 'gramx', 'fifty', 'zero',
+    'fiftygramx', 'portfolio', 'ethosapp_interaction_tiles.yaml'), 'utf8');
+  const comps = readFileSync(join(here, '..', '..', 'src', 'main', 'contracts', 'community', 'apps', 'gramx', 'fifty', 'zero',
+    'fiftygramx', 'portfolio', 'ethosapp_interaction_components.yaml'), 'utf8');
+  assert.ok(refusal.then.some((s) => s.command === 'set' && s.target === 'EAIV31221' && s.value === 'EAIV27046'), 'the refusal sets the inline text');
+  assert.match(comps, /name-code: EAIC31201[\s\S]*?text: EAIV31221/, 'a text component shows EAIV31221');
+  assert.match(tiles, /name-code: EAIT31202[\s\S]*?- EAIC31201/, 'the Evo Draft tile includes it');
+  assert.match(pages, /name-code: EAIP27071[\s\S]*?- EAIT31202/, 'the Tell Evo page (EAIP27071) shows the Evo Draft tile');
+});

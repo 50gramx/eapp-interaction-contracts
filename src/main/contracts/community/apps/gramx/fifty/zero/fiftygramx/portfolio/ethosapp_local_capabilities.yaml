@@ -13893,10 +13893,19 @@
       condition: [EAIV31203, not-equals, ""]
       message: "Say what the project is first, for example: a clinic booking app."
       target: EAIV31203
+    # Release 41: the company's gramx is named on the request. Without it the operator judged the
+    # person against the gram's home gramx, where they hold no role (the refusal "holds no role").
+    - command: set
+      target: EAIV31221
+      value: ""
     - command: set-map-value
       target-map: EAIV31201
       key: EAMVT28601
       value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT31166
+      value: EAIV27126.eamvt27182.gramx
     - command: set-map-value
       target-map: EAIV31201
       key: EAMVT28603
@@ -13929,12 +13938,15 @@
       - command: string-concat
         target: EAIV27046
         values: ["Draft my board could not open the session: ", EAIV27046]
+      - command: set
+        target: EAIV31221
+        value: EAIV27046
       - command: notify
         kind: failure
         text: EAIV27046
       - command: require
         condition: [EAIV31211, not-equals, ""]
-        message: "Draft my board could not open the session. The reason is under Needs you."
+        message: "Draft my board could not open the session. The reason is under Needs you and above the button."
     # The scope session is open. The person sees progress at once: a notice, and Check Evo's draft
     # opens now (open-page does not wait for the call). Evo drafts in the company room and keeps the
     # draft on the session (portfolio.scope.evo, a proposal: nothing is saved until the person accepts
@@ -13960,6 +13972,10 @@
       value: EAIV27050.uid
     - command: set-map-value
       target-map: EAIV31201
+      key: EAMVT31166
+      value: EAIV27126.eamvt27182.gramx
+    - command: set-map-value
+      target-map: EAIV31201
       key: EAMVT28602
       value: EAIV31202.eamvt28618.id
     - command: mesh-invoke
@@ -13983,6 +13999,10 @@
       target-map: EAIV31201
       key: EAMVT28601
       value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT31166
+      value: EAIV27126.eamvt27182.gramx
     - command: set-map-value
       target-map: EAIV31201
       key: EAMVT28602
@@ -14027,6 +14047,10 @@
       target-map: EAIV31201
       key: EAMVT28601
       value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT31166
+      value: EAIV27126.eamvt27182.gramx
     - command: mesh-invoke
       error-to: EAIV27046
       on-error:
@@ -14065,6 +14089,10 @@
         target-map: EAIV31201
         key: EAMVT28601
         value: EAIV27050.uid
+      - command: set-map-value
+        target-map: EAIV31201
+        key: EAMVT31166
+        value: EAIV27126.eamvt27182.gramx
       - command: set-map-value
         target-map: EAIV31201
         key: EAMVT28602

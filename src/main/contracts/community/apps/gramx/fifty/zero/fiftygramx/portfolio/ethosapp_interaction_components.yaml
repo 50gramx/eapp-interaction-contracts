@@ -11521,6 +11521,15 @@
     label: Draft my board
     on-click: EALC31201
 
+# Release 41: why Draft my board did not open (the operator's reason), inline under the button.
+- name-code: EAIC31201
+  name: Draft Refusal Text
+  component:
+    name-code: EIC1020
+    text: EAIV31221
+    variant: body01
+    color: negative
+
 - name-code: EAIC28708
   name: Draft Summary
   component:

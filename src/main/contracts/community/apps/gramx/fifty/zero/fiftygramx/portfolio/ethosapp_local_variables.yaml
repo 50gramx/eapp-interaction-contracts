@@ -3691,6 +3691,13 @@
   type: ELVT1007
   default: ''
 
+# Release 41: the refusal reason of Draft my board, shown inline on the Tell Evo page (EAIP27071) as well as
+# under Needs you. Cleared at each start; set when the operator refuses the session.
+- name-code: EAIV31221
+  name: Draft Refusal
+  type: ELVT1007
+  default: ''
+
 - name-code: EAIV31212
   name: Draft Request Text
   type: ELVT1007

@@ -7300,6 +7300,10 @@
       name: text
       type: ELVT1007
       default: ""
+    - name-code: EAMVT31166
+      name: gramx
+      type: ELVT1007
+      default: ""
     - name-code: EAMVT28604
       name: answer
       type: ELVT1007
