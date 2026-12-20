@@ -89,7 +89,6 @@
     children-components:
     - EAIC31020
     - EAIC31042
-    - EAIC31013
     - EAIC31021
 
 
@@ -160,12 +159,53 @@
 
 # Approving needs a passkey on this device (19 Dec 2026): when the Approve step answers no_passkey, the page
 # says so plainly and offers to add one right here; the person then taps Approve again.
+- name-code: EAIT31026
+  name: Add Passkey Here
+  about: "Add a passkey to this device (shown only where this device can hold one)"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  - name-code: EAIV31080.can_hold_passkey
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31013
+
+- name-code: EAIT31027
+  name: Passkey Not On This Device
+  about: "Plain fact where this device cannot hold a passkey"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  - name-code: EAIV31080.can_hold_passkey
+    value: false
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31066
+
+- name-code: EAIT31028
+  name: Approve Needs A Passkey Here
+  about: "Approval needs a passkey, and this device cannot hold one: say so, plainly"
+  conditions:
+  - name-code: EAIV31071.eamvt31078
+    value: no_passkey
+  - name-code: EAIV31080.can_hold_passkey
+    value: false
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31066
+
 - name-code: EAIT31011
   name: Add Passkey To Approve
   about: "This device has no passkey yet: add one here, then approve"
   conditions:
   - name-code: EAIV31071.eamvt31078
     value: no_passkey
+  - name-code: EAIV31080.can_hold_passkey
+    value: true
   composition:
     name-code: EIC1005
     children-components:

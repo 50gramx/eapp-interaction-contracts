@@ -283,6 +283,13 @@
   type: ELVT1021
   default: {}
 
+# The device, from the engine (doc 16 / docs/PLATFORM_FACTS.md): platform, has_own_gram, can_hold_passkey.
+- name-code: EAIV31080
+  name: Platform
+  type: ELVT1020
+  default:
+    platform-stream: platform.state
+
 # Sign-in notices (contract v2.0.3): the operator answers a stable key (its "code") beside its
 # text; the app shows the plain notice for the key. Keys are the operator's (identity/v1 Code* constants).
 - name-code: EAIV31218

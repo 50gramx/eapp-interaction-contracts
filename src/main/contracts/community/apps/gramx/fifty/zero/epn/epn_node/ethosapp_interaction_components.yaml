@@ -13,6 +13,76 @@
     label: personal
     status: neutral
 
+# ── Your gram, compact (doc 16 widget, 20 Dec 2026): the state word for a 1x1 tile; uses EAIV14001.state ──
+- name-code: EAIC14187
+  name: Your Gram Heading
+  component:
+    name-code: EIC1004
+    label: Your gram
+
+- name-code: EAIC14180
+  name: Your Gram Running
+  component:
+    name-code: EIC1020
+    text: Running
+    variant: heading02
+
+- name-code: EAIC14181
+  name: Your Gram Starting
+  component:
+    name-code: EIC1020
+    text: Starting
+    variant: heading02
+
+- name-code: EAIC14182
+  name: Your Gram Off
+  component:
+    name-code: EIC1020
+    text: Off
+    variant: heading02
+
+- name-code: EAIC14183
+  name: Your Gram Slow
+  component:
+    name-code: EIC1020
+    text: Running, slow
+    variant: heading02
+
+- name-code: EAIC14184
+  name: Your Gram Managed
+  component:
+    name-code: EIC1020
+    text: Managed elsewhere
+    variant: heading02
+
+- name-code: EAIC14185
+  name: Your Gram Stopping
+  component:
+    name-code: EIC1020
+    text: Stopping
+    variant: heading02
+
+- name-code: EAIC14186
+  name: Your Gram Not Answering
+  component:
+    name-code: EIC1020
+    text: Not answering
+    variant: heading02
+
+- name-code: EAIC14188
+  name: Your Gram State Word
+  component:
+    name-code: EIC1036
+    source: EAIV14001.state
+    cases:
+      notRunning: EAIC14182
+      starting: EAIC14181
+      running: EAIC14180
+      degraded: EAIC14183
+      externallyManaged: EAIC14184
+      stopping: EAIC14185
+      failed: EAIC14186
+
 # ── State-driven hero (match on EAIV14001.state) — design agency copy ─────────
 
 # OFF (notRunning) — mode-first: choose Lite or Compute, then start.

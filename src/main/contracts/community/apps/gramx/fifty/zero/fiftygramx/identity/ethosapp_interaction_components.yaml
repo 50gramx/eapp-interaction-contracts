@@ -310,6 +310,14 @@
     label: Decline
     on-click: EALC31020
 
+- name-code: EAIC31066
+  name: No Passkey On This Device
+  component:
+    name-code: EIC1020
+    text: This browser cannot hold a passkey for you. Passkeys are kept by the Identity app on a device you own.
+    variant: body01
+    color: on-surface-subtle
+
 - name-code: EAIC31045
   name: No Passkey To Approve
   component:

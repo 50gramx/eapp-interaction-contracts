@@ -11,6 +11,16 @@
 # - EAIC14053: stable endpoint, after public URL and revoke UX exist
 # - EAIC14130: multi-node administration and destructive device cleanup
 
+# Your gram, compact (doc 16): the 1x1 owner tile other eApps show through uses: (EAIT27910 in Portfolio).
+- name-code: EAIT14010
+  name: Your Gram Status
+  about: "The gram's state word, for a widget. Read-only; the full control stays on EAIT14001."
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC14187
+    - EAIC14188
+
 - name-code: EAIT14002
   name: Grams Tile
   about: Every gram on your account, live

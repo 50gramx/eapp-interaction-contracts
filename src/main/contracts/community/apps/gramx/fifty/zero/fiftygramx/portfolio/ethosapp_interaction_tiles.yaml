@@ -2649,10 +2649,10 @@
 # compositions the drawer shows.
 - name-code: EAIT27910
   name: Your Gram Widget
-  about: This device's gram state, from the node tile (epn_node EAIT14001) through uses
+  about: This device's gram state word, from the node's compact tile (epn_node EAIT14010) through uses
   uses:
     app: epn/epn_node
-    tile: EAIT14001
+    tile: EAIT14010
     gives:
       EAIV14001: EAIV27920
 
