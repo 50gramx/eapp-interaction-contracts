@@ -12454,3 +12454,53 @@
     text: Portfolio signs you in through the Identity app on this device. Tap Sign in with Identity, approve there, and you come straight back here.
     variant: body01
     color: on-surface-subtle
+
+# Live widget tiles (ethosapp.yaml widgets:, doc 16 section 4). Each is a small composition the
+# drawer can place; the reads are the widget's own variables, not Identity's.
+- name-code: EAIC27005
+  name: Your Gram Title
+  component:
+    name-code: EIC1020
+    text: Your gram
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC27006
+  name: Your Gram State
+  component:
+    name-code: EIC1031
+    value: EAIV14001.state
+    label: This device
+    status: neutral
+
+- name-code: EAIC27007
+  name: Signed In Title
+  component:
+    name-code: EIC1020
+    text: Signed in
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC27008
+  name: Signed In State
+  component:
+    name-code: EIC1031
+    value: EAIV27050.signed_in
+    label: Portfolio
+    status: positive
+
+- name-code: EAIC27009
+  name: Pay Title
+  component:
+    name-code: EIC1020
+    text: Pay
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC27019
+  name: Pay Body
+  component:
+    name-code: EIC1020
+    text: Pay for your company, in Pay.
+    variant: body01
+    color: on-surface-subtle

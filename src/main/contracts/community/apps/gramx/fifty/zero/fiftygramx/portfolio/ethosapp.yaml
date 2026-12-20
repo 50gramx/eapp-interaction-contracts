@@ -1,7 +1,7 @@
 name-code: portfolio
 name: Portfolio
 org: fiftygramx
-version: 1.0.38
+version: 1.0.39
 about: Plan software from strategy to story, give each story an owner, and start work only from a committed sprint.
 icon: work
 platform: core
@@ -70,7 +70,7 @@ widgets:
     name: Signed in
     sizes: [small, medium]
     slot: this-app
-    reads: [EAIV31001.signed_in, EAIV31001.passkey]
+    reads: [EAIV27050.signed_in, EAIV27050.passkey]
     refresh: [drawer-open, app-focus]
   - name-code: EAIT27912
     name: Pay

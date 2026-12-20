@@ -14103,8 +14103,9 @@
 
 # Draft my board hands the scope session to Evo in the company room. Evo plans it, the Portfolio
 # specialist keeps the draft on the session (portfolio.scope.evo, mode propose), and the person
-# accepts it on Check Evo's draft. The turn goes on after the call returns, so a slow draft is
-# not a failure: the draft page reads the session again.
+# accepts it on Check Evo's draft. The turn is a background hand-off (EAMC6003, streamed): the step
+# returns at once, so a draft of minutes is never a 45 s deadline failure. Progress shows under
+# Needs you; Check Evo's draft reads the session again when it opens.
 - name-code: EALC31208
   name: Ask Evo To Draft
   context:
@@ -14132,16 +14133,25 @@
       target-map: EAIV27680
       key: EAMVT6003
       value: EAIV31212
-    - command: mesh-invoke
+    # The turn is watched in the background (mesh-subscribe background: true): the step returns at
+    # once with a handle (EAIV31220), and the turn's progress shows under Needs you until Evo is done.
+    # The draft is on the session when it ends; Check Evo's draft reads the session again.
+    - command: mesh-subscribe
       app: epn/epn_agent_chat
-      error-to: EAIV27665
+      capability: EAMC6003
+      request: EAIV27680
+      background: true
+      label: "Evo's board draft"
+      handle: EAIV31220
+      assign-to: EAIV27681
+      on-done:
+      - command: notify
+        text: "Evo's draft is ready. Check Evo's draft shows it."
       on-error:
       - command: notify
-        text: "Evo is still drafting, which takes a few minutes. Check Evo's draft shows the draft when it is ready."
+        kind: failure
+        text: "Evo could not finish the draft. Try Draft my board again."
       - command: return
-      capability: EAMC6002
-      request: EAIV27680
-      assign-to: EAIV27681
 
 # The company room (EAIV27678): the chat EAMC6005 lists with the working company's gramx_id, or ""
 # when there is none yet (the next turn opens one). Shared by every hand-off to Evo in the room.

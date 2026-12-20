@@ -4310,3 +4310,10 @@
   name: Sign In First Person
   type: ELVT1021
   default: {}
+
+# The background hand-off's handle (Draft my board, EALC31208): id, status (running | done | failed) and
+# label, written by the engine's mesh-subscribe background step. Progress shows under Needs you.
+- name-code: EAIV31220
+  name: Evo Draft Watch
+  type: ELVT1021
+  default: {}

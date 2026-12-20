@@ -2644,3 +2644,32 @@
     - EAIC29002
     - EAIC29003
     - EAIC29004
+
+# Live widget tiles (ethosapp.yaml widgets:). The widget reads are declared there; these are the
+# compositions the drawer shows.
+- name-code: EAIT27910
+  name: Your Gram Widget
+  about: This device's gram state
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27005
+    - EAIC27006
+
+- name-code: EAIT27911
+  name: Signed In Widget
+  about: Whether Portfolio shows you signed in
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27007
+    - EAIC27008
+
+- name-code: EAIT27912
+  name: Pay Widget
+  about: Pay for your company
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27009
+    - EAIC27019
