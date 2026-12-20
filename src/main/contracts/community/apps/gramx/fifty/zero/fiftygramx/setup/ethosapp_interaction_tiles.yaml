@@ -29,3 +29,23 @@
     - EAIC67134
     - EAIC67135
     - EAIC67136
+
+# The Settings section: the one settings record for this gramx, its Needs you list, and the change form.
+- name-code: EAIT67105
+  name: Settings
+  about: The gramx settings record, and what still needs you
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC67140
+    - EAIC67141
+    - EAIC67150
+    - EAIC67142
+    - EAIC67151
+    - EAIC67143
+    - EAIC67144
+    - EAIC67145
+    - EAIC67146
+    - EAIC67147
+    - EAIC67148
+    - EAIC67149

@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "setup_propose_setting_capability_executes",
+  "app": "setup",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Propose Setting capability executes",
+  "capability": "EALC67112",
+  "inputs": {
+    "EAIV67116": "test-value",
+    "EAIV67115": "test-value",
+    "EAIV67118": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV67112"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV67112 is populated",
+    "state": "EAIV67112 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV67116 (Setting Gramx Input) is set to \"test-value\"": "EAIV67116",
+    "And EAIV67115 (Setting Version Input) is set to \"test-value\"": "EAIV67115",
+    "And EAIV67118 (Setting Values Text) is set to \"test-value\"": "EAIV67118",
+    "When capability EALC67112 (Propose Setting) is invoked": "EALC67112",
+    "Then EAIV67112 (Settings Propose Answer) is not empty": "EAIV67112"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV67116",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV67115",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV67118",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC67112"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV67112"
+    }
+  ]
+}

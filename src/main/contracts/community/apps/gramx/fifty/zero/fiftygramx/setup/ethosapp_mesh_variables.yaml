@@ -36,3 +36,82 @@
       name: selected
       type: ELVT1007
       default: ""
+
+# EAMV67103 - the read request for the settings doors: no fields, the daemon reads the gramx it verified.
+- name-code: EAMV67103
+  name: Settings Read Request
+  type: ELVT1021
+  modelled: true
+  properties: []
+
+# EAMV67104 - settings.keys.list: the declared keys with their state for the verified gramx.
+- name-code: EAMV67104
+  name: Settings Keys
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT67111
+      name: keys
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT67112
+      name: gramx_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT67113
+      name: set
+      type: ELVT1007
+      default: ""
+
+# EAMV67105 - settings.needs_you: the declared keys the record leaves unset (the founder's to-do list).
+- name-code: EAMV67105
+  name: Settings Needs You
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT67114
+      name: needs_you
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT67115
+      name: count
+      type: ELVT1007
+      default: ""
+
+# EAMV67106 - settings.propose request: the gramx, the version (one higher), and the values as JSON text.
+- name-code: EAMV67106
+  name: Settings Propose Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT67116
+      name: gramx_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT67117
+      name: version
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT67118
+      name: values
+      type: ELVT1007
+      default: ""
+
+# EAMV67107 - settings.propose answer: awaiting member signatures, with the payload they sign.
+- name-code: EAMV67107
+  name: Settings Propose Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT67119
+      name: status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT67120
+      name: signatures_needed
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT67121
+      name: payload
+      type: ELVT1007
+      default: ""

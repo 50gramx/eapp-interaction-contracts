@@ -70,3 +70,81 @@
     name-code: EIC1020
     text: EAIV67107
     variant: body01
+
+# Settings section (D128). Placeholder wording below is flagged for the narrative desk to review.
+- name-code: EAIC67140
+  name: Settings Heading
+  component:
+    name-code: EIC1004
+    label: Settings
+- name-code: EAIC67141
+  name: Settings Intro
+  component:
+    name-code: EIC1020
+    text: "One settings record for this gramx. Anything nobody has set yet shows as Needs you. A change is sent for member signatures before it takes effect. [placeholder wording: narrative desk to review]"
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC67150
+  name: Needs You Heading
+  component:
+    name-code: EIC1004
+    label: Needs you
+- name-code: EAIC67142
+  name: Needs You List
+  component:
+    name-code: EIC1026
+    source: EAIV67110.eamvt67114
+    item-type: list-item
+    title-field: key
+    subtitle-field: meaning
+    trailing-text-field: kind
+- name-code: EAIC67151
+  name: Settings List Heading
+  component:
+    name-code: EIC1004
+    label: All settings
+- name-code: EAIC67143
+  name: Settings List
+  component:
+    name-code: EIC1026
+    source: EAIV67109.eamvt67111
+    item-type: list-item
+    title-field: key
+    subtitle-field: meaning
+    trailing-text-field: state
+- name-code: EAIC67144
+  name: Setting Key Field
+  component:
+    name-code: EIC1009
+    hint-text: "key, for example MONEY_LIVE"
+    text-controller: EALC67108
+- name-code: EAIC67145
+  name: Setting Value Field
+  component:
+    name-code: EIC1009
+    hint-text: "value as JSON: true, 30, or text in quotes"
+    text-controller: EALC67109
+- name-code: EAIC67146
+  name: Setting Version Field
+  component:
+    name-code: EIC1009
+    hint-text: "version, one higher than now"
+    text-controller: EALC67110
+- name-code: EAIC67147
+  name: Setting Gramx Field
+  component:
+    name-code: EIC1009
+    hint-text: "gramx id"
+    text-controller: EALC67111
+- name-code: EAIC67148
+  name: Propose Setting Button
+  component:
+    name-code: EIC1006
+    label: Send for signing
+    on-click: EALC67112
+- name-code: EAIC67149
+  name: Settings Outcome
+  component:
+    name-code: EIC1020
+    text: EAIV67117
+    variant: body01
