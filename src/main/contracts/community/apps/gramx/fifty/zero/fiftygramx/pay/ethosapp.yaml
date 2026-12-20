@@ -4,7 +4,7 @@
 name-code: pay
 name: Pay
 org: fiftygramx
-version: 1.0.0
+version: 1.1.0
 about: Shows this period's bill from Meter's signed statements, with the network take on each line once it is decided. Test mode, no money moves.
 icon: account_balance_wallet
 platform: core
@@ -13,3 +13,14 @@ color-scheme: two-tone
 keywords:
 - pay
 - people
+
+# The docked drawer's Pay tile (EAIT64330). Portfolio places it through uses:. The action loads
+# Pay's overview (EAMC64002 through EALC64102, the same read the Overview page makes).
+widgets:
+  - name-code: EAIT64330
+    name: Pay
+    sizes: [small, medium]
+    slot: this-app
+    reads: [EAIV64202]
+    action: EALC64102
+    refresh: [drawer-open]

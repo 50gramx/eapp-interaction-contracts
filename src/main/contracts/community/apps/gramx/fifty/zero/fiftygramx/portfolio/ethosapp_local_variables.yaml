@@ -4317,3 +4317,15 @@
   name: Evo Draft Watch
   type: ELVT1021
   default: {}
+
+# The docked drawer's "Your gram" tile (EAIT27910): epn_node's node status, given through uses:.
+- name-code: EAIV27920
+  name: Your Gram Status
+  type: ELVT1020
+  default: {}
+
+# The docked drawer's "Pay" tile (EAIT27912): Pay's overview answer, given through uses:.
+- name-code: EAIV27930
+  name: Pay Overview
+  type: ELVT1021
+  default: {}

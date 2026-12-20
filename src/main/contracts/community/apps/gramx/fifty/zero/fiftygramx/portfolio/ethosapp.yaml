@@ -1,7 +1,7 @@
 name-code: portfolio
 name: Portfolio
 org: fiftygramx
-version: 1.0.39
+version: 1.0.40
 about: Plan software from strategy to story, give each story an owner, and start work only from a committed sprint.
 icon: work
 platform: core
@@ -64,7 +64,7 @@ widgets:
     name: Your gram
     sizes: [small, medium]
     slot: this-app
-    reads: [EAIV14001]
+    reads: [EAIV27920]
     refresh: [drawer-open, subscribe]
   - name-code: EAIT27911
     name: Signed in
@@ -76,7 +76,7 @@ widgets:
     name: Pay
     sizes: [small, medium]
     slot: this-app
-    reads: [EAMC64002]
+    reads: [EAIV27930]
     refresh: [drawer-open]
 
 # Control handlers this eApp may call through platform-invoke (flow-bob enforces; tools/check-rights.mjs lints).

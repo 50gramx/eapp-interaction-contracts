@@ -623,3 +623,16 @@
     - EAIC64582
     - EAIC64583
     - EAIC64584
+
+# Pay's overview tile for the docked drawer (EAIT64330). Reads Pay's own overview answer; the
+# Overview page and the drawer both load it through EALC64102 (EAMC64002).
+- name-code: EAIT64330
+  name: "Pay Overview Tile"
+  about: "This period's charged and owed, test mode"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC64321
+    - EAIC64322
+    - EAIC64323
+    - EAIC64324

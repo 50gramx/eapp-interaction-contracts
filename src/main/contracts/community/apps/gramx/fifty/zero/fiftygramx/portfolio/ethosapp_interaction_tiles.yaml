@@ -2649,12 +2649,12 @@
 # compositions the drawer shows.
 - name-code: EAIT27910
   name: Your Gram Widget
-  about: This device's gram state
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC27005
-    - EAIC27006
+  about: This device's gram state, from the node tile (epn_node EAIT14001) through uses
+  uses:
+    app: epn/epn_node
+    tile: EAIT14001
+    gives:
+      EAIV14001: EAIV27920
 
 - name-code: EAIT27911
   name: Signed In Widget
@@ -2667,9 +2667,9 @@
 
 - name-code: EAIT27912
   name: Pay Widget
-  about: Pay for your company
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC27009
-    - EAIC27019
+  about: Pay for your company, from Pay's own overview tile (EAIT64330) through uses
+  uses:
+    app: fiftygramx/pay
+    tile: EAIT64330
+    gives:
+      EAIV64202: EAIV27930
