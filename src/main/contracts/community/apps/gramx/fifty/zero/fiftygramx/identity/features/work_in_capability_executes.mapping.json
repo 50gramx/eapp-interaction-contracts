@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_work_in_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Work In capability executes",
+  "capability": "EALC31003",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31003"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31003 is populated",
+    "state": "EAIV31003 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31003",
+    "When capability EALC31003 (Work In) is invoked": "EALC31003",
+    "Then EAIV31003 (Sign-in Answer) is not empty": "EAIV31003"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31003"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31003"
+    }
+  ]
+}

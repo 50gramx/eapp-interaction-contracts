@@ -1,0 +1,36 @@
+- name-code: EAIC44001
+  name: Speak Heading
+  component:
+    name-code: EIC1004
+    label: Speak
+- name-code: EAIC44002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Reads text aloud in a voice.
+    variant: body01
+- name-code: EAIC44003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: Speech in Indian languages and English.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC44010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Running on the network now.
+    variant: body01
+- name-code: EAIC44020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC44001
+- name-code: EAIC44021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC44002

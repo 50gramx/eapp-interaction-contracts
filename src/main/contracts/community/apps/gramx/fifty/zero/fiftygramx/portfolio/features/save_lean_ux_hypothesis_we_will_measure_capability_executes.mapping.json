@@ -1,0 +1,87 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_lean_ux_hypothesis_we_will_measure_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Lean UX hypothesis We will measure capability executes",
+  "capability": "EALC27427",
+  "inputs": {
+    "EAIV27372": "test-value",
+    "EAIV27380": "test-value",
+    "EAIV27381": "test-value",
+    "EAIV27382": "test-value",
+    "EAIV27383": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27377": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27371"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27371 is populated",
+    "state": "EAIV27371 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27372 (Lean UX hypothesis Id) is set to \"test-value\"": "EAIV27372",
+    "And EAIV27380 (Lean UX hypothesis We will measure What we will measure) is set to \"test-value\"": "EAIV27380",
+    "And EAIV27381 (Lean UX hypothesis We will measure The figure it is bound to, and its source) is set to \"test-value\"": "EAIV27381",
+    "And EAIV27382 (Lean UX hypothesis We will measure Days of the test) is set to \"test-value\"": "EAIV27382",
+    "And EAIV27383 (Lean UX hypothesis We will measure Owner) is set to \"test-value\"": "EAIV27383",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27377 (Lean UX hypothesis Revision) is set to \"test-value\"": "EAIV27377",
+    "When capability EALC27427 (Save Lean UX hypothesis We will measure) is invoked": "EALC27427",
+    "Then EAIV27371 (Lean UX hypothesis Saved) is not empty": "EAIV27371"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27372",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27380",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27381",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27382",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27383",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27377",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27427"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27371"
+    }
+  ]
+}

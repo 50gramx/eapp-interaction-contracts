@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "elastic_check_admission_capability_executes",
+  "app": "elastic",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Check Admission capability executes",
+  "capability": "EALC72005",
+  "inputs": {
+    "EAIV72009": "test-value",
+    "EAIV72010": "test-value",
+    "EAIV72011": "test-value",
+    "EAIV72012": "test-value",
+    "EAIV72013": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV72015"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV72015 is populated",
+    "state": "EAIV72015 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV72009 (Admission Box) is set to \"test-value\"": "EAIV72009",
+    "And EAIV72010 (Admission Buying Only) is set to \"test-value\"": "EAIV72010",
+    "And EAIV72011 (Admission Covered) is set to \"test-value\"": "EAIV72011",
+    "And EAIV72012 (Admission Budget Allows) is set to \"test-value\"": "EAIV72012",
+    "And EAIV72013 (Admission Countries) is set to \"test-value\"": "EAIV72013",
+    "When capability EALC72005 (Check Admission) is invoked": "EALC72005",
+    "Then EAIV72015 (Admission Answer) is not empty": "EAIV72015"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV72009",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72011",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72012",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72013",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC72005"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV72015"
+    }
+  ]
+}

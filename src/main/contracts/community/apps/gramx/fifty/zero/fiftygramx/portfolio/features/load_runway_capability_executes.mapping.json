@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_runway_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Runway capability executes",
+  "capability": "EALC27620",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27597"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27597 is populated",
+    "state": "EAIV27597 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27620",
+    "When capability EALC27620 (Load Runway) is invoked": "EALC27620",
+    "Then EAIV27597 (Runway Answer) is not empty": "EAIV27597"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27620"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27597"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "elastic_check_batch_window_capability_executes",
+  "app": "elastic",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Check Batch Window capability executes",
+  "capability": "EALC72004",
+  "inputs": {
+    "EAIV72003": "test-value",
+    "EAIV72004": "test-value",
+    "EAIV72005": "test-value",
+    "EAIV72006": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV72008"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV72008 is populated",
+    "state": "EAIV72008 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV72003 (Window Waiting) is set to \"test-value\"": "EAIV72003",
+    "And EAIV72004 (Window Load Cost) is set to \"test-value\"": "EAIV72004",
+    "And EAIV72005 (Window Wake Seconds) is set to \"test-value\"": "EAIV72005",
+    "And EAIV72006 (Window Share Limit) is set to \"test-value\"": "EAIV72006",
+    "When capability EALC72004 (Check Batch Window) is invoked": "EALC72004",
+    "Then EAIV72008 (Window Answer) is not empty": "EAIV72008"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV72003",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72004",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72005",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72006",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC72004"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV72008"
+    }
+  ]
+}

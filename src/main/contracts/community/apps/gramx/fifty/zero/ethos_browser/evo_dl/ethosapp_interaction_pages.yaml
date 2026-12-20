@@ -1,0 +1,12 @@
+- name-code: EAIP2001
+  name: Downloads Page
+  navigation:
+    heading: Browser
+    label: Downloads
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIT2001
+      - EAIT2002
+      - EAIT2003

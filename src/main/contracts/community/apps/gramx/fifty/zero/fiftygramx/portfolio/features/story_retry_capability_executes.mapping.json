@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_story_retry_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Story Retry capability executes",
+  "capability": "EALC28801",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28801"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28801 is populated",
+    "state": "EAIV28801 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC28801 (Story Retry) is invoked": "EALC28801",
+    "Then EAIV28801 (Story Answer) is not empty": "EAIV28801"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28801"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28801"
+    }
+  ]
+}

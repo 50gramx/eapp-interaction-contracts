@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_direction_up_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick direction up capability executes",
+  "capability": "EALC27164",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27160"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27160 is populated",
+    "state": "EAIV27160 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27164",
+    "When capability EALC27164 (Pick direction up) is invoked": "EALC27164",
+    "Then EAIV27160 (Key Result Direction) is not empty": "EAIV27160"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27164"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27160"
+    }
+  ]
+}

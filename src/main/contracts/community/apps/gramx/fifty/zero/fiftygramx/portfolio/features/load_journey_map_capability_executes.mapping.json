@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_journey_map_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Journey map capability executes",
+  "capability": "EALC27319",
+  "inputs": {
+    "EAIV27288": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27284"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27284 is populated",
+    "state": "EAIV27284 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27288 (Journey map Id) is set to \"test-value\"": "EAIV27288",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27319 (Load Journey map) is invoked": "EALC27319",
+    "Then EAIV27284 (Journey map Vision) is not empty": "EAIV27284"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27288",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27319"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27284"
+    }
+  ]
+}

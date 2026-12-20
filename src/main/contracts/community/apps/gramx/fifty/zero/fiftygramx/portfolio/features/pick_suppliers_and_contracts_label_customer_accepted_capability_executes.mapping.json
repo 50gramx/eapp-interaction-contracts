@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_suppliers_and_contracts_label_customer_accepted_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Suppliers and contracts label Customer accepted capability executes",
+  "capability": "EALC27403",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27357"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27357 is populated",
+    "state": "EAIV27357 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27403",
+    "When capability EALC27403 (Pick Suppliers and contracts label Customer accepted) is invoked": "EALC27403",
+    "Then EAIV27357 (Suppliers and contracts Label) is not empty": "EAIV27357"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27403"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27357"
+    }
+  ]
+}

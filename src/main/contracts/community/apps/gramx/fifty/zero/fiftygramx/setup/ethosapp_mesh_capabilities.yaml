@@ -1,0 +1,34 @@
+# Gram serving: the gram-settings door (EAMC17002, epn_my_grams) with the setting "gramx".
+# Setup declares its own capability on the same door, so the owner's grams take the change
+# through the one owner-checked path the settings page already uses.
+- name-code: EAMC67101
+  name: Gram Serving
+  mesh:
+    context: discover
+    method: EAMC17002
+    expects: EAMV67101
+    returns: EAMV67102
+
+# Settings (D128): the gramx settings record, read and proposed through the Settings operator's doors
+# (fiftygramx.settings.v1). Trust is the base's; this app shows what the daemon verified and sends a proposal.
+- name-code: EAMC67102
+  name: Settings Keys
+  mesh:
+    context: discover
+    method: EAMC64040
+    expects: EAMV67103
+    returns: EAMV67104
+- name-code: EAMC67103
+  name: Settings Needs You
+  mesh:
+    context: discover
+    method: EAMC64042
+    expects: EAMV67103
+    returns: EAMV67105
+- name-code: EAMC67104
+  name: Settings Propose
+  mesh:
+    context: discover
+    method: EAMC64043
+    expects: EAMV67106
+    returns: EAMV67107

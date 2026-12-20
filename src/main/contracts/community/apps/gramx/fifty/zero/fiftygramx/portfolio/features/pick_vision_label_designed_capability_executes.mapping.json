@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_vision_label_designed_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick vision label Designed capability executes",
+  "capability": "EALC27133",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27141"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27141 is populated",
+    "state": "EAIV27141 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27133",
+    "When capability EALC27133 (Pick vision label Designed) is invoked": "EALC27133",
+    "Then EAIV27141 (Vision Label) is not empty": "EAIV27141"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27133"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27141"
+    }
+  ]
+}

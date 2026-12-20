@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_authorize_app_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Authorize App capability executes",
+  "capability": "EALC31015",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31069"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31069 is populated",
+    "state": "EAIV31069 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31015",
+    "When capability EALC31015 (Authorize App) is invoked": "EALC31015",
+    "Then EAIV31069 (Authorize Answer) is not empty": "EAIV31069"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31015"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31069"
+    }
+  ]
+}

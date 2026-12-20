@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_drafts_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Drafts capability executes",
+  "capability": "EALC27670",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27664"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27664 is populated",
+    "state": "EAIV27664 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC27670 (Load Drafts) is invoked": "EALC27670",
+    "Then EAIV27664 (Draft Answer) is not empty": "EAIV27664"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27670"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27664"
+    }
+  ]
+}

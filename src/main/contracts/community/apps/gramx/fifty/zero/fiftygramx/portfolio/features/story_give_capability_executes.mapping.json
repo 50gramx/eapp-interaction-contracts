@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_story_give_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Story Give capability executes",
+  "capability": "EALC28804",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV28805": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28811"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28811 is populated",
+    "state": "EAIV28811 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV28805 (Give To Text) is set to \"hello from scenario test\"": "EAIV28805",
+    "When capability EALC28804 (Story Give) is invoked": "EALC28804",
+    "Then EAIV28811 (Give Answer) is not empty": "EAIV28811"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV28805",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28804"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28811"
+    }
+  ]
+}

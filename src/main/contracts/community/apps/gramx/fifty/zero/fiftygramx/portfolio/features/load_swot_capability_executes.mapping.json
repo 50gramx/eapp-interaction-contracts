@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_swot_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load SWOT capability executes",
+  "capability": "EALC27169",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27164"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27164 is populated",
+    "state": "EAIV27164 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27169",
+    "When capability EALC27169 (Load SWOT) is invoked": "EALC27169",
+    "Then EAIV27164 (SWOT Answer) is not empty": "EAIV27164"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27169"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27164"
+    }
+  ]
+}

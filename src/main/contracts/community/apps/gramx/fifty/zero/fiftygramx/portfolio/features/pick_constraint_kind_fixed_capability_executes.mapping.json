@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_constraint_kind_fixed_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick constraint kind fixed capability executes",
+  "capability": "EALC27249",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27213"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27213 is populated",
+    "state": "EAIV27213 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27249",
+    "When capability EALC27249 (Pick constraint kind fixed) is invoked": "EALC27249",
+    "Then EAIV27213 (Solution Constraint Kind) is not empty": "EAIV27213"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27249"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27213"
+    }
+  ]
+}

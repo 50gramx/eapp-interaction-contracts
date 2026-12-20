@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_solution_vision_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Solution Vision capability executes",
+  "capability": "EALC27212",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27193"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27193 is populated",
+    "state": "EAIV27193 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27212",
+    "When capability EALC27212 (Open Solution Vision) is invoked": "EALC27212",
+    "Then EAIV27193 (Solution List) is not empty": "EAIV27193"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27212"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27193"
+    }
+  ]
+}

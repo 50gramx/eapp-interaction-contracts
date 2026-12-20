@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_pi_board_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load PI Board capability executes",
+  "capability": "EALC27606",
+  "inputs": {
+    "EAIV27010": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27582"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27582 is populated",
+    "state": "EAIV27582 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "When capability EALC27606 (Load PI Board) is invoked": "EALC27606",
+    "Then EAIV27582 (PI Board Answer) is not empty": "EAIV27582"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27606"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27582"
+    }
+  ]
+}

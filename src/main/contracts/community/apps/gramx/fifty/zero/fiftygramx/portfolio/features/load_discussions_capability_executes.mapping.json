@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_discussions_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load discussions capability executes",
+  "capability": "EALC27575",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV31008": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31007"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31007 is populated",
+    "state": "EAIV31007 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV31008 (Discussions Filter) is set to \"test-value\"": "EAIV31008",
+    "When capability EALC27575 (Load discussions) is invoked": "EALC27575",
+    "Then EAIV31007 (Discussions Answer) is not empty": "EAIV31007"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31008",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27575"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31007"
+    }
+  ]
+}

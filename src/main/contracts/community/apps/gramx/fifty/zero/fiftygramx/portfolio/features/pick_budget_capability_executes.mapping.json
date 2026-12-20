@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_budget_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Budget capability executes",
+  "capability": "EALC27483",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27443"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27443 is populated",
+    "state": "EAIV27443 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27483",
+    "When capability EALC27483 (Pick Budget) is invoked": "EALC27483",
+    "Then EAIV27443 (Budgets and guardrails Id) is not empty": "EAIV27443"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27483"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27443"
+    }
+  ]
+}

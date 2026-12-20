@@ -1,0 +1,15 @@
+# Watch: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "watch" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: watch
+name: Watch
+org: fiftygramx
+version: 1.0.0
+about: Counts a site’s visitors, pages, sources and errors at the edge, with no script on the page and no cookies.
+icon: insights
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- watch
+- web

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_stop_pairing_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Stop Pairing capability executes",
+  "capability": "EALC31007",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31050"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31050 is populated",
+    "state": "EAIV31050 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31007",
+    "When capability EALC31007 (Stop Pairing) is invoked": "EALC31007",
+    "Then EAIV31050 (Pairing Open) is not empty": "EAIV31050"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31007"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31050"
+    }
+  ]
+}

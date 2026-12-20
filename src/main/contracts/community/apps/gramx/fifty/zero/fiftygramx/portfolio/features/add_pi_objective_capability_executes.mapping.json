@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_add_pi_objective_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Add PI Objective capability executes",
+  "capability": "EALC27608",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27588": "test-value",
+    "EAIV27589": "hello from scenario test",
+    "EAIV27591": "test-value",
+    "EAIV27592": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27587"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27587 is populated",
+    "state": "EAIV27587 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27588 (Objective Team) is set to \"test-value\"": "EAIV27588",
+    "And EAIV27589 (Objective Text) is set to \"hello from scenario test\"": "EAIV27589",
+    "And EAIV27591 (Objective Value) is set to \"test-value\"": "EAIV27591",
+    "And EAIV27592 (Objective Committed) is set to \"test-value\"": "EAIV27592",
+    "When capability EALC27608 (Add PI Objective) is invoked": "EALC27608",
+    "Then EAIV27587 (Objective Answer) is not empty": "EAIV27587"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27588",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27589",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27591",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27592",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27608"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27587"
+    }
+  ]
+}

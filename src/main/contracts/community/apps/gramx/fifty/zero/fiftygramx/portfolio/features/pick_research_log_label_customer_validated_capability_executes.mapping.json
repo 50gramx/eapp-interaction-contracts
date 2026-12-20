@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_research_log_label_customer_validated_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Research log label Customer validated capability executes",
+  "capability": "EALC27367",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27316"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27316 is populated",
+    "state": "EAIV27316 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27367",
+    "When capability EALC27367 (Pick Research log label Customer validated) is invoked": "EALC27367",
+    "Then EAIV27316 (Research log Label) is not empty": "EAIV27316"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27367"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27316"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_install_portfolio_in_company_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Install Portfolio In Company capability executes",
+  "capability": "EALC27740",
+  "inputs": {
+    "EAIV27696": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27721",
+      "EAIV27723"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27721 is populated; EAIV27723 is populated",
+    "state": "EAIV27721 populated, EAIV27723 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27696 (New Company Id) is set to \"test-value\"": "EAIV27696",
+    "When capability EALC27740 (Install Portfolio In Company) is invoked": "EALC27740",
+    "Then EAIV27721 (Install Answer) is not empty": "EAIV27721",
+    "Then EAIV27723 (Portfolio Ready) is not empty": "EAIV27723"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27696",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27740"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27721"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27723"
+    }
+  ]
+}

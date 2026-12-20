@@ -1,0 +1,12 @@
+- name-code: EAIP46001
+  name: Likeness
+  navigation:
+    heading: Likeness
+    label: Likeness
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT46001
+    - EAIT46002
+    - EAIT46003

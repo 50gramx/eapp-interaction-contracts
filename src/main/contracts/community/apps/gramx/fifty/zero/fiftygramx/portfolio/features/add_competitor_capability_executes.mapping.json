@@ -1,0 +1,101 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_add_competitor_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Add Competitor capability executes",
+  "capability": "EALC27189",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27176": "test-value",
+    "EAIV27177": "test-value",
+    "EAIV27178": "test-value",
+    "EAIV27179": "test-value",
+    "EAIV27180": "test-value",
+    "EAIV27181": "test-value",
+    "EAIV27182": "test-value",
+    "EAIV27183": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27172"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27172 is populated",
+    "state": "EAIV27172 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27176 (Competitor Name) is set to \"test-value\"": "EAIV27176",
+    "And EAIV27177 (Competitor Kind) is set to \"test-value\"": "EAIV27177",
+    "And EAIV27178 (Competitor Price) is set to \"test-value\"": "EAIV27178",
+    "And EAIV27179 (Competitor Strength) is set to \"test-value\"": "EAIV27179",
+    "And EAIV27180 (Competitor Weakness) is set to \"test-value\"": "EAIV27180",
+    "And EAIV27181 (Competitor Momentum) is set to \"test-value\"": "EAIV27181",
+    "And EAIV27182 (Competitor X) is set to \"test-value\"": "EAIV27182",
+    "And EAIV27183 (Competitor Y) is set to \"test-value\"": "EAIV27183",
+    "When capability EALC27189 (Add Competitor) is invoked": "EALC27189",
+    "Then EAIV27172 (Competitor Answer) is not empty": "EAIV27172"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27176",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27177",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27178",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27179",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27180",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27181",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27182",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27183",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27189"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27172"
+    }
+  ]
+}

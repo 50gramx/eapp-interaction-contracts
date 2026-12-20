@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_book_ceremony_in_calendar_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Book Ceremony In Calendar capability executes",
+  "capability": "EALC28620",
+  "inputs": {
+    "EAIV27613.eamvt28512.title": "test-value",
+    "EAIV27613.eamvt28512.kind": "test-value",
+    "EAIV27613.eamvt28512.when": "test-value",
+    "EAIV27613.eamvt28512.host": "test-value",
+    "EAIV27613.eamvt28512.id": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28621"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28621 is populated",
+    "state": "EAIV28621 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27613.eamvt28512.title (EAIV27613.eamvt28512.title) is set to \"test-value\"": "EAIV27613.eamvt28512.title",
+    "And EAIV27613.eamvt28512.kind (EAIV27613.eamvt28512.kind) is set to \"test-value\"": "EAIV27613",
+    "And EAIV27613.eamvt28512.when (EAIV27613.eamvt28512.when) is set to \"test-value\"": "EAIV27613",
+    "And EAIV27613.eamvt28512.host (EAIV27613.eamvt28512.host) is set to \"test-value\"": "EAIV27613",
+    "And EAIV27613.eamvt28512.id (EAIV27613.eamvt28512.id) is set to \"test-value\"": "EAIV27613",
+    "When capability EALC28620 (Book Ceremony In Calendar) is invoked": "EALC28620",
+    "Then EAIV28621 (Calendar Booking Answer) is not empty": "EAIV28621"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27613.eamvt28512.title",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27613.eamvt28512.kind",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27613.eamvt28512.when",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27613.eamvt28512.host",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27613.eamvt28512.id",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28620"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28621"
+    }
+  ]
+}

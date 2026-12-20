@@ -1,0 +1,15 @@
+# Keep: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "keep" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: keep
+name: Keep
+org: fiftygramx
+version: 1.0.0
+about: 'Backup: every version kept for a set time, copies in more than one place, restore from any device.'
+icon: backup
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- keep
+- data

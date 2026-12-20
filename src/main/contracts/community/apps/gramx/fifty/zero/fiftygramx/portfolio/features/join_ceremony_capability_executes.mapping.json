@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_join_ceremony_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Join Ceremony capability executes",
+  "capability": "EALC27640",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27729"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27729 is populated",
+    "state": "EAIV27729 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27640 (Join Ceremony) is invoked": "EALC27640",
+    "Then EAIV27729 (Ceremony Room Answer) is not empty": "EAIV27729"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27640"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27729"
+    }
+  ]
+}

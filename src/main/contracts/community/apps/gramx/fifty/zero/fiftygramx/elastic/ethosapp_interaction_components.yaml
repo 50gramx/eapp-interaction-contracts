@@ -1,0 +1,195 @@
+# Elastic views (v1): the home text, the machines list, the batch window and the admission forms.
+
+- name-code: EAIC72001
+  name: Elastic Heading
+  component:
+    name-code: EIC1004
+    label: Elastic
+
+- name-code: EAIC72002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: 'Sizes the machines your grams run on, says when waiting work is worth waking capacity for, and says whether renting a machine is allowed, with the reason.'
+    variant: body01
+
+- name-code: EAIC72003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: A machine size for each of your grams, from what it measured.
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC72004
+  name: What You Get 2
+  component:
+    name-code: EIC1020
+    text: A reason for every decision, including every refusal.
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC72010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: 'Built as a service. Renting a machine is not switched on: nothing is rented and no vendor is called.'
+    variant: body01
+
+- name-code: EAIC72011
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC72001
+
+- name-code: EAIC72012
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC72002
+
+- name-code: EAIC72020
+  name: Machines Heading
+  component:
+    name-code: EIC1004
+    label: Your machines
+
+- name-code: EAIC72021
+  name: Machines List
+  component:
+    name-code: EIC1026
+    source: EAIV72002.eamvt72002
+    title-field: title
+    subtitle-field: detail
+    empty-message: 'No measured grams yet. Sizing needs each gram to report its cores and RAM.'
+
+- name-code: EAIC72030
+  name: Window Heading
+  component:
+    name-code: EIC1004
+    label: Batch window
+
+- name-code: EAIC72031
+  name: Window Intro
+  component:
+    name-code: EIC1020
+    text: 'Waiting work opens the window when the batch is worth its load, or when the most urgent job can no longer wait.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC72032
+  name: Window Waiting Field
+  component:
+    name-code: EIC1009
+    label: Waiting jobs
+    hint-text: 'JSON list of {job_id, due_at}'
+    text-bind: EAIV72003
+
+- name-code: EAIC72033
+  name: Window Load Cost Field
+  component:
+    name-code: EIC1009
+    label: Load cost (µUSD)
+    hint-text: 'Whole cost of waking capacity'
+    text-bind: EAIV72004
+
+- name-code: EAIC72034
+  name: Window Wake Field
+  component:
+    name-code: EIC1009
+    label: Wake takes (seconds)
+    hint-text: 'Waking plus the most urgent job'
+    text-bind: EAIV72005
+
+- name-code: EAIC72035
+  name: Window Share Field
+  component:
+    name-code: EIC1009
+    label: Most a job may carry (µUSD)
+    hint-text: 'Empty means only a deadline opens the window'
+    text-bind: EAIV72006
+
+- name-code: EAIC72036
+  name: Window Check Button
+  component:
+    name-code: EIC1006
+    label: Check the window
+    on-click: EALC72004
+
+- name-code: EAIC72037
+  name: Window Result
+  component:
+    name-code: EIC1026
+    source: EAIV72008.eamvt72009
+    title-field: title
+    subtitle-field: detail
+    empty-message: 'Check the window to see the verdict and the reason.'
+
+- name-code: EAIC72040
+  name: Admission Heading
+  component:
+    name-code: EIC1004
+    label: Admission to rent
+
+- name-code: EAIC72041
+  name: Admission Intro
+  component:
+    name-code: EIC1020
+    text: 'A machine is rented only when nothing free can make the window, the load and work are covered, the budget allows, and the job may run where the box is.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC72042
+  name: Admission Box Field
+  component:
+    name-code: EIC1009
+    label: Box
+    hint-text: 'JSON {id, vendor, country, rate_paise_per_hour, endpoint}'
+    text-bind: EAIV72009
+
+- name-code: EAIC72043
+  name: Admission Buying Field
+  component:
+    name-code: EIC1009
+    label: Nothing free can make the window (true or false)
+    text-bind: EAIV72010
+
+- name-code: EAIC72044
+  name: Admission Covered Field
+  component:
+    name-code: EIC1009
+    label: Load and work covered (true or false)
+    text-bind: EAIV72011
+
+- name-code: EAIC72045
+  name: Admission Budget Field
+  component:
+    name-code: EIC1009
+    label: Budget allows (true or false)
+    text-bind: EAIV72012
+
+- name-code: EAIC72046
+  name: Admission Countries Field
+  component:
+    name-code: EIC1009
+    label: Permitted countries
+    hint-text: 'Comma-separated; empty means anywhere'
+    text-bind: EAIV72013
+
+- name-code: EAIC72047
+  name: Admission Check Button
+  component:
+    name-code: EIC1006
+    label: Check admission
+    on-click: EALC72005
+
+- name-code: EAIC72048
+  name: Admission Result
+  component:
+    name-code: EIC1026
+    source: EAIV72015.eamvt72018
+    title-field: title
+    subtitle-field: detail
+    empty-message: 'Check a box to see whether it may be rented, and why.'

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_definition_of_done_label_vision_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Definition of Done label Vision capability executes",
+  "capability": "EALC27436",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27397"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27397 is populated",
+    "state": "EAIV27397 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27436",
+    "When capability EALC27436 (Pick Definition of Done label Vision) is invoked": "EALC27436",
+    "Then EAIV27397 (Definition of Done Label) is not empty": "EAIV27397"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27436"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27397"
+    }
+  ]
+}

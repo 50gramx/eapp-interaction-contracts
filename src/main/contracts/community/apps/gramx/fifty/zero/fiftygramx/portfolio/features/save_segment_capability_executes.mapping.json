@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_segment_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Segment capability executes",
+  "capability": "EALC27653",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27644": "test-value",
+    "EAIV27645": "test-value",
+    "EAIV27646": "test-value",
+    "EAIV27647": "test-value",
+    "EAIV27648": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27628"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27628 is populated",
+    "state": "EAIV27628 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27644 (Segment Name) is set to \"test-value\"": "EAIV27644",
+    "And EAIV27645 (Segment Size) is set to \"test-value\"": "EAIV27645",
+    "And EAIV27646 (Segment Need) is set to \"test-value\"": "EAIV27646",
+    "And EAIV27647 (Segment Fit) is set to \"test-value\"": "EAIV27647",
+    "And EAIV27648 (Segment Label) is set to \"test-value\"": "EAIV27648",
+    "When capability EALC27653 (Save Segment) is invoked": "EALC27653",
+    "Then EAIV27628 (Strategy Answer) is not empty": "EAIV27628"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27644",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27645",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27646",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27647",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27648",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27653"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27628"
+    }
+  ]
+}

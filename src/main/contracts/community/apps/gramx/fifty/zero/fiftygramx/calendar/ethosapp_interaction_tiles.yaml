@@ -1,0 +1,50 @@
+- name-code: EAIT62001
+  name: What It Does
+  about: What the service does and what you get
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC62001
+    - EAIC62002
+    - EAIC62003
+    - EAIC62004
+- name-code: EAIT62002
+  name: Where It Stands
+  about: Status, said plainly
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC62010
+    - EAIC62011
+- name-code: EAIT62003
+  name: Start
+  about: Ask Evo, or read how it works
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC62020
+    - EAIC62021
+
+# Calendar views (v3): the events in the window, and booking an event.
+- name-code: EAIT62004
+  name: Events
+  about: The events in this window
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC62030
+    - EAIC62038
+
+- name-code: EAIT62005
+  name: Book
+  about: Book an event in the gramx's calendar
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC62031
+    - EAIC62032
+    - EAIC62033
+    - EAIC62034
+    - EAIC62035
+    - EAIC62036
+    - EAIC62037

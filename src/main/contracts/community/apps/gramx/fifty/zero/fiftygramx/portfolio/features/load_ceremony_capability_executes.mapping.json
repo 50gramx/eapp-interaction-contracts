@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_ceremony_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Ceremony capability executes",
+  "capability": "EALC27636",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27613"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27613 is populated",
+    "state": "EAIV27613 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27636 (Load Ceremony) is invoked": "EALC27636",
+    "Then EAIV27613 (Ceremony Answer) is not empty": "EAIV27613"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27636"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27613"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_value_streams_the_value_stream_map_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Value streams The value stream map capability executes",
+  "capability": "EALC27480",
+  "inputs": {
+    "EAIV27425": "test-value",
+    "EAIV27433": "test-value",
+    "EAIV27434": "test-value",
+    "EAIV27435": "test-value",
+    "EAIV27436": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27430": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27424"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27424 is populated",
+    "state": "EAIV27424 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27425 (Value streams Id) is set to \"test-value\"": "EAIV27425",
+    "And EAIV27433 (Value streams The value stream map Total work time (minutes)) is set to \"test-value\"": "EAIV27433",
+    "And EAIV27434 (Value streams The value stream map Total wait time (minutes)) is set to \"test-value\"": "EAIV27434",
+    "And EAIV27435 (Value streams The value stream map The slowest step) is set to \"test-value\"": "EAIV27435",
+    "And EAIV27436 (Value streams The value stream map Owner) is set to \"test-value\"": "EAIV27436",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27430 (Value streams Revision) is set to \"test-value\"": "EAIV27430",
+    "When capability EALC27480 (Save Value streams The value stream map) is invoked": "EALC27480",
+    "Then EAIV27424 (Value streams Saved) is not empty": "EAIV27424"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27425",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27433",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27434",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27435",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27436",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27430",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27480"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27424"
+    }
+  ]
+}

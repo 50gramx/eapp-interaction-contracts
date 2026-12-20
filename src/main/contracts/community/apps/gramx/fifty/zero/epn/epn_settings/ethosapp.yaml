@@ -1,0 +1,16 @@
+name-code: epn_settings
+name: Settings
+org: epn
+version: 1.0.0
+about: "Set your gram's rules: spend limits, KYC level, bootstrap peers and approval rules."
+icon: settings
+platform: core
+design-language: carbon
+color-scheme: two-tone
+keywords:
+  - settings
+  - policy
+  - spend
+  - kyc
+  - bootstrap
+  - peers

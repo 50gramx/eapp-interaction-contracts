@@ -1,0 +1,6 @@
+- name-code: EAIP1001
+  name: Doctor Profile Page
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIT9001

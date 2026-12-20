@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_archive_company_from_spaces_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Archive Company From Spaces capability executes",
+  "capability": "EALC28905",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV28931"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28931 is populated",
+    "state": "EAIV28931 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC28905",
+    "When capability EALC28905 (Archive Company From Spaces) is invoked": "EALC28905",
+    "Then EAIV28931 (Archive Company Answer) is not empty": "EAIV28931"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC28905"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28931"
+    }
+  ]
+}

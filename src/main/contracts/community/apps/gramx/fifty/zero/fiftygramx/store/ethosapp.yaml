@@ -1,0 +1,15 @@
+# Store: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "store" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: store
+name: Store
+org: fiftygramx
+version: 1.0.0
+about: Keeps files and objects on your grams, each one addressed by its content, with copies placed on more than one machine.
+icon: folder
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- store
+- data

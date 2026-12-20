@@ -1,0 +1,85 @@
+# Elastic views (v1): the requests the pages send and the answers they show.
+# An answer mirrors its mesh answer (EAMV72002, EAMV72004, EAMV72006): its properties are the EAMVT codes.
+
+- name-code: EAIV72001
+  name: Machines Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV72002
+  name: Machines Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV72003
+  name: Window Waiting
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72004
+  name: Window Load Cost
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72005
+  name: Window Wake Seconds
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72006
+  name: Window Share Limit
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72007
+  name: Window Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV72008
+  name: Window Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV72009
+  name: Admission Box
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72010
+  name: Admission Buying Only
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72011
+  name: Admission Covered
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72012
+  name: Admission Budget Allows
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72013
+  name: Admission Countries
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72014
+  name: Admission Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV72015
+  name: Admission Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV72016
+  name: Elastic Error
+  type: ELVT1007
+  default: ''

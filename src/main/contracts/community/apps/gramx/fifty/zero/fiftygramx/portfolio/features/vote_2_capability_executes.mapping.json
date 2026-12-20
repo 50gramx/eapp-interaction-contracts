@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_vote_2_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Vote 2 capability executes",
+  "capability": "EALC27613",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27595"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27595 is populated",
+    "state": "EAIV27595 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27613",
+    "When capability EALC27613 (Vote 2) is invoked": "EALC27613",
+    "Then EAIV27595 (Vote Score) is not empty": "EAIV27595"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27613"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27595"
+    }
+  ]
+}

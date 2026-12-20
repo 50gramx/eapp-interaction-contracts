@@ -1,0 +1,12 @@
+- name-code: EAIP68001
+  name: Voiceprint
+  navigation:
+    heading: Voiceprint
+    label: Voiceprint
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT68001
+    - EAIT68002
+    - EAIT68003

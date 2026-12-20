@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_backlog_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load backlog capability executes",
+  "capability": "EALC27530",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27501"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27501 is populated",
+    "state": "EAIV27501 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27530",
+    "When capability EALC27530 (Load backlog) is invoked": "EALC27530",
+    "Then EAIV27501 (Backlog) is not empty": "EAIV27501"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27530"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27501"
+    }
+  ]
+}

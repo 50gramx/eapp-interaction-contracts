@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_team_charter_section_purpose_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Team charter section Purpose capability executes",
+  "capability": "EALC27450",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27409"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27409 is populated",
+    "state": "EAIV27409 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27450",
+    "When capability EALC27450 (Pick Team charter section Purpose) is invoked": "EALC27450",
+    "Then EAIV27409 (Team charter Section Key) is not empty": "EAIV27409"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27450"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27409"
+    }
+  ]
+}

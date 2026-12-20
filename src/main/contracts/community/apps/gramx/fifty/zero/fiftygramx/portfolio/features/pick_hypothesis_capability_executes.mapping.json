@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_hypothesis_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Hypothesis capability executes",
+  "capability": "EALC27410",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27372"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27372 is populated",
+    "state": "EAIV27372 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27410",
+    "When capability EALC27410 (Pick Hypothesis) is invoked": "EALC27410",
+    "Then EAIV27372 (Lean UX hypothesis Id) is not empty": "EAIV27372"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27410"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27372"
+    }
+  ]
+}

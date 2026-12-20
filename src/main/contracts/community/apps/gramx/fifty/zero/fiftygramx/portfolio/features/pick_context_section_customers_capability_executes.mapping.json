@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_context_section_customers_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick context section customers capability executes",
+  "capability": "EALC27235",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27208"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27208 is populated",
+    "state": "EAIV27208 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27235",
+    "When capability EALC27235 (Pick context section customers) is invoked": "EALC27235",
+    "Then EAIV27208 (Solution Context Section Key) is not empty": "EAIV27208"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27235"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27208"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Scene: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "scene" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: scene
+name: Scene
+org: fiftygramx
+version: 1.0.0
+about: Turns captures of a place into a 3D scene.
+icon: view_in_ar
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- scene
+- world

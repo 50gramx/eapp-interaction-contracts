@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_share_scope_sprint_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Share Scope Sprint capability executes",
+  "capability": "EALC27602",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27502"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27502 is populated",
+    "state": "EAIV27502 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27602",
+    "When capability EALC27602 (Share Scope Sprint) is invoked": "EALC27602",
+    "Then EAIV27502 (Share Page Scope) is not empty": "EAIV27502"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27602"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27502"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+- name-code: EAIC49001
+  name: Draw Heading
+  component:
+    name-code: EIC1004
+    label: Draw
+- name-code: EAIC49002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Makes images from a description.
+    variant: body01
+- name-code: EAIC49003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: Images for a page, a post or a product.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC49010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Built, and being measured before it opens to everyone.
+    variant: body01
+- name-code: EAIC49020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC49001
+- name-code: EAIC49021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC49002

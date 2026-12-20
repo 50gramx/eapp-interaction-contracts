@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_product_vision_section_top_features_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Product Vision section Top features capability executes",
+  "capability": "EALC27268",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27240"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27240 is populated",
+    "state": "EAIV27240 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27268",
+    "When capability EALC27268 (Pick Product Vision section Top features) is invoked": "EALC27268",
+    "Then EAIV27240 (Product Vision Section Key) is not empty": "EAIV27240"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27268"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27240"
+    }
+  ]
+}

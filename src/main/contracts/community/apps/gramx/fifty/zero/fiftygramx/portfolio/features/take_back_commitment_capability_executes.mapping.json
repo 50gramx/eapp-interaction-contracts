@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_take_back_commitment_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Take Back Commitment capability executes",
+  "capability": "EALC28906",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV28940": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28939"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28939 is populated",
+    "state": "EAIV28939 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV28940 (Take Back Why) is set to \"test-value\"": "EAIV28940",
+    "When capability EALC28906 (Take Back Commitment) is invoked": "EALC28906",
+    "Then EAIV28939 (Take Back Answer) is not empty": "EAIV28939"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV28940",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28906"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28939"
+    }
+  ]
+}

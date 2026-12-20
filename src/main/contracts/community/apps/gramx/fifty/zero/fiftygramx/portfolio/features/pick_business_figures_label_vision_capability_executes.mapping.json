@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_business_figures_label_vision_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Business figures label Vision capability executes",
+  "capability": "EALC27380",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27335"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27335 is populated",
+    "state": "EAIV27335 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27380",
+    "When capability EALC27380 (Pick Business figures label Vision) is invoked": "EALC27380",
+    "Then EAIV27335 (Business figures Label) is not empty": "EAIV27335"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27380"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27335"
+    }
+  ]
+}

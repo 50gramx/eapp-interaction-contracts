@@ -1,0 +1,108 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_solution_requirement_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Solution Requirement capability executes",
+  "capability": "EALC27260",
+  "inputs": {
+    "EAIV27198": "test-value",
+    "EAIV27223": "test-value",
+    "EAIV27224": "test-value",
+    "EAIV27225": "test-value",
+    "EAIV27226": "test-value",
+    "EAIV27227": "test-value",
+    "EAIV27228": "test-value",
+    "EAIV27229": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27219": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27218"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27218 is populated",
+    "state": "EAIV27218 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27198 (Solution Id) is set to \"test-value\"": "EAIV27198",
+    "And EAIV27223 (Solution Requirement Id) is set to \"test-value\"": "EAIV27223",
+    "And EAIV27224 (Solution Requirement Name) is set to \"test-value\"": "EAIV27224",
+    "And EAIV27225 (Solution Requirement Measure) is set to \"test-value\"": "EAIV27225",
+    "And EAIV27226 (Solution Requirement Direction) is set to \"test-value\"": "EAIV27226",
+    "And EAIV27227 (Solution Requirement Target) is set to \"test-value\"": "EAIV27227",
+    "And EAIV27228 (Solution Requirement Current) is set to \"test-value\"": "EAIV27228",
+    "And EAIV27229 (Solution Requirement Test) is set to \"test-value\"": "EAIV27229",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27219 (Solution Intent Revision) is set to \"test-value\"": "EAIV27219",
+    "When capability EALC27260 (Save Solution Requirement) is invoked": "EALC27260",
+    "Then EAIV27218 (Solution Intent Saved) is not empty": "EAIV27218"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27198",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27223",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27224",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27225",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27226",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27227",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27228",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27229",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27219",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27260"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27218"
+    }
+  ]
+}

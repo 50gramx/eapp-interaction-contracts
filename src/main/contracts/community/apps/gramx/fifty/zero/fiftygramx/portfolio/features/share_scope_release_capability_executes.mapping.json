@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_share_scope_release_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Share Scope Release capability executes",
+  "capability": "EALC27601",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27502"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27502 is populated",
+    "state": "EAIV27502 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27601",
+    "When capability EALC27601 (Share Scope Release) is invoked": "EALC27601",
+    "Then EAIV27502 (Share Page Scope) is not empty": "EAIV27502"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27601"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27502"
+    }
+  ]
+}

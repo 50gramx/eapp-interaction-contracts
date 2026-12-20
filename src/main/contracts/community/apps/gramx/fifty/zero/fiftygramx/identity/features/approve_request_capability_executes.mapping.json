@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_approve_request_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Approve Request capability executes",
+  "capability": "EALC31019",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31071"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31071 is populated",
+    "state": "EAIV31071 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31019",
+    "When capability EALC31019 (Approve Request) is invoked": "EALC31019",
+    "Then EAIV31071 (Handoff Result) is not empty": "EAIV31071"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31019"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31071"
+    }
+  ]
+}

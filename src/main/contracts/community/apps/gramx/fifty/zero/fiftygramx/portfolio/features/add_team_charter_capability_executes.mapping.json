@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_add_team_charter_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Add Team charter capability executes",
+  "capability": "EALC27448",
+  "inputs": {
+    "EAIV27414": "test-value",
+    "EAIV27415": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27407"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27407 is populated",
+    "state": "EAIV27407 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27414 (Team charter New Name) is set to \"test-value\"": "EAIV27414",
+    "And EAIV27415 (Team charter New Product) is set to \"test-value\"": "EAIV27415",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27448 (Add Team charter) is invoked": "EALC27448",
+    "Then EAIV27407 (Team charter Saved) is not empty": "EAIV27407"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27414",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27415",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27448"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27407"
+    }
+  ]
+}

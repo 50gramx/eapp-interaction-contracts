@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_vision_section_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Vision Section capability executes",
+  "capability": "EALC27126",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27138": "test-value",
+    "EAIV27139": "test-value",
+    "EAIV27140": "test-value",
+    "EAIV27141": "test-value",
+    "EAIV27142": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27136"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27136 is populated",
+    "state": "EAIV27136 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27138 (Vision Section Key) is set to \"test-value\"": "EAIV27138",
+    "And EAIV27139 (Vision Words) is set to \"test-value\"": "EAIV27139",
+    "And EAIV27140 (Vision Owner) is set to \"test-value\"": "EAIV27140",
+    "And EAIV27141 (Vision Label) is set to \"test-value\"": "EAIV27141",
+    "And EAIV27142 (Vision Revision) is set to \"test-value\"": "EAIV27142",
+    "When capability EALC27126 (Save Vision Section) is invoked": "EALC27126",
+    "Then EAIV27136 (Vision Answer) is not empty": "EAIV27136"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27138",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27139",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27140",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27141",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27142",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27126"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27136"
+    }
+  ]
+}

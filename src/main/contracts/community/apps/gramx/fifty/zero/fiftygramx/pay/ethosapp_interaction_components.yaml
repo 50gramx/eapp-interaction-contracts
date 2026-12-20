@@ -1,0 +1,1747 @@
+- name-code: EAIC64001
+  name: Pay Heading
+  component:
+    name-code: EIC1004
+    label: Pay
+- name-code: EAIC64002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Meters every piece of work, signs a receipt for it, and settles what each gram is owed.
+    variant: body01
+- name-code: EAIC64003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: One record of what everything cost, signed, for every service here.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC64010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: 'Partly running: measuring and signed receipts work. Real money does not yet.'
+    variant: body01
+- name-code: EAIC64011
+  name: Not There Yet
+  component:
+    name-code: EIC1020
+    text: 'Not on yet: taking payments and paying out. Nothing is charged or paid out until it opens.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC64020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC64001
+- name-code: EAIC64021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC64002
+
+- name-code: EAIC64602
+  name: Home Overview
+  component:
+    name-code: EIC1008
+    label: "Overview"
+    on-click: EALC64402
+
+- name-code: EAIC64603
+  name: Home Activity
+  component:
+    name-code: EIC1008
+    label: "Activity"
+    on-click: EALC64403
+
+- name-code: EAIC64605
+  name: Home Receipts
+  component:
+    name-code: EIC1008
+    label: "Receipts"
+    on-click: EALC64405
+
+- name-code: EAIC64607
+  name: Home Statements
+  component:
+    name-code: EIC1008
+    label: "Statements"
+    on-click: EALC64407
+
+- name-code: EAIC64609
+  name: Home credit notes
+  component:
+    name-code: EIC1008
+    label: "Credit notes"
+    on-click: EALC64409
+
+- name-code: EAIC64611
+  name: Home Licences
+  component:
+    name-code: EIC1008
+    label: "Licences"
+    on-click: EALC64411
+
+- name-code: EAIC64613
+  name: Home Allowances
+  component:
+    name-code: EIC1008
+    label: "Allowances"
+    on-click: EALC64413
+
+- name-code: EAIC64616
+  name: Home Top up
+  component:
+    name-code: EIC1008
+    label: "Top up"
+    on-click: EALC64416
+
+- name-code: EAIC64620
+  name: Home Pay ways
+  component:
+    name-code: EIC1008
+    label: "Pay ways"
+    on-click: EALC64420
+
+- name-code: EAIC64621
+  name: Home Invoices
+  component:
+    name-code: EIC1008
+    label: "Invoices"
+    on-click: EALC64421
+
+- name-code: EAIC64623
+  name: Home Rate card
+  component:
+    name-code: EIC1008
+    label: "Rate card"
+    on-click: EALC64423
+
+- name-code: EAIC64624
+  name: Home Offers
+  component:
+    name-code: EIC1008
+    label: "Offers"
+    on-click: EALC64424
+
+- name-code: EAIC64625
+  name: Home Payouts
+  component:
+    name-code: EIC1008
+    label: "Payouts"
+    on-click: EALC64425
+
+- name-code: EAIC64627
+  name: Home Approvals
+  component:
+    name-code: EIC1008
+    label: "Approvals"
+    on-click: EALC64427
+
+- name-code: EAIC64628
+  name: Home Gateways
+  component:
+    name-code: EIC1008
+    label: "Payment providers"
+    on-click: EALC64428
+
+- name-code: EAIC64321
+  name: "Overview 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64322
+  name: "Overview 2"
+  component:
+    name-code: EIC1031
+    value: EAIV64202.eamvt64321
+    label: "Charged"
+    status: "neutral"
+
+- name-code: EAIC64323
+  name: "Overview 3"
+  component:
+    name-code: EIC1031
+    value: EAIV64202.eamvt64322
+    label: "Credited back"
+    status: "neutral"
+
+- name-code: EAIC64324
+  name: "Overview 4"
+  component:
+    name-code: EIC1031
+    value: EAIV64202.eamvt64323
+    label: "Owed"
+    status: "primary"
+
+- name-code: EAIC64325
+  name: "Overview 5"
+  component:
+    name-code: EIC1026
+    source: EAIV64202.eamvt64326
+    title-field: "work"
+    subtitle-field: "gram"
+    trailing-text-field: "amount"
+    on-item-tap: EALC64502
+    empty-message: "No work yet this period."
+
+- name-code: EAIC64326
+  name: "Overview 6"
+  component:
+    name-code: EIC1006
+    label: "Top up"
+    on-click: EALC64416
+
+- name-code: EAIC64327
+  name: "Overview 7"
+  component:
+    name-code: EIC1008
+    label: "View activity"
+    on-click: EALC64403
+
+- name-code: EAIC64328
+  name: "Overview 8"
+  component:
+    name-code: EIC1008
+    label: "View statements"
+    on-click: EALC64407
+
+- name-code: EAIC64331
+  name: "Activity 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64203.eamvt64331
+    title-field: "work"
+    subtitle-field: "gram"
+    trailing-text-field: "amount"
+    on-item-tap: EALC64503
+    empty-message: "Nothing metered in this filter."
+
+- name-code: EAIC64341
+  name: "Activity detail 1"
+  component:
+    name-code: EIC1020
+    text: "Work"
+    variant: body01
+
+- name-code: EAIC64342
+  name: "Activity detail 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64204.eamvt64343
+    variant: body01
+
+- name-code: EAIC64343
+  name: "Activity detail 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64204.eamvt64344
+    variant: body01
+
+- name-code: EAIC64344
+  name: "Activity detail 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64204.eamvt64345
+    variant: body01
+
+- name-code: EAIC64345
+  name: "Activity detail 5"
+  component:
+    name-code: EIC1006
+    label: "Open receipt"
+    on-click: EALC64406
+
+- name-code: EAIC64346
+  name: "Activity detail 6"
+  component:
+    name-code: EIC1008
+    label: "Verify with Meter"
+    on-click: EALC64406
+
+- name-code: EAIC64351
+  name: "Receipts 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64205.eamvt64351
+    title-field: "work"
+    subtitle-field: "gram"
+    trailing-text-field: "amount"
+    on-item-tap: EALC64505
+    empty-message: "No receipts yet."
+
+- name-code: EAIC64361
+  name: "Receipt detail 1"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64206.eamvt64361
+    variant: body01
+
+- name-code: EAIC64362
+  name: "Receipt detail 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64206.eamvt64363
+    variant: body01
+
+- name-code: EAIC64363
+  name: "Receipt detail 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64206.eamvt64364
+    variant: body01
+
+- name-code: EAIC64364
+  name: "Receipt detail 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64206.eamvt64365
+    variant: body01
+
+- name-code: EAIC64365
+  name: "Receipt detail 5"
+  component:
+    name-code: EIC1008
+    label: "Show the signed record"
+    on-click: EALC64406
+
+- name-code: EAIC64371
+  name: "Statements 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64207.eamvt64371
+    title-field: "period"
+    subtitle-field: "gram"
+    trailing-text-field: "running_total"
+    on-item-tap: EALC64507
+    empty-message: "No work this period."
+
+- name-code: EAIC64381
+  name: "Statement detail 1"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64208.eamvt64383
+    variant: body01
+
+- name-code: EAIC64382
+  name: "Statement detail 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64208.eamvt64384
+    variant: body01
+
+- name-code: EAIC64383
+  name: "Statement detail 3"
+  component:
+    name-code: EIC1026
+    source: EAIV64208.eamvt64382
+    title-field: "work"
+    subtitle-field: "gram"
+    trailing-text-field: "amount"
+    on-item-tap: EALC64508
+    empty-message: "No entries in this period."
+
+- name-code: EAIC64391
+  name: "Credits 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64392
+  name: "Credits 2"
+  component:
+    name-code: EIC1031
+    value: EAIV64209.eamvt64391
+    label: "Open credit notes"
+    status: "neutral"
+
+- name-code: EAIC64393
+  name: "Credits 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64209.eamvt64392
+    variant: body01
+
+- name-code: EAIC64394
+  name: "Credits 4"
+  component:
+    name-code: EIC1026
+    source: EAIV64209.eamvt64393
+    title-field: "work"
+    subtitle-field: "gram"
+    trailing-text-field: "amount"
+    empty-message: "No entries yet."
+
+- name-code: EAIC64395
+  name: "Credits 5"
+  component:
+    name-code: EIC1006
+    label: "Top up"
+    on-click: EALC64416
+
+- name-code: EAIC64411
+  name: "Licences 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64211.eamvt64411
+    title-field: "name"
+    subtitle-field: "mode"
+    trailing-text-field: "status"
+    on-item-tap: EALC64511
+    empty-message: "No licences yet."
+
+- name-code: EAIC64412
+  name: "Licences 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64211.eamvt64412
+    variant: body01
+
+- name-code: EAIC64421
+  name: "Licence detail 1"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64212.eamvt64422
+    variant: body01
+
+- name-code: EAIC64422
+  name: "Licence detail 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64212.eamvt64423
+    variant: body01
+
+- name-code: EAIC64423
+  name: "Licence detail 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64212.eamvt64424
+    variant: body01
+
+- name-code: EAIC64424
+  name: "Licence detail 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64212.eamvt64425
+    variant: body01
+
+- name-code: EAIC64425
+  name: "Licence detail 5"
+  component:
+    name-code: EIC1008
+    label: "Read the terms"
+    on-click: EALC64414
+
+- name-code: EAIC64431
+  name: "Allowances 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64213.eamvt64431
+    title-field: "name"
+    subtitle-field: "used"
+    trailing-text-field: "remaining"
+    empty-message: "No allowance for you."
+
+- name-code: EAIC64441
+  name: "Terms 1"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64214.eamvt64441
+    variant: body01
+
+- name-code: EAIC64442
+  name: "Terms 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64214.eamvt64442
+    variant: body01
+
+- name-code: EAIC64443
+  name: "Terms 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64214.eamvt64444
+    variant: body01
+
+- name-code: EAIC64444
+  name: "Terms 4"
+  component:
+    name-code: EIC1006
+    label: "Accept these terms"
+    on-click: EALC64414
+
+- name-code: EAIC64451
+  name: "Settings 1"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64215.eamvt64451
+    variant: body01
+
+- name-code: EAIC64452
+  name: "Settings 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64215.eamvt64452
+    variant: body01
+
+- name-code: EAIC64453
+  name: "Settings 3"
+  component:
+    name-code: EIC1006
+    label: "Save settings"
+    on-click: EALC64415
+
+- name-code: EAIC64461
+  name: "Top up: choose a way 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64462
+  name: "Top up: choose a way 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64216.eamvt64462
+    variant: body01
+
+- name-code: EAIC64463
+  name: "Top up: choose a way 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64216.eamvt64463
+    variant: body01
+
+- name-code: EAIC64464
+  name: "Top up: choose a way 4"
+  component:
+    name-code: EIC1006
+    label: "Continue with the chosen way"
+    on-click: EALC64417
+
+- name-code: EAIC64471
+  name: "Top up: UPI QR 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64472
+  name: "Top up: UPI QR 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64217.eamvt64473
+    variant: body01
+
+- name-code: EAIC64473
+  name: "Top up: UPI QR 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64217.eamvt64472
+    variant: body01
+
+- name-code: EAIC64474
+  name: "Top up: UPI QR 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64217.eamvt64475
+    variant: body01
+
+- name-code: EAIC64475
+  name: "Top up: UPI QR 5"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64217.eamvt64476
+    variant: body01
+
+- name-code: EAIC64481
+  name: "Top up: bank virtual account 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64482
+  name: "Top up: bank virtual account 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64218.eamvt64481
+    variant: body01
+
+- name-code: EAIC64483
+  name: "Top up: bank virtual account 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64218.eamvt64483
+    variant: body01
+
+- name-code: EAIC64484
+  name: "Top up: bank virtual account 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64218.eamvt64484
+    variant: body01
+
+- name-code: EAIC64491
+  name: "Top up: gateway checkout 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64492
+  name: "Top up: gateway checkout 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64219.eamvt64492
+    variant: body01
+
+- name-code: EAIC64493
+  name: "Top up: gateway checkout 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64219.eamvt64493
+    variant: body01
+
+- name-code: EAIC64494
+  name: "Top up: gateway checkout 4"
+  component:
+    name-code: EIC1006
+    label: "Open checkout"
+    on-click: EALC64419
+
+- name-code: EAIC64501
+  name: "Pay ways 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64502
+  name: "Pay ways 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64220.eamvt64502
+    variant: body01
+
+- name-code: EAIC64503
+  name: "Pay ways 3"
+  component:
+    name-code: EIC1026
+    source: EAIV64220.eamvt64501
+    title-field: "label"
+    subtitle-field: "scope"
+    trailing-text-field: "status"
+    empty-message: "No saved ways yet."
+
+- name-code: EAIC64511
+  name: "Invoices 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64512
+  name: "Invoices 2"
+  component:
+    name-code: EIC1026
+    source: EAIV64221.eamvt64511
+    title-field: "number"
+    subtitle-field: "what"
+    trailing-text-field: "total"
+    on-item-tap: EALC64521
+    empty-message: "No invoices yet."
+
+- name-code: EAIC64521
+  name: "Invoice detail 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64522
+  name: "Invoice detail 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64222.eamvt64521
+    variant: body01
+
+- name-code: EAIC64523
+  name: "Invoice detail 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64222.eamvt64523
+    variant: body01
+
+- name-code: EAIC64524
+  name: "Invoice detail 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64222.eamvt64524
+    variant: body01
+
+- name-code: EAIC64525
+  name: "Invoice detail 5"
+  component:
+    name-code: EIC1008
+    label: "Receipts behind this total"
+    on-click: EALC64405
+
+- name-code: EAIC64531
+  name: "Rate card 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64223.eamvt64531
+    title-field: "kind"
+    subtitle-field: "start"
+    trailing-text-field: "floor"
+    empty-message: "No rate card yet."
+
+- name-code: EAIC64532
+  name: "Rate card 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64223.eamvt64532
+    variant: body01
+
+- name-code: EAIC64533
+  name: "Rate card 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64223.eamvt64533
+    variant: body01
+
+- name-code: EAIC64534
+  name: "Rate card 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64223.eamvt64535
+    variant: body01
+
+- name-code: EAIC64541
+  name: "Offers 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64542
+  name: "Offers 2"
+  component:
+    name-code: EIC1026
+    source: EAIV64224.eamvt64541
+    title-field: "name"
+    subtitle-field: "eligibility"
+    trailing-text-field: "ends"
+    empty-message: "No campaigns running now."
+
+- name-code: EAIC64543
+  name: "Offers 3"
+  component:
+    name-code: EIC1026
+    source: EAIV64224.eamvt64543
+    title-field: "name"
+    subtitle-field: "eligibility"
+    trailing-text-field: "ends"
+    empty-message: "No brand offers."
+
+- name-code: EAIC64551
+  name: "Payouts (provider) 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64552
+  name: "Payouts (provider) 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64225.eamvt64551
+    variant: body01
+
+- name-code: EAIC64553
+  name: "Payouts (provider) 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64225.eamvt64552
+    variant: body01
+
+- name-code: EAIC64554
+  name: "Payouts (provider) 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64225.eamvt64553
+    variant: body01
+
+- name-code: EAIC64555
+  name: "Payouts (provider) 5"
+  component:
+    name-code: EIC1026
+    source: EAIV64225.eamvt64554
+    title-field: "period"
+    subtitle-field: "amount"
+    trailing-text-field: "status"
+    empty-message: "No payouts yet."
+
+- name-code: EAIC64556
+  name: "Payouts (provider) 6"
+  component:
+    name-code: EIC1008
+    label: "Set up payouts"
+    on-click: EALC64426
+
+- name-code: EAIC64561
+  name: "Payout onboarding 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64562
+  name: "Payout onboarding 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64226.eamvt64561
+    variant: body01
+
+- name-code: EAIC64563
+  name: "Payout onboarding 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64226.eamvt64562
+    variant: body01
+
+- name-code: EAIC64564
+  name: "Payout onboarding 4"
+  component:
+    name-code: EIC1006
+    label: "Continue"
+    on-click: EALC64426
+
+- name-code: EAIC64571
+  name: "Approvals and delegations 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64227.eamvt64571
+    title-field: "what"
+    subtitle-field: "amount"
+    trailing-text-field: "status"
+    empty-message: "Nothing needs you right now."
+
+- name-code: EAIC64572
+  name: "Approvals and delegations 2"
+  component:
+    name-code: EIC1026
+    source: EAIV64227.eamvt64572
+    title-field: "capability"
+    subtitle-field: "cap"
+    trailing-text-field: "expires"
+    empty-message: "No apps have asked to charge you."
+
+- name-code: EAIC64573
+  name: "Approvals and delegations 3"
+  component:
+    name-code: EIC1008
+    label: "Stop access in Sign-in"
+    on-click: EALC64050
+
+- name-code: EAIC64581
+  name: "Gateways and routing 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64582
+  name: "Gateways and routing 2"
+  component:
+    name-code: EIC1026
+    source: EAIV64228.eamvt64581
+    title-field: "name"
+    subtitle-field: "mode"
+    trailing-text-field: "status"
+    empty-message: "No payment providers connected."
+
+- name-code: EAIC64583
+  name: "Gateways and routing 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64228.eamvt64582
+    variant: body01
+
+- name-code: EAIC64584
+  name: "Gateways and routing 4"
+  component:
+    name-code: EIC1008
+    label: "Connect a payment provider (through Evo)"
+    on-click: EALC64001
+
+- name-code: EAIC64602
+  name: Home Overview
+  component:
+    name-code: EIC1008
+    label: "Overview"
+    on-click: EALC64402
+
+- name-code: EAIC64603
+  name: Home Activity
+  component:
+    name-code: EIC1008
+    label: "Activity"
+    on-click: EALC64403
+
+- name-code: EAIC64605
+  name: Home Receipts
+  component:
+    name-code: EIC1008
+    label: "Receipts"
+    on-click: EALC64405
+
+- name-code: EAIC64607
+  name: Home Statements
+  component:
+    name-code: EIC1008
+    label: "Statements"
+    on-click: EALC64407
+
+- name-code: EAIC64609
+  name: Home credit notes
+  component:
+    name-code: EIC1008
+    label: "Credit notes"
+    on-click: EALC64409
+
+- name-code: EAIC64611
+  name: Home Licences
+  component:
+    name-code: EIC1008
+    label: "Licences"
+    on-click: EALC64411
+
+- name-code: EAIC64613
+  name: Home Allowances
+  component:
+    name-code: EIC1008
+    label: "Allowances"
+    on-click: EALC64413
+
+- name-code: EAIC64616
+  name: Home Top up
+  component:
+    name-code: EIC1008
+    label: "Top up"
+    on-click: EALC64416
+
+- name-code: EAIC64620
+  name: Home Pay ways
+  component:
+    name-code: EIC1008
+    label: "Pay ways"
+    on-click: EALC64420
+
+- name-code: EAIC64621
+  name: Home Invoices
+  component:
+    name-code: EIC1008
+    label: "Invoices"
+    on-click: EALC64421
+
+- name-code: EAIC64623
+  name: Home Rate card
+  component:
+    name-code: EIC1008
+    label: "Rate card"
+    on-click: EALC64423
+
+- name-code: EAIC64624
+  name: Home Offers
+  component:
+    name-code: EIC1008
+    label: "Offers"
+    on-click: EALC64424
+
+- name-code: EAIC64625
+  name: Home Payouts
+  component:
+    name-code: EIC1008
+    label: "Payouts"
+    on-click: EALC64425
+
+- name-code: EAIC64627
+  name: Home Approvals
+  component:
+    name-code: EIC1008
+    label: "Approvals"
+    on-click: EALC64427
+
+- name-code: EAIC64628
+  name: Home Gateways
+  component:
+    name-code: EIC1008
+    label: "Gateways"
+    on-click: EALC64428
+
+- name-code: EAIC64321
+  name: "Overview 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64322
+  name: "Overview 2"
+  component:
+    name-code: EIC1031
+    value: EAIV64202.eamvt64321
+    label: "Charged"
+    status: "neutral"
+
+- name-code: EAIC64323
+  name: "Overview 3"
+  component:
+    name-code: EIC1031
+    value: EAIV64202.eamvt64322
+    label: "Credited back"
+    status: "neutral"
+
+- name-code: EAIC64324
+  name: "Overview 4"
+  component:
+    name-code: EIC1031
+    value: EAIV64202.eamvt64323
+    label: "Owed"
+    status: "primary"
+
+- name-code: EAIC64325
+  name: "Overview 5"
+  component:
+    name-code: EIC1026
+    source: EAIV64202.eamvt64326
+    title-field: "work"
+    subtitle-field: "gram"
+    trailing-text-field: "amount"
+    on-item-tap: EALC64502
+    empty-message: "No work yet this period."
+
+- name-code: EAIC64326
+  name: "Overview 6"
+  component:
+    name-code: EIC1006
+    label: "Top up"
+    on-click: EALC64416
+
+- name-code: EAIC64327
+  name: "Overview 7"
+  component:
+    name-code: EIC1008
+    label: "View activity"
+    on-click: EALC64403
+
+- name-code: EAIC64328
+  name: "Overview 8"
+  component:
+    name-code: EIC1008
+    label: "View statements"
+    on-click: EALC64407
+
+- name-code: EAIC64331
+  name: "Activity 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64203.eamvt64331
+    title-field: "work"
+    subtitle-field: "gram"
+    trailing-text-field: "amount"
+    on-item-tap: EALC64503
+    empty-message: "Nothing metered in this filter."
+
+- name-code: EAIC64341
+  name: "Activity detail 1"
+  component:
+    name-code: EIC1020
+    text: "Work"
+    variant: body01
+
+- name-code: EAIC64342
+  name: "Activity detail 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64204.eamvt64343
+    variant: body01
+
+- name-code: EAIC64343
+  name: "Activity detail 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64204.eamvt64344
+    variant: body01
+
+- name-code: EAIC64344
+  name: "Activity detail 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64204.eamvt64345
+    variant: body01
+
+- name-code: EAIC64345
+  name: "Activity detail 5"
+  component:
+    name-code: EIC1006
+    label: "Open receipt"
+    on-click: EALC64406
+
+- name-code: EAIC64346
+  name: "Activity detail 6"
+  component:
+    name-code: EIC1008
+    label: "Verify with Meter"
+    on-click: EALC64406
+
+- name-code: EAIC64351
+  name: "Receipts 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64205.eamvt64351
+    title-field: "work"
+    subtitle-field: "gram"
+    trailing-text-field: "amount"
+    on-item-tap: EALC64505
+    empty-message: "No receipts yet."
+
+- name-code: EAIC64361
+  name: "Receipt detail 1"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64206.eamvt64361
+    variant: body01
+
+- name-code: EAIC64362
+  name: "Receipt detail 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64206.eamvt64363
+    variant: body01
+
+- name-code: EAIC64363
+  name: "Receipt detail 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64206.eamvt64364
+    variant: body01
+
+- name-code: EAIC64364
+  name: "Receipt detail 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64206.eamvt64365
+    variant: body01
+
+- name-code: EAIC64365
+  name: "Receipt detail 5"
+  component:
+    name-code: EIC1008
+    label: "Show the signed record"
+    on-click: EALC64406
+
+- name-code: EAIC64371
+  name: "Statements 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64207.eamvt64371
+    title-field: "period"
+    subtitle-field: "gram"
+    trailing-text-field: "running_total"
+    on-item-tap: EALC64507
+    empty-message: "No work this period."
+
+- name-code: EAIC64381
+  name: "Statement detail 1"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64208.eamvt64383
+    variant: body01
+
+- name-code: EAIC64382
+  name: "Statement detail 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64208.eamvt64384
+    variant: body01
+
+- name-code: EAIC64383
+  name: "Statement detail 3"
+  component:
+    name-code: EIC1026
+    source: EAIV64208.eamvt64382
+    title-field: "work"
+    subtitle-field: "gram"
+    trailing-text-field: "amount"
+    on-item-tap: EALC64508
+    empty-message: "No lines."
+
+- name-code: EAIC64391
+  name: "Credits 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64392
+  name: "Credits 2"
+  component:
+    name-code: EIC1031
+    value: EAIV64209.eamvt64391
+    label: "Open credit notes"
+    status: "neutral"
+
+- name-code: EAIC64393
+  name: "Credits 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64209.eamvt64392
+    variant: body01
+
+- name-code: EAIC64394
+  name: "Credits 4"
+  component:
+    name-code: EIC1026
+    source: EAIV64209.eamvt64393
+    title-field: "work"
+    subtitle-field: "gram"
+    trailing-text-field: "amount"
+    empty-message: "No lines yet."
+
+- name-code: EAIC64395
+  name: "Credits 5"
+  component:
+    name-code: EIC1006
+    label: "Top up"
+    on-click: EALC64416
+
+- name-code: EAIC64411
+  name: "Licences 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64211.eamvt64411
+    title-field: "name"
+    subtitle-field: "mode"
+    trailing-text-field: "status"
+    on-item-tap: EALC64511
+    empty-message: "No licences yet."
+
+- name-code: EAIC64412
+  name: "Licences 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64211.eamvt64412
+    variant: body01
+
+- name-code: EAIC64421
+  name: "Licence detail 1"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64212.eamvt64422
+    variant: body01
+
+- name-code: EAIC64422
+  name: "Licence detail 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64212.eamvt64423
+    variant: body01
+
+- name-code: EAIC64423
+  name: "Licence detail 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64212.eamvt64424
+    variant: body01
+
+- name-code: EAIC64424
+  name: "Licence detail 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64212.eamvt64425
+    variant: body01
+
+- name-code: EAIC64425
+  name: "Licence detail 5"
+  component:
+    name-code: EIC1008
+    label: "Read the terms"
+    on-click: EALC64414
+
+- name-code: EAIC64431
+  name: "Allowances 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64213.eamvt64431
+    title-field: "name"
+    subtitle-field: "used"
+    trailing-text-field: "remaining"
+    empty-message: "No allowance for you."
+
+- name-code: EAIC64441
+  name: "Terms 1"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64214.eamvt64441
+    variant: body01
+
+- name-code: EAIC64442
+  name: "Terms 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64214.eamvt64442
+    variant: body01
+
+- name-code: EAIC64443
+  name: "Terms 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64214.eamvt64444
+    variant: body01
+
+- name-code: EAIC64444
+  name: "Terms 4"
+  component:
+    name-code: EIC1006
+    label: "Accept these terms"
+    on-click: EALC64414
+
+- name-code: EAIC64451
+  name: "Settings 1"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64215.eamvt64451
+    variant: body01
+
+- name-code: EAIC64452
+  name: "Settings 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64215.eamvt64452
+    variant: body01
+
+- name-code: EAIC64453
+  name: "Settings 3"
+  component:
+    name-code: EIC1006
+    label: "Save settings"
+    on-click: EALC64415
+
+- name-code: EAIC64461
+  name: "Top up: choose a way 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64462
+  name: "Top up: choose a way 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64216.eamvt64462
+    variant: body01
+
+- name-code: EAIC64463
+  name: "Top up: choose a way 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64216.eamvt64463
+    variant: body01
+
+- name-code: EAIC64464
+  name: "Top up: choose a way 4"
+  component:
+    name-code: EIC1006
+    label: "Continue with the chosen way"
+    on-click: EALC64417
+
+- name-code: EAIC64471
+  name: "Top up: UPI QR 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64472
+  name: "Top up: UPI QR 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64217.eamvt64473
+    variant: body01
+
+- name-code: EAIC64473
+  name: "Top up: UPI QR 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64217.eamvt64472
+    variant: body01
+
+- name-code: EAIC64474
+  name: "Top up: UPI QR 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64217.eamvt64475
+    variant: body01
+
+- name-code: EAIC64475
+  name: "Top up: UPI QR 5"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64217.eamvt64476
+    variant: body01
+
+- name-code: EAIC64481
+  name: "Top up: bank virtual account 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64482
+  name: "Top up: bank virtual account 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64218.eamvt64481
+    variant: body01
+
+- name-code: EAIC64483
+  name: "Top up: bank virtual account 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64218.eamvt64483
+    variant: body01
+
+- name-code: EAIC64484
+  name: "Top up: bank virtual account 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64218.eamvt64484
+    variant: body01
+
+- name-code: EAIC64491
+  name: "Top up: gateway checkout 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64492
+  name: "Top up: gateway checkout 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64219.eamvt64492
+    variant: body01
+
+- name-code: EAIC64493
+  name: "Top up: gateway checkout 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64219.eamvt64493
+    variant: body01
+
+- name-code: EAIC64494
+  name: "Top up: gateway checkout 4"
+  component:
+    name-code: EIC1006
+    label: "Open checkout"
+    on-click: EALC64419
+
+- name-code: EAIC64501
+  name: "Pay ways 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64502
+  name: "Pay ways 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64220.eamvt64502
+    variant: body01
+
+- name-code: EAIC64503
+  name: "Pay ways 3"
+  component:
+    name-code: EIC1026
+    source: EAIV64220.eamvt64501
+    title-field: "label"
+    subtitle-field: "scope"
+    trailing-text-field: "status"
+    empty-message: "No saved ways yet."
+
+- name-code: EAIC64511
+  name: "Invoices 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64512
+  name: "Invoices 2"
+  component:
+    name-code: EIC1026
+    source: EAIV64221.eamvt64511
+    title-field: "number"
+    subtitle-field: "what"
+    trailing-text-field: "total"
+    on-item-tap: EALC64521
+    empty-message: "No invoices yet."
+
+- name-code: EAIC64521
+  name: "Invoice detail 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64522
+  name: "Invoice detail 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64222.eamvt64521
+    variant: body01
+
+- name-code: EAIC64523
+  name: "Invoice detail 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64222.eamvt64523
+    variant: body01
+
+- name-code: EAIC64524
+  name: "Invoice detail 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64222.eamvt64524
+    variant: body01
+
+- name-code: EAIC64525
+  name: "Invoice detail 5"
+  component:
+    name-code: EIC1008
+    label: "Open receipts covered"
+    on-click: EALC64405
+
+- name-code: EAIC64531
+  name: "Rate card 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64223.eamvt64531
+    title-field: "kind"
+    subtitle-field: "start"
+    trailing-text-field: "floor"
+    empty-message: "No rate card yet."
+
+- name-code: EAIC64532
+  name: "Rate card 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64223.eamvt64532
+    variant: body01
+
+- name-code: EAIC64533
+  name: "Rate card 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64223.eamvt64533
+    variant: body01
+
+- name-code: EAIC64534
+  name: "Rate card 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64223.eamvt64535
+    variant: body01
+
+- name-code: EAIC64541
+  name: "Offers 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64542
+  name: "Offers 2"
+  component:
+    name-code: EIC1026
+    source: EAIV64224.eamvt64541
+    title-field: "name"
+    subtitle-field: "eligibility"
+    trailing-text-field: "ends"
+    empty-message: "No campaigns now."
+
+- name-code: EAIC64543
+  name: "Offers 3"
+  component:
+    name-code: EIC1026
+    source: EAIV64224.eamvt64543
+    title-field: "name"
+    subtitle-field: "eligibility"
+    trailing-text-field: "ends"
+    empty-message: "No brand offers."
+
+- name-code: EAIC64551
+  name: "Payouts (provider) 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64552
+  name: "Payouts (provider) 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64225.eamvt64551
+    variant: body01
+
+- name-code: EAIC64553
+  name: "Payouts (provider) 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64225.eamvt64552
+    variant: body01
+
+- name-code: EAIC64554
+  name: "Payouts (provider) 4"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64225.eamvt64553
+    variant: body01
+
+- name-code: EAIC64555
+  name: "Payouts (provider) 5"
+  component:
+    name-code: EIC1026
+    source: EAIV64225.eamvt64554
+    title-field: "period"
+    subtitle-field: "amount"
+    trailing-text-field: "status"
+    empty-message: "No payouts yet."
+
+- name-code: EAIC64556
+  name: "Payouts (provider) 6"
+  component:
+    name-code: EIC1008
+    label: "Set up payouts"
+    on-click: EALC64426
+
+- name-code: EAIC64561
+  name: "Payout onboarding 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64562
+  name: "Payout onboarding 2"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64226.eamvt64561
+    variant: body01
+
+- name-code: EAIC64563
+  name: "Payout onboarding 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64226.eamvt64562
+    variant: body01
+
+- name-code: EAIC64564
+  name: "Payout onboarding 4"
+  component:
+    name-code: EIC1006
+    label: "Continue"
+    on-click: EALC64426
+
+- name-code: EAIC64571
+  name: "Approvals and delegations 1"
+  component:
+    name-code: EIC1026
+    source: EAIV64227.eamvt64571
+    title-field: "what"
+    subtitle-field: "amount"
+    trailing-text-field: "status"
+    empty-message: "Nothing is waiting."
+
+- name-code: EAIC64572
+  name: "Approvals and delegations 2"
+  component:
+    name-code: EIC1026
+    source: EAIV64227.eamvt64572
+    title-field: "capability"
+    subtitle-field: "cap"
+    trailing-text-field: "expires"
+    empty-message: "No delegations."
+
+- name-code: EAIC64573
+  name: "Approvals and delegations 3"
+  component:
+    name-code: EIC1008
+    label: "Revoke in Identity"
+    on-click: EALC64050
+
+- name-code: EAIC64581
+  name: "Gateways and routing 1"
+  component:
+    name-code: EIC1041
+    title: "Test mode, not live"
+    text: "Test mode, not live. No money moves on this screen."
+    tone: "agent"
+
+- name-code: EAIC64582
+  name: "Gateways and routing 2"
+  component:
+    name-code: EIC1026
+    source: EAIV64228.eamvt64581
+    title-field: "name"
+    subtitle-field: "mode"
+    trailing-text-field: "status"
+    empty-message: "No gateways connected."
+
+- name-code: EAIC64583
+  name: "Gateways and routing 3"
+  component:
+    name-code: EIC1020
+    text-bind: EAIV64228.eamvt64582
+    variant: body01
+
+- name-code: EAIC64584
+  name: "Gateways and routing 4"
+  component:
+    name-code: EIC1008
+    label: "Connect a gateway (through Evo)"
+    on-click: EALC64001

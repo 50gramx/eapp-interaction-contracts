@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_program_increment_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Program increment capability executes",
+  "capability": "EALC27499",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27467"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27467 is populated",
+    "state": "EAIV27467 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27499",
+    "When capability EALC27499 (Pick Program increment) is invoked": "EALC27499",
+    "Then EAIV27467 (Portfolio metrics Id) is not empty": "EAIV27467"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27499"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27467"
+    }
+  ]
+}

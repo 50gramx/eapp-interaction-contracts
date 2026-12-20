@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_proposal_field_x_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick proposal field x capability executes",
+  "capability": "EALC27208",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27186"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27186 is populated",
+    "state": "EAIV27186 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27208",
+    "When capability EALC27208 (Pick proposal field x) is invoked": "EALC27208",
+    "Then EAIV27186 (Competitor Field) is not empty": "EAIV27186"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27208"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27186"
+    }
+  ]
+}

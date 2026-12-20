@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_home_epics_waiting_for_go_no_go_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Home Epics waiting for go / no-go capability executes",
+  "capability": "EALC28824",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28864"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28864 is populated",
+    "state": "EAIV28864 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC28824 (Load Home Epics waiting for go / no-go) is invoked": "EALC28824",
+    "Then EAIV28864 (Home Epics waiting for go / no-go Answer) is not empty": "EAIV28864"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28824"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28864"
+    }
+  ]
+}

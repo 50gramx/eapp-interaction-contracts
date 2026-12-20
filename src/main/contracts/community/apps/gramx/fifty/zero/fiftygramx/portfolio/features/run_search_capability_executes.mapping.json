@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_run_search_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Run search capability executes",
+  "capability": "EALC27532",
+  "inputs": {
+    "EAIV27513": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27505"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27505 is populated",
+    "state": "EAIV27505 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27513 (Search query) is set to \"test-value\"": "EAIV27513",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27532 (Run search) is invoked": "EALC27532",
+    "Then EAIV27505 (Search Answer) is not empty": "EAIV27505"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27513",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27532"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27505"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_suppliers_and_contracts_contract_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Suppliers and contracts Contract capability executes",
+  "capability": "EALC27406",
+  "inputs": {
+    "EAIV27353": "test-value",
+    "EAIV27361": "test-value",
+    "EAIV27362": "test-value",
+    "EAIV27363": "test-value",
+    "EAIV27364": "test-value",
+    "EAIV27365": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27358": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27352"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27352 is populated",
+    "state": "EAIV27352 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27353 (Suppliers and contracts Id) is set to \"test-value\"": "EAIV27353",
+    "And EAIV27361 (Suppliers and contracts Contract Contract type) is set to \"test-value\"": "EAIV27361",
+    "And EAIV27362 (Suppliers and contracts Contract Term starts) is set to \"test-value\"": "EAIV27362",
+    "And EAIV27363 (Suppliers and contracts Contract Term ends) is set to \"test-value\"": "EAIV27363",
+    "And EAIV27364 (Suppliers and contracts Contract Renewal decision (renew, change or end)) is set to \"test-value\"": "EAIV27364",
+    "And EAIV27365 (Suppliers and contracts Contract Owner) is set to \"test-value\"": "EAIV27365",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27358 (Suppliers and contracts Revision) is set to \"test-value\"": "EAIV27358",
+    "When capability EALC27406 (Save Suppliers and contracts Contract) is invoked": "EALC27406",
+    "Then EAIV27352 (Suppliers and contracts Saved) is not empty": "EAIV27352"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27353",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27361",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27362",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27363",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27364",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27365",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27358",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27406"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27352"
+    }
+  ]
+}

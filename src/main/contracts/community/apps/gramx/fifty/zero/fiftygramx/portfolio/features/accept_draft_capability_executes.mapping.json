@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_accept_draft_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Accept Draft capability executes",
+  "capability": "EALC31203",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV31202.eamvt28618.id": "test-value",
+    "EAIV31207": "test-value",
+    "EAIV31206": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31202"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31202 is populated",
+    "state": "EAIV31202 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV31202.eamvt28618.id (EAIV31202.eamvt28618.id) is set to \"test-value\"": "EAIV31202",
+    "And EAIV31207 (Scope Key) is set to \"test-value\"": "EAIV31207",
+    "And EAIV31206 (Scope Picks) is set to \"test-value\"": "EAIV31206",
+    "When capability EALC31203 (Accept Draft) is invoked": "EALC31203",
+    "Then EAIV31202 (Scope Answer) is not empty": "EAIV31202"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31202.eamvt28618.id",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31207",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31206",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31203"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31202"
+    }
+  ]
+}

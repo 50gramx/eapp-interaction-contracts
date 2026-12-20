@@ -1,0 +1,110 @@
+# Request for EAMC67101.
+- name-code: EAIV67101
+  name: Gram Serving Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+# EAMC67101's answer.
+- name-code: EAIV67102
+  name: Gram Serving Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+# The gram the next change applies to ("all", or a gram's id as tapped in the list).
+- name-code: EAIV67103
+  name: Chosen Gram
+  type: ELVT1001
+  default: ""
+
+# The gramx typed in the input.
+- name-code: EAIV67104
+  name: Gramx Input
+  type: ELVT1001
+  default: ""
+
+# "on" or "off" as typed.
+- name-code: EAIV67105
+  name: On Or Off Input
+  type: ELVT1001
+  default: ""
+
+# "<gramx>=on|off", built from the two inputs.
+- name-code: EAIV67106
+  name: Serving Value
+  type: ELVT1001
+  default: ""
+
+# What the person reads after an action: a success or a failure in words.
+- name-code: EAIV67107
+  name: Serving Outcome
+  type: ELVT1001
+  default: ""
+
+# Settings (D128) local variables. Placeholder wording is flagged for the narrative desk.
+- name-code: EAIV67108
+  name: Settings Read Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV67109
+  name: Settings Keys
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV67110
+  name: Settings Needs You
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV67111
+  name: Settings Propose Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV67112
+  name: Settings Propose Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+# The key the owner typed, for example MONEY_LIVE.
+- name-code: EAIV67113
+  name: Setting Key Input
+  type: ELVT1001
+  default: ""
+
+# The value as JSON text, for example true, 30, or {"floor": 10, "ceiling": 30}.
+- name-code: EAIV67114
+  name: Setting Value Input
+  type: ELVT1001
+  default: ""
+
+# The version typed: one higher than the current one.
+- name-code: EAIV67115
+  name: Setting Version Input
+  type: ELVT1001
+  default: ""
+
+# The gramx typed: the owner's own gramx only (the operator refuses any other).
+- name-code: EAIV67116
+  name: Setting Gramx Input
+  type: ELVT1001
+  default: ""
+
+# The values built from the key and value inputs, as one JSON object.
+- name-code: EAIV67118
+  name: Setting Values Text
+  type: ELVT1001
+  default: ""
+
+# What the person reads after an action, in words.
+- name-code: EAIV67117
+  name: Settings Outcome
+  type: ELVT1001
+  default: ""

@@ -1,0 +1,12 @@
+- name-code: EAIP58001
+  name: Store
+  navigation:
+    heading: Store
+    label: Store
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT58001
+    - EAIT58002
+    - EAIT58003

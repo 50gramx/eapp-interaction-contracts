@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "sites_reload_site_capability_executes",
+  "app": "sites",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Reload Site capability executes",
+  "capability": "EALC65012",
+  "inputs": {
+    "EAIV65014": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV65013"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV65013 is populated",
+    "state": "EAIV65013 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV65014 (Selected Site) is set to \"test-value\"": "EAIV65014",
+    "When capability EALC65012 (Reload Site) is invoked": "EALC65012",
+    "Then EAIV65013 (Site) is not empty": "EAIV65013"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV65014",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC65012"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV65013"
+    }
+  ]
+}

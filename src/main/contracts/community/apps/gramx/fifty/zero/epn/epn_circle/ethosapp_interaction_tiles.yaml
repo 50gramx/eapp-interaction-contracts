@@ -1,0 +1,89 @@
+# State machine on EAIV15002: off -> setup -> adding -> active, mirroring
+# epn_settings' KYC wizard (EAIV12022: ladder -> addEmail -> inbox -> verified).
+# EAIT15005 (the reciprocity-gap banner) is unconditional — it renders above
+# whichever state tile is active, keyed on its own separate state (EAIV15019).
+
+- name-code: EAIT15005
+  name: Circle Notice Banner Tile
+  about: Notice that someone added you to their gramx, shown in any state
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC15058
+
+- name-code: EAIT15001
+  name: Circle Off Tile
+  about: Default state, open network, no gramx set up
+  conditions:
+    - name-code: EAIV15002
+      value: "off"
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC15005
+
+- name-code: EAIT15002
+  name: Circle Setup Tile
+  about: Gramx on, no members yet. Shows your code to share
+  conditions:
+    - name-code: EAIV15002
+      value: "setup"
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC15019
+
+- name-code: EAIT15003
+  name: Circle Adding Tile
+  about: Paste-a-DID form with a role choice, reached from either Setup or Active
+  conditions:
+    - name-code: EAIV15002
+      value: "adding"
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC15029
+
+- name-code: EAIT15004
+  name: Circle Active Tile
+  about: Roster + manage — at least one member added
+  conditions:
+    - name-code: EAIV15002
+      value: "active"
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC15045
+
+- name-code: EAIT15006
+  name: Gramx Tile
+  about: Every gramx you are in, and its grams
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC15069
+
+- name-code: EAIT15007
+  name: Open Gramx Tile
+  about: The gramx you picked -- its grams, what was said, and its desk
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC15080
+
+- name-code: EAIT15008
+  name: Licences Tile
+  about: The gramx's licences and the operators it may accept; admins only (the daemon sends no rows to anyone else)
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC15130
+
+# The gram-serving control, shared from the Setup eApp (13 Dec 2026): the tile is Setup's,
+# placed here through uses:, so the control is the same wherever it appears.
+- name-code: EAIT15050
+  name: Gram Serving
+  about: Which gramx each of your grams serves, from Setup
+  uses:
+    app: fiftygramx/setup
+    tile: EAIT67104

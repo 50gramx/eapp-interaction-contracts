@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_inbox_mentions_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Inbox Mentions capability executes",
+  "capability": "EALC27114",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27111"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27111 is populated",
+    "state": "EAIV27111 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27114",
+    "When capability EALC27114 (Inbox Mentions) is invoked": "EALC27114",
+    "Then EAIV27111 (Inbox Section) is not empty": "EAIV27111"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27114"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27111"
+    }
+  ]
+}

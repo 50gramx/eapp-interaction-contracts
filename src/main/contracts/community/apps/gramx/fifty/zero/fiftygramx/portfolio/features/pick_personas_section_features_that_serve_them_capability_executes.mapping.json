@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_personas_section_features_that_serve_them_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Personas section Features that serve them capability executes",
+  "capability": "EALC27289",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27259"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27259 is populated",
+    "state": "EAIV27259 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27289",
+    "When capability EALC27289 (Pick Personas section Features that serve them) is invoked": "EALC27289",
+    "Then EAIV27259 (Personas Section Key) is not empty": "EAIV27259"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27289"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27259"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_agent_permission_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save agent permission capability executes",
+  "capability": "EALC27571",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27573": "test-value",
+    "EAIV27574": "test-value",
+    "EAIV27575": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27561"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27561 is populated",
+    "state": "EAIV27561 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27573 (Settings Agent) is set to \"test-value\"": "EAIV27573",
+    "And EAIV27574 (Settings Permission) is set to \"test-value\"": "EAIV27574",
+    "And EAIV27575 (Settings Agent Level) is set to \"test-value\"": "EAIV27575",
+    "When capability EALC27571 (Save agent permission) is invoked": "EALC27571",
+    "Then EAIV27561 (Agent Set Answer) is not empty": "EAIV27561"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27573",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27574",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27575",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27571"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27561"
+    }
+  ]
+}

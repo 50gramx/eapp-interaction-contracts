@@ -1,0 +1,68 @@
+# Elastic tiles (v1): what the service does, the views, and the start.
+- name-code: EAIT72001
+  name: What It Does
+  about: What the service does and what you get
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC72001
+    - EAIC72002
+    - EAIC72003
+    - EAIC72004
+
+- name-code: EAIT72002
+  name: Where It Stands
+  about: Status, said plainly
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC72010
+
+- name-code: EAIT72003
+  name: Start
+  about: Ask Evo, or read how it works
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC72011
+    - EAIC72012
+
+- name-code: EAIT72004
+  name: Machines
+  about: A size for each of your grams, with the reason
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC72020
+    - EAIC72021
+
+- name-code: EAIT72005
+  name: Batch Window
+  about: Is waiting work worth waking capacity for
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC72030
+    - EAIC72031
+    - EAIC72032
+    - EAIC72033
+    - EAIC72034
+    - EAIC72035
+    - EAIC72036
+    - EAIC72037
+
+- name-code: EAIT72006
+  name: Admission
+  about: May a machine be rented for a job, and why
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC72040
+    - EAIC72041
+    - EAIC72042
+    - EAIC72043
+    - EAIC72044
+    - EAIC72045
+    - EAIC72046
+    - EAIC72047
+    - EAIC72048

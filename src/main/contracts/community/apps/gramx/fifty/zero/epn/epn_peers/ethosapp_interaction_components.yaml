@@ -1,0 +1,757 @@
+# -- Identity section ---------------------------------------------------------
+
+- name-code: EAIC7001
+  name: Identity Header
+  component:
+    name-code: EIC1004
+    label: Your identity - sovereign, portable
+
+- name-code: EAIC7050
+  name: Language Chip
+  component:
+    name-code: EIC1030
+    label: CARBON · instrument
+    status: neutral
+
+- name-code: EAIC7051
+  name: Sovereign Copy
+  component:
+    name-code: EIC1020
+    text: One device, one root identity. Roles - operator, lender, buyer - are hats on the same head, not new identities.
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC7052
+  name: Reachable Caption
+  component:
+    name-code: EIC1020
+    text: Reachable at - your addresses, where peers can knock
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC7002
+  name: DID Label
+  component:
+    name-code: EIC1020
+    text: EAIV7001.did
+    variant: code01
+    overflow: visible
+
+- name-code: EAIC7003
+  name: PeerID Label
+  component:
+    name-code: EIC1020
+    text: EAIV7001.peer_id
+    variant: code01
+    overflow: visible
+
+- name-code: EAIC7004
+  name: Refresh Identity Button
+  component:
+    name-code: EIC1008
+    label: Refresh
+    on-click: EALC7001
+
+- name-code: EAIC7029
+  name: My Multiaddr QR Label
+  component:
+    name-code: EIC1020
+    text: Scan to pair (multiaddr)
+    variant: caption01
+    align: center
+    color: on-surface-subtle
+
+- name-code: EAIC7030
+  name: My Multiaddr QR
+  component:
+    name-code: EIC1027
+    data: EAIV7001.addrs.0
+    size: 200
+    background-color: surface
+
+# -- Peers section ------------------------------------------------------------
+
+- name-code: EAIC7005
+  name: Peers Header
+  component:
+    name-code: EIC1004
+    label: Connected Peers
+
+- name-code: EAIC7031
+  name: Verified Family Badge
+  component:
+    name-code: EIC1030
+    label: EAIV7007.label
+    # neutral, not positive: family (same-device attestation) doesn't
+    # contribute to TrustScore (p2p/trust.go) -- a green/positive badge here
+    # reads as a trust signal it isn't.
+    status: neutral
+
+- name-code: EAIC7006
+  name: Peer Table
+  component:
+    name-code: EIC1032
+    source: EAIV7002
+    # Family is a separate column from Trust, not merged into it: "family"
+    # (same-device attestation) doesn't contribute to TrustScore at all
+    # (p2p/trust.go) -- showing it inside Trust implied it was a trust
+    # signal, which is false. family_status is always "neutral" (never
+    # "positive") so it can never read as a trust checkmark either.
+    columns:
+      - Peer
+      - Address
+      - Trust
+      - Family
+      - Latency
+    fields:
+      - peer_display
+      - address_display
+      - trust_display
+      - family_display
+      - latency_display
+    status-fields:
+      - ""
+      - ""
+      - trust_status
+      - family_status
+      - latency_status
+    column-weights: [1.2, 1.5, 0.8, 0.8, 0.9]
+    column-variants: [code01, code01, label01, label01, code01]
+    wrap-columns: [1]
+    min-width: 800
+    empty-message: No peers connected yet. Connect by address, or wait for mesh discovery.
+
+- name-code: EAIC7011
+  name: Refresh Peers Button
+  component:
+    name-code: EIC1008
+    label: Refresh Peers
+    on-click: EALC7002
+
+# -- Connect section ----------------------------------------------------------
+
+- name-code: EAIC7012
+  name: Connect Header
+  component:
+    name-code: EIC1004
+    label: Connect to Peer
+
+- name-code: EAIC7013
+  name: Multiaddr Input
+  component:
+    name-code: EIC1009
+    hint-text: /ip4/1.2.3.4/tcp/50590/p2p/12D3...
+    text-controller: EALC7003
+
+- name-code: EAIC7014
+  name: Connect Button
+  component:
+    name-code: EIC1006
+    label: Connect
+    on-click: EALC7004
+
+- name-code: EAIC7015
+  name: Connect Result Label
+  component:
+    name-code: EIC1020
+    text: EAIV7004
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC7016
+  name: Connect Action Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC7014
+
+# -- Find by DID section ------------------------------------------------------
+
+- name-code: EAIC7019
+  name: Find Header
+  component:
+    name-code: EIC1004
+    label: Find Peer by DID
+
+- name-code: EAIC7020
+  name: DID Search Input
+  component:
+    name-code: EIC1009
+    hint-text: did:epn:...
+    text-controller: EALC7005
+
+- name-code: EAIC7021
+  name: Find Button
+  component:
+    name-code: EIC1006
+    label: Search DHT
+    on-click: EALC7006
+
+- name-code: EAIC7022
+  name: Find Result DID Label
+  component:
+    name-code: EIC1020
+    text: EAIV7006.did
+    variant: body01
+
+- name-code: EAIC7023
+  name: Find Result PeerID Label
+  component:
+    name-code: EIC1020
+    text: EAIV7006.peer_id
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC7024
+  name: Find Result Error Label
+  component:
+    name-code: EIC1020
+    text: EAIV7006.error
+    variant: caption01
+    color: negative
+
+- name-code: EAIC7027
+  name: Find Result Trust Label
+  component:
+    name-code: EIC1020
+    text: EAIV7006.trust_label
+    variant: caption01
+    color: positive
+
+- name-code: EAIC7028
+  name: Find Result GPU Label
+  component:
+    name-code: EIC1020
+    text: EAIV7006.gpu_class
+    variant: caption01
+    color: primary
+
+- name-code: EAIC7025
+  name: Find Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7019
+      - EAIC7020
+      - EAIC7021
+      - EAIC7022
+      - EAIC7023
+      - EAIC7027
+      - EAIC7028
+      - EAIC7024
+
+# -- Dividers -----------------------------------------------------------------
+
+- name-code: EAIC7017
+  name: Divider 1
+  component:
+    name-code: EIC1025
+    height: 1
+
+- name-code: EAIC7018
+  name: Divider 2
+  component:
+    name-code: EIC1025
+    height: 1
+
+- name-code: EAIC7026
+  name: Divider 3
+  component:
+    name-code: EIC1025
+    height: 1
+
+# -- Layout columns -----------------------------------------------------------
+
+- name-code: EAIC7008
+  name: Identity Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7001
+      - EAIC7050
+      - EAIC7051
+      - EAIC7002
+      - EAIC7003
+      - EAIC7052
+      - EAIC7029
+      - EAIC7030
+      - EAIC7004
+      - EAIC7017
+
+- name-code: EAIC7009
+  name: Peers Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7005
+      - EAIC7031
+      - EAIC7006
+      - EAIC7018
+
+- name-code: EAIC7010
+  name: Connect Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7012
+      - EAIC7013
+      - EAIC7016
+      - EAIC7015
+      - EAIC7026
+
+# -- Design-faithful Network composition -------------------------------------
+
+- name-code: EAIC7053
+  name: Network Page Title
+  component:
+    name-code: EIC1020
+    text: Network
+    variant: heading04
+    font-weight: 300
+    color: primary
+
+- name-code: EAIC7054
+  name: Network Header Row
+  component:
+    name-code: EIC1012
+    spacing: 12
+    cross-align: center
+    children-components:
+      - EAIC7053
+      - EAIC7050
+
+- name-code: EAIC7055
+  name: DID Field Label
+  component:
+    name-code: EIC1020
+    text: DID
+    variant: label01
+    color: on-surface-muted
+
+- name-code: EAIC7056
+  name: DID Field Row
+  component:
+    name-code: EIC1012
+    distribute: true
+    weights: [1, 5]
+    stack-below: 672
+    children-components:
+      - EAIC7055
+      - EAIC7002
+
+- name-code: EAIC7057
+  name: Peer ID Field Label
+  component:
+    name-code: EIC1020
+    text: Peer ID
+    variant: label01
+    color: on-surface-muted
+
+- name-code: EAIC7058
+  name: Peer ID Field Row
+  component:
+    name-code: EIC1012
+    distribute: true
+    weights: [1, 5]
+    stack-below: 672
+    children-components:
+      - EAIC7057
+      - EAIC7003
+
+- name-code: EAIC7059
+  name: Reachable At Field Label
+  component:
+    name-code: EIC1020
+    text: Reachable at
+    variant: label01
+    color: on-surface-muted
+
+- name-code: EAIC7060
+  name: Reachable Addresses
+  component:
+    name-code: EIC1020
+    text: EAIV7001.addrs_display
+    variant: code01
+    overflow: visible
+
+# The ways in sit under their label, full width, not in a weighted row: a
+# table with a minimum width inside a row that stacks on a phone drew
+# nothing on iPhone (17 Nov 2026).
+- name-code: EAIC7061
+  name: Reachable At Field
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7059
+      - EAIC7100
+
+# THE WAYS IN, FOR PEOPLE (16 Nov 2026). The raw address list (22 lines on
+# one gram) becomes one sentence, the protocols as a pill, and one row per way
+# in: your home network, each relay, the internet, each with its address and
+# protocols as chips and direct/relay as a coloured chip. The raw list stays
+# below, labelled for machines. Fields come from epn.peers.identity
+# (eapp-live lib/platform/epn_ways_in.dart).
+- name-code: EAIC7097
+  name: Reach Summary
+  component:
+    name-code: EIC1020
+    text: EAIV7001.reach_summary
+    variant: body01
+
+- name-code: EAIC7098
+  name: Protocols Accepted
+  component:
+    name-code: EIC1030
+    label: EAIV7001.protocols_display
+    status: success
+
+- name-code: EAIC7099
+  name: Ways In Table
+  component:
+    name-code: EIC1032
+    source: EAIV7001.ways
+    columns: [Way in, Address, Protocols, Reach]
+    fields: [where, address, protocols, reach]
+    status-fields: [none, address_status, none, reach_status]
+    chip-columns: [1, 2, 3]
+    icon-field: icon
+    column-weights: [1.6, 1.8, 2, 1.1]
+    min-width: 560
+    empty-message: The gram is still finding its way in.
+
+- name-code: EAIC7100
+  name: Reachable At Content
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7097
+      - EAIC7098
+      - EAIC7099
+
+- name-code: EAIC7101
+  name: Machine Addresses Label
+  component:
+    name-code: EIC1020
+    text: For machines
+    variant: label01
+    color: on-surface-muted
+
+- name-code: EAIC7102
+  name: Machine Addresses Row
+  component:
+    name-code: EIC1012
+    distribute: true
+    weights: [1, 5]
+    stack-below: 672
+    children-components:
+      - EAIC7101
+      - EAIC7060
+
+- name-code: EAIC7062
+  name: Identity Card Content
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7001
+      - EAIC7056
+      - EAIC7058
+      - EAIC7061
+      - EAIC7102
+      - EAIC7051
+
+- name-code: EAIC7063
+  name: Identity Card
+  component:
+    name-code: EIC1023
+    child: EAIC7062
+    color: layer-02
+
+- name-code: EAIC7064
+  name: Connected peers -
+  component:
+    name-code: EIC1020
+    text: Connected peers -
+    variant: heading02
+    font-weight: 600
+    color: primary
+
+- name-code: EAIC7065
+  name: Connected peers -
+  component:
+    name-code: EIC1020
+    text: EAIV7008.peer_count
+    variant: heading02
+    font-weight: 600
+    color: primary
+
+- name-code: EAIC7066
+  name: Connected peers -
+  component:
+    name-code: EIC1012
+    spacing: 6
+    cross-align: center
+    children-components:
+      - EAIC7064
+      - EAIC7065
+
+- name-code: EAIC7067
+  name: Connect By Address Expander
+  component:
+    name-code: EIC1039
+    label: Connect by address
+    expanded: false
+    children-components:
+      - EAIC7013
+      - EAIC7014
+      - EAIC7015
+
+- name-code: EAIC7068
+  name: Peers Card Content
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7066
+      - EAIC7006
+      - EAIC7067
+
+- name-code: EAIC7069
+  name: Peers Card
+  component:
+    name-code: EIC1023
+    child: EAIC7068
+    color: layer-02
+
+- name-code: EAIC7070
+  name: Network Off Message
+  component:
+    name-code: EIC1020
+    text: Your gram is off. Start it to see the network.
+    variant: body01
+    color: on-surface-muted
+    overflow: visible
+
+- name-code: EAIC7071
+  name: Start Node Link
+  component:
+    name-code: EIC1035
+    label: Start it
+    variant: inline
+    on-click: EALC7008
+
+- name-code: EAIC7072
+  name: Network Off Content
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7070
+      - EAIC7071
+
+- name-code: EAIC7073
+  name: Network Off Card
+  component:
+    name-code: EIC1023
+    child: EAIC7072
+    color: layer-02
+
+- name-code: EAIC7074
+  name: Advanced Network Tools
+  component:
+    name-code: EIC1039
+    label: Advanced network tools
+    expanded: false
+    children-components:
+      - EAIC7029
+      - EAIC7030
+      - EAIC7025
+
+- name-code: EAIC7075
+  name: Network Online Content
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7063
+      - EAIC7069
+      - EAIC7074
+
+- name-code: EAIC7076
+  name: Network State Match
+  component:
+    name-code: EIC1036
+    source: EAIV7008.state
+    cases:
+      running: EAIC7075
+      degraded: EAIC7075
+      externallyManaged: EAIC7075
+      starting: EAIC7079
+      stopping: EAIC7079
+      notRunning: EAIC7073
+      failed: EAIC7073
+    default: EAIC7073
+
+- name-code: EAIC7077
+  name: Network Page Content
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7054
+      - EAIC7076
+
+- name-code: EAIC7078
+  name: Network Transition Message
+  component:
+    name-code: EIC1020
+    text: Your gram is changing state. The network will update when it is ready.
+    variant: body01
+    color: on-surface-muted
+    overflow: visible
+
+- name-code: EAIC7079
+  name: Network Transition Card
+  component:
+    name-code: EIC1023
+    child: EAIC7078
+    color: layer-02
+
+# -- MODELS (EAMC7105) ---------------------------------------------------------
+- name-code: EAIC7080
+  name: Models Header
+  component:
+    name-code: EIC1004
+    label: Models serving now
+
+- name-code: EAIC7081
+  name: Models Summary
+  component:
+    name-code: EIC1020
+    text: EAIV7010.eamvt7124
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC7082
+  name: Models By Place Chart
+  component:
+    name-code: EIC1040
+    kind: donut
+    source: EAIV7010.eamvt7125
+    title: Where they run
+    height: 140
+
+- name-code: EAIC7083
+  name: Models List
+  component:
+    name-code: EIC1026
+    source: EAIV7010.eamvt7123
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+- name-code: EAIC7084
+  name: Models Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7080
+      - EAIC7081
+      - EAIC7082
+      - EAIC7083
+
+- name-code: EAIC7085
+  name: Models Card
+  component:
+    name-code: EIC1023
+    child: EAIC7084
+    color: layer-02
+
+# -- SPECIALISTS (EAMC7106) ----------------------------------------------------
+- name-code: EAIC7086
+  name: Specialists Header
+  component:
+    name-code: EIC1004
+    label: Specialists
+
+- name-code: EAIC7087
+  name: Specialists Summary
+  component:
+    name-code: EIC1020
+    text: EAIV7011.eamvt7128
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC7088
+  name: Specialists List
+  component:
+    name-code: EIC1026
+    source: EAIV7011.eamvt7127
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+- name-code: EAIC7089
+  name: Specialists Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7086
+      - EAIC7087
+      - EAIC7088
+
+- name-code: EAIC7090
+  name: Specialists Card
+  component:
+    name-code: EIC1023
+    child: EAIC7089
+    color: layer-02
+
+# -- WHO YOU ARE (EAMC7107) ----------------------------------------------------
+- name-code: EAIC7091
+  name: Identity Header
+  component:
+    name-code: EIC1004
+    label: Who you are
+
+- name-code: EAIC7092
+  name: Identity Summary
+  component:
+    name-code: EIC1020
+    text: EAIV7012.eamvt7131
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC7093
+  name: Identity Issues
+  component:
+    name-code: EIC1026
+    source: EAIV7012.eamvt7132
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+- name-code: EAIC7094
+  name: Identity Facts
+  component:
+    name-code: EIC1026
+    source: EAIV7012.eamvt7130
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+- name-code: EAIC7095
+  name: Identity Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC7091
+      - EAIC7092
+      - EAIC7093
+      - EAIC7094
+
+- name-code: EAIC7096
+  name: Identity Card
+  component:
+    name-code: EIC1023
+    child: EAIC7095
+    color: layer-02

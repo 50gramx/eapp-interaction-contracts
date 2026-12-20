@@ -1,0 +1,382 @@
+﻿# EAMV6001 - StreamRequest (Request payload for AgentService/Stream)
+- name-code: EAMV6001
+  name: Stream Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6001
+      name: persona_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6002
+      name: conversation_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6003
+      name: text
+      type: ELVT1007
+      default: ""
+    # The language the person speaks or writes in, as a BCP 47 tag (hi, hi-Deva,
+    # hi-Latn ...): what they chose in Settings, else the device's language.
+    # The daemon reads it as the turn's language (spokenlang) and fills the
+    # script when the tag leaves it out. Empty = not said; never assumed.
+    - name-code: EAMVT6045
+      name: language
+      type: ELVT1007
+      default: ""
+
+# EAMV6002 - ChatMessage (UI-fed response shape for the chat list)
+#
+# This is the mesh response shape the UI can consume directly, without a
+# separate normalization/folding step in the local capability layer. The
+# generated consumer and daemon wrapper should emit message snapshots in
+# this evolved shape so EAIC6002 can bind them as-is.
+- name-code: EAMV6002
+  name: Chat Message
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6004
+      name: role
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6008
+      name: text
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6009
+      name: ai
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT6010
+      name: persona_id
+      type: ELVT1007
+      default: ""
+    # Where the step that answered ran, in the person's words (see EAMVT6023's
+    # route). It was "local" on every reply, which was true of none of the
+    # replies an iPad received.
+    - name-code: EAMVT6011
+      name: locality
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6012
+      name: grounding
+      type: ELVT1007
+      default: "general_guidance"
+    - name-code: EAMVT6013
+      name: activity
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT6014
+      name: evidence
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT6015
+      name: errors
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT6016
+      name: conversation_id
+      type: ELVT1007
+      default: ""
+    # Tile/card variation (Aha 5). kind = "message" (default bubble) or
+    # "approval" (the Carbon approve/deny card). approval_* fields carry the
+    # pending action so the card can show risk/cost/target and act on it.
+    - name-code: EAMVT6017
+      name: kind
+      type: ELVT1007
+      default: "message"
+    - name-code: EAMVT6018
+      name: approval_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6019
+      name: risk
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6020
+      name: cost
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6021
+      name: target
+      type: ELVT1007
+      default: ""
+    # EAMVT6022 - actions: the decisions this turn is WAITING ON.
+    #
+    # A list of {id, label, kind, action_id, target, authority}. One list,
+    # produced once by the daemon, rendered by every surface: the approve/deny
+    # card in the app's footer AND the buttons under Evo's reply in a gramx
+    # room. Until now an approval could only be acted on from the app — the
+    # footer card read the LOCAL approval store and acted on "the latest
+    # pending" — so the same turn, answered in a room, could DESCRIBE an install
+    # but never OFFER it. The chat deviated purely because its interface was a
+    # post.
+    #
+    # `action_id` is what makes that fixable: an action is ADDRESSED (it names
+    # the approval it acts on) rather than positional. "Latest pending" only ever
+    # worked because the one person who could see it was sitting at the machine;
+    # a post is read by strangers, on phones, days later, with several approvals
+    # outstanding. Authority to TAKE the action stays the gram owner's key, so a
+    # public room may safely SHOW a decision that only one person may take.
+    #
+    # Supersedes EAMVT6017-6021 (the approval-tile fields), which no component
+    # binds today. Those stay for compatibility; new surfaces read this.
+    - name-code: EAMVT6022
+      name: actions
+      type: ELVT1018
+      default: []
+    # EAMVT6023 - steps: WHERE EACH PART OF THIS ANSWER CAME FROM.
+    #
+    # One row per piece of work the answer is made of, in order: Evo's own turn,
+    # then every specialist it consulted (each specialist runs on its own model,
+    # chosen per consult, possibly on another gram). A row is
+    # {who, persona_id, model, engine, route, gram, region, duration_ms,
+    #  cost_uusd, carbon_g, receipt_id, status, why}.
+    # `route` is in the person's words: this gram | your gram | your seat |
+    # gramx | region | open network | hosted. `receipt_id` names the signed
+    # receipt for that step (EAMC6004 opens it). One model rarely answers a
+    # whole reply, so attribution is per step, never a single chip.
+    - name-code: EAMVT6023
+      name: steps
+      type: ELVT1018
+      default: []
+    # EAMVT6024 - turn_id: the id every step's receipt carries as its parent.
+    - name-code: EAMVT6024
+      name: turn_id
+      type: ELVT1007
+      default: ""
+
+# EAMV6007 - Receipt Request: which signed receipt to open.
+- name-code: EAMV6007
+  name: Receipt Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6030
+      name: receipt_id
+      type: ELVT1007
+      default: ""
+
+# EAMV6008 - Receipt View: one signed receipt, as the person reads it.
+#
+# `rows` is {title, subtitle} pairs the panel lists as-is: who served, what
+# model, the units metered, energy and carbon, price, the parent turn, the
+# signer(s). `verified` is the daemon re-checking the signature over the
+# carried signed bytes (invariant 2), and `verify_note` says what it checked.
+- name-code: EAMV6008
+  name: Receipt View
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6031
+      name: receipt_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6032
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6033
+      name: rows
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT6034
+      name: verified
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT6035
+      name: verify_note
+      type: ELVT1007
+      default: ""
+
+# EAMV6009 - Chats Request.
+- name-code: EAMV6009
+  name: Chats Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6036
+      name: scope
+      type: ELVT1007
+      default: ""
+
+# EAMV6010 - Chats: one row per conversation, {id, title, subtitle,
+# updated_at, items, gramx_id, root_post_id, open}. `id` is the
+# conversation_id, so a tapped row resumes it.
+- name-code: EAMV6010
+  name: Chats
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6037
+      name: chats
+      type: ELVT1018
+      default: []
+
+# EAMV6011 - Open Chat Request.
+- name-code: EAMV6011
+  name: Open Chat Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6038
+      name: conversation_id
+      type: ELVT1007
+      default: ""
+
+# EAMV6012 - Opened Chat: the conversation's messages in the EAMV6002 item
+# shape the transcript renders, and the thread it lives in.
+- name-code: EAMV6012
+  name: Opened Chat
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6039
+      name: conversation_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6040
+      name: items
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT6041
+      name: thread
+      type: ELVT1007
+      default: ""
+
+# EAMV6013 - Activity Request.
+- name-code: EAMV6013
+  name: Activity Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6042
+      name: conversation_id
+      type: ELVT1007
+      default: ""
+
+# EAMV6014 - Activity: grouped rows ({type: header, title} then {type: item,
+# id, kind, title, subtitle, status, conversation_id}) for runs, approvals and
+# requests, and a one-line summary shown beside Send.
+- name-code: EAMV6014
+  name: Activity
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6043
+      name: rows
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT6044
+      name: summary
+      type: ELVT1007
+      default: ""
+
+# EAMV6003 - Legacy StreamEvent token chunk (kept for compatibility while
+# consumers/daemon wrappers are migrated to the UI-fed snapshot shape).
+- name-code: EAMV6003
+  name: Token Chunk
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6008
+      name: text
+      type: ELVT1007
+      default: ""
+
+# EAMV6004 - Legacy StreamEvent tool call (compatibility).
+- name-code: EAMV6004
+  name: Tool Call
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6009
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6010
+      name: name
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6011
+      name: input_json
+      type: ELVT1007
+      default: ""
+
+# EAMV6005 - Legacy StreamEvent tool result (compatibility).
+- name-code: EAMV6005
+  name: Tool Result
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6012
+      name: tool_call_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6013
+      name: output_json
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6014
+      name: is_error
+      type: ELVT1002
+      default: false
+
+# EAMV6006 - Legacy StreamEvent completion marker (compatibility).
+- name-code: EAMV6006
+  name: Stream Complete
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6015
+      name: conversation_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6016
+      name: stop_reason
+      type: ELVT1007
+      default: ""
+
+
+# EAMV6015 - Run Steps Request: the run to read and the person asking (by).
+- name-code: EAMV6015
+  name: Run Steps Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6046
+      name: run_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6047
+      name: by
+      type: ELVT1007
+      default: ""
+
+# EAMV6016 - Run Steps Answer: the steps of the run, or why there are none.
+- name-code: EAMV6016
+  name: Run Steps Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT6048
+      name: run_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6049
+      name: status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6050
+      name: steps
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT6051
+      name: tell_user
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT6052
+      name: found
+      type: ELVT1007
+      default: "no"

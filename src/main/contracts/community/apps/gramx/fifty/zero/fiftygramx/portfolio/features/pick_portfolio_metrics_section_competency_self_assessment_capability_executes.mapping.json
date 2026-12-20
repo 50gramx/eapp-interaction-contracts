@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_portfolio_metrics_section_competency_self_assessment_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Portfolio metrics section Competency (self-assessment) capability executes",
+  "capability": "EALC27502",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27468"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27468 is populated",
+    "state": "EAIV27468 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27502",
+    "When capability EALC27502 (Pick Portfolio metrics section Competency (self-assessment)) is invoked": "EALC27502",
+    "Then EAIV27468 (Portfolio metrics Section Key) is not empty": "EAIV27468"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27502"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27468"
+    }
+  ]
+}

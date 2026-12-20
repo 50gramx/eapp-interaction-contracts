@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_definition_of_done_section_definition_of_done_team_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Definition of Done section Definition of Done: team capability executes",
+  "capability": "EALC27433",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27394"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27394 is populated",
+    "state": "EAIV27394 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27433",
+    "When capability EALC27433 (Pick Definition of Done section Definition of Done: team) is invoked": "EALC27433",
+    "Then EAIV27394 (Definition of Done Section Key) is not empty": "EAIV27394"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27433"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27394"
+    }
+  ]
+}

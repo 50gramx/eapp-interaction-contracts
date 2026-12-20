@@ -1,0 +1,12 @@
+- name-code: EAIP42001
+  name: Interpret
+  navigation:
+    heading: Interpret
+    label: Interpret
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT42001
+    - EAIT42002
+    - EAIT42003

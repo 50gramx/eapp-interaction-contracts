@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_product_vision_section_the_problem_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Product Vision section The problem capability executes",
+  "capability": "EALC27266",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27240"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27240 is populated",
+    "state": "EAIV27240 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27266",
+    "When capability EALC27266 (Pick Product Vision section The problem) is invoked": "EALC27266",
+    "Then EAIV27240 (Product Vision Section Key) is not empty": "EAIV27240"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27266"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27240"
+    }
+  ]
+}

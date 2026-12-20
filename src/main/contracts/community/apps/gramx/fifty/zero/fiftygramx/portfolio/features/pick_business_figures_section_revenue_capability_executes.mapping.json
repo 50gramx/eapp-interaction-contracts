@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_business_figures_section_revenue_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Business figures section Revenue capability executes",
+  "capability": "EALC27376",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27332"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27332 is populated",
+    "state": "EAIV27332 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27376",
+    "When capability EALC27376 (Pick Business figures section Revenue) is invoked": "EALC27376",
+    "Then EAIV27332 (Business figures Section Key) is not empty": "EAIV27332"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27376"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27332"
+    }
+  ]
+}

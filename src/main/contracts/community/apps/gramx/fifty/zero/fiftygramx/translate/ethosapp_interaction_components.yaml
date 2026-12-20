@@ -1,0 +1,36 @@
+- name-code: EAIC43001
+  name: Translate Heading
+  component:
+    name-code: EIC1004
+    label: Translate
+- name-code: EAIC43002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Translates text, including Indian languages.
+    variant: body01
+- name-code: EAIC43003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: Text in the language people read.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC43010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Built, and being measured before it opens to everyone.
+    variant: body01
+- name-code: EAIC43020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC43001
+- name-code: EAIC43021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC43002

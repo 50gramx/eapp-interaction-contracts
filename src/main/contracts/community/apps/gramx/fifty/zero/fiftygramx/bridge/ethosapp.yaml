@@ -1,0 +1,15 @@
+# Bridge: the market bridge to outside compute and storage networks (operator fiftygramx.bridge.v1).
+# Every network is NOT CONNECTED today; the screen says so and never shows a price or an order.
+name-code: bridge
+name: Bridge
+org: fiftygramx
+version: 1.0.0
+about: 'Outside compute and storage networks this network could buy from. None is connected yet.'
+icon: hub
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- bridge
+- networks
+- compute

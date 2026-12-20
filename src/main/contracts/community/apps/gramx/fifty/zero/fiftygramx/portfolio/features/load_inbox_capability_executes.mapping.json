@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_inbox_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Inbox capability executes",
+  "capability": "EALC27112",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27111": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27113"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27113 is populated",
+    "state": "EAIV27113 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27111 (Inbox Section) is set to \"test-value\"": "EAIV27111",
+    "When capability EALC27112 (Load Inbox) is invoked": "EALC27112",
+    "Then EAIV27113 (Inbox Answer) is not empty": "EAIV27113"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27111",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27112"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27113"
+    }
+  ]
+}

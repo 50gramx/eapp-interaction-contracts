@@ -1,0 +1,107 @@
+# Elastic pages (v1): load the machines, check a batch window, check admission. Mesh: EAMC72001,
+# EAMC72002, EAMC72003. Nothing here rents a machine.
+
+- name-code: EALC72001
+  name: Ask Evo
+  context:
+    steps:
+    - command: platform-invoke
+      handler: browser.navigate
+      params:
+        url: https://live.50gramx.com/50/epn/epn_agent_chat
+
+- name-code: EALC72002
+  name: How It Works
+  context:
+    steps:
+    - command: platform-invoke
+      handler: browser.navigate
+      params:
+        url: https://50gramx.com/fabric/elastic
+
+- name-code: EALC72003
+  name: Load Machines
+  context:
+    steps:
+    - command: set
+      target: EAIV72001
+      value: {}
+    - command: mesh-invoke
+      error-to: EAIV72016
+      on-error:
+        - command: notify
+          text: EAIV72016
+        - command: return
+      capability: EAMC72001
+      request: EAIV72001
+      assign-to: EAIV72002
+
+- name-code: EALC72004
+  name: Check Batch Window
+  context:
+    steps:
+    - command: set
+      target: EAIV72007
+      value: {}
+    - command: set-map-value
+      target-map: EAIV72007
+      key: EAMVT72005
+      value: EAIV72003
+    - command: set-map-value
+      target-map: EAIV72007
+      key: EAMVT72006
+      value: EAIV72004
+    - command: set-map-value
+      target-map: EAIV72007
+      key: EAMVT72007
+      value: EAIV72005
+    - command: set-map-value
+      target-map: EAIV72007
+      key: EAMVT72008
+      value: EAIV72006
+    - command: mesh-invoke
+      error-to: EAIV72016
+      on-error:
+        - command: notify
+          text: EAIV72016
+        - command: return
+      capability: EAMC72002
+      request: EAIV72007
+      assign-to: EAIV72008
+
+- name-code: EALC72005
+  name: Check Admission
+  context:
+    steps:
+    - command: set
+      target: EAIV72014
+      value: {}
+    - command: set-map-value
+      target-map: EAIV72014
+      key: EAMVT72011
+      value: EAIV72009
+    - command: set-map-value
+      target-map: EAIV72014
+      key: EAMVT72012
+      value: EAIV72010
+    - command: set-map-value
+      target-map: EAIV72014
+      key: EAMVT72013
+      value: EAIV72011
+    - command: set-map-value
+      target-map: EAIV72014
+      key: EAMVT72015
+      value: EAIV72012
+    - command: set-map-value
+      target-map: EAIV72014
+      key: EAMVT72017
+      value: EAIV72013
+    - command: mesh-invoke
+      error-to: EAIV72016
+      on-error:
+        - command: notify
+          text: EAIV72016
+        - command: return
+      capability: EAMC72003
+      request: EAIV72014
+      assign-to: EAIV72015

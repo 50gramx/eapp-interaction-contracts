@@ -1,0 +1,47 @@
+# Elastic pages (v1): home, machines (loads on appear), batch window and admission.
+- name-code: EAIP72001
+  name: Elastic
+  navigation:
+    heading: Elastic
+    label: Elastic
+    order: 12
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT72001
+    - EAIT72002
+    - EAIT72003
+
+- name-code: EAIP72002
+  name: Machines
+  navigation:
+    section: ""
+    label: Machines
+    order: 13
+  on-appear: EALC72003
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT72004
+
+- name-code: EAIP72003
+  name: Batch Window
+  navigation:
+    section: ""
+    label: Batch window
+    order: 14
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT72005
+
+- name-code: EAIP72004
+  name: Admission
+  navigation:
+    section: ""
+    label: Admission
+    order: 15
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT72006

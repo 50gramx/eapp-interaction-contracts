@@ -1,0 +1,338 @@
+# ── Browse offers section ───────────────────────────────────────────────────
+
+- name-code: EAIC13001
+  name: Browse Header
+  component:
+    name-code: EIC1004
+    label: Resource Market
+
+- name-code: EAIC13002
+  name: Filter Input
+  component:
+    name-code: EIC1009
+    hint-text: "Filter: gpu_second, vcpu_second, gb_hour, gb_month, egress_gb, relay_second, kwh, all"
+    text-controller: EALC13002
+
+- name-code: EAIC13003
+  name: Apply Filter Button
+  component:
+    name-code: EIC1006
+    label: Apply Filter
+    on-click: EALC13003
+
+- name-code: EAIC13040
+  name: Min Price Metric
+  component:
+    name-code: EIC1031
+    value: EAIV13003.min_price_utc
+    label: Min price
+    caption: uETC/unit
+
+- name-code: EAIC13041
+  name: Avg Price Metric
+  component:
+    name-code: EIC1031
+    value: EAIV13003.avg_price_utc
+    label: Avg price
+    caption: uETC/unit
+
+- name-code: EAIC13042
+  name: Max Price Metric
+  component:
+    name-code: EIC1031
+    value: EAIV13003.max_price_utc
+    label: Max price
+    caption: uETC/unit
+
+- name-code: EAIC13043
+  name: Offer Count Metric
+  component:
+    name-code: EIC1031
+    value: EAIV13003.offer_count
+    label: Offers
+    caption: matching filter
+    status: primary
+
+- name-code: EAIC13012
+  name: Offers List
+  component:
+    name-code: EIC1026
+    source: EAIV13001
+    item-type: list-item
+    title-field: resource_label
+    subtitle-field: node_did
+    trailing-field: price_utc
+    on-item-tap: EALC13008
+    scrollable: true
+    max-height: 240
+
+- name-code: EAIC13013
+  name: No Offers Label
+  component:
+    name-code: EIC1020
+    text: No offers posted yet. Be the first to post one below.
+    variant: body01
+    align: center
+    color: on-surface-subtle
+
+- name-code: EAIC13014
+  name: Filter Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC13002
+      - EAIC13003
+
+- name-code: EAIC13015
+  name: Price Summary Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC13040
+      - EAIC13041
+
+- name-code: EAIC13016
+  name: Offer Count Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC13042
+      - EAIC13043
+
+# ── Post offer section ───────────────────────────────────────────────────────
+
+- name-code: EAIC13017
+  name: Post Header
+  component:
+    name-code: EIC1004
+    label: Post an Offer
+
+- name-code: EAIC13018
+  name: Post Resource Type Input
+  component:
+    name-code: EIC1009
+    hint-text: "Resource type: gpu_second, vcpu_second, gb_hour, gb_month, egress_gb, relay_second, kwh"
+    text-controller: EALC13004
+
+- name-code: EAIC13019
+  name: Post Capacity Input
+  component:
+    name-code: EIC1009
+    hint-text: Capacity available (units depend on resource type)
+    text-controller: EALC13005
+
+- name-code: EAIC13020
+  name: Post Price Input
+  component:
+    name-code: EIC1009
+    hint-text: Price per unit (uETC)
+    text-controller: EALC13006
+
+- name-code: EAIC13021
+  name: Post Offer Button
+  component:
+    name-code: EIC1006
+    label: Post Offer
+    on-click: EALC13007
+
+- name-code: EAIC13022
+  name: Post Result Label
+  component:
+    name-code: EIC1020
+    text: EAIV13007.id
+    variant: caption01
+    color: positive
+
+- name-code: EAIC13023
+  name: Post Result Error Label
+  component:
+    name-code: EIC1020
+    text: EAIV13007.error
+    variant: caption01
+    color: negative
+
+# ── Rent (place bid) section ─────────────────────────────────────────────────
+
+- name-code: EAIC13024
+  name: Rent Header
+  component:
+    name-code: EIC1004
+    label: Rent Selected Offer
+
+- name-code: EAIC13025
+  name: Selected Resource Label
+  component:
+    name-code: EIC1020
+    text: EAIV13008.resource_label
+    variant: body02
+
+- name-code: EAIC13026
+  name: Selected Node Label
+  component:
+    name-code: EIC1020
+    text: EAIV13008.node_did
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC13027
+  name: Selected Price Label
+  component:
+    name-code: EIC1020
+    text: EAIV13008.price_utc
+    variant: caption01
+    color: primary
+
+- name-code: EAIC13028
+  name: Bid Capacity Input
+  component:
+    name-code: EIC1009
+    hint-text: Requested capacity
+    text-controller: EALC13009
+
+- name-code: EAIC13029
+  name: Bid Max Price Input
+  component:
+    name-code: EIC1009
+    hint-text: Max price per unit (uETC)
+    text-controller: EALC13010
+
+- name-code: EAIC13030
+  name: Bid Duration Input
+  component:
+    name-code: EIC1009
+    hint-text: Duration (seconds)
+    text-controller: EALC13011
+
+- name-code: EAIC13031
+  name: Place Bid Button
+  component:
+    name-code: EIC1006
+    label: Rent This
+    on-click: EALC13012
+
+- name-code: EAIC13032
+  name: Bid Result Label
+  component:
+    name-code: EIC1020
+    text: EAIV13012.match_id
+    variant: caption01
+    color: positive
+
+- name-code: EAIC13033
+  name: Bid Result Error Label
+  component:
+    name-code: EIC1020
+    text: EAIV13012.error
+    variant: caption01
+    color: negative
+
+# ── Dividers ──────────────────────────────────────────────────────────────────
+
+- name-code: EAIC13034
+  name: Browse Divider
+  component:
+    name-code: EIC1025
+    height: 1
+
+- name-code: EAIC13035
+  name: Post Divider
+  component:
+    name-code: EIC1025
+    height: 1
+
+# ── Layout sections ───────────────────────────────────────────────────────────
+
+- name-code: EAIC13036
+  name: Browse Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC13001
+      - EAIC13060
+      - EAIC13061
+      - EAIC13014
+      - EAIC13015
+      - EAIC13016
+      - EAIC13012
+      - EAIC13013
+      - EAIC13034
+
+- name-code: EAIC13037
+  name: Post Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC13017
+      - EAIC13018
+      - EAIC13019
+      - EAIC13020
+      - EAIC13021
+      - EAIC13022
+      - EAIC13023
+      - EAIC13035
+
+- name-code: EAIC13038
+  name: Rent Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC13024
+      - EAIC13025
+      - EAIC13026
+      - EAIC13027
+      - EAIC13028
+      - EAIC13029
+      - EAIC13030
+      - EAIC13031
+      - EAIC13032
+      - EAIC13033
+      - EAIC13062
+
+# ── Design framing (chip + provenance copy + cap footer) ──────────────────────
+- name-code: EAIC13060
+  name: Language Chip
+  component:
+    name-code: EIC1030
+    label: CARBON · instrument
+    status: neutral
+
+- name-code: EAIC13061
+  name: Provenance Copy
+  component:
+    name-code: EIC1020
+    text: Offers gossiped across the mesh. Every one carries provenance, a price floor, and a place — you always know who, where, and how much before anything is spent.
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC13062
+  name: Cap Footer
+  component:
+    name-code: EIC1020
+    text: Spending from any bid stays inside your daily cap, set by you in Settings. Nothing is metered by surprise.
+    variant: caption01
+    color: on-surface-subtle
+
+# ── Carbon Tile wrappers ────────────────────────────────────────────────────
+# Matches Home/Node/Peers/Circle: each top-level section sits in an EIC1023
+# tile (layer-02). Market previously had none — bare EIC1005 groups only.
+
+- name-code: EAIC13070
+  name: Browse Tile
+  component:
+    name-code: EIC1023
+    child: EAIC13036
+    color: layer-02
+
+- name-code: EAIC13071
+  name: Post Tile
+  component:
+    name-code: EIC1023
+    child: EAIC13037
+    color: layer-02
+
+- name-code: EAIC13072
+  name: Rent Tile
+  component:
+    name-code: EIC1023
+    child: EAIC13038
+    color: layer-02

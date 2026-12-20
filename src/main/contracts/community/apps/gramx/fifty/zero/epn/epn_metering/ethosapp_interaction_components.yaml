@@ -1,0 +1,1022 @@
+# ── Summary section ───────────────────────────────────────────────────────────
+
+- name-code: EAIC11001
+  name: Summary Header
+  component:
+    name-code: EIC1004
+    label: Activity Summary
+
+- name-code: EAIC11002
+  name: Earned Metric
+  component:
+    name-code: EIC1031
+    value: EAIV11005.earned_uetc
+    label: Earned (μETC)
+    caption: from peers
+    status: positive
+
+- name-code: EAIC11004
+  name: Spent Metric
+  component:
+    name-code: EIC1031
+    value: EAIV11005.spent_uetc
+    label: Spent (μETC)
+    caption: on peers
+    status: negative
+
+- name-code: EAIC11003
+  name: Inferences Metric
+  component:
+    name-code: EIC1031
+    value: EAIV11005.inferences_served
+    label: Inferences served
+    # NOT "owed 0.00 EC, always" any more. That caption was the old promise that
+    # a gram's own inference is free — the assumption this system has dropped:
+    # inference is priced whoever asked for it, and self-consumption is settled
+    # by the periodic credit-back rather than by being worth nothing. This
+    # counter is how MUCH work was done; what it cost is the Inference row of
+    # the Activity Summary.
+    caption: served on this gram's own hardware
+    status: positive
+
+- name-code: EAIC11051
+  name: Summary Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC11003
+      - EAIC11002
+      - EAIC11004
+
+# Per-resource TOTALS — the summary is the aggregation, one row per RESOURCE
+# NETWORK ("how much of each have I used, ever"). This is distinct from the
+# ledger below, which is the itemised statement of individual receipts.
+# Source: epn.metering.summary's resource_summary, from GET /v1/metering
+# aggregated by the daemon (payment.Summarize). All 8 networks are always
+# present, even at zero — a network nobody has used yet reads "not yet
+# metered", never a blank row.
+- name-code: EAIC11096
+  name: Resource Totals Table
+  component:
+    name-code: EIC1032
+    source: EAIV11005.resource_summary
+    columns:
+      - Resource
+      - Total
+      - Earned
+      - Spent
+    fields:
+      - resource
+      - total
+      - earned
+      - spent
+    empty-message: No resource networks configured on this gram.
+
+- name-code: EAIC11010
+  name: Refresh Button
+  component:
+    name-code: EIC1008
+    label: Refresh
+    on-click: EALC11002
+
+- name-code: EAIC11011
+  name: Summary Divider
+  component:
+    name-code: EIC1025
+    height: 1
+
+- name-code: EAIC11012
+  name: Summary Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC11001
+      - EAIC11060
+      - EAIC11051
+      - EAIC11096
+      - EAIC11061
+      - EAIC11063
+      - EAIC11062
+      - EAIC11010
+      - EAIC11011
+
+# ── Ledger section: THE STATEMENT ───────────────────────────────────────────────
+# A bank statement, not a summary — one row per RECEIPT, newest first, not per
+# resource type. The totals live in Activity Summary (EAIC11096) above; this
+# answers "what actually happened, and when", the way a bank statement lists
+# transactions rather than only a balance.
+#
+# Source: epn.metering.summary's meter_rows, built from GET /v1/metering's
+# `recent` tail (the daemon's persisted, signed receipts — payment.ReceiptStore).
+# Each receipt was signed, hash-chained, and — until the store existed — kept
+# only in RAM and then lost on restart; this is that evidence, finally durable
+# and finally readable.
+#
+# Empty is a true and complete state, not an error: a node that has not yet
+# lent or borrowed a cross-node resource has no statement lines, same as a bank
+# account before its first transaction.
+
+- name-code: EAIC11090
+  name: Ledger Header
+  component:
+    name-code: EIC1004
+    label: What Ran
+
+- name-code: EAIC11091
+  name: Ledger Table
+  component:
+    name-code: EIC1032
+    source: EAIV11005.meter_rows
+    columns:
+      - When
+      - Operator
+      - What ran
+      - Quantity
+      - Direction
+      - Value
+    fields:
+      - when
+      - operator
+      - what
+      - qty
+      - who
+      - amt
+    empty-message: Nothing metered yet. Every receipt between grams shows up here as it happens.
+
+# EAIC11077 (Local Receipts Metric) and EAIC11078 (Local Receipt Hash Label)
+# are removed. They read EAIV11005.local_inference_receipts /
+# .local_inference_last_hash — a separate "local inference" receipt chain that
+# no longer exists: inference this gram serves itself is now an ordinary priced
+# gpu_second receipt, counted in the Inference row of the Activity Summary and
+# itemised in the ledger below like every other resource. Those two fields are
+# gone from the daemon, so these components would have rendered a permanent
+# "0" and an empty hash under a caption promising proof — which is what they
+# were already doing, for months, while the receipts they claimed to prove were
+# never being written at all.
+
+- name-code: EAIC11093
+  name: Ledger Divider
+  component:
+    name-code: EIC1025
+    height: 1
+
+- name-code: EAIC11094
+  name: Ledger Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC11090
+      - EAIC11091
+      - EAIC11093
+
+# ── Resource section ──────────────────────────────────────────────────────────
+
+- name-code: EAIC11013
+  name: Resources Header
+  component:
+    name-code: EIC1004
+    label: Gram resources
+
+- name-code: EAIC11014
+  name: GPU Class Label
+  component:
+    name-code: EIC1020
+    text: EAIV11004.gpu_class
+    variant: body01
+
+- name-code: EAIC11015
+  name: VRAM Label
+  component:
+    name-code: EIC1020
+    text: EAIV11004.vram_gib
+    variant: body01
+
+- name-code: EAIC11016
+  name: vCPU Label
+  component:
+    name-code: EIC1020
+    text: EAIV11004.vcpu
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11017
+  name: RAM Label
+  component:
+    name-code: EIC1020
+    text: EAIV11004.ram_gib
+    variant: caption01
+    color: on-surface-subtle
+
+# ── Multi-network resource snapshot (WU-G.7.2) ────────────────────────────────
+
+- name-code: EAIC11029
+  name: RAM Pool Label
+  component:
+    name-code: EIC1020
+    text: EAIV11004.ram_pool_gib
+    variant: body01
+
+- name-code: EAIC11030
+  name: RAM Pool Caption
+  component:
+    name-code: EIC1020
+    text: GiB shareable RAM pool
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11031
+  name: vCPU Seconds Label
+  component:
+    name-code: EIC1020
+    text: EAIV11004.vcpu_seconds
+    variant: body01
+
+- name-code: EAIC11032
+  name: vCPU Seconds Caption
+  component:
+    name-code: EIC1020
+    text: vCPU-seconds/hour available
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11033
+  name: Storage Tiers Label
+  component:
+    name-code: EIC1020
+    text: EAIV11004.storage_block_gib
+    variant: body01
+
+- name-code: EAIC11034
+  name: Storage Tiers Caption
+  component:
+    name-code: EIC1020
+    text: GiB block storage to lend
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11035
+  name: Egress Label
+  component:
+    name-code: EIC1020
+    text: EAIV11004.egress_gbps
+    variant: body01
+
+- name-code: EAIC11036
+  name: Egress Caption
+  component:
+    name-code: EIC1020
+    text: Gb/s egress bandwidth
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11037
+  name: Energy Rate Label
+  component:
+    name-code: EIC1020
+    text: EAIV11004.energy_kwh_rate
+    variant: body01
+
+- name-code: EAIC11038
+  name: Energy Rate Caption
+  component:
+    name-code: EIC1020
+    text: kWh/hour estimated draw (EAIV11004.energy_source)
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11018
+  name: Resources Divider
+  component:
+    name-code: EIC1025
+    height: 1
+
+- name-code: EAIC11019
+  name: Resources Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC11013
+      - EAIC11014
+      - EAIC11015
+      - EAIC11016
+      - EAIC11017
+      - EAIC11029
+      - EAIC11030
+      - EAIC11031
+      - EAIC11032
+      - EAIC11033
+      - EAIC11034
+      - EAIC11035
+      - EAIC11036
+      - EAIC11037
+      - EAIC11038
+      - EAIC11018
+
+# Payment-channel detail and wallet balance are deliberately NOT duplicated
+# here — they're epn_wallet's job (Balance/Channels/Open Channel/Settle
+# sections already live there). The design's Metering screen has no
+# channels table or balance card either; this page is the ledger + summary
+# only.
+
+# ── Spend cap reached notice ──────────────────────────────────────────────────
+# WARNING: Currently shows static text. To become reactive, the daemon's
+# epn.metering.summary handler must add:
+#   - cap_reached: bool (computed from spent_uetc >= max_per_hour_uetc)
+#   - max_per_hour_uetc: the configured spend cap (or derive from epn_settings)
+# Then bind visibility to EAIV11005.cap_reached and show actual cap value.
+
+- name-code: EAIC11063
+  name: Spend Cap Reached Notice
+  component:
+    name-code: EIC1033
+    kind: caution
+    title: Spend cap reached
+    body: Your hourly spend limit has been reached. New resource consumption will be blocked until the cap resets. See Settings > Spend Limits to adjust.
+
+# ── Design framing (chip + FREE·LOCAL + free-tier footer) ─────────────────────
+- name-code: EAIC11060
+  name: Language Chip
+  component:
+    name-code: EIC1030
+    label: CARBON · instrument
+    status: neutral
+
+- name-code: EAIC11061
+  name: Free Local Badge
+  component:
+    name-code: EIC1030
+    label: FREE · LOCAL
+    status: positive
+
+- name-code: EAIC11062
+  name: Free Tier Footer
+  component:
+    name-code: EIC1020
+    text: Your own resource is always free. Only consuming a peer's resource is ever metered — and you see it here before, during, and after.
+    variant: caption01
+    color: on-surface-subtle
+
+# ── Carbon Tile wrappers ────────────────────────────────────────────────────
+# Every other EP&N carbon eApp (Home, Node, Peers, Circle) wraps each
+# top-level section in an EIC1023 tile (layer-02) — that's what gives Carbon
+# pages their flat, bordered, layered surfaces. Metering's sections had no
+# tile at all (rendered as bare ungrouped EIC1005 groups). These wrap the
+# existing sections without changing any of their content.
+
+- name-code: EAIC11080
+  name: Summary Tile
+  component:
+    name-code: EIC1023
+    child: EAIC11012
+    color: layer-02
+
+- name-code: EAIC11095
+  name: Ledger Tile
+  component:
+    name-code: EIC1023
+    child: EAIC11094
+    color: layer-02
+
+- name-code: EAIC11082
+  name: Resources Tile
+  component:
+    name-code: EIC1023
+    child: EAIC11019
+    color: layer-02
+
+# ── Sessions section: PER-SESSION DRILL-DOWN ────────────────────────────────
+# "per resource core type one row... link to operator... per resource/operator
+# to be per session ledger... live metering for sessions which are ongoing."
+# The daemon's payment/statement layer keeps that granularity — a vcpu_second
+# receipt and a gb_hour receipt are genuinely different resource networks,
+# signed and priced separately, and stay separate records on disk and on the
+# gramx. But a SESSION is one continuous run of one operator's pod touching
+# several resources at once — showing three near-identical rows for one
+# thing that is happening was small-record noise, not detail. This list is
+# grouped back to one row per (operator, session); the resource-by-resource
+# breakdown is still all there, just inside that one row's detail.
+#
+# Source: epn.metering.summary's `sessions`, from GET /v1/metering's `sessions`
+# array (api.SessionRow — merges payment.SummarizeBySession's signed totals,
+# K8sResourceMeter.Sessions()'s live state, and the StatementIndex's publish
+# outcomes), grouped client-side. Reusing EIC1026 (not EIC1032): the ledger
+# table has no on-row-tap (documented in EPN_DESIGN_BACKLOG.md; epn_circle's
+# Roster List made the same choice for the same reason).
+
+- name-code: EAIC11142
+  name: Sessions Header
+  component:
+    name-code: EIC1004
+    label: Sessions
+
+- name-code: EAIC11141
+  name: Sessions List
+  component:
+    name-code: EIC1026
+    source: EAIV11005.sessions
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC11003
+
+# ── Selected Session detail card — one value + caption row per field ────────
+# Operator/deployment/pod identify WHO got metered. Resources is a multi-line
+# breakdown (one line per resource network this session touched — quantity,
+# receipts, cost) so the accounting stays per-resource-type even though the
+# row above doesn't. Publish Status is the same shape, one line per resource,
+# showing whether its signed statement actually reached the gramx.
+
+- name-code: EAIC11100
+  name: Selected Session ID Value
+  component:
+    name-code: EIC1020
+    text: EAIV11010
+    variant: code01
+    middle-ellipsis: true
+    prefix-chars: 10
+    suffix-chars: 6
+    code-surface: true
+- name-code: EAIC11101
+  name: Selected Session ID Caption
+  component:
+    name-code: EIC1020
+    text: Session ID
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11102
+  name: Selected Session Operator Value
+  component:
+    name-code: EIC1020
+    text: EAIV11011
+    variant: body01
+- name-code: EAIC11103
+  name: Selected Session Operator Caption
+  component:
+    name-code: EIC1020
+    text: Operator — who got this metered
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11104
+  name: Selected Session Deployment Value
+  component:
+    name-code: EIC1020
+    text: EAIV11012
+    variant: body01
+- name-code: EAIC11105
+  name: Selected Session Deployment Caption
+  component:
+    name-code: EIC1020
+    text: Deployment
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11108
+  name: Selected Session Pod Value
+  component:
+    name-code: EIC1020
+    text: EAIV11013
+    variant: body01
+- name-code: EAIC11109
+  name: Selected Session Pod Caption
+  component:
+    name-code: EIC1020
+    text: Pod
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11114
+  name: Selected Session Receipts Value
+  component:
+    name-code: EIC1020
+    text: EAIV11014
+    variant: body01
+- name-code: EAIC11115
+  name: Selected Session Receipts Caption
+  component:
+    name-code: EIC1020
+    text: Signed receipts (all resources)
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11116
+  name: Selected Session Amount Value
+  component:
+    name-code: EIC1020
+    text: EAIV11015
+    variant: body01
+- name-code: EAIC11117
+  name: Selected Session Amount Caption
+  component:
+    name-code: EIC1020
+    text: Total amount (μETC, all resources)
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11118
+  name: Selected Session When Value
+  component:
+    name-code: EIC1020
+    text: EAIV11016
+    variant: body01
+- name-code: EAIC11119
+  name: Selected Session When Caption
+  component:
+    name-code: EIC1020
+    text: When — started, and ongoing if still live
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11124
+  name: Selected Session Status Badge
+  component:
+    name-code: EIC1030
+    label: EAIV11017
+    status: neutral
+- name-code: EAIC11125
+  name: Selected Session Status Caption
+  component:
+    name-code: EIC1020
+    text: Status — running, metered, or published to the gramx
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11160
+  name: Selected Session Resources Value
+  component:
+    name-code: EIC1020
+    text: EAIV11018
+    variant: body01
+- name-code: EAIC11161
+  name: Selected Session Resources Caption
+  component:
+    name-code: EIC1020
+    text: Resource breakdown — one line per resource network
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11162
+  name: Selected Session Publish Status Value
+  component:
+    name-code: EIC1020
+    text: EAIV11019
+    variant: body01
+- name-code: EAIC11163
+  name: Selected Session Publish Status Caption
+  component:
+    name-code: EIC1020
+    text: Statement publish status — has this session's proof reached the gramx
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11132
+  name: Selected Session Replica Peers Value
+  component:
+    name-code: EIC1020
+    text: EAIV11020
+    variant: body01
+    middle-ellipsis: true
+    prefix-chars: 24
+    suffix-chars: 12
+- name-code: EAIC11133
+  name: Selected Session Replica Peers Caption
+  component:
+    name-code: EIC1020
+    text: Replicated to (gramx peers)
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11136
+  name: Selected Session Detail Fields
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC11100
+      - EAIC11101
+      - EAIC11102
+      - EAIC11103
+      - EAIC11104
+      - EAIC11105
+      - EAIC11108
+      - EAIC11109
+      - EAIC11114
+      - EAIC11115
+      - EAIC11116
+      - EAIC11117
+      - EAIC11118
+      - EAIC11119
+      - EAIC11124
+      - EAIC11125
+      - EAIC11160
+      - EAIC11161
+      - EAIC11162
+      - EAIC11163
+      - EAIC11132
+      - EAIC11133
+
+- name-code: EAIC11137
+  name: Selected Session Detail Header
+  component:
+    name-code: EIC1004
+    label: Session Detail
+
+- name-code: EAIC11138
+  name: Selected Session Detail Card
+  component:
+    name-code: EIC1023
+    color: layer-01
+    child: EAIC11139
+
+- name-code: EAIC11139
+  name: Selected Session Detail Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC11137
+      - EAIC11136
+
+- name-code: EAIC11140
+  name: No Session Selected Note
+  component:
+    name-code: EIC1020
+    text: Tap a session above to see its full detail — operator, deployment, pod, per-resource breakdown, cost, and whether its signed statement has reached the gramx.
+    variant: caption01
+    color: on-surface-subtle
+
+# Matches an explicit "selected"/"none" enum (EAIV11021), not the raw session
+# id — EIC1036 needs fixed case values (same reasoning as epn_circle's
+# Selection Match, EAIC15037).
+- name-code: EAIC11150
+  name: Session Selection Match
+  component:
+    name-code: EIC1036
+    source: EAIV11021
+    cases:
+      selected: EAIC11138
+      none: EAIC11140
+    default: EAIC11140
+
+- name-code: EAIC11151
+  name: Sessions Divider
+  component:
+    name-code: EIC1025
+    height: 1
+
+- name-code: EAIC11152
+  name: Sessions Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC11142
+      - EAIC11141
+      - EAIC11150
+      - EAIC11151
+
+- name-code: EAIC11153
+  name: Sessions Tile
+  component:
+    name-code: EIC1023
+    child: EAIC11152
+    color: layer-02
+
+# ── Turns: every turn and every step of it, where it ran ────────────────────
+# One row per turn (a message to Evo, a Claude Code session, work another gram
+# asked of this one); tap one for its steps, each from its signed receipt:
+# model, where it ran, CPU, energy, carbon, tokens, bytes, outside charge.
+
+- name-code: EAIC11164
+  name: Turns Header
+  component:
+    name-code: EIC1004
+    label: Turns
+
+- name-code: EAIC11165
+  name: Turns Summary
+  component:
+    name-code: EIC1020
+    text: EAIV11023.eamvt11003
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11166
+  name: Turns List
+  component:
+    name-code: EIC1026
+    source: EAIV11023.eamvt11002
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC11004
+
+- name-code: EAIC11167
+  name: Turn Title
+  component:
+    name-code: EIC1020
+    text: EAIV11025.eamvt11005
+    variant: heading02
+
+- name-code: EAIC11168
+  name: Turn Summary
+  component:
+    name-code: EIC1020
+    text: EAIV11025.eamvt11007
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC11169
+  name: Turn Steps
+  component:
+    name-code: EIC1026
+    source: EAIV11025.eamvt11006
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+# Charts (EIC1040, Carbon): compute per day by where it ran, the share of
+# each place, and what was paid outside, per day.
+- name-code: EAIC11173
+  name: Compute By Place Chart
+  component:
+    name-code: EIC1040
+    kind: stacked-bar
+    source: EAIV11023.eamvt11008
+    x-field: label
+    series-fields: own,seat,network
+    title: Steps by where they ran
+    height: 170
+
+- name-code: EAIC11174
+  name: Where It Ran Chart
+  component:
+    name-code: EIC1040
+    kind: donut
+    source: EAIV11023.eamvt11009
+    title: Share of steps
+    height: 150
+
+- name-code: EAIC11175
+  name: Outside Cost Chart
+  component:
+    name-code: EIC1040
+    kind: area
+    source: EAIV11023.eamvt11010
+    title: Paid outside per day
+    unit: $
+    height: 130
+
+- name-code: EAIC11176
+  name: Turns Charts Row
+  component:
+    name-code: EIC1012
+    distribute: true
+    stack-below: 520
+    children-components:
+      - EAIC11174
+      - EAIC11175
+
+- name-code: EAIC11177
+  name: Steps Today Tile
+  component:
+    name-code: EIC1031
+    value: EAIV11023.eamvt11011.0.value
+    label: Steps today
+
+- name-code: EAIC11178
+  name: CPU Today Tile
+  component:
+    name-code: EIC1031
+    value: EAIV11023.eamvt11011.1.value
+    label: vCPU-s today
+
+- name-code: EAIC11179
+  name: Outside Today Tile
+  component:
+    name-code: EIC1031
+    value: EAIV11023.eamvt11011.2.value
+    label: Paid outside today
+
+- name-code: EAIC11180
+  name: Steps Week Tile
+  component:
+    name-code: EIC1031
+    value: EAIV11023.eamvt11011.3.value
+    label: Steps, 7 days
+
+- name-code: EAIC11181
+  name: Turn Tiles Row
+  component:
+    name-code: EIC1012
+    distribute: true
+    stack-below: 420
+    children-components:
+      - EAIC11177
+      - EAIC11178
+      - EAIC11179
+      - EAIC11180
+
+- name-code: EAIC11170
+  name: Turns Divider
+  component:
+    name-code: EIC1025
+    height: 1
+
+- name-code: EAIC11171
+  name: Turns Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC11164
+      - EAIC11165
+      - EAIC11181
+      - EAIC11173
+      - EAIC11176
+      - EAIC11166
+      - EAIC11170
+      - EAIC11167
+      - EAIC11168
+      - EAIC11169
+
+- name-code: EAIC11172
+  name: Turns Tile
+  component:
+    name-code: EIC1023
+    child: EAIC11171
+    color: layer-02
+
+# ── ACROSS YOUR GRAMS AND BRANDS (17 Nov 2026) ─────────────────────────────
+# What every operator used, summed over the grams of a scope: this gram, all
+# the person's grams, or a brand (a gramx: its domain, or its grams' names).
+# The scope picked here is kept as the person's, so every page follows it.
+# Fields from EAMC11003 (epn-daemon internal/cmd/usage_view.go).
+- name-code: EAIC11200
+  name: Usage Header
+  component:
+    name-code: EIC1004
+    label: Across your grams
+
+- name-code: EAIC11201
+  name: Usage Scope Label
+  component:
+    name-code: EIC1020
+    text: EAIV11027.eamvt11023
+    variant: heading02
+
+- name-code: EAIC11202
+  name: Usage Scopes
+  component:
+    name-code: EIC1026
+    source: EAIV11027.eamvt11024
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC11005
+    empty-message: Only this gram so far
+
+- name-code: EAIC11203
+  name: Usage Summary
+  component:
+    name-code: EIC1020
+    text: EAIV11027.eamvt11025
+    variant: body01
+
+- name-code: EAIC11204
+  name: Usage Insights
+  component:
+    name-code: EIC1020
+    text: EAIV11027.eamvt11026
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC11205
+  name: Jobs By Day Chart
+  component:
+    name-code: EIC1040
+    kind: stacked-bar
+    source: EAIV11027.eamvt11029
+    x-field: label
+    series-fields: done,failed,interrupted
+    title: Jobs per day (done, failed, interrupted)
+    height: 170
+
+- name-code: EAIC11206
+  name: Served By Day Chart
+  component:
+    name-code: EIC1040
+    kind: bar
+    source: EAIV11027.eamvt11030
+    title: GB served per day
+    unit: GB
+    height: 150
+
+- name-code: EAIC11207
+  name: By Operator Chart
+  component:
+    name-code: EIC1040
+    kind: donut
+    source: EAIV11027.eamvt11033
+    title: Job hours this week, by operator
+    height: 140
+
+- name-code: EAIC11208
+  name: By Gram Chart
+  component:
+    name-code: EIC1040
+    kind: bar
+    source: EAIV11027.eamvt11031
+    title: GB served this week, by gram
+    unit: GB
+    height: 140
+
+- name-code: EAIC11209
+  name: Usage Charts Row
+  component:
+    name-code: EIC1012
+    distribute: true
+    weights: [1, 1]
+    stack-below: 672
+    children-components:
+      - EAIC11207
+      - EAIC11208
+
+- name-code: EAIC11210
+  name: Operators Header
+  component:
+    name-code: EIC1020
+    text: Operators (tap one to look inside)
+    variant: label01
+    color: on-surface-muted
+
+- name-code: EAIC11211
+  name: Usage Operators
+  component:
+    name-code: EIC1026
+    source: EAIV11027.eamvt11028
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC11006
+    empty-message: No operator work recorded yet
+
+- name-code: EAIC11212
+  name: Grams Header
+  component:
+    name-code: EIC1020
+    text: Grams in this scope
+    variant: label01
+    color: on-surface-muted
+
+- name-code: EAIC11213
+  name: Usage Grams
+  component:
+    name-code: EIC1026
+    source: EAIV11027.eamvt11032
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    empty-message: No gram answered
+
+- name-code: EAIC11214
+  name: Jobs Header
+  component:
+    name-code: EIC1020
+    text: Recent jobs
+    variant: label01
+    color: on-surface-muted
+
+- name-code: EAIC11215
+  name: Usage Jobs
+  component:
+    name-code: EIC1026
+    source: EAIV11027.eamvt11034
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    empty-message: No jobs yet
+
+- name-code: EAIC11216
+  name: Usage Section
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC11200
+      - EAIC11201
+      - EAIC11202
+      - EAIC11203
+      - EAIC11204
+      - EAIC11205
+      - EAIC11206
+      - EAIC11209
+      - EAIC11210
+      - EAIC11211
+      - EAIC11212
+      - EAIC11213
+      - EAIC11214
+      - EAIC11215

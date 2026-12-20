@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_portfolio_metrics_targets_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Portfolio metrics Targets capability executes",
+  "capability": "EALC27512",
+  "inputs": {
+    "EAIV27467": "test-value",
+    "EAIV27473": "test-value",
+    "EAIV27474": "test-value",
+    "EAIV27475": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27472": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27466"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27466 is populated",
+    "state": "EAIV27466 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27467 (Portfolio metrics Id) is set to \"test-value\"": "EAIV27467",
+    "And EAIV27473 (Portfolio metrics Targets Target velocity (points per sprint)) is set to \"test-value\"": "EAIV27473",
+    "And EAIV27474 (Portfolio metrics Targets Target predictability (percent)) is set to \"test-value\"": "EAIV27474",
+    "And EAIV27475 (Portfolio metrics Targets Owner) is set to \"test-value\"": "EAIV27475",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27472 (Portfolio metrics Revision) is set to \"test-value\"": "EAIV27472",
+    "When capability EALC27512 (Save Portfolio metrics Targets) is invoked": "EALC27512",
+    "Then EAIV27466 (Portfolio metrics Saved) is not empty": "EAIV27466"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27467",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27473",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27474",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27475",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27472",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27512"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27466"
+    }
+  ]
+}

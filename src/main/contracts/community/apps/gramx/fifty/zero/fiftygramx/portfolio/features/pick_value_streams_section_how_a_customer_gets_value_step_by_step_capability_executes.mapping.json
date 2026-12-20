@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_value_streams_section_how_a_customer_gets_value_step_by_step_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Value streams section How a customer gets value, step by step capability executes",
+  "capability": "EALC27468",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27426"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27426 is populated",
+    "state": "EAIV27426 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27468",
+    "When capability EALC27468 (Pick Value streams section How a customer gets value, step by step) is invoked": "EALC27468",
+    "Then EAIV27426 (Value streams Section Key) is not empty": "EAIV27426"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27468"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27426"
+    }
+  ]
+}

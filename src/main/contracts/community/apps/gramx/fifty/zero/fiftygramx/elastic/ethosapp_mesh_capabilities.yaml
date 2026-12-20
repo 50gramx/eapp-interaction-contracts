@@ -1,0 +1,40 @@
+# ELASTIC, CONTRACT v1 (10 Dec 2026): the elastic operator's doors, each named by its EAMC72nnn code.
+# Served by the elastic operator (epn-operators-private operators/elastic/v1, version 1).
+# Field names are the operator's own argument and answer names (no renaming at the door).
+# Read only: nothing here rents a machine or moves money.
+
+# EAMC72001 - Machines: the elastic operator's elastic.size door (sizing for the person's grams).
+- name-code: EAMC72001
+  name: Machines
+  operator: elastic.size
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC72001
+    expects: EAMV72001
+    returns: EAMV72002
+
+# EAMC72002 - Batch Window: the elastic operator's elastic.batch door (is waiting work worth waking capacity).
+- name-code: EAMC72002
+  name: Batch Window
+  operator: elastic.batch
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC72002
+    expects: EAMV72003
+    returns: EAMV72004
+
+# EAMC72003 - Admission: the elastic operator's elastic.admit door (may a box be rented for a job, and why).
+- name-code: EAMC72003
+  name: Admission
+  operator: elastic.admit
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC72003
+    expects: EAMV72005
+    returns: EAMV72006

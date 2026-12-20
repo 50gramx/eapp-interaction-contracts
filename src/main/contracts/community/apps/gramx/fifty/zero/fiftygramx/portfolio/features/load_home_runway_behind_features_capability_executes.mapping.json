@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_home_runway_behind_features_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Home Runway behind features capability executes",
+  "capability": "EALC28827",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28873"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28873 is populated",
+    "state": "EAIV28873 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC28827 (Load Home Runway behind features) is invoked": "EALC28827",
+    "Then EAIV28873 (Home Runway behind features Answer) is not empty": "EAIV28873"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28827"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28873"
+    }
+  ]
+}

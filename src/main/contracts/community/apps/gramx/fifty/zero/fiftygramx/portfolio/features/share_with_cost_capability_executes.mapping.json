@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_share_with_cost_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Share With Cost capability executes",
+  "capability": "EALC27117",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27114": "test-value",
+    "EAIV27115": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27117"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27117 is populated",
+    "state": "EAIV27117 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27114 (Share Audience) is set to \"test-value\"": "EAIV27114",
+    "And EAIV27115 (Share Expires) is set to \"test-value\"": "EAIV27115",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27117 (Share With Cost) is invoked": "EALC27117",
+    "Then EAIV27117 (Share Answer) is not empty": "EAIV27117"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27114",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27115",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27117"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27117"
+    }
+  ]
+}

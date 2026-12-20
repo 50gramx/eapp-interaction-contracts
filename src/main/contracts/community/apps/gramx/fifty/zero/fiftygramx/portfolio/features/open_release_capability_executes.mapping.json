@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_release_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Release capability executes",
+  "capability": "EALC27102",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27094"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27094 is populated",
+    "state": "EAIV27094 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27102",
+    "When capability EALC27102 (Open Release) is invoked": "EALC27102",
+    "Then EAIV27094 (Release Id) is not empty": "EAIV27094"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27102"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27094"
+    }
+  ]
+}

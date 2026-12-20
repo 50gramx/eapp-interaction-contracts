@@ -1,0 +1,835 @@
+# Load Circle status on page appear and derive the initial wizard state from
+# it, so reopening the app lands on the right tile instead of always "off".
+- name-code: EALC15001
+  name: Init Page
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.circle.status
+        assign-to: EAIV15001
+      - command: get-map-value
+        target-map: EAIV15001
+        key: enabled
+        assign-to: EAIV15013
+      - command: get-map-value
+        target-map: EAIV15001
+        key: members
+        assign-to: EAIV15011
+      - command: get-map-value
+        target-map: EAIV15001
+        key: member_count
+        assign-to: EAIV15012
+      - command: if
+        condition:
+          - EAIV15013
+          - equals
+          - true
+        then:
+          - command: if
+            condition:
+              - EAIV15012
+              - greater-than
+              - 0
+            then:
+              - command: set
+                target: EAIV15002
+                value: "active"
+            else:
+              - command: set
+                target: EAIV15002
+                value: "setup"
+        else:
+          - command: set
+            target: EAIV15002
+            value: "off"
+      # SA-RING-RECIPROCITY-GAP: load the most recent "you were added" notice
+      # and derive whether the banner tile shows, regardless of wizard state.
+      - command: platform-invoke
+        handler: epn.circle.notifications.latest
+        assign-to: EAIV15018
+      - command: get-map-value
+        target-map: EAIV15018
+        key: has_notification
+        assign-to: EAIV15020
+      - command: if
+        condition:
+          - EAIV15020
+          - equals
+          - true
+        then:
+          - command: set
+            target: EAIV15019
+            value: "show"
+        else:
+          - command: set
+            target: EAIV15019
+            value: "hide"
+      - command: mesh-invoke
+        capability: EAMC15001
+        request: EAIV15024
+        assign-to: EAIV15025
+      # ONE GRAMX IN FRONT OF YOU (backlog K2): open the home gramx on arrival;
+      # an empty id is the home gramx on the gram.
+      - command: mesh-invoke
+        capability: EAMC15002
+        request: EAIV15026
+        assign-to: EAIV15027
+
+# "Start a Circle" — enables the trusted ring on the daemon (still empty —
+# this device only) and moves to Setup so the operator can add the first
+# member. Assumes daemon endpoint epn.circle.enable exists — see report.
+- name-code: EALC15002
+  name: Start Circle
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.circle.enable
+        assign-to: EAIV15014
+      - command: platform-invoke
+        handler: epn.circle.status
+        assign-to: EAIV15001
+      - command: set
+        target: EAIV15002
+        value: "setup"
+
+# Return the paste-a-DID TextEditingController.
+- name-code: EALC15003
+  name: Get Add DID Controller
+  context:
+    returns:
+      type: ELVT1001
+    steps:
+      - command: return
+        value: EAIV15004
+
+# Enter the Adding tile from Setup (first member) — return state is "setup".
+- name-code: EALC15004
+  name: Begin Add Member From Setup
+  context:
+    steps:
+      - command: set
+        target: EAIV15003
+        value: "setup"
+      - command: set
+        target: EAIV15002
+        value: "adding"
+      - command: set
+        target: EAIV15005
+        value: ""
+
+# Enter the Adding tile from the Active roster (additional member) — return
+# state is "active".
+- name-code: EALC15012
+  name: Begin Add Member From Active
+  context:
+    steps:
+      - command: set
+        target: EAIV15003
+        value: "active"
+      - command: set
+        target: EAIV15002
+        value: "adding"
+      - command: set
+        target: EAIV15005
+        value: ""
+
+# Submit the pasted DID as a member. No local format check — confirmed live
+# (2026-06-21) that string-substring on EAIV15004 (a TextEditingController/
+# ELVT1001, not a plain string) does not do what it looks like it does: the
+# one real string-substring precedent in this repo (the calculator eApp)
+# only ever operates on a plain ELVT1007 string, never a controller. Rather
+# than chase a second unproven workaround, this follows the KYC email flow's
+# own precedent exactly (EALC12024 in epn_settings): no client-side
+# validation at all, pass the controller straight through, and surface
+# whatever epn.circle.add's real server-side check returns via {error: "..."}.
+#
+# role is a literal here, not a variable — SA-RBAC-3's two add buttons each
+# call their own capability with a fixed role rather than sharing one
+# capability plus a role-selector variable, since that would need an extra
+# state variable for no real benefit (two buttons that always mean the same
+# thing are simpler than one button whose meaning depends on a side state).
+- name-code: EALC15005
+  name: Submit Add Member As Member
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.circle.add
+        params:
+          did: EAIV15004
+          role: "member"
+        assign-to: EAIV15007
+      - command: get-map-value
+        target-map: EAIV15007
+        key: error
+        assign-to: EAIV15005
+      - command: if
+        condition:
+          - EAIV15005
+          - equals
+          - ""
+        then:
+          - command: platform-invoke
+            handler: epn.circle.status
+            assign-to: EAIV15001
+          - command: get-map-value
+            target-map: EAIV15001
+            key: members
+            assign-to: EAIV15011
+          - command: get-map-value
+            target-map: EAIV15001
+            key: member_count
+            assign-to: EAIV15012
+          - command: set
+            target: EAIV15002
+            value: "active"
+
+# Same as EALC15005, but adds as admin (SA-RBAC-3: admin-role members may use
+# this device's GPU; plain members may not).
+- name-code: EALC15016
+  name: Submit Add Member As Admin
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.circle.add
+        params:
+          did: EAIV15004
+          role: "admin"
+        assign-to: EAIV15007
+      - command: get-map-value
+        target-map: EAIV15007
+        key: error
+        assign-to: EAIV15005
+      - command: if
+        condition:
+          - EAIV15005
+          - equals
+          - ""
+        then:
+          - command: platform-invoke
+            handler: epn.circle.status
+            assign-to: EAIV15001
+          - command: get-map-value
+            target-map: EAIV15001
+            key: members
+            assign-to: EAIV15011
+          - command: get-map-value
+            target-map: EAIV15001
+            key: member_count
+            assign-to: EAIV15012
+          - command: set
+            target: EAIV15002
+            value: "active"
+
+# Cancel out of Adding back to wherever we came from.
+- name-code: EALC15006
+  name: Cancel Add Member
+  context:
+    steps:
+      - command: set
+        target: EAIV15002
+        value: EAIV15003
+      - command: set
+        target: EAIV15005
+        value: ""
+
+# Tap a roster row — select it for removal (mirrors epn_node's select-then-act
+# pattern, not tap-to-immediately-delete).
+- name-code: EALC15007
+  name: Select Member
+  context:
+    expects:
+      - did: ELVT1007
+      - label: ELVT1007
+    steps:
+      - command: set
+        target: EAIV15008
+        value: did
+      - command: set
+        target: EAIV15009
+        value: label
+      - command: set
+        target: EAIV15015
+        value: "selected"
+
+# Remove the selected member, then refresh the roster and clear selection.
+# Drops back to "setup" if that was the last member.
+- name-code: EALC15008
+  name: Remove Selected Member
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.circle.remove
+        params:
+          did: EAIV15008
+        assign-to: EAIV15010
+      - command: platform-invoke
+        handler: epn.circle.status
+        assign-to: EAIV15001
+      - command: get-map-value
+        target-map: EAIV15001
+        key: members
+        assign-to: EAIV15011
+      - command: get-map-value
+        target-map: EAIV15001
+        key: member_count
+        assign-to: EAIV15012
+      - command: set
+        target: EAIV15008
+        value: ""
+      - command: set
+        target: EAIV15009
+        value: ""
+      - command: set
+        target: EAIV15015
+        value: "none"
+      - command: if
+        condition:
+          - EAIV15012
+          - equals
+          - 0
+        then:
+          - command: set
+            target: EAIV15002
+            value: "setup"
+
+# Turn off the Circle entirely — reopens this device to the full open mesh.
+- name-code: EALC15009
+  name: Turn Off Circle
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.circle.disable
+        assign-to: EAIV15014
+      - command: set
+        target: EAIV15002
+        value: "off"
+      - command: set
+        target: EAIV15008
+        value: ""
+      - command: set
+        target: EAIV15009
+        value: ""
+      - command: set
+        target: EAIV15015
+        value: "none"
+
+# Copy this device's own DID to the clipboard. clipboard.copy can't take a
+# dotted path ("EAIV15001.own_did") as a param value the way EIC1020 text
+# can, so the value is extracted into a plain string first.
+- name-code: EALC15013
+  name: Copy Own DID
+  context:
+    steps:
+      - command: get-map-value
+        target-map: EAIV15001
+        key: own_did
+        assign-to: EAIV15016
+      - command: platform-invoke
+        handler: clipboard.copy
+        params:
+          text: EAIV15016
+        assign-to: EAIV15017
+
+# Dismiss the reciprocity-gap banner (SA-RING-RECIPROCITY-GAP). Same
+# dotted-path extraction reasoning as Copy Own DID above.
+- name-code: EALC15015
+  name: Dismiss Notice
+  context:
+    steps:
+      - command: get-map-value
+        target-map: EAIV15018
+        key: from_did
+        assign-to: EAIV15021
+      - command: platform-invoke
+        handler: epn.circle.notifications.dismiss
+        params:
+          from_did: EAIV15021
+        assign-to: EAIV15023
+      - command: set
+        target: EAIV15019
+        value: "hide"
+
+# ── ONE GRAMX ────────────────────────────────────────────────────────────────
+# Open a gramx picked from the list.
+- name-code: EALC15017
+  name: Open Gramx
+  context:
+    expects:
+      - id: ELVT1011
+    steps:
+      - command: set-map-value
+        target-map: EAIV15026
+        key: EAMVT15006
+        value: id
+      - command: mesh-invoke
+        capability: EAMC15002
+        request: EAIV15026
+        assign-to: EAIV15027
+
+# Pick a request on the foundation desk.
+- name-code: EALC15018
+  name: Pick Request
+  context:
+    expects:
+      - id: ELVT1011
+      - subtitle: ELVT1007
+    steps:
+      - command: set
+        target: EAIV15029
+        value: id
+      - command: set
+        target: EAIV15030
+        value: subtitle
+
+# Take the picked request to its next stage, signed by the person.
+- name-code: EALC15019
+  name: Advance Picked Request
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV15028
+        key: EAMVT15012
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15028
+        key: EAMVT15013
+        value: EAIV15029
+      - command: mesh-invoke
+        capability: EAMC15003
+        request: EAIV15028
+        assign-to: EAIV15027
+
+# Say something in the open gramx, as yourself; the gram signs it with your key
+# and answers with the gramx again, so the post appears at once (backlog K2).
+- name-code: EALC15020
+  name: Say In Gramx
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV15032
+        key: EAMVT15014
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15032
+        key: EAMVT15015
+        value: EAIV15031
+      - command: set
+        target: EAIV15031
+        value: ""
+      - command: mesh-invoke
+        capability: EAMC15004
+        request: EAIV15032
+        assign-to: EAIV15027
+
+# Tap a row of what the gramx owns: its id fills the first field.
+- name-code: EALC15021
+  name: Pick Owned Row
+  context:
+    expects:
+      - id: ELVT1007
+    steps:
+      - command: set
+        target: EAIV15034
+        value: id
+
+
+# Add Domain: EAMC15005 action "domain-add", with the two fields.
+- name-code: EALC15022
+  name: Add Domain
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: domain-add
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Remove Domain: EAMC15005 action "domain-remove", with the two fields.
+- name-code: EALC15023
+  name: Remove Domain
+  context:
+    steps:
+      - command: confirm
+        title: Remove this domain from the gramx?
+        message: It stops being served by the gramx, and its routes go with it. Its DNS records stay at your DNS host.
+        confirm-label: Remove
+        destructive: true
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: domain-remove
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Route: EAMC15005 action "route", with the two fields.
+- name-code: EALC15024
+  name: Route
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: route
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Unroute: EAMC15005 action "unroute", with the two fields.
+- name-code: EALC15025
+  name: Unroute
+  context:
+    steps:
+      - command: confirm
+        title: Remove this route?
+        message: That address stops going to its site.
+        confirm-label: Remove
+        destructive: true
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: unroute
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Connect Site Source: EAMC15005 action "site-source", with the two fields.
+- name-code: EALC15026
+  name: Connect Site Source
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: site-source
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Move Site In: EAMC15005 action "move-site", with the two fields.
+- name-code: EALC15027
+  name: Move Site In
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: move-site
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Connect Account: EAMC15005 action "key-create", with the two fields.
+- name-code: EALC15028
+  name: Connect Account
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: key-create
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Renew Key: EAMC15005 action "key-rotate", with the two fields.
+- name-code: EALC15029
+  name: Renew Key
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: key-rotate
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Revoke Key: EAMC15005 action "key-revoke", with the two fields.
+- name-code: EALC15030
+  name: Revoke Key
+  context:
+    steps:
+      - command: confirm
+        title: Revoke this key on every gram?
+        message: Every member gram forgets it and whatever used it stops working until it is connected again.
+        confirm-label: Revoke
+        destructive: true
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: key-revoke
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# LICENCES (the Licences page; daemon licence_gramx.go). Every action is one change on
+# EAMC15005 with the open gramx as the request's gramx. The row picked on the page fills
+# EAIV15034 (Pick Owned Row, EALC15021): an owner row is "licensee|operator" (approve,
+# revoke); a row the gramx may accept is the operator id (accept). Accepting asks in the
+# gramx: the terms are on an Evo card there, and the acceptance is signed only when an
+# admin presses Accept on that card.
+
+# Refresh the rows of the open gramx on arrival (the Licences page's on-appear).
+- name-code: EALC15055
+  name: Open Licences
+  context:
+    steps:
+      - command: mesh-invoke
+        capability: EAMC15002
+        request: EAIV15026
+        assign-to: EAIV15027
+
+# Approve a pending licence (owner admin). Approval terms only; the daemon refuses paid.
+- name-code: EALC15050
+  name: Approve Licence
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: licence.approve
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Revoke a licence (owner admin). Copies already taken keep running; new installs stop.
+- name-code: EALC15051
+  name: Revoke Licence
+  context:
+    steps:
+      - command: confirm
+        title: Revoke this licence?
+        message: New installs of the operator for that gramx stop. Copies already taken keep running.
+        confirm-label: Revoke
+        destructive: true
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: licence.revoke
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Accept the terms for personal use (licensee admin): asks on an Evo card in the gramx.
+- name-code: EALC15052
+  name: Accept Terms Personal
+  context:
+    steps:
+      - command: confirm
+        title: Accept these terms for personal use?
+        message: The terms are on an Evo card in this gramx. Accept them there; this gram signs the acceptance then, not now.
+        confirm-label: Ask in the gramx
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: licence.accept.personal
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# Accept the terms for commercial use (licensee admin): asks on an Evo card in the gramx.
+- name-code: EALC15053
+  name: Accept Terms Commercial
+  context:
+    steps:
+      - command: confirm
+        title: Accept these terms for commercial use?
+        message: The terms are on an Evo card in this gramx. Accept them there; this gram signs the acceptance then, not now.
+        confirm-label: Ask in the gramx
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: licence.accept.commercial
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15023
+        value: EAIV15034
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15024
+        value: EAIV15035
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027
+
+# The licence summary for the owner gramx (owner admin): counts in the gramx summary.
+- name-code: EALC15054
+  name: Licence Summary
+  context:
+    steps:
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15021
+        value: EAIV15026.EAMVT15006
+      - command: set-map-value
+        target-map: EAIV15033
+        key: EAMVT15022
+        value: licence.state
+      - command: mesh-invoke
+        capability: EAMC15005
+        request: EAIV15033
+        assign-to: EAIV15027

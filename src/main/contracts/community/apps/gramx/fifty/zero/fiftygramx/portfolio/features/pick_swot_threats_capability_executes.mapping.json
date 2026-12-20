@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_swot_threats_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick swot threats capability executes",
+  "capability": "EALC27175",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27171"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27171 is populated",
+    "state": "EAIV27171 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27175",
+    "When capability EALC27175 (Pick swot threats) is invoked": "EALC27175",
+    "Then EAIV27171 (SWOT Entry Id) is not empty": "EAIV27171"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27175"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27171"
+    }
+  ]
+}

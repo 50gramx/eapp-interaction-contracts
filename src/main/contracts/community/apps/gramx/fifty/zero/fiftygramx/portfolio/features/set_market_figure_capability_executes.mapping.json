@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_set_market_figure_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Set Market Figure capability executes",
+  "capability": "EALC27651",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27638": "test-value",
+    "EAIV27639": "test-value",
+    "EAIV27640": "test-value",
+    "EAIV27641": "test-value",
+    "EAIV27642": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27628"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27628 is populated",
+    "state": "EAIV27628 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27638 (Market Section) is set to \"test-value\"": "EAIV27638",
+    "And EAIV27639 (Market Value) is set to \"test-value\"": "EAIV27639",
+    "And EAIV27640 (Market Method) is set to \"test-value\"": "EAIV27640",
+    "And EAIV27641 (Market Sources) is set to \"test-value\"": "EAIV27641",
+    "And EAIV27642 (Market State) is set to \"test-value\"": "EAIV27642",
+    "When capability EALC27651 (Set Market Figure) is invoked": "EALC27651",
+    "Then EAIV27628 (Strategy Answer) is not empty": "EAIV27628"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27638",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27639",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27640",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27641",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27642",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27651"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27628"
+    }
+  ]
+}

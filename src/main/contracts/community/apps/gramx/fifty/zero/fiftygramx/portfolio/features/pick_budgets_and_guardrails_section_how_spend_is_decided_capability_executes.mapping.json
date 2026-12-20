@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_budgets_and_guardrails_section_how_spend_is_decided_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Budgets and guardrails section How spend is decided capability executes",
+  "capability": "EALC27485",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27444"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27444 is populated",
+    "state": "EAIV27444 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27485",
+    "When capability EALC27485 (Pick Budgets and guardrails section How spend is decided) is invoked": "EALC27485",
+    "Then EAIV27444 (Budgets and guardrails Section Key) is not empty": "EAIV27444"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27485"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27444"
+    }
+  ]
+}

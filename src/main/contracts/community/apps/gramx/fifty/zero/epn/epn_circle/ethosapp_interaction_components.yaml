@@ -1,0 +1,963 @@
+# ── Reciprocity-gap banner (SA-RING-RECIPROCITY-GAP) — always evaluated,
+# independent of wizard state, shown above whichever state tile is active ──
+
+- name-code: EAIC15059
+  name: Notice Chip
+  component:
+    name-code: EIC1030
+    label: New
+    status: primary
+
+- name-code: EAIC15050
+  name: Notice Header
+  component:
+    name-code: EIC1004
+    label: New in your gramx
+
+- name-code: EAIC15051
+  name: Notice From
+  component:
+    name-code: EIC1020
+    text: EAIV15018.from_did_short
+    variant: code01
+
+- name-code: EAIC15052
+  name: Notice Body
+  component:
+    name-code: EIC1020
+    text: added you to their gramx. Add their code back so you can use each other's devices too.
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15053
+  name: Dismiss Notice Button
+  component:
+    name-code: EIC1008
+    label: Dismiss
+    on-click: EALC15015
+
+- name-code: EAIC15054
+  name: Notice Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC15059
+      - EAIC15050
+      - EAIC15051
+      - EAIC15052
+      - EAIC15053
+
+- name-code: EAIC15055
+  name: Notice Card
+  component:
+    name-code: EIC1023
+    child: EAIC15054
+
+# A zero-height divider as the "nothing to show" placeholder — EIC1001
+# (Spacer) has no proven usage anywhere in this app family to confirm its
+# prop name, whereas EIC1025 (Divider)'s height prop is used throughout
+# (epn_peers, epn_node, etc.), so this is the lower-risk choice.
+- name-code: EAIC15057
+  name: Notice Empty Placeholder
+  component:
+    name-code: EIC1025
+    height: 0
+
+# Matches on an explicit "show"/"hide" enum (EAIV15019), not on the notice
+# map itself — same EIC1036-needs-fixed-cases reasoning as Selection Match.
+- name-code: EAIC15058
+  name: Notice Match
+  component:
+    name-code: EIC1036
+    source: EAIV15019
+    cases:
+      show: EAIC15055
+      hide: EAIC15057
+    default: EAIC15057
+
+# ── Off state ─────────────────────────────────────────────────────────────────
+
+- name-code: EAIC15001
+  name: Circle Header
+  component:
+    name-code: EIC1004
+    label: Gramx
+
+- name-code: EAIC15060
+  name: Off Status Chip
+  component:
+    name-code: EIC1030
+    label: Off
+    status: neutral
+
+- name-code: EAIC15002
+  name: Off Explainer
+  component:
+    name-code: EIC1020
+    text: By default, this device works with anyone on the open network. Start a gramx to work only with the people you trust.
+    variant: body01
+    color: on-surface-muted
+
+- name-code: EAIC15003
+  name: Start Circle Button
+  component:
+    name-code: EIC1006
+    label: Start a gramx
+    on-click: EALC15002
+
+- name-code: EAIC15004
+  name: Off Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC15001
+      - EAIC15060
+      - EAIC15002
+      - EAIC15003
+
+- name-code: EAIC15005
+  name: Off Card
+  component:
+    name-code: EIC1023
+    child: EAIC15004
+
+# ── Setup state — first member not added yet ───────────────────────────────────
+
+- name-code: EAIC15010
+  name: Setup Header
+  component:
+    name-code: EIC1004
+    label: Gramx
+
+- name-code: EAIC15061
+  name: Setup Status Chip
+  component:
+    name-code: EIC1030
+    label: Setting up
+    status: primary
+
+- name-code: EAIC15011
+  name: Own DID Caption
+  component:
+    name-code: EIC1020
+    text: Your device's code — share it with someone to add them
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15012
+  name: Own DID Text
+  component:
+    name-code: EIC1020
+    text: EAIV15001.own_did
+    variant: code01
+    overflow: visible
+
+- name-code: EAIC15018
+  name: Copy Code Button
+  component:
+    name-code: EIC1008
+    label: Copy code
+    on-click: EALC15013
+
+- name-code: EAIC15013
+  name: Own DID QR Label
+  component:
+    name-code: EIC1020
+    text: Or let them scan it
+    variant: caption01
+    align: center
+    color: on-surface-subtle
+
+- name-code: EAIC15014
+  name: Own DID QR
+  component:
+    name-code: EIC1027
+    data: EAIV15001.own_did
+    size: 200
+    background-color: surface
+
+- name-code: EAIC15015
+  name: Roster Empty Note
+  component:
+    name-code: EIC1020
+    text: Just you so far.
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15016
+  name: Add Someone Button (Setup)
+  component:
+    name-code: EIC1006
+    label: Add someone's code
+    on-click: EALC15004
+
+- name-code: EAIC15017
+  name: Setup Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC15010
+      - EAIC15061
+      - EAIC15011
+      - EAIC15012
+      - EAIC15018
+      - EAIC15013
+      - EAIC15014
+      - EAIC15015
+      - EAIC15016
+
+- name-code: EAIC15019
+  name: Setup Card
+  component:
+    name-code: EIC1023
+    child: EAIC15017
+
+# ── Adding state — paste a teammate's DID ───────────────────────────────────────
+
+- name-code: EAIC15020
+  name: Adding Header
+  component:
+    name-code: EIC1004
+    label: Add to your gramx
+
+- name-code: EAIC15021
+  name: Adding Note
+  component:
+    name-code: EIC1020
+    text: Paste the device code they shared with you. This only allows them to use this device — they'll need to add your code too before this device can use theirs.
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15022
+  name: Add DID Input
+  component:
+    name-code: EIC1009
+    hint-text: "did:epn:…"
+    text-controller: EALC15003
+
+- name-code: EAIC15023
+  name: Add DID Error Label
+  component:
+    name-code: EIC1020
+    text: EAIV15005
+    variant: caption01
+    color: negative
+
+# SA-RBAC-3: two buttons, not a role picker + one submit — each calls its
+# own capability with a fixed role baked in (see EALC15005/EALC15016).
+- name-code: EAIC15024
+  name: Add As Member Button
+  component:
+    name-code: EIC1006
+    label: Add as member
+    on-click: EALC15005
+
+- name-code: EAIC15028
+  name: Add As Admin Button
+  component:
+    name-code: EIC1008
+    label: Add as admin
+    on-click: EALC15016
+
+- name-code: EAIC15046
+  name: Role Explainer
+  component:
+    name-code: EIC1020
+    text: Admins can also use this device's GPU. Members can use everything else this gramx shares.
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15025
+  name: Cancel Add Button
+  component:
+    name-code: EIC1008
+    label: Cancel
+    on-click: EALC15006
+
+- name-code: EAIC15026
+  name: Add Buttons Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC15024
+      - EAIC15028
+      - EAIC15025
+
+- name-code: EAIC15027
+  name: Adding Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC15020
+      - EAIC15021
+      - EAIC15022
+      - EAIC15023
+      - EAIC15046
+      - EAIC15026
+
+- name-code: EAIC15029
+  name: Adding Card
+  component:
+    name-code: EIC1023
+    child: EAIC15027
+
+# ── Active state — roster + manage ──────────────────────────────────────────────
+
+- name-code: EAIC15030
+  name: Active Header
+  component:
+    name-code: EIC1004
+    label: Gramx
+
+- name-code: EAIC15062
+  name: Active Status Chip
+  component:
+    name-code: EIC1030
+    label: Active
+    status: positive
+
+- name-code: EAIC15031
+  name: Member Count Metric
+  component:
+    name-code: EIC1031
+    value: EAIV15012
+    label: In your gramx
+    caption: only these devices can mesh and schedule work with this one
+    status: primary
+
+# Reusing the EIC1026 list (not EIC1032 table) deliberately: EIC1032 has no
+# on-row-tap (documented in EPN_DESIGN_BACKLOG.md — epn_market's offers list
+# has the same constraint and made the same choice for the same reason).
+# subtitle-field uses subtitle_display (did_short + role folded into one
+# string, precomputed server-side) since EIC1026 has no separate
+# badge/status column the way EIC1032 does.
+- name-code: EAIC15032
+  name: Roster List
+  component:
+    name-code: EIC1026
+    source: EAIV15011
+    item-type: list-item
+    title-field: label
+    subtitle-field: subtitle_display
+    trailing-text-field: online_display
+    on-item-tap: EALC15007
+
+- name-code: EAIC15034
+  name: Selected Label
+  component:
+    name-code: EIC1020
+    text: EAIV15009
+    variant: code01
+
+- name-code: EAIC15035
+  name: Remove Selected Button
+  component:
+    name-code: EIC1008
+    label: Remove this device
+    on-click: EALC15008
+
+- name-code: EAIC15036
+  name: Selected Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC15034
+      - EAIC15035
+
+- name-code: EAIC15038
+  name: No Selection Note
+  component:
+    name-code: EIC1020
+    text: Tap a device above to remove it.
+    variant: caption01
+    color: on-surface-subtle
+
+# Matches on an explicit "selected"/"none" enum (EAIV15015), not the raw
+# selected DID (EAIV15008) — EIC1036 needs fixed case values, the same
+# reasoning epn_node's "Selection Match" (EAIC14118) already uses.
+- name-code: EAIC15037
+  name: Selection Match
+  component:
+    name-code: EIC1036
+    source: EAIV15015
+    cases:
+      selected: EAIC15036
+      none: EAIC15038
+    default: EAIC15038
+
+- name-code: EAIC15040
+  name: Add Someone Button (Active)
+  component:
+    name-code: EIC1008
+    label: Add someone
+    on-click: EALC15012
+
+- name-code: EAIC15041
+  name: Turn Off Circle Button
+  component:
+    name-code: EIC1008
+    label: Turn off gramx
+    on-click: EALC15009
+
+- name-code: EAIC15043
+  name: Active Footer Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC15040
+      - EAIC15041
+
+- name-code: EAIC15042
+  name: Off Note Caption
+  component:
+    name-code: EIC1020
+    text: Turning this off opens this device back up to the whole network.
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15044
+  name: Active Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC15030
+      - EAIC15062
+      - EAIC15031
+      - EAIC15032
+      - EAIC15037
+      - EAIC15043
+      - EAIC15042
+
+- name-code: EAIC15045
+  name: Active Card
+  component:
+    name-code: EIC1023
+    child: EAIC15044
+
+# ── YOUR GRAMX (EAMC15001) ────────────────────────────────────────────────────
+- name-code: EAIC15063
+  name: Gramx Header
+  component:
+    name-code: EIC1004
+    label: Switch gramx
+
+- name-code: EAIC15064
+  name: Gramx Summary
+  component:
+    name-code: EIC1020
+    text: EAIV15025.eamvt15004
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15065
+  name: Gramx Online Chart
+  component:
+    name-code: EIC1040
+    kind: donut
+    source: EAIV15025.eamvt15005
+    title: Grams online
+    height: 130
+
+- name-code: EAIC15066
+  name: Gramx Rooms
+  component:
+    name-code: EIC1026
+    source: EAIV15025.eamvt15002
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC15017
+
+- name-code: EAIC15067
+  name: Gramx Members
+  component:
+    name-code: EIC1026
+    source: EAIV15025.eamvt15003
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+- name-code: EAIC15068
+  name: Gramx Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC15063
+      - EAIC15064
+      - EAIC15065
+      - EAIC15066
+      - EAIC15067
+
+- name-code: EAIC15069
+  name: Gramx Card
+  component:
+    name-code: EIC1023
+    child: EAIC15068
+    color: layer-02
+
+# ── ONE GRAMX, OPENED (EAMC15002 / EAMC15003) ──────────────────────────────────
+- name-code: EAIC15070
+  name: Open Gramx Title
+  component:
+    name-code: EIC1020
+    text: EAIV15027.eamvt15007
+    variant: heading02
+
+- name-code: EAIC15071
+  name: Open Gramx Summary
+  component:
+    name-code: EIC1020
+    text: EAIV15027.eamvt15008
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15072
+  name: Open Gramx Members
+  component:
+    name-code: EIC1026
+    source: EAIV15027.eamvt15009
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+- name-code: EAIC15073
+  name: Open Gramx Posts Header
+  component:
+    name-code: EIC1020
+    text: What was said here
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15074
+  name: Open Gramx Posts
+  component:
+    name-code: EIC1026
+    source: EAIV15027.eamvt15010
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+- name-code: EAIC15075
+  name: Desk Header
+  component:
+    name-code: EIC1020
+    text: Foundation desk -- requests and what they wait on (tap one)
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15076
+  name: Desk List
+  component:
+    name-code: EIC1026
+    source: EAIV15027.eamvt15011
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC15018
+
+- name-code: EAIC15077
+  name: Picked Request Text
+  component:
+    name-code: EIC1020
+    text: EAIV15030
+    variant: body01
+
+- name-code: EAIC15078
+  name: Advance Request Button
+  component:
+    name-code: EIC1006
+    label: Approve its next step (signed by you)
+    on-click: EALC15019
+
+- name-code: EAIC15081
+  name: Say Input
+  component:
+    name-code: EIC1009
+    hint-text: Say something in this gramx…
+    text-bind: EAIV15031
+    on-submit: EALC15020
+
+- name-code: EAIC15082
+  name: Say Button
+  component:
+    name-code: EIC1006
+    label: Post
+    on-click: EALC15020
+
+- name-code: EAIC15083
+  name: People Header
+  component:
+    name-code: EIC1020
+    text: People and grams in this gramx
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15084
+  name: Keys Header
+  component:
+    name-code: EIC1020
+    text: "Keys and accounts this gramx holds (values are never shown here)"
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15085
+  name: Keys List
+  component:
+    name-code: EIC1026
+    source: EAIV15027.eamvt15016
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC15021
+
+# ONE GRAMX IN FRONT OF YOU (backlog K2): the room, then what to say, then what
+# was said, then who is here; the desk only for the foundation.
+- name-code: EAIC15079
+  name: Open Gramx Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC15070
+      - EAIC15071
+      - EAIC15081
+      - EAIC15082
+      - EAIC15073
+      - EAIC15074
+      - EAIC15083
+      - EAIC15072
+      - EAIC15109
+      - EAIC15110
+      - EAIC15111
+      - EAIC15086
+      - EAIC15087
+      - EAIC15088
+      - EAIC15089
+      - EAIC15090
+      - EAIC15091
+      - EAIC15092
+      - EAIC15093
+      - EAIC15084
+      - EAIC15085
+      - EAIC15094
+      - EAIC15095
+      - EAIC15096
+      - EAIC15097
+      - EAIC15098
+      - EAIC15099
+      - EAIC15075
+      - EAIC15076
+      - EAIC15077
+      - EAIC15078
+
+- name-code: EAIC15080
+  name: Open Gramx Card
+  component:
+    name-code: EIC1023
+    child: EAIC15079
+    color: layer-02
+
+- name-code: EAIC15086
+  name: Owns Header
+  component:
+    name-code: EIC1020
+    text: "What this gramx owns. Your gram's role in it:"
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15087
+  name: Owns Rank
+  component:
+    name-code: EIC1020
+    text: EAIV15027.eamvt15017
+    variant: body01
+
+- name-code: EAIC15088
+  name: Sites Header
+  component:
+    name-code: EIC1020
+    text: "Sites (tap one to pick it)"
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15089
+  name: Sites List
+  component:
+    name-code: EIC1026
+    source: EAIV15027.eamvt15020
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC15021
+
+- name-code: EAIC15090
+  name: Domains Header
+  component:
+    name-code: EIC1020
+    text: "Domains, with the record that proves each (tap one to pick it)"
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15091
+  name: Domains List
+  component:
+    name-code: EIC1026
+    source: EAIV15027.eamvt15018
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC15021
+
+- name-code: EAIC15092
+  name: Routes Header
+  component:
+    name-code: EIC1020
+    text: "Routes: which address goes to which site"
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15093
+  name: Routes List
+  component:
+    name-code: EIC1026
+    source: EAIV15027.eamvt15019
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC15021
+
+- name-code: EAIC15094
+  name: Owned Field One Input
+  component:
+    name-code: EIC1009
+    hint-text: "Site, domain, address (host or host/path), account, or a picked key"
+    text-bind: EAIV15034
+
+- name-code: EAIC15095
+  name: Owned Field Two Input
+  component:
+    name-code: EIC1009
+    hint-text: "Site for a route, a source's https address (.tar.gz), a new name, or what an account is for"
+    text-bind: EAIV15035
+
+- name-code: EAIC15100
+  name: Add domain Button
+  component:
+    name-code: EIC1006
+    label: Add domain
+    on-click: EALC15022
+
+- name-code: EAIC15101
+  name: Remove domain Button
+  component:
+    name-code: EIC1008
+    label: Remove domain
+    on-click: EALC15023
+
+- name-code: EAIC15102
+  name: Route to site Button
+  component:
+    name-code: EIC1006
+    label: Route to site
+    on-click: EALC15024
+
+- name-code: EAIC15103
+  name: Remove route Button
+  component:
+    name-code: EIC1008
+    label: Remove route
+    on-click: EALC15025
+
+- name-code: EAIC15104
+  name: Follow source Button
+  component:
+    name-code: EIC1006
+    label: Follow source
+    on-click: EALC15026
+
+- name-code: EAIC15105
+  name: Move my site in Button
+  component:
+    name-code: EIC1008
+    label: Move my site in
+    on-click: EALC15027
+
+- name-code: EAIC15106
+  name: Connect account Button
+  component:
+    name-code: EIC1006
+    label: Connect account
+    on-click: EALC15028
+
+- name-code: EAIC15107
+  name: Renew key Button
+  component:
+    name-code: EIC1008
+    label: Renew key
+    on-click: EALC15029
+
+- name-code: EAIC15108
+  name: Revoke key Button
+  component:
+    name-code: EIC1008
+    label: Revoke key
+    on-click: EALC15030
+
+- name-code: EAIC15096
+  name: Domain Actions Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC15100
+      - EAIC15101
+
+- name-code: EAIC15097
+  name: Route Actions Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC15102
+      - EAIC15103
+
+- name-code: EAIC15098
+  name: Site Actions Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC15104
+      - EAIC15105
+
+- name-code: EAIC15099
+  name: Key Actions Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC15106
+      - EAIC15107
+      - EAIC15108
+
+- name-code: EAIC15109
+  name: Sync Summary
+  component:
+    name-code: EIC1020
+    text: EAIV15027.eamvt15025
+    variant: body01
+
+- name-code: EAIC15110
+  name: Sync List
+  component:
+    name-code: EIC1026
+    source: EAIV15027.eamvt15026
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+- name-code: EAIC15111
+  name: Operators List
+  component:
+    name-code: EIC1026
+    source: EAIV15027.eamvt15027
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+
+# LICENCES PAGE (EAIP15002 -> EAIT15008 -> EAIC15130 card). Rows are the gramx's
+# licences (owner admin) and the operators it may accept (licensee admin).
+- name-code: EAIC15120
+  name: Licence Header
+  component:
+    name-code: EIC1020
+    text: "Licences: admins accept terms before first use, and approve or revoke licences for the gramx. Tap a row to pick it."
+    variant: caption01
+    color: on-surface-subtle
+
+- name-code: EAIC15121
+  name: Licence Rows List
+  component:
+    name-code: EIC1026
+    source: EAIV15027.eamvt15027
+    item-type: list-item
+    title-field: title
+    subtitle-field: subtitle
+    trailing-text-field: trailing
+    on-item-tap: EALC15021
+
+- name-code: EAIC15122
+  name: Licence Selected Label
+  component:
+    name-code: EIC1020
+    text: EAIV15034
+    variant: code01
+
+- name-code: EAIC15123
+  name: Accept Personal Button
+  component:
+    name-code: EIC1006
+    label: Accept terms for personal use
+    on-click: EALC15052
+
+- name-code: EAIC15124
+  name: Accept Commercial Button
+  component:
+    name-code: EIC1008
+    label: Accept terms for commercial use
+    on-click: EALC15053
+
+- name-code: EAIC15125
+  name: Approve Licence Button
+  component:
+    name-code: EIC1008
+    label: Approve selected
+    on-click: EALC15050
+
+- name-code: EAIC15126
+  name: Revoke Licence Button
+  component:
+    name-code: EIC1008
+    label: Revoke selected
+    on-click: EALC15051
+
+- name-code: EAIC15127
+  name: Licence Summary Button
+  component:
+    name-code: EIC1008
+    label: Licence summary
+    on-click: EALC15054
+
+- name-code: EAIC15128
+  name: Licence Buttons Row
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC15123
+      - EAIC15124
+      - EAIC15125
+      - EAIC15126
+      - EAIC15127
+
+- name-code: EAIC15129
+  name: Licence Column
+  component:
+    name-code: EIC1005
+    children-components:
+      - EAIC15120
+      - EAIC15121
+      - EAIC15122
+      - EAIC15128
+
+- name-code: EAIC15130
+  name: Licence Card
+  component:
+    name-code: EIC1023
+    child: EAIC15129
+    color: layer-02

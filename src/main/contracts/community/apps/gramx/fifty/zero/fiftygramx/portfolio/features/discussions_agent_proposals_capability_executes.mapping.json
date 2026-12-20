@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_discussions_agent_proposals_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Discussions: agent proposals capability executes",
+  "capability": "EALC27578",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31008"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31008 is populated",
+    "state": "EAIV31008 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27578",
+    "When capability EALC27578 (Discussions: agent proposals) is invoked": "EALC27578",
+    "Then EAIV31008 (Discussions Filter) is not empty": "EAIV31008"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27578"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31008"
+    }
+  ]
+}

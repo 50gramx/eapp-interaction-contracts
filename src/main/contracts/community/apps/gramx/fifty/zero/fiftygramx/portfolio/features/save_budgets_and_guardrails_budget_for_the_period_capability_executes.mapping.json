@@ -1,0 +1,108 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_budgets_and_guardrails_budget_for_the_period_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Budgets and guardrails Budget for the period capability executes",
+  "capability": "EALC27495",
+  "inputs": {
+    "EAIV27443": "test-value",
+    "EAIV27449": "test-value",
+    "EAIV27450": "test-value",
+    "EAIV27451": "test-value",
+    "EAIV27452": "test-value",
+    "EAIV27453": "test-value",
+    "EAIV27454": "test-value",
+    "EAIV27455": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27448": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27442"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27442 is populated",
+    "state": "EAIV27442 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27443 (Budgets and guardrails Id) is set to \"test-value\"": "EAIV27443",
+    "And EAIV27449 (Budgets and guardrails Budget for the period Period (for example 2027 Q1)) is set to \"test-value\"": "EAIV27449",
+    "And EAIV27450 (Budgets and guardrails Budget for the period Allocated (whole currency units)) is set to \"test-value\"": "EAIV27450",
+    "And EAIV27451 (Budgets and guardrails Budget for the period Spent (whole currency units, typed until Pay is connected)) is set to \"test-value\"": "EAIV27451",
+    "And EAIV27452 (Budgets and guardrails Budget for the period Committed by epics (whole currency units)) is set to \"test-value\"": "EAIV27452",
+    "And EAIV27453 (Budgets and guardrails Budget for the period Remaining (worked out)) is set to \"test-value\"": "EAIV27453",
+    "And EAIV27454 (Budgets and guardrails Budget for the period Used (worked out)) is set to \"test-value\"": "EAIV27454",
+    "And EAIV27455 (Budgets and guardrails Budget for the period Owner) is set to \"test-value\"": "EAIV27455",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27448 (Budgets and guardrails Revision) is set to \"test-value\"": "EAIV27448",
+    "When capability EALC27495 (Save Budgets and guardrails Budget for the period) is invoked": "EALC27495",
+    "Then EAIV27442 (Budgets and guardrails Saved) is not empty": "EAIV27442"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27443",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27449",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27450",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27451",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27452",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27453",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27454",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27455",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27448",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27495"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27442"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_home_roadmap_changes_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Home Roadmap changes capability executes",
+  "capability": "EALC28822",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28858"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28858 is populated",
+    "state": "EAIV28858 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC28822 (Load Home Roadmap changes) is invoked": "EALC28822",
+    "Then EAIV28858 (Home Roadmap changes Answer) is not empty": "EAIV28858"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28822"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28858"
+    }
+  ]
+}

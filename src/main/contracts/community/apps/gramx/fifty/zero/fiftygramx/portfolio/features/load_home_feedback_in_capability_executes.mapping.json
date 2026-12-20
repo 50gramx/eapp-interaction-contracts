@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_home_feedback_in_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Home Feedback in capability executes",
+  "capability": "EALC28828",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28876"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28876 is populated",
+    "state": "EAIV28876 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC28828 (Load Home Feedback in) is invoked": "EALC28828",
+    "Then EAIV28876 (Home Feedback in Answer) is not empty": "EAIV28876"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28828"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28876"
+    }
+  ]
+}

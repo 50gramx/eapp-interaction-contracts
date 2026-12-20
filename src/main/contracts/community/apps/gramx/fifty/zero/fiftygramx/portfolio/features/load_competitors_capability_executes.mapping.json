@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_competitors_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Competitors capability executes",
+  "capability": "EALC27188",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27173"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27173 is populated",
+    "state": "EAIV27173 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27188",
+    "When capability EALC27188 (Load Competitors) is invoked": "EALC27188",
+    "Then EAIV27173 (Competitor List Answer) is not empty": "EAIV27173"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27188"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27173"
+    }
+  ]
+}

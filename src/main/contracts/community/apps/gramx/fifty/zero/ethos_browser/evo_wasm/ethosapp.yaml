@@ -1,0 +1,13 @@
+name-code: EAIP8001
+name: EVO WASM
+description: WebAssembly demo running natively inside the Eutopia Browser
+org: ethos_browser
+community: 50
+version: 1.0.0
+first-page: EAIP8001
+design-language: level
+
+# Control handlers this eApp may call through platform-invoke (flow-bob enforces; tools/check-rights.mjs lints).
+rights:
+  control:
+    - wasm.run

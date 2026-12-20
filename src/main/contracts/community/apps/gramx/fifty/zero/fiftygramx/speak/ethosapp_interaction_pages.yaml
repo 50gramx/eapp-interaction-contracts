@@ -1,0 +1,12 @@
+- name-code: EAIP44001
+  name: Speak
+  navigation:
+    heading: Speak
+    label: Speak
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT44001
+    - EAIT44002
+    - EAIT44003

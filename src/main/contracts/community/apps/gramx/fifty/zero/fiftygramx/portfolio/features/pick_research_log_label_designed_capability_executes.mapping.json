@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_research_log_label_designed_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Research log label Designed capability executes",
+  "capability": "EALC27363",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27316"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27316 is populated",
+    "state": "EAIV27316 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27363",
+    "When capability EALC27363 (Pick Research log label Designed) is invoked": "EALC27363",
+    "Then EAIV27316 (Research log Label) is not empty": "EAIV27316"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27363"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27316"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_empathy_map_label_simulated_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Empathy map label Simulated capability executes",
+  "capability": "EALC27311",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27280"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27280 is populated",
+    "state": "EAIV27280 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27311",
+    "When capability EALC27311 (Pick Empathy map label Simulated) is invoked": "EALC27311",
+    "Then EAIV27280 (Empathy map Label) is not empty": "EAIV27280"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27311"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27280"
+    }
+  ]
+}

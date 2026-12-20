@@ -1,0 +1,128 @@
+# Elastic messages (v1): every property carries its name-code (EAMVT72nnn); names are the operator's own.
+# Answers carry rows ({title, detail}) for the list views, and reason or error as text.
+
+# EAMV72001 - Machines request: the operator's grams argument (JSON list of measured grams).
+- name-code: EAMV72001
+  name: Machines Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72001
+      name: grams
+      type: ELVT1007
+      default: ""
+
+# EAMV72002 - Machines answer: one row per gram, with the reason; error when the sizing refuses.
+- name-code: EAMV72002
+  name: Machines Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72002
+      name: rows
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT72003
+      name: reason
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72004
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV72003 - Batch window request: waiting jobs and the costs, as the operator's own argument names.
+- name-code: EAMV72003
+  name: Window Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72005
+      name: waiting
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72006
+      name: load_cost_uusd
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72007
+      name: wake_takes_sec
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72008
+      name: max_load_share_uusd
+      type: ELVT1007
+      default: ""
+
+# EAMV72004 - Batch window answer: the verdict as a row, and error when the window cannot be read.
+- name-code: EAMV72004
+  name: Window Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72009
+      name: rows
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT72010
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV72005 - Admission request: the box and the four answers, as the operator's own argument names.
+- name-code: EAMV72005
+  name: Admission Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72011
+      name: box
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72012
+      name: buying_is_only_option
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72013
+      name: load_and_work_covered
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72014
+      name: coverage_reason
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72015
+      name: budget_allows
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72016
+      name: budget_reason
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72017
+      name: permitted_countries
+      type: ELVT1007
+      default: ""
+
+# EAMV72006 - Admission answer: whether it may be rented, the reason, the row, and error.
+- name-code: EAMV72006
+  name: Admission Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72018
+      name: rows
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT72019
+      name: reason
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72020
+      name: rent
+      type: ELVT1034
+      default: false
+    - name-code: EAMVT72021
+      name: error
+      type: ELVT1007
+      default: ""

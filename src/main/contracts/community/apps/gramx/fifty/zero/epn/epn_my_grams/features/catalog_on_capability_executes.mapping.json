@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "epn_my_grams_catalog_on_capability_executes",
+  "app": "epn_my_grams",
+  "org": "epn",
+  "community": 50,
+  "scenario": "Catalog On capability executes",
+  "capability": "EALC17004",
+  "inputs": {
+    "EAIV17005": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV17004"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV17004 is populated",
+    "state": "EAIV17004 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV17005 (Selected Gram) is set to \"test-value\"": "EAIV17005",
+    "When capability EALC17004 (Catalog On) is invoked": "EALC17004",
+    "Then EAIV17004 (Gram Settings) is not empty": "EAIV17004"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV17005",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC17004"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV17004"
+    }
+  ]
+}

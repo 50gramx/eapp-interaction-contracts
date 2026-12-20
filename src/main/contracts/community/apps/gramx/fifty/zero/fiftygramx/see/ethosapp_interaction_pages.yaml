@@ -1,0 +1,12 @@
+- name-code: EAIP52001
+  name: See
+  navigation:
+    heading: See
+    label: See
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT52001
+    - EAIT52002
+    - EAIT52003

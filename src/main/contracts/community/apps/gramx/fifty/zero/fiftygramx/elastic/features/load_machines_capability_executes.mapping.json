@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "elastic_load_machines_capability_executes",
+  "app": "elastic",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Machines capability executes",
+  "capability": "EALC72003",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV72002"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV72002 is populated",
+    "state": "EAIV72002 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Elastic eApp is open": "EALC72003",
+    "When capability EALC72003 (Load Machines) is invoked": "EALC72003",
+    "Then EAIV72002 (Machines Answer) is not empty": "EAIV72002"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC72003"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV72002"
+    }
+  ]
+}

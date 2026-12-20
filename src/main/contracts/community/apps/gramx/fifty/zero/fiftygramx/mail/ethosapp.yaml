@@ -1,0 +1,16 @@
+# Mail: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "mail" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: mail
+name: Mail
+org: fiftygramx
+version: 1.0.0
+about: Sends a business’s email (receipts, sign-in links, newsletters) and keeps its mailboxes on its own grams.
+icon: mail
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- mail
+- notify
+- people

@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_portfolio_metrics_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Portfolio metrics capability executes",
+  "capability": "EALC27497",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27462"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27462 is populated",
+    "state": "EAIV27462 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC27497 (Open Portfolio metrics) is invoked": "EALC27497",
+    "Then EAIV27462 (Program increment List) is not empty": "EAIV27462"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27497"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27462"
+    }
+  ]
+}

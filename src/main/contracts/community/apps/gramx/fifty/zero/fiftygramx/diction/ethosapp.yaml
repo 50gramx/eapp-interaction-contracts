@@ -1,0 +1,16 @@
+# Diction: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "diction" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: diction
+name: Diction
+org: fiftygramx
+version: 1.0.0
+about: 'Checks the sounds that were spoken, not only the words: pronunciation.'
+icon: spellcheck
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- diction
+- tone
+- voice

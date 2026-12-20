@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_tows_strategies_fix_weaknesses_by_using_opportunities_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save TOWS strategies Fix weaknesses by using opportunities capability executes",
+  "capability": "EALC27527",
+  "inputs": {
+    "EAIV27482": "test-value",
+    "EAIV27491": "test-value",
+    "EAIV27492": "test-value",
+    "EAIV27493": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27487": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27481"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27481 is populated",
+    "state": "EAIV27481 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27482 (TOWS strategies Id) is set to \"test-value\"": "EAIV27482",
+    "And EAIV27491 (TOWS strategies Fix weaknesses by using opportunities Epic (the epic that carries it)) is set to \"test-value\"": "EAIV27491",
+    "And EAIV27492 (TOWS strategies Fix weaknesses by using opportunities Epic name (worked out)) is set to \"test-value\"": "EAIV27492",
+    "And EAIV27493 (TOWS strategies Fix weaknesses by using opportunities Owner) is set to \"test-value\"": "EAIV27493",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27487 (TOWS strategies Revision) is set to \"test-value\"": "EAIV27487",
+    "When capability EALC27527 (Save TOWS strategies Fix weaknesses by using opportunities) is invoked": "EALC27527",
+    "Then EAIV27481 (TOWS strategies Saved) is not empty": "EAIV27481"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27482",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27491",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27492",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27493",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27487",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27527"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27481"
+    }
+  ]
+}

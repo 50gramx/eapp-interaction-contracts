@@ -1,0 +1,50 @@
+- name-code: EAIC53001
+  name: Tally Heading
+  component:
+    name-code: EIC1004
+    label: Tally
+- name-code: EAIC53002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Cuts out objects in an image and counts them.
+    variant: body01
+- name-code: EAIC53003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: Count stock on a shelf or people in a room from a photo.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC53004
+  name: What You Get 2
+  component:
+    name-code: EIC1020
+    text: Detection fast enough for a live camera.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC53010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Built, and being measured before it opens to everyone.
+    variant: body01
+- name-code: EAIC53012
+  name: Inside This App
+  component:
+    name-code: EIC1020
+    text: 'Inside this app: Tally, Spot.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC53020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC53001
+- name-code: EAIC53021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC53002

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "epn_my_grams_select_gram_capability_executes",
+  "app": "epn_my_grams",
+  "org": "epn",
+  "community": 50,
+  "scenario": "Select Gram capability executes",
+  "capability": "EALC17003",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV17005"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV17005 is populated",
+    "state": "EAIV17005 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the My grams eApp is open": "EALC17003",
+    "When capability EALC17003 (Select Gram) is invoked": "EALC17003",
+    "Then EAIV17005 (Selected Gram) is not empty": "EAIV17005"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC17003"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV17005"
+    }
+  ]
+}

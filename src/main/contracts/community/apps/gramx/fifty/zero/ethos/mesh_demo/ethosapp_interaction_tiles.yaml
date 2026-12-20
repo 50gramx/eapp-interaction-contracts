@@ -1,0 +1,10 @@
+﻿# Two-column demo tile that keeps the summary and concrete field samples together.
+- name-code: EAIT8001
+  name: Mesh Protobuf Demo Tile
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC8001
+      - EAIC8008
+      - EAIC8031
+      - EAIC8036

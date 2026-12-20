@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_go_on_the_selected_release_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Go on the selected release capability executes",
+  "capability": "EALC27545",
+  "inputs": {
+    "EAIV27516": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27518": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27527"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27527 is populated",
+    "state": "EAIV27527 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27516 (Selected item id) is set to \"test-value\"": "EAIV27516",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27518 (Decision reason) is set to \"test-value\"": "EAIV27518",
+    "When capability EALC27545 (Go on the selected release) is invoked": "EALC27545",
+    "Then EAIV27527 (Release decision answer) is not empty": "EAIV27527"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27516",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27518",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27545"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27527"
+    }
+  ]
+}

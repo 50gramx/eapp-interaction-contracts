@@ -1,0 +1,94 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_research_log_study_design_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Research log Study design capability executes",
+  "capability": "EALC27371",
+  "inputs": {
+    "EAIV27312": "test-value",
+    "EAIV27320": "test-value",
+    "EAIV27321": "test-value",
+    "EAIV27322": "test-value",
+    "EAIV27323": "test-value",
+    "EAIV27324": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27317": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27311"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27311 is populated",
+    "state": "EAIV27311 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27312 (Research log Id) is set to \"test-value\"": "EAIV27312",
+    "And EAIV27320 (Research log Study design Method (interview, survey, usability test, experiment or other)) is set to \"test-value\"": "EAIV27320",
+    "And EAIV27321 (Research log Study design People (a count)) is set to \"test-value\"": "EAIV27321",
+    "And EAIV27322 (Research log Study design Status (planned, in field, synthesising, done or consent missing)) is set to \"test-value\"": "EAIV27322",
+    "And EAIV27323 (Research log Study design Outside study (yes or no)) is set to \"test-value\"": "EAIV27323",
+    "And EAIV27324 (Research log Study design Owner) is set to \"test-value\"": "EAIV27324",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27317 (Research log Revision) is set to \"test-value\"": "EAIV27317",
+    "When capability EALC27371 (Save Research log Study design) is invoked": "EALC27371",
+    "Then EAIV27311 (Research log Saved) is not empty": "EAIV27311"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27312",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27320",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27321",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27322",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27323",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27324",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27317",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27371"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27311"
+    }
+  ]
+}

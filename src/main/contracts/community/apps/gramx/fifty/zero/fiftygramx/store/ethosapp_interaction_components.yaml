@@ -1,0 +1,50 @@
+- name-code: EAIC58001
+  name: Store Heading
+  component:
+    name-code: EIC1004
+    label: Store
+- name-code: EAIC58002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Keeps files and objects on your grams, each one addressed by its content, with copies placed on more than one machine.
+    variant: body01
+- name-code: EAIC58003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: Files that survive one machine dying.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC58004
+  name: What You Get 2
+  component:
+    name-code: EIC1020
+    text: No charge to take your own data out.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC58010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Running on the network now.
+    variant: body01
+- name-code: EAIC58011
+  name: Not There Yet
+  component:
+    name-code: EIC1020
+    text: 'Not there yet: An S3-compatible API (so existing tools can use it unchanged) is not built.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC58020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC58001
+- name-code: EAIC58021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC58002

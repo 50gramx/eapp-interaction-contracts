@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_competitor_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick competitor capability executes",
+  "capability": "EALC27194",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27175"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27175 is populated",
+    "state": "EAIV27175 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27194",
+    "When capability EALC27194 (Pick competitor) is invoked": "EALC27194",
+    "Then EAIV27175 (Competitor Id) is not empty": "EAIV27175"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27194"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27175"
+    }
+  ]
+}

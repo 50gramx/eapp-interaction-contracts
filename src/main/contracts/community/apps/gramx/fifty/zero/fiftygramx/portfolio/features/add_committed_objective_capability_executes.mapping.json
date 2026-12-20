@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_add_committed_objective_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Add Committed Objective capability executes",
+  "capability": "EALC27609",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27592"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27592 is populated",
+    "state": "EAIV27592 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27609",
+    "When capability EALC27609 (Add Committed Objective) is invoked": "EALC27609",
+    "Then EAIV27592 (Objective Committed) is not empty": "EAIV27592"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27609"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27592"
+    }
+  ]
+}

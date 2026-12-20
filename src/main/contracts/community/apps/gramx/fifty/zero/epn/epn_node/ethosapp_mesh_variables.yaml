@@ -1,0 +1,140 @@
+# ── THE GRAMS, FROM THE GRAM (not from files the app reads) ─────────────────
+
+# EAMV14001 - Grams Request ("" = the person's grams).
+- name-code: EAMV14001
+  name: Grams Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT14001
+      name: scope
+      type: ELVT1007
+      default: ""
+
+# EAMV14002 - every gram on the account: rows {title, subtitle, trailing, state}; a summary; states {label, value}.
+- name-code: EAMV14002
+  name: Grams
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT14002
+      name: grams
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT14003
+      name: summary
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT14004
+      name: states
+      type: ELVT1018
+      default: []
+
+# EAMV14003 - This Gram Request.
+- name-code: EAMV14003
+  name: This Gram Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT14005
+      name: scope
+      type: ELVT1007
+      default: ""
+
+# EAMV14004 - this gram: mode (lite|full), what that means, and resources in fixed order [cores, memory, disk] as {label, value, max, unit, title, subtitle}.
+- name-code: EAMV14004
+  name: This Gram
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT14006
+      name: mode
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT14007
+      name: note
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT14008
+      name: resources
+      type: ELVT1018
+      default: []
+
+# ── NETWORK AND EDGES (from the gram) ─────────────────────────────────────
+
+# EAMV14005 - Network Request ("" = the person's grams).
+- name-code: EAMV14005
+  name: Network Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT14009
+      name: scope
+      type: ELVT1007
+      default: ""
+
+# EAMV14006 - each gram's network: a summary; this gram's doors as checked from outside {title, subtitle, trailing}; every gram {id, title, subtitle, trailing, address, advice}; the edges serving names {title, subtitle, trailing}; this gram's edge duty (serving | on | off).
+- name-code: EAMV14006
+  name: Network
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT14010
+      name: summary
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT14011
+      name: doors
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT14012
+      name: grams
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT14013
+      name: edges
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT14014
+      name: edge_duty
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT14017
+      name: storage
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT14018
+      name: storage_summary
+      type: ELVT1007
+      default: ""
+
+# EAMV14007 - Set Edge Duty: which gram ("" = this gram), and "on" or "off".
+- name-code: EAMV14007
+  name: Set Edge Duty
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT14015
+      name: node_did
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT14016
+      name: edge
+      type: ELVT1007
+      default: ""
+
+# EAMV14008 - Set Store Ceiling: which gram ("" = this gram), and the most its
+# object store may hold, in GiB ("0" = learned from the disk, the default).
+- name-code: EAMV14008
+  name: Set Store Ceiling
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT14019
+      name: node_did
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT14020
+      name: gib
+      type: ELVT1007
+      default: ""

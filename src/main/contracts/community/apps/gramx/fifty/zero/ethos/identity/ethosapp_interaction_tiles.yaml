@@ -1,0 +1,26 @@
+# Status tile — live identity card at the top.
+- name-code: EAIT7001
+  name: Identity Status Tile
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC7001
+
+# Action tile — username input + primary/secondary action buttons.
+- name-code: EAIT7002
+  name: Identity Actions Tile
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC7002
+      - EAIC7003
+      - EAIC7004
+
+# Footer tile — divider + reset (dev utility).
+- name-code: EAIT7003
+  name: Identity Footer Tile
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC7005
+      - EAIC7006

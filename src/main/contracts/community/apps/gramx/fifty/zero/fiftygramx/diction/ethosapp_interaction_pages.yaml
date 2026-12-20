@@ -1,0 +1,12 @@
+- name-code: EAIP45001
+  name: Diction
+  navigation:
+    heading: Diction
+    label: Diction
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT45001
+    - EAIT45002
+    - EAIT45003

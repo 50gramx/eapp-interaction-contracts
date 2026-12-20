@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_canvas_box_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Canvas Box capability executes",
+  "capability": "EALC27141",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27146": "test-value",
+    "EAIV27147": "test-value",
+    "EAIV27148": "test-value",
+    "EAIV27149": "test-value",
+    "EAIV27145": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27143"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27143 is populated",
+    "state": "EAIV27143 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27146 (Canvas Box Key) is set to \"test-value\"": "EAIV27146",
+    "And EAIV27147 (Canvas Side) is set to \"test-value\"": "EAIV27147",
+    "And EAIV27148 (Canvas Words) is set to \"test-value\"": "EAIV27148",
+    "And EAIV27149 (Canvas Epic) is set to \"test-value\"": "EAIV27149",
+    "And EAIV27145 (Canvas Revision) is set to \"test-value\"": "EAIV27145",
+    "When capability EALC27141 (Save Canvas Box) is invoked": "EALC27141",
+    "Then EAIV27143 (Canvas Answer) is not empty": "EAIV27143"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27146",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27147",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27148",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27149",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27145",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27141"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27143"
+    }
+  ]
+}

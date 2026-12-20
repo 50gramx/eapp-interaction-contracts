@@ -1,0 +1,29 @@
+- name-code: EAIC5001
+  name: Header
+  component:
+    name-code: EIC1004
+    text: "Active Pods"
+    level: 1
+
+- name-code: EAIC5002
+  name: Subtitle
+  component:
+    name-code: EIC1020
+    text: "WASM and native pods — live metrics, updated every 3 s."
+    style: caption
+
+- name-code: EAIC5003
+  name: Spacer
+  component:
+    name-code: EIC1001
+    size: 16
+
+- name-code: EAIC5004
+  name: Pod List
+  component:
+    name-code: EIC1026
+    source: EAIV5001
+    item-type: list-item
+    title-field: name
+    subtitle-field: memoryMb
+    trailing-text-field: tokensPerSec

@@ -1,0 +1,81 @@
+- name-code: EAIC8001
+  name: WASM Header
+  component:
+    name-code: EIC1004
+    text: "WebAssembly Demo"
+    level: 1
+
+- name-code: EAIC8002
+  name: WASM Description
+  component:
+    name-code: EIC1020
+    text: "Runs a native WASM binary and WebCrypto keypair generation inside the Eutopia Browser — no servers, no native code."
+    style: body
+
+- name-code: EAIC8003
+  name: Spacer
+  component:
+    name-code: EIC1001
+    size: 24
+
+- name-code: EAIC8004
+  name: Launch Button
+  component:
+    name-code: EIC1006
+    label: "Open WASM Demo Tab"
+    on-click: EALC8001
+
+- name-code: EAIC8011
+  name: Run Pod Button
+  component:
+    name-code: EIC1008
+    label: "Run as Headless Service Pod"
+    on-click: EALC8002
+
+- name-code: EAIC8012
+  name: Pod Label
+  component:
+    name-code: EIC1020
+    text: "Pod params: module=EAIV8001 · memory=1 page (64 KB) · max=4 pages · timeout=5000 ms"
+    style: caption
+
+- name-code: EAIC8005
+  name: Divider
+  component:
+    name-code: EIC1025
+    height: 1
+
+- name-code: EAIC8006
+  name: What Runs Label
+  component:
+    name-code: EIC1004
+    text: "What runs in the demo"
+    level: 2
+
+- name-code: EAIC8007
+  name: Step 1
+  component:
+    name-code: EIC1020
+    text: "1 — WASM module instantiated from a 41-byte binary (add function)"
+    style: body
+
+- name-code: EAIC8008
+  name: Step 2
+  component:
+    name-code: EIC1020
+    text: "2 — 2M WASM calls benchmarked against equivalent JavaScript"
+    style: body
+
+- name-code: EAIC8009
+  name: Step 3
+  component:
+    name-code: EIC1020
+    text: "3 — ECDSA P-256 keypair generated, message signed and verified via WebCrypto"
+    style: body
+
+- name-code: EAIC8010
+  name: Step 4
+  component:
+    name-code: EIC1020
+    text: "4 — Architecture diagram showing the service tab postMessage bridge"
+    style: body

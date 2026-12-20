@@ -1,0 +1,15 @@
+# Speak: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
+# Its store app is the brand "speak" in ../../ethosapps.yaml. This eApp is
+# its first screen; the service's real screens grow from here.
+name-code: speak
+name: Speak
+org: fiftygramx
+version: 1.0.0
+about: Reads text aloud in a voice.
+icon: record_voice_over
+platform: core
+design-language: 50gramx
+color-scheme: two-tone
+keywords:
+- speak
+- voice

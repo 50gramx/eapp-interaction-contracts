@@ -1,0 +1,21 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "open the app",
+  "expected": {
+    "pages": ["EAIP27001"],
+    "tiles": ["EAIT27001"],
+    "components": ["EAIC27003"]
+  },
+  "conformance": {
+    "visual": "screenshot of the Themes page in the 50gramx kit",
+    "structural": "page EAIP27001 present after load",
+    "behavioral": "n/a",
+    "state": "n/a",
+    "experience": "n/a"
+  },
+  "notes": "Universal open smoke scenario."
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_plan_to_gate",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "From a theme to a story that may start",
+  "expected": {
+    "pages": ["EAIP27001", "EAIP27002", "EAIP27003", "EAIP27004"],
+    "tiles": ["EAIT27001", "EAIT27002", "EAIT27003", "EAIT27004", "EAIT27005", "EAIT27006", "EAIT27010", "EAIT27030", "EAIT27031"],
+    "components": ["EAIC27003", "EAIC27004", "EAIC27021", "EAIC27022", "EAIC27030", "EAIC27040", "EAIC27050", "EAIC27051", "EAIC27052", "EAIC27084"]
+  },
+  "capabilities": ["EALC27001", "EALC27010", "EALC27020", "EALC27021", "EALC27030", "EALC27040", "EALC27050", "EALC27060", "EALC27063", "EALC27064", "EALC27065", "EALC27066", "EALC27067"],
+  "mesh": ["EAMC27001", "EAMC27002", "EAMC27003", "EAMC27004", "EAMC27005", "EAMC27006"],
+  "conformance": {
+    "visual": "screenshot of each page in the walk",
+    "structural": "each page and its level's action tile present",
+    "behavioral": "each tap runs its local capability and the mesh call it names",
+    "state": "answers land in EAIV27002, EAIV27011, EAIV27013, EAIV27041, EAIV27043, EAIV27045",
+    "experience": "n/a until a person outside the team walks it"
+  },
+  "notes": "Needs a gram running fiftygramx.portfolio.v1 with this contract installed (R1 live proof) and R7-1 (item.list answers {items}). The tap-driving runner is not built yet: the editor's runner executes capability scenarios, not taps."
+}

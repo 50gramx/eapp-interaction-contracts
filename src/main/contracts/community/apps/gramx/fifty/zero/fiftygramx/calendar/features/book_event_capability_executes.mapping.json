@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_book_event_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Book Event capability executes",
+  "capability": "EALC62008",
+  "inputs": {
+    "EAIV62007": "test-value",
+    "EAIV62008": "test-value",
+    "EAIV62009": "test-value",
+    "EAIV62010": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV62006"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62006 is populated",
+    "state": "EAIV62006 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV62007 (Event Title) is set to \"test-value\"": "EAIV62007",
+    "And EAIV62008 (Event Kind) is set to \"test-value\"": "EAIV62008",
+    "And EAIV62009 (Event Start) is set to \"test-value\"": "EAIV62009",
+    "And EAIV62010 (Event End) is set to \"test-value\"": "EAIV62010",
+    "When capability EALC62008 (Book Event) is invoked": "EALC62008",
+    "Then EAIV62006 (Book Event Answer) is not empty": "EAIV62006"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV62007",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62008",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62009",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62010",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC62008"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62006"
+    }
+  ]
+}

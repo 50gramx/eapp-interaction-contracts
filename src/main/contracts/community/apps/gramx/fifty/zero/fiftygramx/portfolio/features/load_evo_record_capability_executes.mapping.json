@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_evo_record_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Evo Record capability executes",
+  "capability": "EALC27679",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27687"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27687 is populated",
+    "state": "EAIV27687 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27679",
+    "When capability EALC27679 (Load Evo Record) is invoked": "EALC27679",
+    "Then EAIV27687 (Record Answer) is not empty": "EAIV27687"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27679"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27687"
+    }
+  ]
+}

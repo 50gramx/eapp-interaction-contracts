@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_empathy_map_section_does_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Empathy map section Does capability executes",
+  "capability": "EALC27305",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27277"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27277 is populated",
+    "state": "EAIV27277 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27305",
+    "When capability EALC27305 (Pick Empathy map section Does) is invoked": "EALC27305",
+    "Then EAIV27277 (Empathy map Section Key) is not empty": "EAIV27277"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27305"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27277"
+    }
+  ]
+}

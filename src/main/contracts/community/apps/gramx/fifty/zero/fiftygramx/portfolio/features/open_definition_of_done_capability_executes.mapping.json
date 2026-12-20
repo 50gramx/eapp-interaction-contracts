@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_definition_of_done_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Definition of Done capability executes",
+  "capability": "EALC27429",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27388"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27388 is populated",
+    "state": "EAIV27388 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC27429 (Open Definition of Done) is invoked": "EALC27429",
+    "Then EAIV27388 (Product List) is not empty": "EAIV27388"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27429"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27388"
+    }
+  ]
+}

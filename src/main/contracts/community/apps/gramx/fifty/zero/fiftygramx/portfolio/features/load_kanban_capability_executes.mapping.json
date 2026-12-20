@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_kanban_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Kanban capability executes",
+  "capability": "EALC27091",
+  "inputs": {
+    "EAIV27126.eamvt27182.gramx": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27076"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27076 is populated",
+    "state": "EAIV27076 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27126.eamvt27182.gramx (EAIV27126.eamvt27182.gramx) is set to \"test-value\"": "EAIV27126.eamvt27182.gramx",
+    "When capability EALC27091 (Load Kanban) is invoked": "EALC27091",
+    "Then EAIV27076 (Kanban Answer) is not empty": "EAIV27076"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27126.eamvt27182.gramx",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27091"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27076"
+    }
+  ]
+}

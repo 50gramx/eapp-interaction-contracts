@@ -1,0 +1,12 @@
+- name-code: EAIP43001
+  name: Translate
+  navigation:
+    heading: Translate
+    label: Translate
+    order: 10
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT43001
+    - EAIT43002
+    - EAIT43003

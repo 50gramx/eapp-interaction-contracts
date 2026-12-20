@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_portfolio_metrics_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Portfolio metrics capability executes",
+  "capability": "EALC27498",
+  "inputs": {
+    "EAIV27467": "test-value",
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27463"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27463 is populated",
+    "state": "EAIV27463 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27467 (Portfolio metrics Id) is set to \"test-value\"": "EAIV27467",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "When capability EALC27498 (Load Portfolio metrics) is invoked": "EALC27498",
+    "Then EAIV27463 (Portfolio metrics Vision) is not empty": "EAIV27463"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27467",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27498"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27463"
+    }
+  ]
+}

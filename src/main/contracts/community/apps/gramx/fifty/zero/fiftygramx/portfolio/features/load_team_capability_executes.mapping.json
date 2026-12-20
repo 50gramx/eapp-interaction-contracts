@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_team_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load team capability executes",
+  "capability": "EALC27574",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31005"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31005 is populated",
+    "state": "EAIV31005 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC27574 (Load team) is invoked": "EALC27574",
+    "Then EAIV31005 (Team Answer) is not empty": "EAIV31005"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27574"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31005"
+    }
+  ]
+}

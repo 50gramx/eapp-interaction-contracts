@@ -1,0 +1,10 @@
+name-code: epn_home
+name: Home
+org: epn
+version: 1.0.0
+about: "Your gram at a glance: operators, deployments and identity"
+icon: hub
+platform: core
+design-language: carbon
+color-scheme: two-tone
+first-page: EAIP5001

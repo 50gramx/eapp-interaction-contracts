@@ -1,0 +1,34 @@
+# Request for EAMC17001.
+- name-code: EAIV17001
+  name: My Grams Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+# EAMC17001's answer.
+- name-code: EAIV17002
+  name: My Grams
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+# Request for EAMC17002.
+- name-code: EAIV17003
+  name: Gram Settings Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+# EAMC17002's answer.
+- name-code: EAIV17004
+  name: Gram Settings
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+# The gram a change applies to: "all" until a gram is tapped.
+- name-code: EAIV17005
+  name: Selected Gram
+  type: ELVT1007
+  default:
+    value: "all"

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "setup_load_settings_needs_you_capability_executes",
+  "app": "setup",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Settings Needs You capability executes",
+  "capability": "EALC67107",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV67110"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV67110 is populated",
+    "state": "EAIV67110 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Setup eApp is open": "EALC67107",
+    "When capability EALC67107 (Load Settings Needs You) is invoked": "EALC67107",
+    "Then EAIV67110 (Settings Needs You) is not empty": "EAIV67110"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC67107"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV67110"
+    }
+  ]
+}

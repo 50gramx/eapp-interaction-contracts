@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_business_figures_period_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Business figures Period capability executes",
+  "capability": "EALC27390",
+  "inputs": {
+    "EAIV27331": "test-value",
+    "EAIV27344": "test-value",
+    "EAIV27345": "test-value",
+    "EAIV27346": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27336": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27330"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27330 is populated",
+    "state": "EAIV27330 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27331 (Business figures Id) is set to \"test-value\"": "EAIV27331",
+    "And EAIV27344 (Business figures Period State (open or closed)) is set to \"test-value\"": "EAIV27344",
+    "And EAIV27345 (Business figures Period Reason for a change to a closed period) is set to \"test-value\"": "EAIV27345",
+    "And EAIV27346 (Business figures Period Owner) is set to \"test-value\"": "EAIV27346",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27336 (Business figures Revision) is set to \"test-value\"": "EAIV27336",
+    "When capability EALC27390 (Save Business figures Period) is invoked": "EALC27390",
+    "Then EAIV27330 (Business figures Saved) is not empty": "EAIV27330"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27331",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27344",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27345",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27346",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27336",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC27390"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27330"
+    }
+  ]
+}

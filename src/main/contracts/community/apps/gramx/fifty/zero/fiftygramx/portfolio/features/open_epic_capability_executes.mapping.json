@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_epic_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Epic capability executes",
+  "capability": "EALC27092",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27078"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27078 is populated",
+    "state": "EAIV27078 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27092",
+    "When capability EALC27092 (Open Epic) is invoked": "EALC27092",
+    "Then EAIV27078 (Epic Id) is not empty": "EAIV27078"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27092"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27078"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+- name-code: EAIC52001
+  name: See Heading
+  component:
+    name-code: EIC1004
+    label: See
+- name-code: EAIC52002
+  name: What It Does
+  component:
+    name-code: EIC1020
+    text: Reads an image and says what is in it.
+    variant: body01
+- name-code: EAIC52003
+  name: What You Get 1
+  component:
+    name-code: EIC1020
+    text: Describe, read and answer questions about images.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC52004
+  name: What You Get 2
+  component:
+    name-code: EIC1020
+    text: Spot what changed between photos.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC52005
+  name: What You Get 3
+  component:
+    name-code: EIC1020
+    text: How far away each part of a photo is.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC52010
+  name: Where It Stands
+  component:
+    name-code: EIC1020
+    text: Built, and being measured before it opens to everyone.
+    variant: body01
+- name-code: EAIC52012
+  name: Inside This App
+  component:
+    name-code: EIC1020
+    text: 'Inside this app: See, Compare, Depth.'
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC52020
+  name: Ask Evo
+  component:
+    name-code: EIC1006
+    label: Ask Evo to start
+    on-click: EALC52001
+- name-code: EAIC52021
+  name: How It Works
+  component:
+    name-code: EIC1008
+    label: How it works and what it costs
+    on-click: EALC52002
