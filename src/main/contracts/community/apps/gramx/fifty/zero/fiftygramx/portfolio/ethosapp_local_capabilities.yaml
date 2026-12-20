@@ -15608,6 +15608,9 @@
         - command: notify
           text: EAIV28932
         - command: return
+      # Archive is the Identity app's door (identity.company.archive): its mesh table answers, not
+      # Portfolio's. Without app: the web build had no stub for it here ("not available in this version").
+      app: fiftygramx/identity
       capability: EAMC31014
       request: EAIV28930
       assign-to: EAIV28931
