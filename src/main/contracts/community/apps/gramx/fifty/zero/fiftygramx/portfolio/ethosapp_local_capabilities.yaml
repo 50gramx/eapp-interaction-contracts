@@ -13882,6 +13882,10 @@
 # Release 36, day one: what each button does.
 - name-code: EALC31201
   name: Draft My Board
+  # The button shows busy while it runs and a typed failure inline (I4: every action ends visibly).
+  feedback:
+    busy: control
+    failure: inline
   context:
     steps:
     # Say why nothing happens when the project is not described (the tap shows this text).
@@ -13924,17 +13928,20 @@
       - command: notify
         text: EAIV27046
       - command: return
-    # The scope session is open; Evo drafts in the company room and keeps the draft on the session
-    # (portfolio.scope.evo, a proposal: nothing is saved until the person accepts it, 14 Dec 2026).
-    # A draft that takes longer than the door waits is not a failure (Evo goes on, the reply lands in the
-    # thread): the page opens either way and Check Evo's draft reads the session.
-    - command: call
-      capability: EALC31208
-      on-failure: continue
-    # Evo's draft is shown on Check Evo's draft (the design's draft review), where it is accepted or changed.
+    # The scope session is open. The person sees progress at once: a notice, and Check Evo's draft
+    # opens now (open-page does not wait for the call). Evo drafts in the company room and keeps the
+    # draft on the session (portfolio.scope.evo, a proposal: nothing is saved until the person accepts
+    # it). A draft takes minutes, longer than the mesh deadline, so the hand-off's on-error says it is
+    # still coming; Check Evo's draft reads the session again. Opening the page after the call (as
+    # before) left the person on this screen with no sign of progress for the whole draft (20 Dec 2026).
+    - command: notify
+      text: "Evo is drafting your board in the company room. It takes a few minutes: Check Evo's draft shows it when it is ready."
     - command: open-page
       page: EAIP27072
       title: Check Evo's draft
+    - command: call
+      capability: EALC31208
+      on-failure: continue
 
 - name-code: EALC31202
   name: Start Empty From Draft
@@ -14130,7 +14137,7 @@
       error-to: EAIV27665
       on-error:
       - command: notify
-        text: "Evo has the request and is still drafting. Check Evo's draft in a minute."
+        text: "Evo is still drafting, which takes a few minutes. Check Evo's draft shows the draft when it is ready."
       - command: return
       capability: EAMC6002
       request: EAIV27680
