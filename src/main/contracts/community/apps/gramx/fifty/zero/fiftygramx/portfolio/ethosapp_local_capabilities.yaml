@@ -13916,6 +13916,10 @@
     - command: set
       target: EAIV31211
       value: EAIV31202.eamvt28618.id
+    # A refusal is an answer, not a failed call, so the on-error path never runs for it. It used to end
+    # here with a plain notice and no outcome: the button reset and nothing was left to read (20 Dec
+    # 2026). Now the reason goes under Needs you (kind: failure), and the require ends the step as a
+    # blocked outcome, so the button says so too.
     - command: if
       condition: [EAIV31211, equals, ""]
       then:
@@ -13926,8 +13930,11 @@
         target: EAIV27046
         values: ["Draft my board could not open the session: ", EAIV27046]
       - command: notify
+        kind: failure
         text: EAIV27046
-      - command: return
+      - command: require
+        condition: [EAIV31211, not-equals, ""]
+        message: "Draft my board could not open the session. The reason is under Needs you."
     # The scope session is open. The person sees progress at once: a notice, and Check Evo's draft
     # opens now (open-page does not wait for the call). Evo drafts in the company room and keeps the
     # draft on the session (portfolio.scope.evo, a proposal: nothing is saved until the person accepts

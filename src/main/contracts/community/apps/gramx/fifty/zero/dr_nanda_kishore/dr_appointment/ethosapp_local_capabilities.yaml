@@ -1,8 +1,0 @@
-- name-code: EALC9001
-  name: Open Profile
-  context:
-    steps:
-      - command: platform-invoke
-        handler: asset.open
-        params:
-          path: "lib/assets/apps/dr_appointment/index.html"

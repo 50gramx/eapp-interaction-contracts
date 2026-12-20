@@ -1,9 +1,0 @@
-- name-code: EAIT13001
-  name: Resource Market Tile
-  about: Browse, post and bid on resource offers across the network
-  composition:
-    name-code: EIC1005
-    children-components:
-      - EAIC13070
-      - EAIC13071
-      - EAIC13072

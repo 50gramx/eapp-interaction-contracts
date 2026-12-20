@@ -1,9 +1,0 @@
-- name-code: EAIT9001
-  name: Doctor Card Tile
-  composition:
-    name-code: EIC1005
-    children-components:
-      - EAIC9001
-      - EAIC9002
-      - EAIC9003
-      - EAIC9004
