@@ -706,9 +706,9 @@
   composition:
     name-code: "EIC1005"
     children-components:
+    - "EAIT27123"
     - "EAIT27200"
     - "EAIT27166"
-    - "EAIT27123"
     - "EAIT27129"
     - "EAIT27160"
     - "EAIT27124"

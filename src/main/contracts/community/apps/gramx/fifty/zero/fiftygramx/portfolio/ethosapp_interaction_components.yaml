@@ -9196,7 +9196,7 @@
   name: PI Board Heading
   component:
     name-code: EIC1004
-    label: 'Iterations, teams and feature'
+    label: 'Iterations, teams and features'
 
 - name-code: EAIC28199
   name: PI Feature Text
