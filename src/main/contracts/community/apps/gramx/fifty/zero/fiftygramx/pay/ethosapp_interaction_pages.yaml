@@ -221,7 +221,7 @@
     children-components:
     - EAIT64328
 
-- name-code: EAIP64002
+- name-code: EAIP64195
   name: "Overview"
   on-appear: EALC64102
   composition:
@@ -229,7 +229,7 @@
     children-components:
     - EAIT64302
 
-- name-code: EAIP64003
+- name-code: EAIP64196
   name: "Activity"
   on-appear: EALC64103
   composition:
@@ -237,7 +237,7 @@
     children-components:
     - EAIT64303
 
-- name-code: EAIP64004
+- name-code: EAIP64197
   name: "Activity detail"
   on-appear: EALC64104
   composition:
@@ -245,7 +245,7 @@
     children-components:
     - EAIT64304
 
-- name-code: EAIP64005
+- name-code: EAIP64198
   name: "Receipts"
   on-appear: EALC64105
   composition:
@@ -253,7 +253,7 @@
     children-components:
     - EAIT64305
 
-- name-code: EAIP64006
+- name-code: EAIP64199
   name: "Receipt detail"
   on-appear: EALC64106
   composition:
@@ -261,7 +261,7 @@
     children-components:
     - EAIT64306
 
-- name-code: EAIP64007
+- name-code: EAIP64200
   name: "Statements"
   on-appear: EALC64107
   composition:
@@ -269,7 +269,7 @@
     children-components:
     - EAIT64307
 
-- name-code: EAIP64008
+- name-code: EAIP64210
   name: "Statement detail"
   on-appear: EALC64108
   composition:
@@ -277,7 +277,7 @@
     children-components:
     - EAIT64308
 
-- name-code: EAIP64009
+- name-code: EAIP64229
   name: "Credits"
   on-appear: EALC64109
   composition:
@@ -285,7 +285,7 @@
     children-components:
     - EAIT64309
 
-- name-code: EAIP64011
+- name-code: EAIP64230
   name: "Licences"
   on-appear: EALC64111
   composition:
@@ -293,7 +293,7 @@
     children-components:
     - EAIT64311
 
-- name-code: EAIP64012
+- name-code: EAIP64231
   name: "Licence detail"
   on-appear: EALC64112
   composition:
@@ -301,7 +301,7 @@
     children-components:
     - EAIT64312
 
-- name-code: EAIP64013
+- name-code: EAIP64232
   name: "Allowances"
   on-appear: EALC64113
   composition:
@@ -309,7 +309,7 @@
     children-components:
     - EAIT64313
 
-- name-code: EAIP64014
+- name-code: EAIP64233
   name: "Terms"
   on-appear: EALC64114
   composition:
@@ -317,7 +317,7 @@
     children-components:
     - EAIT64314
 
-- name-code: EAIP64015
+- name-code: EAIP64234
   name: "Settings"
   on-appear: EALC64115
   composition:
@@ -325,7 +325,7 @@
     children-components:
     - EAIT64315
 
-- name-code: EAIP64016
+- name-code: EAIP64235
   name: "Top up: choose a way"
   on-appear: EALC64116
   composition:
@@ -333,7 +333,7 @@
     children-components:
     - EAIT64316
 
-- name-code: EAIP64017
+- name-code: EAIP64236
   name: "Top up: UPI QR"
   on-appear: EALC64117
   composition:
@@ -341,7 +341,7 @@
     children-components:
     - EAIT64317
 
-- name-code: EAIP64018
+- name-code: EAIP64237
   name: "Top up: bank virtual account"
   on-appear: EALC64118
   composition:
@@ -349,7 +349,7 @@
     children-components:
     - EAIT64318
 
-- name-code: EAIP64019
+- name-code: EAIP64238
   name: "Top up: gateway checkout"
   on-appear: EALC64119
   composition:
@@ -357,7 +357,7 @@
     children-components:
     - EAIT64319
 
-- name-code: EAIP64020
+- name-code: EAIP64239
   name: "Pay ways"
   on-appear: EALC64120
   composition:
@@ -365,7 +365,7 @@
     children-components:
     - EAIT64320
 
-- name-code: EAIP64021
+- name-code: EAIP64240
   name: "Invoices"
   on-appear: EALC64121
   composition:
@@ -373,7 +373,7 @@
     children-components:
     - EAIT64321
 
-- name-code: EAIP64022
+- name-code: EAIP64241
   name: "Invoice detail"
   on-appear: EALC64122
   composition:
@@ -381,7 +381,7 @@
     children-components:
     - EAIT64322
 
-- name-code: EAIP64023
+- name-code: EAIP64242
   name: "Rate card"
   on-appear: EALC64123
   composition:
@@ -389,7 +389,7 @@
     children-components:
     - EAIT64323
 
-- name-code: EAIP64024
+- name-code: EAIP64243
   name: "Offers"
   on-appear: EALC64124
   composition:
@@ -397,7 +397,7 @@
     children-components:
     - EAIT64324
 
-- name-code: EAIP64025
+- name-code: EAIP64244
   name: "Payouts (provider)"
   on-appear: EALC64125
   composition:
@@ -405,7 +405,7 @@
     children-components:
     - EAIT64325
 
-- name-code: EAIP64026
+- name-code: EAIP64245
   name: "Payout onboarding"
   on-appear: EALC64126
   composition:
@@ -413,7 +413,7 @@
     children-components:
     - EAIT64326
 
-- name-code: EAIP64027
+- name-code: EAIP64246
   name: "Approvals and delegations"
   on-appear: EALC64127
   composition:
@@ -421,7 +421,7 @@
     children-components:
     - EAIT64327
 
-- name-code: EAIP64028
+- name-code: EAIP64247
   name: "Gateways and routing"
   on-appear: EALC64128
   composition:

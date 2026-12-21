@@ -324,7 +324,7 @@
     - EAIC64583
     - EAIC64584
 
-- name-code: EAIT64004
+- name-code: EAIT64248
   name: Screens
   about: Every screen of Pay, test mode
   composition:
@@ -346,7 +346,7 @@
     - EAIC64627
     - EAIC64628
 
-- name-code: EAIT64302
+- name-code: EAIT64249
   name: "Overview"
   about: "Overview"
   composition:
@@ -361,7 +361,7 @@
     - EAIC64327
     - EAIC64328
 
-- name-code: EAIT64303
+- name-code: EAIT64250
   name: "Activity"
   about: "Activity"
   composition:
@@ -369,7 +369,7 @@
     children-components:
     - EAIC64331
 
-- name-code: EAIT64304
+- name-code: EAIT64251
   name: "Activity detail"
   about: "Activity detail"
   composition:
@@ -382,7 +382,7 @@
     - EAIC64345
     - EAIC64346
 
-- name-code: EAIT64305
+- name-code: EAIT64252
   name: "Receipts"
   about: "Receipts"
   composition:
@@ -390,7 +390,7 @@
     children-components:
     - EAIC64351
 
-- name-code: EAIT64306
+- name-code: EAIT64253
   name: "Receipt detail"
   about: "Receipt detail"
   composition:
@@ -402,7 +402,7 @@
     - EAIC64364
     - EAIC64365
 
-- name-code: EAIT64307
+- name-code: EAIT64254
   name: "Statements"
   about: "Statements"
   composition:
@@ -410,7 +410,7 @@
     children-components:
     - EAIC64371
 
-- name-code: EAIT64308
+- name-code: EAIT64255
   name: "Statement detail"
   about: "Statement detail"
   composition:
@@ -420,7 +420,7 @@
     - EAIC64382
     - EAIC64383
 
-- name-code: EAIT64309
+- name-code: EAIT64256
   name: "Credits"
   about: "Credits"
   composition:
@@ -432,7 +432,7 @@
     - EAIC64394
     - EAIC64395
 
-- name-code: EAIT64311
+- name-code: EAIT64257
   name: "Licences"
   about: "Licences"
   composition:
@@ -441,7 +441,7 @@
     - EAIC64411
     - EAIC64412
 
-- name-code: EAIT64312
+- name-code: EAIT64258
   name: "Licence detail"
   about: "Licence detail"
   composition:
@@ -453,7 +453,7 @@
     - EAIC64424
     - EAIC64425
 
-- name-code: EAIT64313
+- name-code: EAIT64259
   name: "Allowances"
   about: "Allowances"
   composition:
@@ -461,7 +461,7 @@
     children-components:
     - EAIC64431
 
-- name-code: EAIT64314
+- name-code: EAIT64260
   name: "Terms"
   about: "Terms"
   composition:
@@ -472,7 +472,7 @@
     - EAIC64443
     - EAIC64444
 
-- name-code: EAIT64315
+- name-code: EAIT64266
   name: "Settings"
   about: "Settings"
   composition:
@@ -482,7 +482,7 @@
     - EAIC64452
     - EAIC64453
 
-- name-code: EAIT64316
+- name-code: EAIT64267
   name: "Top up: choose a way"
   about: "Top up: choose a way"
   composition:
@@ -493,7 +493,7 @@
     - EAIC64463
     - EAIC64464
 
-- name-code: EAIT64317
+- name-code: EAIT64268
   name: "Top up: UPI QR"
   about: "Top up: UPI QR"
   composition:
@@ -505,7 +505,7 @@
     - EAIC64474
     - EAIC64475
 
-- name-code: EAIT64318
+- name-code: EAIT64269
   name: "Top up: bank virtual account"
   about: "Top up: bank virtual account"
   composition:
@@ -516,7 +516,7 @@
     - EAIC64483
     - EAIC64484
 
-- name-code: EAIT64319
+- name-code: EAIT64270
   name: "Top up: gateway checkout"
   about: "Top up: gateway checkout"
   composition:
@@ -527,7 +527,7 @@
     - EAIC64493
     - EAIC64494
 
-- name-code: EAIT64320
+- name-code: EAIT64271
   name: "Pay ways"
   about: "Pay ways"
   composition:
@@ -537,7 +537,7 @@
     - EAIC64502
     - EAIC64503
 
-- name-code: EAIT64321
+- name-code: EAIT64272
   name: "Invoices"
   about: "Invoices"
   composition:
@@ -546,7 +546,7 @@
     - EAIC64511
     - EAIC64512
 
-- name-code: EAIT64322
+- name-code: EAIT64273
   name: "Invoice detail"
   about: "Invoice detail"
   composition:
@@ -558,7 +558,7 @@
     - EAIC64524
     - EAIC64525
 
-- name-code: EAIT64323
+- name-code: EAIT64274
   name: "Rate card"
   about: "Rate card"
   composition:
@@ -569,7 +569,7 @@
     - EAIC64533
     - EAIC64534
 
-- name-code: EAIT64324
+- name-code: EAIT64275
   name: "Offers"
   about: "Offers"
   composition:
@@ -579,7 +579,7 @@
     - EAIC64542
     - EAIC64543
 
-- name-code: EAIT64325
+- name-code: EAIT64276
   name: "Payouts (provider)"
   about: "Payouts (provider)"
   composition:
@@ -592,7 +592,7 @@
     - EAIC64555
     - EAIC64556
 
-- name-code: EAIT64326
+- name-code: EAIT64277
   name: "Payout onboarding"
   about: "Payout onboarding"
   composition:
@@ -603,7 +603,7 @@
     - EAIC64563
     - EAIC64564
 
-- name-code: EAIT64327
+- name-code: EAIT64278
   name: "Approvals and delegations"
   about: "Approvals and delegations"
   composition:
@@ -613,7 +613,7 @@
     - EAIC64572
     - EAIC64573
 
-- name-code: EAIT64328
+- name-code: EAIT64279
   name: "Gateways and routing"
   about: "Gateways and routing"
   composition:

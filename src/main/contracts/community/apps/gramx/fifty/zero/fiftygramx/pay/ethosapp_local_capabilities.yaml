@@ -638,7 +638,7 @@
       handler: browser.navigate
       params:
         url: https://50gramx.com/fabric/identity
-- name-code: EALC64101
+- name-code: EALC64280
   name: "Load Gate"
   context:
     steps:
@@ -650,7 +650,7 @@
       request: EAIV64101
       assign-to: EAIV64201
 
-- name-code: EALC64401
+- name-code: EALC64281
   name: "Open Gate"
   context:
     steps:
@@ -658,7 +658,7 @@
       page: EAIP64001
       title: "Gate"
 
-- name-code: EALC64102
+- name-code: EALC64282
   name: "Load Overview"
   context:
     steps:
@@ -670,7 +670,7 @@
       request: EAIV64102
       assign-to: EAIV64202
 
-- name-code: EALC64402
+- name-code: EALC64283
   name: "Open Overview"
   context:
     steps:
@@ -678,7 +678,7 @@
       page: EAIP64002
       title: "Overview"
 
-- name-code: EALC64103
+- name-code: EALC64284
   name: "Load Activity"
   context:
     steps:
@@ -690,7 +690,7 @@
       request: EAIV64103
       assign-to: EAIV64203
 
-- name-code: EALC64403
+- name-code: EALC64285
   name: "Open Activity"
   context:
     steps:
@@ -698,7 +698,7 @@
       page: EAIP64003
       title: "Activity"
 
-- name-code: EALC64104
+- name-code: EALC64286
   name: "Load Activity detail"
   context:
     steps:
@@ -710,7 +710,7 @@
       request: EAIV64104
       assign-to: EAIV64204
 
-- name-code: EALC64404
+- name-code: EALC64287
   name: "Open Activity detail"
   context:
     steps:
@@ -718,7 +718,7 @@
       page: EAIP64004
       title: "Activity detail"
 
-- name-code: EALC64105
+- name-code: EALC64288
   name: "Load Receipts"
   context:
     steps:
@@ -730,7 +730,7 @@
       request: EAIV64105
       assign-to: EAIV64205
 
-- name-code: EALC64405
+- name-code: EALC64289
   name: "Open Receipts"
   context:
     steps:
@@ -738,7 +738,7 @@
       page: EAIP64005
       title: "Receipts"
 
-- name-code: EALC64106
+- name-code: EALC64290
   name: "Load Receipt detail"
   context:
     steps:
@@ -750,7 +750,7 @@
       request: EAIV64106
       assign-to: EAIV64206
 
-- name-code: EALC64406
+- name-code: EALC64291
   name: "Open Receipt detail"
   context:
     steps:
@@ -758,7 +758,7 @@
       page: EAIP64006
       title: "Receipt detail"
 
-- name-code: EALC64107
+- name-code: EALC64292
   name: "Load Statements"
   context:
     steps:
@@ -770,7 +770,7 @@
       request: EAIV64107
       assign-to: EAIV64207
 
-- name-code: EALC64407
+- name-code: EALC64293
   name: "Open Statements"
   context:
     steps:
@@ -778,7 +778,7 @@
       page: EAIP64007
       title: "Statements"
 
-- name-code: EALC64108
+- name-code: EALC64294
   name: "Load Statement detail"
   context:
     steps:
@@ -790,7 +790,7 @@
       request: EAIV64108
       assign-to: EAIV64208
 
-- name-code: EALC64408
+- name-code: EALC64295
   name: "Open Statement detail"
   context:
     steps:
@@ -798,7 +798,7 @@
       page: EAIP64008
       title: "Statement detail"
 
-- name-code: EALC64109
+- name-code: EALC64296
   name: "Load Credits"
   context:
     steps:
@@ -810,7 +810,7 @@
       request: EAIV64109
       assign-to: EAIV64209
 
-- name-code: EALC64409
+- name-code: EALC64297
   name: "Open Credits"
   context:
     steps:
@@ -818,7 +818,7 @@
       page: EAIP64009
       title: "Credits"
 
-- name-code: EALC64111
+- name-code: EALC64298
   name: "Load Licences"
   context:
     steps:
@@ -830,7 +830,7 @@
       request: EAIV64111
       assign-to: EAIV64211
 
-- name-code: EALC64411
+- name-code: EALC64299
   name: "Open Licences"
   context:
     steps:
@@ -838,7 +838,7 @@
       page: EAIP64011
       title: "Licences"
 
-- name-code: EALC64112
+- name-code: EALC64300
   name: "Load Licence detail"
   context:
     steps:
@@ -850,7 +850,7 @@
       request: EAIV64112
       assign-to: EAIV64212
 
-- name-code: EALC64412
+- name-code: EALC64301
   name: "Open Licence detail"
   context:
     steps:
@@ -858,7 +858,7 @@
       page: EAIP64012
       title: "Licence detail"
 
-- name-code: EALC64113
+- name-code: EALC64310
   name: "Load Allowances"
   context:
     steps:
@@ -870,7 +870,7 @@
       request: EAIV64113
       assign-to: EAIV64213
 
-- name-code: EALC64413
+- name-code: EALC64329
   name: "Open Allowances"
   context:
     steps:
@@ -878,7 +878,7 @@
       page: EAIP64013
       title: "Allowances"
 
-- name-code: EALC64114
+- name-code: EALC64332
   name: "Load Terms"
   context:
     steps:
@@ -890,7 +890,7 @@
       request: EAIV64114
       assign-to: EAIV64214
 
-- name-code: EALC64414
+- name-code: EALC64333
   name: "Open Terms"
   context:
     steps:
@@ -898,7 +898,7 @@
       page: EAIP64014
       title: "Terms"
 
-- name-code: EALC64115
+- name-code: EALC64334
   name: "Load Settings"
   context:
     steps:
@@ -910,7 +910,7 @@
       request: EAIV64115
       assign-to: EAIV64215
 
-- name-code: EALC64415
+- name-code: EALC64335
   name: "Open Settings"
   context:
     steps:
@@ -918,7 +918,7 @@
       page: EAIP64015
       title: "Settings"
 
-- name-code: EALC64116
+- name-code: EALC64336
   name: "Load Top up: choose a way"
   context:
     steps:
@@ -930,7 +930,7 @@
       request: EAIV64116
       assign-to: EAIV64216
 
-- name-code: EALC64416
+- name-code: EALC64337
   name: "Open Top up: choose a way"
   context:
     steps:
@@ -938,7 +938,7 @@
       page: EAIP64016
       title: "Top up: choose a way"
 
-- name-code: EALC64117
+- name-code: EALC64338
   name: "Load Top up: UPI QR"
   context:
     steps:
@@ -950,7 +950,7 @@
       request: EAIV64117
       assign-to: EAIV64217
 
-- name-code: EALC64417
+- name-code: EALC64339
   name: "Open Top up: UPI QR"
   context:
     steps:
@@ -958,7 +958,7 @@
       page: EAIP64017
       title: "Top up: UPI QR"
 
-- name-code: EALC64118
+- name-code: EALC64340
   name: "Load Top up: bank virtual account"
   context:
     steps:
@@ -970,7 +970,7 @@
       request: EAIV64118
       assign-to: EAIV64218
 
-- name-code: EALC64418
+- name-code: EALC64348
   name: "Open Top up: bank virtual account"
   context:
     steps:
@@ -978,7 +978,7 @@
       page: EAIP64018
       title: "Top up: bank virtual account"
 
-- name-code: EALC64119
+- name-code: EALC64349
   name: "Load Top up: gateway checkout"
   context:
     steps:
@@ -990,7 +990,7 @@
       request: EAIV64119
       assign-to: EAIV64219
 
-- name-code: EALC64419
+- name-code: EALC64350
   name: "Open Top up: gateway checkout"
   context:
     steps:
@@ -998,7 +998,7 @@
       page: EAIP64019
       title: "Top up: gateway checkout"
 
-- name-code: EALC64120
+- name-code: EALC64352
   name: "Load Pay ways"
   context:
     steps:
@@ -1010,7 +1010,7 @@
       request: EAIV64120
       assign-to: EAIV64220
 
-- name-code: EALC64420
+- name-code: EALC64353
   name: "Open Pay ways"
   context:
     steps:
@@ -1018,7 +1018,7 @@
       page: EAIP64020
       title: "Pay ways"
 
-- name-code: EALC64121
+- name-code: EALC64354
   name: "Load Invoices"
   context:
     steps:
@@ -1030,7 +1030,7 @@
       request: EAIV64121
       assign-to: EAIV64221
 
-- name-code: EALC64421
+- name-code: EALC64355
   name: "Open Invoices"
   context:
     steps:
@@ -1038,7 +1038,7 @@
       page: EAIP64021
       title: "Invoices"
 
-- name-code: EALC64122
+- name-code: EALC64356
   name: "Load Invoice detail"
   context:
     steps:
@@ -1050,7 +1050,7 @@
       request: EAIV64122
       assign-to: EAIV64222
 
-- name-code: EALC64422
+- name-code: EALC64357
   name: "Open Invoice detail"
   context:
     steps:
@@ -1058,7 +1058,7 @@
       page: EAIP64022
       title: "Invoice detail"
 
-- name-code: EALC64123
+- name-code: EALC64358
   name: "Load Rate card"
   context:
     steps:
@@ -1070,7 +1070,7 @@
       request: EAIV64123
       assign-to: EAIV64223
 
-- name-code: EALC64423
+- name-code: EALC64359
   name: "Open Rate card"
   context:
     steps:
@@ -1078,7 +1078,7 @@
       page: EAIP64023
       title: "Rate card"
 
-- name-code: EALC64124
+- name-code: EALC64360
   name: "Load Offers"
   context:
     steps:
@@ -1090,7 +1090,7 @@
       request: EAIV64124
       assign-to: EAIV64224
 
-- name-code: EALC64424
+- name-code: EALC64366
   name: "Open Offers"
   context:
     steps:
@@ -1098,7 +1098,7 @@
       page: EAIP64024
       title: "Offers"
 
-- name-code: EALC64125
+- name-code: EALC64367
   name: "Load Payouts (provider)"
   context:
     steps:
@@ -1110,7 +1110,7 @@
       request: EAIV64125
       assign-to: EAIV64225
 
-- name-code: EALC64425
+- name-code: EALC64368
   name: "Open Payouts (provider)"
   context:
     steps:
@@ -1118,7 +1118,7 @@
       page: EAIP64025
       title: "Payouts (provider)"
 
-- name-code: EALC64126
+- name-code: EALC64369
   name: "Load Payout onboarding"
   context:
     steps:
@@ -1130,7 +1130,7 @@
       request: EAIV64126
       assign-to: EAIV64226
 
-- name-code: EALC64426
+- name-code: EALC64370
   name: "Open Payout onboarding"
   context:
     steps:
@@ -1138,7 +1138,7 @@
       page: EAIP64026
       title: "Payout onboarding"
 
-- name-code: EALC64127
+- name-code: EALC64372
   name: "Load Approvals and delegations"
   context:
     steps:
@@ -1150,7 +1150,7 @@
       request: EAIV64127
       assign-to: EAIV64227
 
-- name-code: EALC64427
+- name-code: EALC64373
   name: "Open Approvals and delegations"
   context:
     steps:
@@ -1158,7 +1158,7 @@
       page: EAIP64027
       title: "Approvals and delegations"
 
-- name-code: EALC64128
+- name-code: EALC64374
   name: "Load Gateways and routing"
   context:
     steps:
@@ -1170,7 +1170,7 @@
       request: EAIV64128
       assign-to: EAIV64228
 
-- name-code: EALC64428
+- name-code: EALC64375
   name: "Open Gateways and routing"
   context:
     steps:
@@ -1178,7 +1178,7 @@
       page: EAIP64028
       title: "Gateways and routing"
 
-- name-code: EALC64502
+- name-code: EALC64376
   name: "Open row of Overview"
   context:
     steps:
@@ -1189,7 +1189,7 @@
       page: EAIP64004
       title: "Activity detail"
 
-- name-code: EALC64503
+- name-code: EALC64377
   name: "Open row of Activity"
   context:
     steps:
@@ -1200,7 +1200,7 @@
       page: EAIP64004
       title: "Activity detail"
 
-- name-code: EALC64505
+- name-code: EALC64378
   name: "Open row of Receipts"
   context:
     steps:
@@ -1211,7 +1211,7 @@
       page: EAIP64006
       title: "Receipt detail"
 
-- name-code: EALC64507
+- name-code: EALC64379
   name: "Open row of Statements"
   context:
     steps:
@@ -1222,7 +1222,7 @@
       page: EAIP64008
       title: "Statement detail"
 
-- name-code: EALC64508
+- name-code: EALC64380
   name: "Open row of Statement detail"
   context:
     steps:
@@ -1233,7 +1233,7 @@
       page: EAIP64006
       title: "Receipt detail"
 
-- name-code: EALC64511
+- name-code: EALC64385
   name: "Open row of Licences"
   context:
     steps:
@@ -1244,7 +1244,7 @@
       page: EAIP64012
       title: "Licence detail"
 
-- name-code: EALC64521
+- name-code: EALC64386
   name: "Open row of Invoices"
   context:
     steps:
@@ -1254,7 +1254,7 @@
     - command: open-page
       page: EAIP64022
       title: "Invoice detail"
-- name-code: EALC64050
+- name-code: EALC64387
   name: Revoke In Identity
   context:
     steps:
