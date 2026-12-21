@@ -103,7 +103,7 @@ jobs:
           node-version: '20'
 
       - name: Install dependencies
-        run: npm install yaml
+        run: npm install --no-save yaml
 
       - name: Derive BDD feature files from contracts
         run: node tools/derive-features.mjs
