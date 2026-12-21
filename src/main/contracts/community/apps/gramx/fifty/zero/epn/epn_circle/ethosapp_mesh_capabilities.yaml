@@ -44,3 +44,12 @@
     method: EAMC15005
     expects: EAMV15007
     returns: EAMV15004
+
+# EAMC15006 - decide an approval card the person raised (approve or deny), from any eApp's Needs-you card; answers with the gramx again and a note saying what happened. Its own door: the gate never raises a card on it.
+- name-code: EAMC15006
+  name: Decide Approval
+  mesh:
+    context: discover
+    method: EAMC15006
+    expects: EAMV15008
+    returns: EAMV15004

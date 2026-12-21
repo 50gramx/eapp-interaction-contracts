@@ -164,3 +164,22 @@
       name: arg2
       type: ELVT1007
       default: ""
+
+# EAMV15008 - the person's decision on one approval card the gram raised: the gramx it was raised in, the card id, and "approve" or "deny".
+- name-code: EAMV15008
+  name: Decide Approval
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT15028
+      name: gramx_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT15029
+      name: card_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT15030
+      name: decision
+      type: ELVT1007
+      default: ""
