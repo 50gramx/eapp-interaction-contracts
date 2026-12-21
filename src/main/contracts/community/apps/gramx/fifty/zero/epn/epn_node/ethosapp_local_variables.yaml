@@ -183,3 +183,14 @@
   name: Store Ceiling Controller
   type: ELVT1001
   default: {}
+
+# First-launch operator setup (22 Dec 2026). This Gram's request for the operators the
+# running app declares: EAMC14002 is called with this variable (EAMV14003 shape), and the
+# engine fills EAMVT14022 with the app's operator ids (first segment of each mesh
+# capability's `operator:`). Its answer, EAMV14004 EAMVT14021 rows {id, state, reason},
+# is read by the core setup view and by per-feature gating. Never hand-listed per app.
+- name-code: EAIV14061
+  name: This Gram Operators Request
+  type: ELVT1021
+  modelled: true
+  default: {}
