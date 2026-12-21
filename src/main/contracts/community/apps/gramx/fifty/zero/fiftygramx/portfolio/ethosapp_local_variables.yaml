@@ -4121,6 +4121,11 @@
   type: ELVT1021
   default: {}
   modelled: true
+# Portfolio's own licence rows for the terms and install status (22 Dec): the rows of EAIV28902 whose id is in the Portfolio bundle.
+- name-code: EAIV28948
+  name: Terms Portfolio Rows
+  type: ELVT1018
+  default: []
 - name-code: EAIV28902
   name: Terms Open Gramx Answer
   type: ELVT1021

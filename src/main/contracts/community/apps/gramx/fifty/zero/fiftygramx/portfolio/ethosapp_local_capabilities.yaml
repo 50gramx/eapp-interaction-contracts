@@ -14580,7 +14580,7 @@
           - command: return
         assign-to: EAIV27721
       - command: "notify"
-        text: "Asked in the company: accept the one card that appears in the company room. Then press Install Portfolio."
+        text: "Accept sent. The list shows what is accepted for this company. Then press Install Portfolio."
       - command: call
         capability: EALC28900
 
@@ -14629,7 +14629,7 @@
           - command: return
         assign-to: EAIV27721
       - command: "notify"
-        text: "Asked in the company: accept the one card that appears in the company room. Then press Install Portfolio."
+        text: "Accept sent. The list shows what is accepted for this company. Then press Install Portfolio."
       - command: call
         capability: EALC28900
 
@@ -15479,6 +15479,16 @@
             target: EAIV28903
             value: "The company's licence rows could not be read. Check again in a moment."
         assign-to: EAIV28902
+      # Only Portfolio's own operators (22 Dec): every operator id of the bundle starts with fiftygramx.portfolio.
+      # The rows of other operators are not Portfolio's and are not listed here.
+      - command: if
+        condition: [EAIV28903, equals, ""]
+        then:
+          - command: list-filter
+            source: EAIV28902.eamvt15027
+            by-field: id
+            contains: "fiftygramx.portfolio."
+            assign-to: EAIV28948
       - command: set
         target: EAIV28911
         value: {}
@@ -15524,7 +15534,7 @@
             value: "Not installed yet."
           - command: set
             target: EAIV28910
-            value: "Next: accept the terms for personal or commercial use. Accept the card that appears in the company room, then press Install Portfolio."
+            value: "Next: accept the terms for personal or commercial use, then press Install Portfolio."
           - command: set
             target: EAIV28905
             value: "no"

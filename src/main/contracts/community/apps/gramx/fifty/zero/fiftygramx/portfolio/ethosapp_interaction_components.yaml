@@ -11626,7 +11626,7 @@
   name: "Portfolio Terms Text"
   component:
     name-code: "EIC1020"
-    text: "Portfolio and its five role operators are licensed to this company. They are free during beta. Choose personal or commercial use; each operator asks in the company room, where you accept it. Then install Portfolio."
+    text: "Portfolio and its five role operators are licensed to this company. They are free during beta. Choose personal or commercial use to accept them for this company, then install Portfolio."
     variant: "body01"
 - name-code: "EAIC28721"
   name: "Accept Personal Terms Button"
@@ -11691,11 +11691,11 @@
   name: "Terms Operators List"
   component:
     name-code: "EIC1026"
-    source: "EAIV28902.eamvt15027"
+    source: "EAIV28948"
     title-field: "title"
     subtitle-field: "subtitle"
     trailing-text-field: "trailing"
-    empty-message: "No licences or installs in this company yet. Accept the terms above to start them."
+    empty-message: "Portfolio's operators are not accepted for this company yet. Accept the terms above."
 
 - name-code: "EAIC28976"
   name: "Check Terms Status Button"
