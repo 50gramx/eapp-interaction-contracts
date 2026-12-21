@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_load_pay_ways_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Pay ways capability executes",
+  "capability": "EALC64352",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64220"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64220 is populated",
+    "state": "EAIV64220 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64352",
+    "When capability EALC64352 (Load Pay ways) is invoked": "EALC64352",
+    "Then EAIV64220 (Pay ways Answer) is not empty": "EAIV64220"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64352"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64220"
+    }
+  ]
+}

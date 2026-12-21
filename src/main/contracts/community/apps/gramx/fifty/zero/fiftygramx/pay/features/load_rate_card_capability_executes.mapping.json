@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_load_rate_card_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Rate card capability executes",
+  "capability": "EALC64358",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64223"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64223 is populated",
+    "state": "EAIV64223 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64358",
+    "When capability EALC64358 (Load Rate card) is invoked": "EALC64358",
+    "Then EAIV64223 (Rate card Answer) is not empty": "EAIV64223"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64358"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64223"
+    }
+  ]
+}

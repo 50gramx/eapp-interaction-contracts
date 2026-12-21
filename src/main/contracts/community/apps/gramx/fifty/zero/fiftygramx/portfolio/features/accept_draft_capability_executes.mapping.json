@@ -8,6 +8,7 @@
   "capability": "EALC31203",
   "inputs": {
     "EAIV27050.uid": "test-value",
+    "EAIV27126.eamvt27182.gramx": "test-value",
     "EAIV31202.eamvt28618.id": "test-value",
     "EAIV31207": "test-value",
     "EAIV31206": "test-value"
@@ -26,6 +27,7 @@
   },
   "textToCodeMapping": {
     "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27126.eamvt27182.gramx (EAIV27126.eamvt27182.gramx) is set to \"test-value\"": "EAIV27126",
     "And EAIV31202.eamvt28618.id (EAIV31202.eamvt28618.id) is set to \"test-value\"": "EAIV31202",
     "And EAIV31207 (Scope Key) is set to \"test-value\"": "EAIV31207",
     "And EAIV31206 (Scope Picks) is set to \"test-value\"": "EAIV31206",
@@ -36,6 +38,11 @@
     {
       "type": "given",
       "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27126.eamvt27182.gramx",
       "value": "test-value"
     },
     {

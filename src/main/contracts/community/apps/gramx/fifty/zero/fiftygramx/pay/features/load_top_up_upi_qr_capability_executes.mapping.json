@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_load_top_up_upi_qr_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Top up: UPI QR capability executes",
+  "capability": "EALC64338",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64217"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64217 is populated",
+    "state": "EAIV64217 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64338",
+    "When capability EALC64338 (Load Top up: UPI QR) is invoked": "EALC64338",
+    "Then EAIV64217 (Top up: UPI QR Answer) is not empty": "EAIV64217"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64338"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64217"
+    }
+  ]
+}

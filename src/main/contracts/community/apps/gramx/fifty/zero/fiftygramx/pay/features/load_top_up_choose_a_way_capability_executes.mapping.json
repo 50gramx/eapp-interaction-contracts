@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_load_top_up_choose_a_way_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Top up: choose a way capability executes",
+  "capability": "EALC64336",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64216"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64216 is populated",
+    "state": "EAIV64216 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64336",
+    "When capability EALC64336 (Load Top up: choose a way) is invoked": "EALC64336",
+    "Then EAIV64216 (Top up: choose a way Answer) is not empty": "EAIV64216"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64336"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64216"
+    }
+  ]
+}

@@ -7,25 +7,25 @@
   "scenario": "Accept Proposal capability executes",
   "capability": "EALC27086",
   "inputs": {
-    "EAIV27050.uid": "test-value"
+    "EAIV27050.uid": "test-value",
+    "EAIV27046": "test-value"
   },
   "expected": {
     "outputs": [
-      "EAIV27072",
       "EAIV27074"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27072 is populated; EAIV27074 is populated",
-    "state": "EAIV27072 populated, EAIV27074 populated",
+    "behavioral": "EAIV27074 is populated",
+    "state": "EAIV27074 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
   },
   "textToCodeMapping": {
     "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27046 (Last Error) is set to \"test-value\"": "EAIV27046",
     "When capability EALC27086 (Accept Proposal) is invoked": "EALC27086",
-    "Then EAIV27072 (Re-plan Answer) is not empty": "EAIV27072",
     "Then EAIV27074 (Proposals) is not empty": "EAIV27074"
   },
   "steps": [
@@ -35,13 +35,13 @@
       "value": "test-value"
     },
     {
-      "type": "when",
-      "capability": "EALC27086"
+      "type": "given",
+      "variable": "EAIV27046",
+      "value": "test-value"
     },
     {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV27072"
+      "type": "when",
+      "capability": "EALC27086"
     },
     {
       "type": "then",

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_load_licences_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Licences capability executes",
+  "capability": "EALC64298",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64211"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64211 is populated",
+    "state": "EAIV64211 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64298",
+    "When capability EALC64298 (Load Licences) is invoked": "EALC64298",
+    "Then EAIV64211 (Licences Answer) is not empty": "EAIV64211"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64298"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64211"
+    }
+  ]
+}

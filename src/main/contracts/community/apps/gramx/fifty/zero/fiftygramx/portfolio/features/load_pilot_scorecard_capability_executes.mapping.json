@@ -7,7 +7,8 @@
   "scenario": "Load Pilot Scorecard capability executes",
   "capability": "EALC31204",
   "inputs": {
-    "EAIV27050.uid": "test-value"
+    "EAIV27050.uid": "test-value",
+    "EAIV27126.eamvt27182.gramx": "test-value"
   },
   "expected": {
     "outputs": [
@@ -23,6 +24,7 @@
   },
   "textToCodeMapping": {
     "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27126.eamvt27182.gramx (EAIV27126.eamvt27182.gramx) is set to \"test-value\"": "EAIV27126",
     "When capability EALC31204 (Load Pilot Scorecard) is invoked": "EALC31204",
     "Then EAIV31205 (Pilot Read) is not empty": "EAIV31205"
   },
@@ -30,6 +32,11 @@
     {
       "type": "given",
       "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27126.eamvt27182.gramx",
       "value": "test-value"
     },
     {

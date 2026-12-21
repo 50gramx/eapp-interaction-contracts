@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_load_gateways_and_routing_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Gateways and routing capability executes",
+  "capability": "EALC64374",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64228"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64228 is populated",
+    "state": "EAIV64228 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64374",
+    "When capability EALC64374 (Load Gateways and routing) is invoked": "EALC64374",
+    "Then EAIV64228 (Gateways and routing Answer) is not empty": "EAIV64228"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64374"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64228"
+    }
+  ]
+}

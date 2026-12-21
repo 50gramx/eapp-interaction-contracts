@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_load_statement_detail_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Statement detail capability executes",
+  "capability": "EALC64294",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64208"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64208 is populated",
+    "state": "EAIV64208 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64294",
+    "When capability EALC64294 (Load Statement detail) is invoked": "EALC64294",
+    "Then EAIV64208 (Statement detail Answer) is not empty": "EAIV64208"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64294"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64208"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_open_row_of_statement_detail_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open row of Statement detail capability executes",
+  "capability": "EALC64380",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64890"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64890 is populated",
+    "state": "EAIV64890 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64380",
+    "When capability EALC64380 (Open row of Statement detail) is invoked": "EALC64380",
+    "Then EAIV64890 (Selected Id) is not empty": "EAIV64890"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64380"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64890"
+    }
+  ]
+}

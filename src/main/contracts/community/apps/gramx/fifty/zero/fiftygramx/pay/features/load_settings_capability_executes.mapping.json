@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_load_settings_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Settings capability executes",
+  "capability": "EALC64334",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64215"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64215 is populated",
+    "state": "EAIV64215 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64334",
+    "When capability EALC64334 (Load Settings) is invoked": "EALC64334",
+    "Then EAIV64215 (Settings Answer) is not empty": "EAIV64215"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64334"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64215"
+    }
+  ]
+}

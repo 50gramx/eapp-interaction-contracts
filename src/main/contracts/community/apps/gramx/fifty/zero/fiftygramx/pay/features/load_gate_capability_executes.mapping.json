@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_load_gate_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Gate capability executes",
+  "capability": "EALC64280",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64201"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64201 is populated",
+    "state": "EAIV64201 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64280",
+    "When capability EALC64280 (Load Gate) is invoked": "EALC64280",
+    "Then EAIV64201 (Gate Answer) is not empty": "EAIV64201"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64280"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64201"
+    }
+  ]
+}

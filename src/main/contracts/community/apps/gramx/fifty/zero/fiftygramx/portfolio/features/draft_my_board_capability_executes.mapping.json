@@ -8,6 +8,7 @@
   "capability": "EALC31201",
   "inputs": {
     "EAIV27050.uid": "test-value",
+    "EAIV27126.eamvt27182.gramx": "test-value",
     "EAIV31203": "hello from scenario test"
   },
   "expected": {
@@ -24,6 +25,7 @@
   },
   "textToCodeMapping": {
     "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27126.eamvt27182.gramx (EAIV27126.eamvt27182.gramx) is set to \"test-value\"": "EAIV27126",
     "And EAIV31203 (Scope Text) is set to \"hello from scenario test\"": "EAIV31203",
     "When capability EALC31201 (Draft My Board) is invoked": "EALC31201",
     "Then EAIV31202 (Scope Answer) is not empty": "EAIV31202"
@@ -32,6 +34,11 @@
     {
       "type": "given",
       "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27126.eamvt27182.gramx",
       "value": "test-value"
     },
     {

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_load_top_up_bank_virtual_account_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Top up: bank virtual account capability executes",
+  "capability": "EALC64340",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64218"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64218 is populated",
+    "state": "EAIV64218 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64340",
+    "When capability EALC64340 (Load Top up: bank virtual account) is invoked": "EALC64340",
+    "Then EAIV64218 (Top up: bank virtual account Answer) is not empty": "EAIV64218"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64340"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64218"
+    }
+  ]
+}

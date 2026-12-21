@@ -7,7 +7,8 @@
   "scenario": "Read Terms And Install Status capability executes",
   "capability": "EALC28900",
   "inputs": {
-    "EAIV28900": "test-value"
+    "EAIV28900": "test-value",
+    "EAIV27050.uid": "test-value"
   },
   "expected": {
     "outputs": [
@@ -26,6 +27,7 @@
   },
   "textToCodeMapping": {
     "Given EAIV28900 (Terms Company Id) is set to \"test-value\"": "EAIV28900",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "When capability EALC28900 (Read Terms And Install Status) is invoked": "EALC28900",
     "Then EAIV28904 (Terms Portfolio Installed) is not empty": "EAIV28904",
     "Then EAIV28907 (Terms Choose Disabled) is not empty": "EAIV28907",
@@ -36,6 +38,11 @@
     {
       "type": "given",
       "variable": "EAIV28900",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
       "value": "test-value"
     },
     {

@@ -8,6 +8,7 @@
   "capability": "EALC31202",
   "inputs": {
     "EAIV27050.uid": "test-value",
+    "EAIV27126.eamvt27182.gramx": "test-value",
     "EAIV31202.eamvt28618.id": "test-value"
   },
   "expected": {
@@ -24,6 +25,7 @@
   },
   "textToCodeMapping": {
     "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27126.eamvt27182.gramx (EAIV27126.eamvt27182.gramx) is set to \"test-value\"": "EAIV27126",
     "And EAIV31202.eamvt28618.id (EAIV31202.eamvt28618.id) is set to \"test-value\"": "EAIV31202",
     "When capability EALC31202 (Start Empty From Draft) is invoked": "EALC31202",
     "Then EAIV31202 (Scope Answer) is not empty": "EAIV31202"
@@ -32,6 +34,11 @@
     {
       "type": "given",
       "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27126.eamvt27182.gramx",
       "value": "test-value"
     },
     {

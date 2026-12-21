@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_load_top_up_gateway_checkout_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Top up: gateway checkout capability executes",
+  "capability": "EALC64349",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64219"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64219 is populated",
+    "state": "EAIV64219 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64349",
+    "When capability EALC64349 (Load Top up: gateway checkout) is invoked": "EALC64349",
+    "Then EAIV64219 (Top up: gateway checkout Answer) is not empty": "EAIV64219"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64349"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64219"
+    }
+  ]
+}

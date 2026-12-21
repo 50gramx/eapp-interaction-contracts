@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "pay_open_row_of_licences_capability_executes",
+  "app": "pay",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open row of Licences capability executes",
+  "capability": "EALC64385",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV64890"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV64890 is populated",
+    "state": "EAIV64890 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Pay eApp is open": "EALC64385",
+    "When capability EALC64385 (Open row of Licences) is invoked": "EALC64385",
+    "Then EAIV64890 (Selected Id) is not empty": "EAIV64890"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC64385"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV64890"
+    }
+  ]
+}

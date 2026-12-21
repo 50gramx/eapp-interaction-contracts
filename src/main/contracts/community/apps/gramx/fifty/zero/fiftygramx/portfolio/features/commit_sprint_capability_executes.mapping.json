@@ -11,13 +11,14 @@
   },
   "expected": {
     "outputs": [
+      "EAIV28943",
       "EAIV27043",
       "EAIV27011"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27043 is populated; EAIV27011 is populated",
-    "state": "EAIV27043 populated, EAIV27011 populated",
+    "behavioral": "EAIV28943 is populated; EAIV27043 is populated; EAIV27011 is populated",
+    "state": "EAIV28943 populated, EAIV27043 populated, EAIV27011 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -25,6 +26,7 @@
   "textToCodeMapping": {
     "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
     "When capability EALC27040 (Commit Sprint) is invoked": "EALC27040",
+    "Then EAIV28943 (Commit Capacity Before) is not empty": "EAIV28943",
     "Then EAIV27043 (Sprint Answer) is not empty": "EAIV27043",
     "Then EAIV27011 (Current Status) is not empty": "EAIV27011"
   },
@@ -37,6 +39,11 @@
     {
       "type": "when",
       "capability": "EALC27040"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28943"
     },
     {
       "type": "then",
