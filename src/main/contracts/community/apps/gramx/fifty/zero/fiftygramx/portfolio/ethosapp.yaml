@@ -72,12 +72,6 @@ widgets:
     slot: this-app
     reads: [EAIV27050.signed_in, EAIV27050.passkey]
     refresh: [drawer-open, app-focus]
-  - name-code: EAIT27912
-    name: Pay
-    sizes: [small, medium]
-    slot: this-app
-    reads: [EAIV27930]
-    refresh: [drawer-open]
 
 # Control handlers this eApp may call through platform-invoke (flow-bob enforces; tools/check-rights.mjs lints).
 rights:
