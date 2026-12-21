@@ -11615,8 +11615,6 @@
     name-code: EIC1042
     title: Sprint health
     subtitle: This sprint
-    pill: On track
-    pill-tone: success
     children-components:
     - EAIC28520
 

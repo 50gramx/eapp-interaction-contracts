@@ -1614,6 +1614,18 @@
     - "EAIC28048"
     - "EAIC28049"
     - "EAIC28050"
+    - "EAIC28059"
+    - "EAIC28067"
+    - "EAIC28060"
+- name-code: "EAIT27190"
+  name: "Approval Decision"
+  about: "The decision for the selected item, with who is recorded as deciding. Shown only when an item is selected."
+  conditions:
+  - name-code: EAIV27516
+    not: ''
+  composition:
+    name-code: "EIC1005"
+    children-components:
     - "EAIC28052"
     - "EAIC28053"
     - "EAIC28054"
@@ -1621,9 +1633,6 @@
     - "EAIC28056"
     - "EAIC28057"
     - "EAIC28058"
-    - "EAIC28059"
-    - "EAIC28067"
-    - "EAIC28060"
 - name-code: "EAIT27123"
   name: "Needs you"
   about: "What needs this person first"
@@ -2422,7 +2431,6 @@
   composition:
     name-code: "EIC1005"
     children-components:
-    - "EAIC28700"
     # The banner invites; this opens Evo's draft (scope -> Draft my board -> review). Without it the
     # first-run path was unreachable once a company was chosen (14 Dec 2026).
     - "EAIC28703"

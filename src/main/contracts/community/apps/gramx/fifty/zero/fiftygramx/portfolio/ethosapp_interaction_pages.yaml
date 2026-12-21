@@ -14,7 +14,6 @@
     - EAIT27162
     - EAIT27170
     - EAIT27060
-    - EAIT27063
     - EAIT27061
     - EAIT27164
     - EAIT27001
@@ -693,6 +692,7 @@
     name-code: "EIC1005"
     children-components:
     - "EAIT27122"
+    - "EAIT27190"
 
 - name-code: "EAIP27043"
   name: "Home"
@@ -708,8 +708,8 @@
     children-components:
     - "EAIT27200"
     - "EAIT27166"
-    - "EAIT27129"
     - "EAIT27123"
+    - "EAIT27129"
     - "EAIT27160"
     - "EAIT27124"
     - "EAIT27125"
