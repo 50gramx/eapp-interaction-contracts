@@ -613,6 +613,7 @@
     name-code: EIC1032
     source: EAIV27054.eamvt27048.operators
     columns: [Operator, Stories, Total (INR), Paid]
+    column-types: [text, number, money, text]
     fields: [title, stories, total, paid]
     empty-message: No operator has run a story here yet.
 
@@ -622,6 +623,7 @@
     name-code: EIC1032
     source: EAIV27054.eamvt27048.receipts
     columns: [Story, Where, Seconds, Amount]
+    column-types: [text, text, number, money]
     fields: [story_id, where, seconds, amount]
     empty-message: Nothing has run for it yet, so it has cost nothing.
 
@@ -731,6 +733,7 @@
     name-code: EIC1032
     source: EAIV27064.eamvt27078
     columns: [Status, Story, Owner, Estimate, Work may start]
+    column-types: [status, text, text, number, text]
     fields: [status, title, owner, estimate, gate_open]
     empty-message: No stories in this sprint yet.
 
@@ -746,6 +749,7 @@
     name-code: EIC1032
     source: EAIV27065.eamvt27073
     columns: [Owner, Kind, Estimate, Capacity, Over]
+    column-types: [text, text, number, number, number]
     fields: [owner, owner_kind, estimate, capacity, over]
     empty-message: Nobody owns a story here yet.
 
