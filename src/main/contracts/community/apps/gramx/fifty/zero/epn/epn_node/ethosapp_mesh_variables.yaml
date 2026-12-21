@@ -40,6 +40,12 @@
       name: scope
       type: ELVT1007
       default: ""
+    # The operators this app declares (comma-separated ids, from its mesh capabilities' operator:
+    # first segment). The gram answers each one's readiness and keeps exactly that set (22 Dec 2026).
+    - name-code: EAMVT14022
+      name: operators
+      type: ELVT1007
+      default: ""
 
 # EAMV14004 - this gram: mode (lite|full), what that means, and resources in fixed order [cores, memory, disk] as {label, value, max, unit, title, subtitle}.
 - name-code: EAMV14004
@@ -57,6 +63,12 @@
       default: ""
     - name-code: EAMVT14008
       name: resources
+      type: ELVT1018
+      default: []
+    # Readiness of each operator asked for in EAMVT14022: rows {id, state, reason}, state in
+    # installed | fetching | waiting_for_licence | refused (22 Dec 2026).
+    - name-code: EAMVT14021
+      name: operators
       type: ELVT1018
       default: []
 
