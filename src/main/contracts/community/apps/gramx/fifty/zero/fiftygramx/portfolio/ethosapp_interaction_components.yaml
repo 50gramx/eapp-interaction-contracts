@@ -1283,6 +1283,8 @@
     name-code: EIC1008
     label: All
     on-click: EALC27113
+    selected-source: EAIV27111
+    selected-value: all
 
 - name-code: EAIC27221
   name: Inbox Mentions Button
@@ -1290,6 +1292,16 @@
     name-code: EIC1008
     label: Mentions
     on-click: EALC27114
+    selected-source: EAIV27111
+    selected-value: mentions
+
+- name-code: EAIC27228
+  name: Inbox Filter Row
+  component:
+    name-code: EIC1012
+    children-components:
+    - EAIC27220
+    - EAIC27221
 
 - name-code: EAIC27222
   name: Inbox List
