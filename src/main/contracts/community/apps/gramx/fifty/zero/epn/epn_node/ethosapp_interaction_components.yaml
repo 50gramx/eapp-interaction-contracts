@@ -69,12 +69,20 @@
     text: Not answering
     variant: heading02
 
+- name-code: EAIC14189
+  name: Your Gram Through The Network
+  component:
+    name-code: EIC1020
+    text: Through the network
+    variant: heading02
+
 - name-code: EAIC14188
   name: Your Gram State Word
   component:
     name-code: EIC1036
-    source: EAIV14001.state
+    source: EAIV14001.compact_state
     cases:
+      network: EAIC14189
       notRunning: EAIC14182
       starting: EAIC14181
       running: EAIC14180

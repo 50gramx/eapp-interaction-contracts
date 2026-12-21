@@ -12483,4 +12483,7 @@
     value: EAIV27050.signed_in
     label: Portfolio
     status: positive
+    value-labels:
+      "true": "Yes"
+      "false": "No"
 
