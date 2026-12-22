@@ -2054,6 +2054,21 @@
         - command: set
           target: EAIV27128
           value: EAIV27050.working_in_name
+        # Companies that share a name are listed as "name · …xxxxxx" (eapp-live person_companies.dart): the
+        # Company name field keeps the plain name only, so the 10-character display suffix is cut here.
+        - command: string-substring
+          source: EAIV27128
+          target: EAIV28949
+          start: -10
+          end: -6
+        - command: if
+          condition: [EAIV28949, equals, " · …"]
+          then:
+            - command: string-substring
+              source: EAIV27128
+              target: EAIV27128
+              start: 0
+              end: -10
 
 - name-code: EALC27122
   name: Save Settings

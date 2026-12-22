@@ -563,6 +563,12 @@
   name: Settings Name
   type: ELVT1007
   default: ''
+
+# Scratch for the Company name prefill: the 4 characters before a duplicate name's 6-character id tail.
+- name-code: EAIV28949
+  name: Settings Name Suffix Check
+  type: ELVT1007
+  default: ''
 - name-code: EAIV27129
   name: Settings Wip Limit
   type: ELVT1007
