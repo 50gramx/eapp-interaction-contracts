@@ -10080,12 +10080,37 @@
         target-map: "EAIV27511"
         key: "eamvt28211"
         value: "EAIV27050.uid"
+      # The gramx's own cards come first (epn_circle EAMC15007): they show before Portfolio is installed.
+      - command: "set"
+        target: "EAIV27624"
+        value: {}
+      - command: "set"
+        target: "EAIV27625"
+        value: {}
+      - command: "mesh-invoke"
+        app: "epn/epn_circle"
+        # A gram without this door yet answers an error: the list stays empty, silently.
+        continues: true
+        on-error:
+          - command: "set"
+            target: "EAIV27625"
+            value: {}
+        capability: "EAMC15007"
+        request: "EAIV27624"
+        assign-to: "EAIV27625"
+      # Portfolio's own rules layer on after install. Before install (NOT_INSTALLED) the list stays
+      # empty and the error line says why; the gram's cards above still show.
       - command: "mesh-invoke"
         error-to: "EAIV27046"
+        continues: true
         on-error:
-          - command: "notify"
-            text: "EAIV27046"
-          - command: "return"
+          - command: "set"
+            target: "EAIV27512"
+            value: {}
+          - command: "set-map-value"
+            target-map: "EAIV27512"
+            key: "eamvt28219"
+            value: "EAIV27046"
         capability: "EAMC27146"
         request: "EAIV27511"
         assign-to: "EAIV27512"

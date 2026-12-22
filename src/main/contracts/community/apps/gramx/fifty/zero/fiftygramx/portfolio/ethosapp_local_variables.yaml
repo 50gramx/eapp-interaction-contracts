@@ -2668,6 +2668,17 @@
   type: "ELVT1021"
   modelled: true
   default: {}
+# Approvals from the gramx (22 Dec 2026): the person's pending cards in this company, from the gram's own door (epn_circle EAMC15007). They show before Portfolio is installed.
+- name-code: "EAIV27624"
+  name: "Gramx Approval Cards Request"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
+- name-code: "EAIV27625"
+  name: "Gramx Approval Cards Answer"
+  type: "ELVT1021"
+  modelled: true
+  default: {}
 - name-code: "EAIV27541"
   name: "Space Invite Request"
   type: "ELVT1021"

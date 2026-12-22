@@ -1611,6 +1611,7 @@
     name-code: "EIC1005"
     children-components:
     - "EAIC28048"
+    - "EAIC73022"
     - "EAIC28049"
     - "EAIC28050"
     - "EAIC28059"

@@ -183,3 +183,56 @@
       name: decision
       type: ELVT1007
       default: ""
+
+# EAMV15009 - the approval cards request: the gramx whose cards are listed (empty: the gramx the call is made for, its epn-gramx header).
+- name-code: EAMV15009
+  name: Approval Cards Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT15031
+      name: gramx_id
+      type: ELVT1007
+      default: ""
+
+# EAMV15010 - one approval card of the person in the gramx: its id, the worded title and detail (the operation, the company, the price or "free"), who it waits on, and whether the person can decide it.
+- name-code: EAMV15010
+  name: Approval Card
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT15032
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT15033
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT15034
+      name: detail
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT15035
+      name: waiting_on
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT15036
+      name: can_decide
+      type: ELVT1002
+      default: false
+
+# EAMV15011 - the approval cards answer: the person's pending cards in the gramx, or the error the gram gave.
+- name-code: EAMV15011
+  name: Approval Cards Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT15037
+      name: items
+      type: EAMV15010
+      repeated: true
+    - name-code: EAMVT15038
+      name: error
+      type: ELVT1007
+      default: ""

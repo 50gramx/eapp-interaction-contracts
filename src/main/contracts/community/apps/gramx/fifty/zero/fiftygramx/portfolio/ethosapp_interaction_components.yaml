@@ -8231,6 +8231,14 @@
   component:
     name-code: "EIC1004"
     label: "Approvals"
+- name-code: "EAIC73022"
+  name: "Approval Cards From The Gramx"
+  component:
+    name-code: "EIC1026"
+    source: "EAIV27625.eamvt15037"
+    title-field: "title"
+    subtitle-field: "detail"
+    empty-message: "No approval cards for this company are waiting on you."
 - name-code: "EAIC28049"
   name: "Approvals List"
   component:

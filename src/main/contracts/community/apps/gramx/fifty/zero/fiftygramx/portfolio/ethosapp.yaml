@@ -73,6 +73,13 @@ widgets:
     reads: [EAIV27050.signed_in, EAIV27050.passkey]
     refresh: [drawer-open, app-focus]
 
+# What the engine says when a call finds this app not installed for the company (22 Dec 2026):
+# "Portfolio isn't installed for this company yet." with an action that opens the install page.
+# install-page: the page that accepts the terms and installs; action: the button's words.
+not-installed:
+  install-page: EAIP27080
+  action: Go to Terms and install
+
 # Control handlers this eApp may call through platform-invoke (flow-bob enforces; tools/check-rights.mjs lints).
 rights:
   control:

@@ -53,3 +53,14 @@
     method: EAMC15006
     expects: EAMV15008
     returns: EAMV15004
+
+# EAMC15007 - the person's pending approval cards in one gramx: the same cards the Evo "Needs you" section holds for it, read from the gramx's records (only the card's own person, or an admin, sees a card). Read-only: it raises no card.
+- name-code: EAMC15007
+  name: Approval Cards
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC15007
+    expects: EAMV15009
+    returns: EAMV15011
