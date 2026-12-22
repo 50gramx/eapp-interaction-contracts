@@ -73,7 +73,7 @@
   name: Your Gram Through The Network
   component:
     name-code: EIC1020
-    text: Through the network
+    text: Network
     variant: heading02
 
 - name-code: EAIC14188
