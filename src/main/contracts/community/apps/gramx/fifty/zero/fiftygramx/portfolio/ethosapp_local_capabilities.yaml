@@ -2045,6 +2045,15 @@
     - command: set
       target: EAIV27130
       value: EAIV27126.eamvt27182.revision
+    # The gramx's settings record has no name until someone saves one (the operator answers ""). The
+    # company's name is the one the person works in (person.state working_in_name): prefill it, so the
+    # Company name field shows the company and Save keeps it.
+    - command: if
+      condition: [EAIV27128, equals, '']
+      then:
+        - command: set
+          target: EAIV27128
+          value: EAIV27050.working_in_name
 
 - name-code: EALC27122
   name: Save Settings
