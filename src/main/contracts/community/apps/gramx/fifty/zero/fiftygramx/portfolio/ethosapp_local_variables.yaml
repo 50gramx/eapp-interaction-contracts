@@ -4140,6 +4140,10 @@
   name: Terms Pending Licence Count
   type: ELVT1006
   default: 0
+- name-code: EAIV28956
+  name: Terms Portfolio Row Count
+  type: ELVT1006
+  default: 0
 - name-code: EAIV28902
   name: Terms Open Gramx Answer
   type: ELVT1021

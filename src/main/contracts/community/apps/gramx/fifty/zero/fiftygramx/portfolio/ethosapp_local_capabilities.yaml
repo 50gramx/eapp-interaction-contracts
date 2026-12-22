@@ -15523,6 +15523,18 @@
       - command: list-length
         source: EAIV28954
         assign-to: EAIV28955
+      # No Portfolio licence row at all is not "accepted" either (22 Dec, live F1 walk): the empty
+      # operators list reads "not accepted yet", so the status line counts it as pending too. The
+      # status and the list's empty message now read the same answer.
+      - command: list-length
+        source: EAIV28948
+        assign-to: EAIV28956
+      - command: if
+        condition: [EAIV28956, equals, 0]
+        then:
+          - command: set
+            target: EAIV28955
+            value: 1
       - command: set
         target: EAIV28911
         value: {}
