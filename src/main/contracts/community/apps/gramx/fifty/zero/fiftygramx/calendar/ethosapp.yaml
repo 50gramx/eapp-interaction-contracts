@@ -13,3 +13,9 @@ color-scheme: two-tone
 keywords:
 - calendar
 - people
+
+# The gramx that publishes each operator this app needs (23 Dec 2026, D130). The app's in-app
+# gram asks that gramx for the device copy and trusts no other owner. Taken from the operator's
+# publisher (its private catalog listing); a changed publisher is a new app build.
+operator-publishers:
+  calendar: DG1h70GzVONqlxjluvnM
