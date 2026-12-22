@@ -8568,11 +8568,13 @@
     trailing-text-field: "mark"
     empty-message: "No company yet. Create one below."
     on-item-tap: "EALC28902"
-    # Archive on every row but the one in use. Owners and managers only is the operator's rule
-    # (identity.company.archive refuses others in plain words); person.state has no role yet.
+    # Archive shows only to a company's owner or manager, and never on the personal gramx, the
+    # foundation or the company in use (22 Dec 2026). The row carries archive_hidden, which
+    # personCompanies sets from role and kind (eapp-live person_companies.dart archiveHidden);
+    # the identity operator refuses a non-owner too.
     trailing-action-label: "Archive"
     on-trailing-tap: "EALC72006"
-    trailing-action-hide-when: "working"
+    trailing-action-hide-when: "archive_hidden"
     trailing-confirm-text: "Archive {name}? You can restore it later."
     trailing-confirm-label: "Archive"
     trailing-cancel-label: "Cancel"

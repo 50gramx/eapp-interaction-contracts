@@ -4253,6 +4253,12 @@
   type: ELVT1007
   default: ''
 
+# The company now in use, as the gram answered a Work In (22 Dec 2026): '' when the switch did not happen.
+- name-code: EAIV28922
+  name: Work In Working Company
+  type: ELVT1007
+  default: ''
+
 - name-code: EAIV28934
   name: Archive Company Done
   type: ELVT1007
