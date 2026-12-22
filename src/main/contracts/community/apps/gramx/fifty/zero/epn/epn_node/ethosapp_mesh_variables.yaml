@@ -65,8 +65,11 @@
       name: resources
       type: ELVT1018
       default: []
-    # Readiness of each operator asked for in EAMVT14022: rows {id, state, reason}, state in
-    # installed | fetching | waiting_for_licence | refused (22 Dec 2026).
+    # Readiness of each operator asked for in EAMVT14022: rows {id, state, reason, stage, peers,
+    # bytes_total, since_seconds}, state in installed | fetching | waiting_for_licence | refused (22 Dec 2026).
+    # stage in order: connecting | finding | downloading | checking | installing | ready. peers = this gram's
+    # peer count. bytes_total only when the verified copy was found. since_seconds = time in this stage.
+    # No speed or ETA: the catalog transfer is not measured yet, so they are never sent.
     - name-code: EAMVT14021
       name: operators
       type: ELVT1018
