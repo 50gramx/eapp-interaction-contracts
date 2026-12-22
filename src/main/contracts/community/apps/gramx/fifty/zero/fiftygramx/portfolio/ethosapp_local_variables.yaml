@@ -4247,6 +4247,12 @@
   type: ELVT1007
   default: ''
 
+# Why a company could not be worked in, from Company spaces (22 Dec 2026); shown under the list, not a toast.
+- name-code: EAIV72017
+  name: Work In Company Error
+  type: ELVT1007
+  default: ''
+
 - name-code: EAIV28934
   name: Archive Company Done
   type: ELVT1007

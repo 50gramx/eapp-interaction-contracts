@@ -8568,6 +8568,22 @@
     trailing-text-field: "mark"
     empty-message: "No company yet. Create one below."
     on-item-tap: "EALC28902"
+    # Archive on every row but the one in use. Owners and managers only is the operator's rule
+    # (identity.company.archive refuses others in plain words); person.state has no role yet.
+    trailing-action-label: "Archive"
+    on-trailing-tap: "EALC72006"
+    trailing-action-hide-when: "working"
+    trailing-confirm-text: "Archive {name}? You can restore it later."
+    trailing-confirm-label: "Archive"
+    trailing-cancel-label: "Cancel"
+
+- name-code: "EAIC73021"
+  name: "Work In Company Error"
+  component:
+    name-code: EIC1020
+    text: EAIV72017
+    variant: body01
+    color: on-surface-subtle
 
 - name-code: "EAIC28993"
   name: "Archive Companies Header"

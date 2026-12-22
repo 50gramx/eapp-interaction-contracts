@@ -15644,9 +15644,14 @@
     - command: if
       condition: [EAIV28921, not-equals, '']
       then:
-        - command: notify
-          text: EAIV28921
+        # The reason stays on the page under the list (EAIC73021), not as a toast.
+        - command: set
+          target: EAIV72017
+          value: EAIV28921
       else:
+        - command: set
+          target: EAIV72017
+          value: ''
         - command: set
           target: EAIV27050
           value: EAIV28920
@@ -15701,6 +15706,68 @@
       title: EAIV28933
       message: It is hidden from every member and can be restored. Nothing is deleted.
       confirm-label: Archive
+    - command: set
+      target: EAIV28930
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28930
+      key: EAMVT31087
+      value: id
+    - command: set-map-value
+      target-map: EAIV28930
+      key: EAMVT31088
+      value: Archived from Company spaces.
+    - command: mesh-invoke
+      error-to: EAIV28932
+      on-error:
+        - command: notify
+          text: EAIV28932
+        - command: return
+      # Archive is the Identity app's door (identity.company.archive): its mesh table answers, not
+      # Portfolio's. Without app: the web build had no stub for it here ("not available in this version").
+      app: fiftygramx/identity
+      capability: EAMC31014
+      request: EAIV28930
+      assign-to: EAIV28931
+    - command: string-concat
+      target: EAIV28934
+      values: [name, " is archived. It is hidden from every member and can be restored."]
+    - command: notify
+      text: EAIV28934
+    # Refresh the person's companies from their own gram. The company they work in is left as it is.
+    - command: if
+      condition: [EAIV27050.working_in, not-equals, ""]
+      then:
+        - command: platform-invoke
+          handler: person.work-in
+          params:
+            gramx: EAIV27050.working_in
+          assign-to: EAIV28935
+        - command: get-map-value
+          target-map: EAIV28935
+          key: error
+          assign-to: EAIV28936
+        - command: if
+          condition: [EAIV28936, equals, '']
+          then:
+            - command: set
+              target: EAIV27050
+              value: EAIV28935
+    - command: call
+      capability: EALC27559
+
+# Take back a story's commitment (operator v63, portfolio.pi.uncommit, mesh EAMC31018). Who takes it back is the
+# signed-in person; why is required and asked for first. A refusal (in progress, no commitment, no why) is shown
+# as the operator wrote it, in the notice and under the button. The sprint is planned again until the story has an owner.
+# Archive from the row of Company spaces (22 Dec 2026): the row asks first, inline, so this has no confirm
+# step. Same operator door and answer as EALC28905 (which keeps its dialog for the Archive list).
+- name-code: EALC72006
+  name: Archive Company From Spaces Inline
+  context:
+    expects:
+    - id: ELVT1007
+    - name: ELVT1007
+    steps:
     - command: set
       target: EAIV28930
       value: {}
