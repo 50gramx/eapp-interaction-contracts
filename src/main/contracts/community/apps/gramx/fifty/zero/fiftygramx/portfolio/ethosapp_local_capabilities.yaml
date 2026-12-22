@@ -15489,6 +15489,16 @@
             by-field: id
             contains: "fiftygramx.portfolio."
             assign-to: EAIV28948
+      # Licences not accepted yet (23 Dec): the Portfolio rows whose acceptance does not stand now.
+      # Installed means the space list answers AND no Portfolio licence is pending; the buttons follow that.
+      - command: list-filter
+        source: EAIV28948
+        by-field: trailing
+        contains: "not accepted"
+        assign-to: EAIV28954
+      - command: list-length
+        source: EAIV28954
+        assign-to: EAIV28955
       - command: set
         target: EAIV28911
         value: {}
@@ -15513,34 +15523,72 @@
           - command: set
             target: EAIV28904
             value: "yes"
+      # Installed (space list answers) and licences accepted: Done. A pending licence keeps Accept
+      # enabled and Install disabled, so there is one next action and the page never says both.
       - command: if
         condition: [EAIV28904, equals, "yes"]
         then:
-          - command: set
-            target: EAIV28909
-            value: "Installed. Portfolio answers in this company."
-          - command: set
-            target: EAIV28910
-            value: "Done. Open the Portfolio map from the side menu."
-          - command: set
-            target: EAIV28905
-            value: "yes"
-          - command: set
-            target: EAIV28906
-            value: "yes"
+          - command: if
+            condition: [EAIV28955, greater-than, 0]
+            then:
+              - command: set
+                target: EAIV28909
+                value: "Portfolio is in this company. Some of its licences are not accepted yet."
+              - command: set
+                target: EAIV28910
+                value: "Next: accept the terms for personal or commercial use, shown below."
+              - command: set
+                target: EAIV28905
+                value: "no"
+              - command: set
+                target: EAIV28906
+                value: "yes"
+          - command: if
+            condition: [EAIV28955, equals, 0]
+            then:
+              - command: set
+                target: EAIV28909
+                value: "Installed. Portfolio answers in this company."
+              - command: set
+                target: EAIV28910
+                value: "Done. Open the Portfolio map from the side menu."
+              - command: set
+                target: EAIV28905
+                value: "yes"
+              - command: set
+                target: EAIV28906
+                value: "yes"
         else:
-          - command: set
-            target: EAIV28909
-            value: "Not installed yet."
-          - command: set
-            target: EAIV28910
-            value: "Next: accept the terms for personal or commercial use, then press Install Portfolio."
-          - command: set
-            target: EAIV28905
-            value: "no"
-          - command: set
-            target: EAIV28906
-            value: "no"
+          - command: if
+            condition: [EAIV28955, greater-than, 0]
+            then:
+              - command: set
+                target: EAIV28909
+                value: "Not installed yet. Some of its licences are not accepted."
+              - command: set
+                target: EAIV28910
+                value: "Next: accept the terms for personal or commercial use, then press Install Portfolio."
+              - command: set
+                target: EAIV28905
+                value: "no"
+              - command: set
+                target: EAIV28906
+                value: "yes"
+          - command: if
+            condition: [EAIV28955, equals, 0]
+            then:
+              - command: set
+                target: EAIV28909
+                value: "Not installed yet."
+              - command: set
+                target: EAIV28910
+                value: "Next: press Install Portfolio. Its licences are accepted."
+              - command: set
+                target: EAIV28905
+                value: "yes"
+              - command: set
+                target: EAIV28906
+                value: "no"
 
 # Open the company spaces page, where the company is created and chosen.
 - name-code: EALC28901
