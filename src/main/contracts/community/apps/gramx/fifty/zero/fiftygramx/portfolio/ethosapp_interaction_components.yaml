@@ -11632,6 +11632,100 @@
     label: Check Evo's draft
     on-click: EALC31206
 
+# Review page (edit controls, 23 Dec 2026): every story is a row; a tap selects it for editing below.
+- name-code: EAIC31310
+  name: Draft Stories Editable List
+  component:
+    name-code: EIC1026
+    source: EAIV31202.eamvt28621
+    title-field: title
+    subtitle-field: estimate
+    trailing-text-field: edit_mark
+    on-item-tap: EALC31303
+    empty-message: Evo has not proposed stories yet.
+
+- name-code: EAIC31311
+  name: Edit Result Text
+  component:
+    name-code: EIC1020
+    text: EAIV31314
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC31304
+  name: Edit Heading
+  component:
+    name-code: EIC1004
+    label: Edit the selected story
+
+- name-code: EAIC31300
+  name: Edit Title Field
+  component:
+    name-code: EIC1009
+    label: Title
+    hint-text: What it is, in a few words
+    text-bind: EAIV31311
+
+- name-code: EAIC31301
+  name: Edit Estimate Field
+  component:
+    name-code: EIC1009
+    label: Your estimate (Evo's guess until you change it)
+    hint-text: A number, for example 3
+    text-bind: EAIV31312
+
+- name-code: EAIC31302
+  name: Edit Acceptance Field
+  component:
+    name-code: EIC1009
+    label: Acceptance statements, one per line (empty keeps Evo's)
+    hint-text: A checkable statement per line
+    text-bind: EAIV31313
+
+- name-code: EAIC31303
+  name: Save Edit Button
+  component:
+    name-code: EIC1006
+    label: Save edit
+    on-click: EALC31302
+
+- name-code: EAIC31305
+  name: Accept All Button
+  component:
+    name-code: EIC1006
+    label: Accept all
+    on-click: EALC31301
+
+- name-code: EAIC31306
+  name: Accept Selected Button
+  component:
+    name-code: EIC1006
+    label: Accept selected
+    on-click: EALC31203
+
+- name-code: EAIC31307
+  name: Accept Picks Field
+  component:
+    name-code: EIC1009
+    label: Stories to accept (numbers, for example 1,3)
+    hint-text: Leave empty and use Accept all for every story
+    text-bind: EAIV31206
+
+- name-code: EAIC31308
+  name: Reject Reason Field
+  component:
+    name-code: EIC1009
+    label: Why reject this draft?
+    hint-text: Say why, so Evo can draft again
+    text-bind: EAIV31301
+
+- name-code: EAIC31309
+  name: Reject Draft Button
+  component:
+    name-code: EIC1008
+    label: Reject draft
+    on-click: EALC31300
+
 - name-code: EAIC28710
   name: Draft Stories List
   component:

@@ -14411,6 +14411,85 @@
     - command: notify
       text: "Draft rejected. Nothing was saved. Start empty, or describe the project again."
 
+# Review page: a tapped story becomes the one being edited (the list row supplies its number and fields).
+- name-code: EALC31303
+  name: Pick Story To Edit
+  context:
+    expects:
+    - n: ELVT1007
+    - title: ELVT1007
+    - estimate: ELVT1007
+    steps:
+    - command: set
+      target: EAIV31310
+      value: n
+    - command: set
+      target: EAIV31311
+      value: title
+    - command: set
+      target: EAIV31312
+      value: estimate
+    - command: set
+      target: EAIV31313
+      value: ""
+    - command: set
+      target: EAIV31314
+      value: "Change the title, the estimate or the acceptance statements, then Save edit."
+
+# Review page: save the edit of one story. Nothing is saved to the board until Accept.
+- name-code: EALC31302
+  name: Save Story Edit
+  feedback:
+    busy: control
+    failure: inline
+  context:
+    steps:
+    - command: require
+      condition: [EAIV31310, not-equals, ""]
+      message: "Tap a story in the list first."
+      target: EAIV31314
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28601
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT31166
+      value: EAIV27126.eamvt27182.gramx
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28602
+      value: EAIV31202.eamvt28618.id
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28750
+      value: EAIV31310
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28751
+      value: EAIV31311
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28752
+      value: EAIV31312
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28753
+      value: EAIV31313
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27301
+      request: EAIV31201
+      assign-to: EAIV31315
+    - command: notify
+      text: "Edited. Nothing is saved until you accept."
+    - command: call
+      capability: EALC31206
+
 - name-code: EALC31204
   name: Load Pilot Scorecard
   context:

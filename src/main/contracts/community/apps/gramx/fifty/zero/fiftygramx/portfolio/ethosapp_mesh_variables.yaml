@@ -7338,6 +7338,23 @@
       name: reason
       type: ELVT1007
       default: ""
+    # Review page (scope edit): one story's edit, kept on the session until accept.
+    - name-code: EAMVT28750
+      name: edit n
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28751
+      name: edit title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28752
+      name: edit estimate
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28753
+      name: edit acceptance
+      type: ELVT1007
+      default: ""
     - name-code: EAMVT28610
       name: measures
       type: ELVT1007

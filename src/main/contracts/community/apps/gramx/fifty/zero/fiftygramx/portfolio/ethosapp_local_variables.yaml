@@ -3800,6 +3800,39 @@
   type: ELVT1007
   default: ''
 
+# Review page: the story being edited (its number, title, estimate and acceptance lines).
+- name-code: EAIV31310
+  name: Edit Story Number
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31311
+  name: Edit Story Title
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31312
+  name: Edit Story Estimate
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31313
+  name: Edit Story Acceptance
+  type: ELVT1007
+  default: ''
+
+# Review page: the result of the last edit (edited, or Evo's refusal in words).
+- name-code: EAIV31314
+  name: Edit Result
+  type: ELVT1007
+  default: ''
+
+# Review page: the answer of the last edit call (kept apart from the text above).
+- name-code: EAIV31315
+  name: Edit Answer
+  type: ELVT1007
+  default: ''
+
 - name-code: EAIV31216
   name: Company Create In Flight
   type: ELVT1007

@@ -1990,6 +1990,14 @@
   scope: gramx
   mesh: {context: discover, method: EAMC27300, expects: EAMV27396, returns: EAMV27397}
 
+# EAMC27301 - Scope Edit: review page, one proposed story changed before accept (release36.go /scope/edit)
+- name-code: EAMC27301
+  name: Scope Edit
+  operator: portfolio.scope.edit
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27301, expects: EAMV27396, returns: EAMV27397}
+
 # EAMC27216 - Scope Start Empty: release 36, day one (release36.go)
 - name-code: EAMC27216
   name: Scope Start Empty

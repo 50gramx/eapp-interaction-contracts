@@ -2474,10 +2474,23 @@
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC28710
+    # Evo's summary, or why it could not draft (the words are kept; Start empty is below).
+    - EAIC28708
+    - EAIC31201
     - EAIC28711
-    - EAIC28712
-    - EAIC28709
+    - EAIC31310
+    - EAIC31311
+    - EAIC31304
+    - EAIC31300
+    - EAIC31301
+    - EAIC31302
+    - EAIC31303
+    - EAIC31307
+    - EAIC31306
+    - EAIC31305
+    - EAIC31308
+    - EAIC31309
+    - EAIC28715
 
 - name-code: EAIT31204
   name: Pilot Scorecard
