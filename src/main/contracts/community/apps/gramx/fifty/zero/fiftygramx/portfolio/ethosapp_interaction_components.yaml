@@ -8619,6 +8619,7 @@
     name-code: EIC1026
     source: "EAIV27050.companies"
     title-field: "name"
+    subtitle-field: "detail"
     trailing-text-field: "mark"
     empty-message: "No company yet. Create one below."
     on-item-tap: "EALC28902"
