@@ -32,6 +32,14 @@
       name: items
       type: ELVT1018
       default: []
+    - name-code: EAMVT28761
+      name: counts
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28762
+      name: role
+      type: ELVT1007
+      default: ""
     - name-code: EAMVT27005
       name: error
       type: ELVT1007
@@ -568,6 +576,10 @@
   type: ELVT1021
   modelled: true
   properties:
+    - name-code: EAMVT28763
+      name: role
+      type: ELVT1007
+      default: "assigned"
     - name-code: EAMVT27088
       name: who
       type: ELVT1007

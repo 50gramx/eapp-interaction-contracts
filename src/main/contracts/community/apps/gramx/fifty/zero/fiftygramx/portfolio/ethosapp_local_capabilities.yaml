@@ -314,6 +314,12 @@
   name: Create Theme
   context:
     steps:
+    - command: if
+      condition: [EAIV27020, equals, ""]
+      then:
+        - command: notify
+          text: "Type a title first. The title is the only thing an item needs."
+        - command: return
     - command: set
       target: EAIV27030
       value: {}
@@ -377,6 +383,12 @@
   name: Create Portfolio
   context:
     steps:
+    - command: if
+      condition: [EAIV27020, equals, ""]
+      then:
+        - command: notify
+          text: "Type a title first. The title is the only thing an item needs."
+        - command: return
     - command: set
       target: EAIV27030
       value: {}
@@ -440,6 +452,12 @@
   name: Create Solution
   context:
     steps:
+    - command: if
+      condition: [EAIV27020, equals, ""]
+      then:
+        - command: notify
+          text: "Type a title first. The title is the only thing an item needs."
+        - command: return
     - command: set
       target: EAIV27030
       value: {}
@@ -503,6 +521,12 @@
   name: Create Product
   context:
     steps:
+    - command: if
+      condition: [EAIV27020, equals, ""]
+      then:
+        - command: notify
+          text: "Type a title first. The title is the only thing an item needs."
+        - command: return
     - command: set
       target: EAIV27030
       value: {}
@@ -566,6 +590,12 @@
   name: Create Epic
   context:
     steps:
+    - command: if
+      condition: [EAIV27020, equals, ""]
+      then:
+        - command: notify
+          text: "Type a title first. The title is the only thing an item needs."
+        - command: return
     - command: set
       target: EAIV27030
       value: {}
@@ -629,6 +659,12 @@
   name: Create PI
   context:
     steps:
+    - command: if
+      condition: [EAIV27020, equals, ""]
+      then:
+        - command: notify
+          text: "Type a title first. The title is the only thing an item needs."
+        - command: return
     - command: set
       target: EAIV27030
       value: {}
@@ -692,6 +728,12 @@
   name: Create Sprint
   context:
     steps:
+    - command: if
+      condition: [EAIV27020, equals, ""]
+      then:
+        - command: notify
+          text: "Type a title first. The title is the only thing an item needs."
+        - command: return
     - command: set
       target: EAIV27030
       value: {}
@@ -755,6 +797,12 @@
   name: Create Story
   context:
     steps:
+    - command: if
+      condition: [EAIV27020, equals, ""]
+      then:
+        - command: notify
+          text: "Type a title first. The title is the only thing an item needs."
+        - command: return
     - command: set
       target: EAIV27030
       value: {}
@@ -1267,6 +1315,10 @@
       value: EAIV27050.uid
     - command: set-map-value
       target-map: EAIV27067
+      key: EAMVT28763
+      value: EAIV73200
+    - command: set-map-value
+      target-map: EAIV27067
       key: EAMVT27089
       value: true
     - command: mesh-invoke
@@ -1279,6 +1331,117 @@
       capability: EAMC27019
       request: EAIV27067
       assign-to: EAIV27068
+    - command: set
+      target: EAIV73201
+      value: ""
+    - command: get-map-value
+      target-map: EAIV27068
+      key: EAMVT28761
+      assign-to: EAIV73202
+    - command: get-map-value
+      target-map: EAIV73202
+      key: assigned
+      assign-to: EAIV73203
+    - command: string-concat
+      target: EAIV73201
+      values: [EAIV73201, "Assigned: ", EAIV73203, "   "]
+    - command: get-map-value
+      target-map: EAIV73202
+      key: reviewing
+      assign-to: EAIV73203
+    - command: string-concat
+      target: EAIV73201
+      values: [EAIV73201, "Reviewing: ", EAIV73203, "   "]
+    - command: get-map-value
+      target-map: EAIV73202
+      key: mentioned
+      assign-to: EAIV73203
+    - command: string-concat
+      target: EAIV73201
+      values: [EAIV73201, "Mentioned: ", EAIV73203, "   "]
+    - command: get-map-value
+      target-map: EAIV73202
+      key: created
+      assign-to: EAIV73203
+    - command: string-concat
+      target: EAIV73201
+      values: [EAIV73201, "Created: ", EAIV73203, "   "]
+    - command: get-map-value
+      target-map: EAIV73202
+      key: watching
+      assign-to: EAIV73203
+    - command: string-concat
+      target: EAIV73201
+      values: [EAIV73201, "Watching: ", EAIV73203, "   "]
+
+- name-code: "EALC73210"
+  name: "Pick my work tab Assigned"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV73200
+      value: "assigned"
+    - command: "call"
+      capability: EALC27090
+
+- name-code: "EALC73211"
+  name: "Pick my work tab Reviewing"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV73200
+      value: "reviewing"
+    - command: "call"
+      capability: EALC27090
+
+- name-code: "EALC73212"
+  name: "Pick my work tab Mentioned"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV73200
+      value: "mentioned"
+    - command: "call"
+      capability: EALC27090
+
+- name-code: "EALC73213"
+  name: "Pick my work tab Created"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV73200
+      value: "created"
+    - command: "call"
+      capability: EALC27090
+
+- name-code: "EALC73214"
+  name: "Pick my work tab Watching"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV73200
+      value: "watching"
+    - command: "call"
+      capability: EALC27090
+
+- name-code: "EALC73220"
+  name: "Open the item just created"
+  context:
+    steps:
+    - command: set
+      target: EAIV27010
+      value: EAIV27031.eamvt27015
+    - command: open-page
+      page: EAIP27002
+      title: Item
+
+- name-code: "EALC73221"
+  name: "Add another item"
+  context:
+    steps:
+    - command: set
+      target: EAIV27031
+      value: {}
 
 # Release 2 screens: local capabilities. Requests are keyed by EAMVT codes; answers are read by eamvt.
 

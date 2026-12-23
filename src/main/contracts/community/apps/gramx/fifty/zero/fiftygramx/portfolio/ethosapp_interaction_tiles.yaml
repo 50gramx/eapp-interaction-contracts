@@ -165,6 +165,8 @@
     children-components:
     - EAIC27063
     - EAIC27064
+    - EAIC73220
+    - EAIC73221
     - EAIC27065
 
 - name-code: EAIT27030
@@ -505,6 +507,12 @@
     children-components:
     - EAIC29108
     - EAIC27150
+    - EAIC73210
+    - EAIC73211
+    - EAIC73212
+    - EAIC73213
+    - EAIC73214
+    - EAIC73215
     - EAIC27152
     - EAIC27151
 

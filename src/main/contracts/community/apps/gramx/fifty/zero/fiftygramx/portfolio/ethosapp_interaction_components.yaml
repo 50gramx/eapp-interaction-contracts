@@ -192,7 +192,7 @@
   name: Title Field
   component:
     name-code: EIC1009
-    label: Title
+    label: Title (required)
     hint-text: What it is, in a few words
     text-bind: EAIV27020
 
@@ -799,6 +799,63 @@
   component:
     name-code: EIC1004
     label: My work
+
+- name-code: "EAIC73210"
+  name: "My Work tab Assigned"
+  component:
+    name-code: EIC1008
+    label: "Assigned"
+    on-click: "EALC73210"
+
+- name-code: "EAIC73211"
+  name: "My Work tab Reviewing"
+  component:
+    name-code: EIC1008
+    label: "Reviewing"
+    on-click: "EALC73211"
+
+- name-code: "EAIC73212"
+  name: "My Work tab Mentioned"
+  component:
+    name-code: EIC1008
+    label: "Mentioned"
+    on-click: "EALC73212"
+
+- name-code: "EAIC73213"
+  name: "My Work tab Created"
+  component:
+    name-code: EIC1008
+    label: "Created"
+    on-click: "EALC73213"
+
+- name-code: "EAIC73214"
+  name: "My Work tab Watching"
+  component:
+    name-code: EIC1008
+    label: "Watching"
+    on-click: "EALC73214"
+
+- name-code: EAIC73215
+  name: My Work Counts
+  component:
+    name-code: EIC1020
+    text: EAIV73201
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: "EAIC73220"
+  name: "Open the item just created"
+  component:
+    name-code: EIC1006
+    label: "Open the item"
+    on-click: "EALC73220"
+
+- name-code: "EAIC73221"
+  name: "Add another item"
+  component:
+    name-code: EIC1008
+    label: "Add another"
+    on-click: "EALC73221"
 
 - name-code: EAIC27151
   name: My Work List

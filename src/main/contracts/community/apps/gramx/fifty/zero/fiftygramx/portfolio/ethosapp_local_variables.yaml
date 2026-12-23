@@ -231,6 +231,23 @@
   modelled: true
   default: {}
 
+- name-code: EAIV73200
+  name: My Work Tab
+  type: ELVT1007
+  default: "assigned"
+- name-code: EAIV73201
+  name: My Work Counts Text
+  type: ELVT1007
+  default: ""
+- name-code: EAIV73202
+  name: My Work Counts
+  type: ELVT1034
+  default: {}
+- name-code: EAIV73203
+  name: My Work Count
+  type: ELVT1007
+  default: ""
+
 - name-code: EAIV27069
   name: Re-plan Request
   type: ELVT1021
