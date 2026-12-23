@@ -5,32 +5,42 @@
   "org": "fiftygramx",
   "community": 50,
   "scenario": "Save general settings capability executes",
-  "capability": "EALC27567",
+  "capability": "EALC73050",
   "inputs": {
     "EAIV27050.uid": "test-value",
-    "EAIV27563": "test-value",
-    "EAIV27564": "test-value",
-    "EAIV27565": "test-value"
+    "EAIV27128": "test-value",
+    "EAIV72040": "test-value",
+    "EAIV72041": "test-value",
+    "EAIV72042": "test-value",
+    "EAIV72043": "test-value",
+    "EAIV72044": "test-value",
+    "EAIV72045": "test-value",
+    "EAIV72046": "test-value"
   },
   "expected": {
     "outputs": [
-      "EAIV27552"
+      "EAIV72049"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27552 is populated",
-    "state": "EAIV27552 populated",
+    "behavioral": "EAIV72049 is populated",
+    "state": "EAIV72049 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
   },
   "textToCodeMapping": {
     "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
-    "And EAIV27563 (Settings Name) is set to \"test-value\"": "EAIV27563",
-    "And EAIV27564 (Settings Item Key) is set to \"test-value\"": "EAIV27564",
-    "And EAIV27565 (Settings Country) is set to \"test-value\"": "EAIV27565",
-    "When capability EALC27567 (Save general settings) is invoked": "EALC27567",
-    "Then EAIV27552 (General Answer) is not empty": "EAIV27552"
+    "And EAIV27128 (Settings Name) is set to \"test-value\"": "EAIV27128",
+    "And EAIV72040 (Settings Item Key) is set to \"test-value\"": "EAIV72040",
+    "And EAIV72041 (Settings Country) is set to \"test-value\"": "EAIV72041",
+    "And EAIV72042 (Settings Time Zone) is set to \"test-value\"": "EAIV72042",
+    "And EAIV72043 (Settings Working Days) is set to \"test-value\"": "EAIV72043",
+    "And EAIV72044 (Settings Estimate Unit) is set to \"test-value\"": "EAIV72044",
+    "And EAIV72045 (Settings Sprint Length) is set to \"test-value\"": "EAIV72045",
+    "And EAIV72046 (Settings Languages) is set to \"test-value\"": "EAIV72046",
+    "When capability EALC73050 (Save general settings) is invoked": "EALC73050",
+    "Then EAIV72049 (Settings General Answer) is not empty": "EAIV72049"
   },
   "steps": [
     {
@@ -40,27 +50,52 @@
     },
     {
       "type": "given",
-      "variable": "EAIV27563",
+      "variable": "EAIV27128",
       "value": "test-value"
     },
     {
       "type": "given",
-      "variable": "EAIV27564",
+      "variable": "EAIV72040",
       "value": "test-value"
     },
     {
       "type": "given",
-      "variable": "EAIV27565",
+      "variable": "EAIV72041",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72042",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72043",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72044",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72045",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72046",
       "value": "test-value"
     },
     {
       "type": "when",
-      "capability": "EALC27567"
+      "capability": "EALC73050"
     },
     {
       "type": "then",
       "assert": "not-empty",
-      "variable": "EAIV27552"
+      "variable": "EAIV72049"
     }
   ]
 }
