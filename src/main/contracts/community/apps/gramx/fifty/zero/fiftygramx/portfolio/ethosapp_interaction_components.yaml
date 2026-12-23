@@ -11775,7 +11775,7 @@
   name: "Check Terms Status Button"
   component:
     name-code: "EIC1008"
-    label: "Check status again"
+    label: "Try again"
     on-click: "EALC28900"
 
 # Create company form: say what each field is for and what is required (12 Dec, founder).

@@ -15638,12 +15638,39 @@
       - command: set
         target: EAIV28904
         value: "no"
+      # Read errors are cleared on every run: a failed read is "couldn't check", never "not installed" (23 Dec).
+      - command: set
+        target: EAIV28903
+        value: ""
+      - command: set
+        target: EAIV28912
+        value: ""
       - command: set
         target: EAIV28908
         value: EAIV27050.working_in_name
       - command: if
         condition: [EAIV28900, equals, ""]
         then:
+          # Not signed in yet (the person state is still loading) is "starting", not "no company".
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: set
+                target: EAIV28909
+                value: "Couldn't check Portfolio in this company."
+              - command: set
+                target: EAIV28910
+                value: "Try again in a moment. Nothing has changed."
+              - command: set
+                target: EAIV28905
+                value: "yes"
+              - command: set
+                target: EAIV28906
+                value: "yes"
+              - command: set
+                target: EAIV28907
+                value: "yes"
+              - command: return
           - command: set
             target: EAIV28908
             value: "No company chosen"
@@ -15806,6 +15833,35 @@
               - command: set
                 target: EAIV28906
                 value: "no"
+
+      # A failed read is "couldn't check", never "not accepted" or "not installed" (23 Dec). The gram's
+      # error reason is not visible to the page yet, so Install keeps the state set above.
+      - command: if
+        condition: [EAIV28903, not-equals, ""]
+        then:
+          - command: set
+            target: EAIV28909
+            value: "Couldn't check Portfolio in this company."
+          - command: set
+            target: EAIV28910
+            value: "Try again in a moment. Nothing has changed."
+          - command: set
+            target: EAIV28905
+            value: "yes"
+          - command: set
+            target: EAIV28906
+            value: "yes"
+          - command: return
+      - command: if
+        condition: [EAIV28912, not-equals, ""]
+        then:
+          - command: set
+            target: EAIV28909
+            value: "Couldn't check Portfolio in this company."
+          - command: set
+            target: EAIV28910
+            value: "Try again in a moment. Nothing has changed."
+          - command: return
 
 # Open the company spaces page, where the company is created and chosen.
 - name-code: EALC28901
