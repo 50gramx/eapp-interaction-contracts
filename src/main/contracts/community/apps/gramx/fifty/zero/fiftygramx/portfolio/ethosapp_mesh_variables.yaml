@@ -7328,6 +7328,16 @@
       name: key
       type: ELVT1007
       default: ""
+    # Review page (scope accept): the person's edits to ticked stories, as JSON (story number -> title, estimate, acceptance).
+    - name-code: EAMVT28747
+      name: edits
+      type: ELVT1007
+      default: ""
+    # Review page (scope reject): the reason the person gives.
+    - name-code: EAMVT28748
+      name: reason
+      type: ELVT1007
+      default: ""
     - name-code: EAMVT28610
       name: measures
       type: ELVT1007

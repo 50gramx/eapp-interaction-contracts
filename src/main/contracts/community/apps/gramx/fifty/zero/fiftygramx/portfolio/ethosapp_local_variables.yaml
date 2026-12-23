@@ -3788,6 +3788,18 @@
   default: {}
 
 # Company create guard: at most one company per name per visit (a repeat tap must not create a second).
+# Review page: the person's edits to ticked stories (JSON), set by the edit controls before Accept selected.
+- name-code: EAIV31300
+  name: Scope Edits
+  type: ELVT1007
+  default: ''
+
+# Review page: the reason the person gives when rejecting Evo's draft.
+- name-code: EAIV31301
+  name: Scope Reject Reason
+  type: ELVT1007
+  default: ''
+
 - name-code: EAIV31216
   name: Company Create In Flight
   type: ELVT1007

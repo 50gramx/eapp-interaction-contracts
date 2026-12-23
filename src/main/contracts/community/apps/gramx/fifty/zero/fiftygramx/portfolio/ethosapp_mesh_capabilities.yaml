@@ -1982,6 +1982,14 @@
   scope: gramx
   mesh: {context: discover, method: EAMC27215, expects: EAMV27396, returns: EAMV27397}
 
+# EAMC27300 - Scope Reject: review page, reject Evo's draft with a reason (release36.go /scope/reject)
+- name-code: EAMC27300
+  name: Scope Reject
+  operator: portfolio.scope.reject
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27300, expects: EAMV27396, returns: EAMV27397}
+
 # EAMC27216 - Scope Start Empty: release 36, day one (release36.go)
 - name-code: EAMC27216
   name: Scope Start Empty

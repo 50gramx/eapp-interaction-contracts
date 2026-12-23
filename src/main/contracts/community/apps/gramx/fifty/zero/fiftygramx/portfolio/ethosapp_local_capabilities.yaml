@@ -14317,6 +14317,15 @@
   name: Accept Draft
   context:
     steps:
+- name-code: EALC31203
+  name: Accept Draft
+  context:
+    steps:
+    # Accept selected and Accept all: the person's edits to ticked stories go with the picks (EAIV31300).
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28747
+      value: EAIV31300
     - command: set-map-value
       target-map: EAIV31201
       key: EAMVT28601
@@ -14349,6 +14358,58 @@
     - command: open-page
       page: EAIP27001
       title: Portfolio
+
+# Accept all: every story of the draft is accepted (the operator reads picks "all"), with the same
+# accept as Accept Draft (EALC31203), so the person sees one path to the board.
+- name-code: EALC31301
+  name: Accept All Draft
+  context:
+    steps:
+    - command: set
+      target: EAIV31206
+      value: "all"
+    - command: call
+      capability: EALC31203
+
+# Reject Evo's draft with a reason. Nothing was saved before accept, so nothing is removed.
+- name-code: EALC31300
+  name: Reject Draft
+  feedback:
+    busy: control
+    failure: inline
+  context:
+    steps:
+    - command: require
+      condition: [EAIV31301, not-equals, ""]
+      message: "Say why the draft is rejected."
+      target: EAIV31301
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28601
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT31166
+      value: EAIV27126.eamvt27182.gramx
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28602
+      value: EAIV31202.eamvt28618.id
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28748
+      value: EAIV31301
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27300
+      request: EAIV31201
+      assign-to: EAIV31202
+    - command: notify
+      text: "Draft rejected. Nothing was saved. Start empty, or describe the project again."
 
 - name-code: EALC31204
   name: Load Pilot Scorecard
