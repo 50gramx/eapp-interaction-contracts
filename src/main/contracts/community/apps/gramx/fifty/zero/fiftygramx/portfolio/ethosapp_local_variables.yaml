@@ -4556,3 +4556,69 @@
   type: ELVT1021
   modelled: true
   default: {}
+
+- name-code: EAIV28623
+  name: Ceremony Note Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV28624
+  name: Ceremony Note Request
+  type: ELVT1034
+  default: {}
+
+- name-code: EAIV28625
+  name: Ceremony Evo Start Request
+  type: ELVT1034
+  default: {}
+
+- name-code: EAIV28626
+  name: Ceremony Evo Start Answer
+  type: ELVT1034
+  default: {}
+
+- name-code: EAIV28627
+  name: Ceremony Evo Prompt Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV28628
+  name: Ceremony Evo Working Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV28629
+  name: Ceremony Evo Chat Request
+  type: ELVT1034
+  default: {}
+
+- name-code: EAIV28630
+  name: Ceremony Evo Chat Notice
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV28631
+  name: Ceremony Evo Notice
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV28632
+  name: Ceremony Check Request
+  type: ELVT1034
+  default: {}
+
+- name-code: EAIV28633
+  name: Ceremony Evo Status
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV28635
+  name: Ceremony Note Save State
+  type: ELVT1007
+  default: 'Not saved yet.'
+
+- name-code: EAIV28636
+  name: Ceremony Evo Watch
+  type: ELVT1021
+  default: {}
+

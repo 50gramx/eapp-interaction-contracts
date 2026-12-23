@@ -8367,3 +8367,103 @@
       name: error
       type: ELVT1007
       default: ""
+
+# EAMV27408 - Ceremony Note Request: release 43 (release32.go ceremonyNote).
+- name-code: EAMV27408
+  name: Ceremony Note Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28755
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28756
+      name: item
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28757
+      name: text
+      type: ELVT1007
+      default: ""
+
+# EAMV27410 - Ceremony Evo Start Answer: release 43 (release43.go ceremonyEvoStart).
+- name-code: EAMV27410
+  name: Ceremony Evo Start Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28758
+      name: ceremony
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28759
+      name: prompt
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28760
+      name: input
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28761
+      name: input_trimmed
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28762
+      name: status
+      type: ELVT1007
+      default: ""
+
+# EAMV27411 - Ceremony Evo Request: release 43 (release43.go ceremonyEvoAnswer).
+- name-code: EAMV27411
+  name: Ceremony Evo Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28763
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28764
+      name: item
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28765
+      name: evo
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28766
+      name: answer
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28767
+      name: reason
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28768
+      name: receipt
+      type: ELVT1007
+      default: ""
+
+# EAMV27412 - Ceremony Evo Answer: release 43 (release43.go ceremonyEvoAnswer).
+- name-code: EAMV27412
+  name: Ceremony Evo Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT28769
+      name: ceremony
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28770
+      name: status
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28771
+      name: summary_by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28772
+      name: offer
+      type: ELVT1007
+      default: ""

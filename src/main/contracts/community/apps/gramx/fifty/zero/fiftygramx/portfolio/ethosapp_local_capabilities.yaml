@@ -16650,3 +16650,177 @@
       target: EAIV27571
       value: "All, in order"
 
+
+# Release 43, ceremony notes and Evo's summary (EALC28621-28623; EAMC27229-27231).
+- name-code: EALC28621
+  name: Save Ceremony Note
+  context:
+    steps:
+    - command: require
+      condition: [EAIV28623, not-equals, ""]
+      message: "Write the note first."
+      target: EAIV28623
+    - command: set
+      target: EAIV28624
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28624
+      key: EAMVT28755
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV28624
+      key: EAMVT28756
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV28624
+      key: EAMVT28757
+      value: EAIV28623
+    # On an error the text stays in the field and the state says Not saved yet; the text is cleared only once saved.
+    - command: mesh-invoke
+      error-to: EAIV27615
+      on-error:
+        - command: set
+          target: EAIV28635
+          value: "Not saved yet. Your note is still in the box; Save note tries again."
+        - command: notify
+          text: EAIV27615
+        - command: return
+      capability: EAMC27229
+      request: EAIV28624
+      assign-to: EAIV27613
+    - command: set
+      target: EAIV28623
+      value: ""
+    - command: set
+      target: EAIV28635
+      value: "Saved."
+    - command: call
+      capability: EALC27636
+
+- name-code: EALC28622
+  name: Ask Evo To Summarise
+  context:
+    steps:
+    - command: set
+      target: EAIV28625
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28625
+      key: EAMVT28502
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV28625
+      key: EAMVT28503
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27615
+      on-error:
+        - command: notify
+          text: EAIV27615
+        - command: return
+      capability: EAMC27230
+      request: EAIV28625
+      assign-to: EAIV28626
+    # Evo's prompt (from the operator) names the door it records its summary on; nobody copies anything.
+    - command: string-concat
+      target: EAIV28627
+      values: [EAIV28626.eamvt28759, " Notes and captions follow.\n", EAIV28626.eamvt28760]
+    - command: set
+      target: EAIV28629
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28629
+      key: EAMVT6001
+      value: ""
+    - command: set-map-value
+      target-map: EAIV28629
+      key: EAMVT6002
+      value: EAIV27678
+    - command: set-map-value
+      target-map: EAIV28629
+      key: EAMVT6003
+      value: EAIV28627
+    - command: set
+      target: EAIV28628
+      value: "Evo is summarising this ceremony. It takes a few minutes; the summary fills the edit fields when Evo is done."
+    - command: notify
+      text: EAIV28628
+    # The turn is watched in the background (drafting's pattern: mesh-subscribe background). When it is done the
+    # page reads the ceremony again, so the proposal fills the edit fields without a copy.
+    - command: mesh-subscribe
+      app: epn/epn_agent_chat
+      capability: EAMC6003
+      request: EAIV28629
+      background: true
+      label: "Evo's ceremony summary"
+      handle: EAIV28636
+      assign-to: EAIV28631
+      on-done:
+      - command: call
+        capability: EALC28623
+      on-error:
+      - command: notify
+        kind: failure
+        text: "Evo could not finish the summary. Write it by hand below, or ask again."
+      - command: return
+
+- name-code: EALC28623
+  name: Check Evo's Summary
+  context:
+    steps:
+    - command: set
+      target: EAIV28632
+      value: {}
+    - command: set-map-value
+      target-map: EAIV28632
+      key: EAMVT28502
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV28632
+      key: EAMVT28503
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27615
+      on-error:
+        - command: notify
+          text: EAIV27615
+        - command: return
+      capability: EAMC27186
+      request: EAIV28632
+      assign-to: EAIV27613
+    - command: set
+      target: EAIV28633
+      value: EAIV27613.eamvt28512.evo_status
+    # Proposed: the edit fields take Evo's summary, decisions, risks and actions; a person changes them, then saves.
+    - command: if
+      condition: [EAIV28633, equals, "proposed"]
+      then:
+      - command: set
+        target: EAIV27620
+        value: EAIV27613.eamvt28512.notes
+      - command: set
+        target: EAIV27621
+        value: EAIV27613.eamvt28512.decisions_text
+      - command: set
+        target: EAIV27622
+        value: EAIV27613.eamvt28512.risks_text
+      - command: set
+        target: EAIV27623
+        value: EAIV27613.eamvt28512.actions_text
+      - command: set
+        target: EAIV28628
+        value: "Evo's summary is in the edit fields below. Change it, leave out what you do not want, then Save summary. Nothing is a decision until you Publish."
+    # Still asking: Evo has not answered. The page says so and offers writing the summary by hand.
+    - command: if
+      condition: [EAIV28633, equals, "asking"]
+      then:
+      - command: set
+        target: EAIV28628
+        value: "Evo has not answered yet. Your notes are kept. Write the summary below by hand, or Ask Evo to summarise again."
+    - command: if
+      condition: [EAIV28633, equals, "cannot"]
+      then:
+      - command: string-concat
+        target: EAIV28628
+        values: ["Evo could not summarise: ", EAIV27613.eamvt28512.evo_reason, ". Write the summary below by hand."]
+
