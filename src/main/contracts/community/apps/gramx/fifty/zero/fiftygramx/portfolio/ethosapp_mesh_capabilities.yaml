@@ -2218,26 +2218,50 @@
   scope: gramx
   mesh: {context: discover, method: EAMC31019, expects: EAMV27011, returns: EAMV31038}
 
-# EAMC27229 - Ceremony Note: release 43, a person writes a note on a ceremony while it is open (release32.go ceremonyNote).
-- name-code: EAMC27229
-  name: Ceremony Note
-  operator: portfolio.ceremony.note
+# EAMC27424 - Ceremony Cancel: Cancel a ceremony: its host, an owner or an admin (release 43 F5).
+- name-code: EAMC27424
+  name: Ceremony Cancel
+  operator: portfolio.ceremony.cancel
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27229, expects: EAMV27408, returns: EAMV27385}
+  mesh:
+    context: discover
+    method: EAMC27424
+    expects: EAMV27435
+    returns: EAMV27436
 
-# EAMC27230 - Ceremony Evo Start: release 43, the host asks Evo for a summary; returns the notes, captions and the prompt (release43.go).
-- name-code: EAMC27230
-  name: Ceremony Evo Start
-  operator: portfolio.ceremony.evo_start
+# EAMC27425 - Approval Rule Set: Name the one person who approves a document (F17, LP-29): owner or admin sets it.
+- name-code: EAMC27425
+  name: Approval Rule Set
+  operator: portfolio.approval.rule.set
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27230, expects: EAMV27384, returns: EAMV27410}
+  mesh:
+    context: discover
+    method: EAMC27425
+    expects: EAMV27437
+    returns: EAMV27438
 
-# EAMC27231 - Ceremony Evo: release 43, records Evo's summary as a pending proposal, or Evo's refusal (release43.go).
-- name-code: EAMC27231
-  name: Ceremony Evo
-  operator: portfolio.ceremony.evo
+# EAMC27426 - Approval Rule List: The approval rules per document, and the documents nobody approves yet (F17).
+- name-code: EAMC27426
+  name: Approval Rule List
+  operator: portfolio.approval.rule.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27426
+    expects: EAMV27444
+    returns: EAMV27439
+
+# EAMC27427 - Inbox Read: Mark an item's comments read for the person: its inbox group is read until a newer comment.
+- name-code: EAMC27427
+  name: Inbox Read
+  operator: portfolio.inbox.read
   mode: action
   scope: gramx
-  mesh: {context: discover, method: EAMC27231, expects: EAMV27411, returns: EAMV27412}
+  mesh:
+    context: discover
+    method: EAMC27427
+    expects: EAMV27442
+    returns: EAMV27443
