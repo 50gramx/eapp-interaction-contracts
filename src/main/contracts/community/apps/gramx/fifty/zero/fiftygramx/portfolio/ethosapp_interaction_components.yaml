@@ -727,6 +727,33 @@
     text: EAIV27064.eamvt27079
     variant: body01
 
+- name-code: EAIC29130
+  name: Board Columns
+  component:
+    name-code: EIC1045
+    source: EAIV27064.eamvt27078
+    group-by: status
+    columns:
+    - {value: planned, label: Planned}
+    - {value: committed, label: Committed}
+    - {value: in_progress, label: In progress}
+    - {value: in_review, label: In review}
+    - {value: blocked, label: Blocked}
+    - {value: failed, label: Failed}
+    - {value: done, label: Done}
+    - {value: cancelled, label: Cancelled}
+    key-field: id
+    title-field: title
+    person-field: owner
+    estimate-field: estimate
+    tap-action: EALC28931
+    tap-target: EAIV29130
+    move-action: EALC28930
+    move-target: EAIV29131
+    may-move: EAIV27050.signed_in
+    undo-seconds: 10
+    empty-text: Nothing here
+
 - name-code: EAIC27135
   name: Board Table
   component:

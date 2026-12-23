@@ -470,7 +470,7 @@
     name-code: EIC1005
     children-components:
     - EAIC27139
-    - EAIC27135
+    - EAIC29130
 
 - name-code: EAIT27051
   name: Capacity

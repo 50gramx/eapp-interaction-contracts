@@ -3691,6 +3691,19 @@
   modelled: true
   default: {}
 
+# Board (EIC1045): the card a tap opened, and the move a drop or menu asked for ({key, from, to}).
+- name-code: EAIV29130
+  name: Board Opened Card
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV29131
+  name: Board Move Asked
+  type: ELVT1021
+  modelled: true
+  default: {}
+
 - name-code: EAIV31101
   name: Move Story Answer
   type: ELVT1021
