@@ -708,13 +708,15 @@
   composition:
     name-code: "EIC1005"
     children-components:
-    - "EAIT27123"
-    - "EAIT27200"
+    # Design 04 (home): sign-in first when needed, then Needs you, then My work today, then the
+    # role sections, the sprint and the rest (22-23 Dec).
     - "EAIT27166"
-    - "EAIT27129"
+    - "EAIT27123"
     - "EAIT27160"
+    - "EAIT27200"
     - "EAIT27124"
     - "EAIT27125"
+    - "EAIT27129"
     - "EAIT31204"
     - "EAIT31205"
 

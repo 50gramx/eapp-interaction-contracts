@@ -8577,12 +8577,6 @@
     text: "Only an owner or an admin sets roles. The roles are owner, admin, rte, lpm, pm, architect, ba, member, guest and the business roles exec, finance, cto, marketing, sales, cs, research and bo."
     variant: "body01"
 
-- name-code: "EAIC28090"
-  name: "Home Sections Header"
-  component:
-    name-code: "EIC1004"
-    label: "Your sections"
-
 - name-code: "EAIC28091"
   name: "Home Sections List"
   component:

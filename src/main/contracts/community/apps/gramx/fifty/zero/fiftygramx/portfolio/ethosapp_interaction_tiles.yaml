@@ -1732,11 +1732,10 @@
     - "EAIC28087"
 - name-code: "EAIT27129"
   name: "Your sections"
-  about: "Home's sections, in the order your role takes"
+  about: "Home's sections, in the order your role takes. No heading: each row names its section."
   composition:
     name-code: "EIC1005"
     children-components:
-    - "EAIC28090"
     - "EAIC28091"
 
 # Release 24, getting in.
