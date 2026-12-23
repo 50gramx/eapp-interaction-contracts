@@ -3833,6 +3833,18 @@
   type: ELVT1007
   default: ''
 
+# Review page: "true" when the person leaves the tapped story out, "false" when they keep it.
+- name-code: EAIV31316
+  name: Edit Leave Out
+  type: ELVT1007
+  default: ''
+
+# Review page: how many stories Accept will take (left-out ones are not counted).
+- name-code: EAIV31317
+  name: Kept Story Count
+  type: ELVT1007
+  default: ''
+
 - name-code: EAIV31216
   name: Company Create In Flight
   type: ELVT1007

@@ -14476,6 +14476,10 @@
       target-map: EAIV31201
       key: EAMVT28753
       value: EAIV31313
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28754
+      value: EAIV31316
     - command: mesh-invoke
       error-to: EAIV27046
       on-error:
@@ -14489,6 +14493,28 @@
       text: "Edited. Nothing is saved until you accept."
     - command: call
       capability: EALC31206
+
+# Review page: leave the tapped story out of the draft, then save it (Accept skips it).
+- name-code: EALC31304
+  name: Leave Story Out
+  context:
+    steps:
+    - command: set
+      target: EAIV31316
+      value: "true"
+    - command: call
+      capability: EALC31302
+
+# Review page: keep the tapped story in the draft again.
+- name-code: EALC31305
+  name: Keep Story
+  context:
+    steps:
+    - command: set
+      target: EAIV31316
+      value: "false"
+    - command: call
+      capability: EALC31302
 
 - name-code: EALC31204
   name: Load Pilot Scorecard
@@ -14574,6 +14600,9 @@
       - command: set
         target: EAIV31215
         value: EAIV31214.proposal
+      - command: set
+        target: EAIV31317
+        value: EAIV31215.kept_count
       - command: set-map-value
         target-map: EAIV31202
         key: eamvt28618

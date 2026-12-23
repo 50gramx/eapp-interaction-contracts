@@ -7355,6 +7355,11 @@
       name: edit acceptance
       type: ELVT1007
       default: ""
+    # Review page: leave one story out of the draft ("true") or keep it again ("false").
+    - name-code: EAMVT28754
+      name: edit leave out
+      type: ELVT1007
+      default: ""
     - name-code: EAMVT28610
       name: measures
       type: ELVT1007

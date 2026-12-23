@@ -11697,19 +11697,33 @@
     on-click: EALC31301
 
 - name-code: EAIC31306
-  name: Accept Selected Button
+  name: Accept Stories Button
   component:
     name-code: EIC1006
-    label: Accept selected
-    on-click: EALC31203
+    label: Accept stories
+    on-click: EALC31301
 
-- name-code: EAIC31307
-  name: Accept Picks Field
+- name-code: EAIC31312
+  name: Leave Story Out Button
   component:
-    name-code: EIC1009
-    label: Stories to accept (numbers, for example 1,3)
-    hint-text: Leave empty and use Accept all for every story
-    text-bind: EAIV31206
+    name-code: EIC1008
+    label: Leave this one out
+    on-click: EALC31304
+
+- name-code: EAIC31313
+  name: Keep Story Button
+  component:
+    name-code: EIC1006
+    label: Keep this one
+    on-click: EALC31305
+
+- name-code: EAIC31314
+  name: Kept Count
+  component:
+    name-code: EIC1031
+    value: EAIV31317
+    label: Stories to accept
+    status: neutral
 
 - name-code: EAIC31308
   name: Reject Reason Field
