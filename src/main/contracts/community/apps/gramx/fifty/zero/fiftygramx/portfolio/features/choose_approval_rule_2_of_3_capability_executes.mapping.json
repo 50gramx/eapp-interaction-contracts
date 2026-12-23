@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_choose_approval_rule_2_of_3_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Choose approval rule 2 of 3 capability executes",
+  "capability": "EALC73078",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27571"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27571 is populated",
+    "state": "EAIV27571 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73078",
+    "When capability EALC73078 (Choose approval rule 2 of 3) is invoked": "EALC73078",
+    "Then EAIV27571 (Settings Document Rule) is not empty": "EAIV27571"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73078"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27571"
+    }
+  ]
+}

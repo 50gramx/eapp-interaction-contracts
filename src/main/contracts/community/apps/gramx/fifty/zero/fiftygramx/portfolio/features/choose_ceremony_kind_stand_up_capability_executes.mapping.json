@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_choose_ceremony_kind_stand_up_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Choose ceremony kind Stand-up capability executes",
+  "capability": "EALC73071",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27616"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27616 is populated",
+    "state": "EAIV27616 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73071",
+    "When capability EALC73071 (Choose ceremony kind Stand-up) is invoked": "EALC73071",
+    "Then EAIV27616 (Ceremony Kind) is not empty": "EAIV27616"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73071"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27616"
+    }
+  ]
+}
