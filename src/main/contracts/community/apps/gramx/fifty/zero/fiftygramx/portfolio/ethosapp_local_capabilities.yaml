@@ -11176,6 +11176,8 @@
         capability: "EAMC27163"
         request: "EAIV27558"
         assign-to: "EAIV27559"
+      - command: "notify"
+        text: "Approval rule saved."
 - name-code: "EALC27571"
   name: "Save agent permission"
   context:
