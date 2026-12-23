@@ -5800,6 +5800,46 @@
   type: "ELVT1021"
   modelled: true
   properties:
+    - name-code: EAMVT28790
+      name: has_owner
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28791
+      name: has_admin
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28792
+      name: has_rte
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28793
+      name: has_lpm
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28794
+      name: has_pm
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28795
+      name: has_architect
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28796
+      name: has_ba
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28797
+      name: has_member
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28798
+      name: has_guest
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28799
+      name: roles_flags_ready
+      type: ELVT1002
+      default: false
     - name-code: "EAMVT28268"
       name: "person"
       type: "ELVT1007"
@@ -6067,6 +6107,35 @@
   type: "ELVT1021"
   modelled: true
   properties:
+    - name-code: EAMVT28800
+      name: levels_epics
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28801
+      name: levels_pis
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28802
+      name: levels_themes
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28803
+      name: levels_portfolios
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28804
+      name: levels_capabilities
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28805
+      name: levels_features
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28806
+      name: levels_flags_ready
+      type: ELVT1002
+      default: false
+
     - name-code: "EAMVT28331"
       name: "by"
       type: "ELVT1007"

@@ -10837,6 +10837,13 @@
   context:
     steps:
       - command: "if"
+        condition: [EAIV73141, equals, ""]
+        then:
+          - command: "set"
+            target: "EAIV27046"
+            value: "Pick the person again. Their roles have to load before they can be saved."
+          - command: "return"
+      - command: "if"
         condition: [EAIV27536, equals, ""]
         then:
           - command: "set"
@@ -10900,6 +10907,169 @@
         capability: "EALC27552"
       - command: "call"
         capability: "EALC27551"
+- name-code: "EALC73230"
+  name: "Load the picked person's roles"
+  context:
+    steps:
+    - command: set
+      target: EAIV73141
+      value: ""
+    - command: set
+      target: EAIV73140
+      value: {}
+    - command: set
+      target: EAIV27530
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27530
+      key: eamvt28266
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV27530
+      key: eamvt28267
+      value: EAIV27536
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: "EAMC27152"
+      request: EAIV27530
+      assign-to: EAIV73140
+    - command: get-map-value
+      target-map: EAIV73140
+      key: roles_flags_ready
+      assign-to: EAIV73143
+    - command: if
+      condition: [EAIV73143, not-equals, true]
+      then:
+        - command: notify
+          text: "The roles could not be read yet. Pick the person again before you change them."
+        - command: return
+    - command: set
+      target: EAIV73100
+      value: ""
+    - command: set
+      target: EAIV73101
+      value: ""
+    - command: set
+      target: EAIV73102
+      value: ""
+    - command: set
+      target: EAIV73103
+      value: ""
+    - command: set
+      target: EAIV73104
+      value: ""
+    - command: set
+      target: EAIV73105
+      value: ""
+    - command: set
+      target: EAIV73106
+      value: ""
+    - command: set
+      target: EAIV73107
+      value: ""
+    - command: set
+      target: EAIV73108
+      value: ""
+    - command: get-map-value
+      target-map: EAIV73140
+      key: has_owner
+      assign-to: EAIV73143
+    - command: if
+      condition: [EAIV73143, equals, true]
+      then:
+        - command: set
+          target: EAIV73100
+          value: "yes"
+    - command: get-map-value
+      target-map: EAIV73140
+      key: has_admin
+      assign-to: EAIV73143
+    - command: if
+      condition: [EAIV73143, equals, true]
+      then:
+        - command: set
+          target: EAIV73101
+          value: "yes"
+    - command: get-map-value
+      target-map: EAIV73140
+      key: has_rte
+      assign-to: EAIV73143
+    - command: if
+      condition: [EAIV73143, equals, true]
+      then:
+        - command: set
+          target: EAIV73102
+          value: "yes"
+    - command: get-map-value
+      target-map: EAIV73140
+      key: has_lpm
+      assign-to: EAIV73143
+    - command: if
+      condition: [EAIV73143, equals, true]
+      then:
+        - command: set
+          target: EAIV73103
+          value: "yes"
+    - command: get-map-value
+      target-map: EAIV73140
+      key: has_pm
+      assign-to: EAIV73143
+    - command: if
+      condition: [EAIV73143, equals, true]
+      then:
+        - command: set
+          target: EAIV73104
+          value: "yes"
+    - command: get-map-value
+      target-map: EAIV73140
+      key: has_architect
+      assign-to: EAIV73143
+    - command: if
+      condition: [EAIV73143, equals, true]
+      then:
+        - command: set
+          target: EAIV73105
+          value: "yes"
+    - command: get-map-value
+      target-map: EAIV73140
+      key: has_ba
+      assign-to: EAIV73143
+    - command: if
+      condition: [EAIV73143, equals, true]
+      then:
+        - command: set
+          target: EAIV73106
+          value: "yes"
+    - command: get-map-value
+      target-map: EAIV73140
+      key: has_member
+      assign-to: EAIV73143
+    - command: if
+      condition: [EAIV73143, equals, true]
+      then:
+        - command: set
+          target: EAIV73107
+          value: "yes"
+    - command: get-map-value
+      target-map: EAIV73140
+      key: has_guest
+      assign-to: EAIV73143
+    - command: if
+      condition: [EAIV73143, equals, true]
+      then:
+        - command: set
+          target: EAIV73108
+          value: "yes"
+    - command: set
+      target: EAIV73141
+      value: "yes"
+    - command: call
+      capability: EALC73109
+
 - name-code: "EALC27557"
   name: "Pick person for roles"
   context:
@@ -10909,6 +11079,8 @@
     - command: set
       target: EAIV27536
       value: id
+    - command: call
+      capability: EALC73230
 - name-code: "EALC27558"
   name: "Open roles and permissions"
   context:
@@ -11219,6 +11391,102 @@
         capability: "EAMC27158"
         request: "EAIV27562"
         assign-to: "EAIV27552"
+      - command: set
+        target: EAIV73142
+        value: ""
+      - command: get-map-value
+        target-map: EAIV27552
+        key: levels_flags_ready
+        assign-to: EAIV73143
+      - command: if
+        condition: [EAIV73143, not-equals, true]
+        then:
+          - command: notify
+            text: "The levels could not be read yet. Try again before you change them."
+          - command: return
+      - command: set
+        target: EAIV73120
+        value: ""
+      - command: set
+        target: EAIV73121
+        value: ""
+      - command: set
+        target: EAIV73122
+        value: ""
+      - command: set
+        target: EAIV73123
+        value: ""
+      - command: set
+        target: EAIV73124
+        value: ""
+      - command: set
+        target: EAIV73125
+        value: ""
+      - command: get-map-value
+        target-map: EAIV27552
+        key: levels_epics
+        assign-to: EAIV73143
+      - command: if
+        condition: [EAIV73143, equals, true]
+        then:
+          - command: set
+            target: EAIV73120
+            value: "yes"
+      - command: get-map-value
+        target-map: EAIV27552
+        key: levels_pis
+        assign-to: EAIV73143
+      - command: if
+        condition: [EAIV73143, equals, true]
+        then:
+          - command: set
+            target: EAIV73121
+            value: "yes"
+      - command: get-map-value
+        target-map: EAIV27552
+        key: levels_themes
+        assign-to: EAIV73143
+      - command: if
+        condition: [EAIV73143, equals, true]
+        then:
+          - command: set
+            target: EAIV73122
+            value: "yes"
+      - command: get-map-value
+        target-map: EAIV27552
+        key: levels_portfolios
+        assign-to: EAIV73143
+      - command: if
+        condition: [EAIV73143, equals, true]
+        then:
+          - command: set
+            target: EAIV73123
+            value: "yes"
+      - command: get-map-value
+        target-map: EAIV27552
+        key: levels_capabilities
+        assign-to: EAIV73143
+      - command: if
+        condition: [EAIV73143, equals, true]
+        then:
+          - command: set
+            target: EAIV73124
+            value: "yes"
+      - command: get-map-value
+        target-map: EAIV27552
+        key: levels_features
+        assign-to: EAIV73143
+      - command: if
+        condition: [EAIV73143, equals, true]
+        then:
+          - command: set
+            target: EAIV73125
+            value: "yes"
+      - command: set
+        target: EAIV73142
+        value: "yes"
+      - command: call
+        capability: EALC73126
 - name-code: "EALC27567"
   name: "Save general settings"
   context:
@@ -11257,6 +11525,12 @@
   name: "Save levels"
   context:
     steps:
+      - command: "if"
+        condition: [EAIV73142, equals, ""]
+        then:
+          - command: "notify"
+            text: "The levels have not loaded yet. Try again."
+          - command: "return"
       - command: "if"
         condition: [EAIV27566, equals, ""]
         then:

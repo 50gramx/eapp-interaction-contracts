@@ -2799,6 +2799,27 @@
   default: ''
 
 # Release 25, settings sections.
+- name-code: EAIV73140
+  name: Picked Person Roles
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV73141
+  name: Roles Loaded
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV73142
+  name: Levels Loaded
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV73143
+  name: Flag Read
+  type: ELVT1002
+  default: false
+
 - name-code: "EAIV27552"
   name: "General Answer"
   type: "ELVT1021"
