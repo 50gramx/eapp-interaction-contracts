@@ -1,0 +1,51 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_move_epic_on_kanban_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Move Epic On Kanban capability executes",
+  "capability": "EALC28933",
+  "inputs": {
+    "EAIV29133.key": "test-value",
+    "EAIV29133.to": "test-value",
+    "EAIV29133.base_revision": "test-value"
+  },
+  "expected": {
+    "outputs": []
+  },
+  "conformance": {
+    "behavioral": "capability completes without error",
+    "state": "n/a",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV29133.key (EAIV29133.key) is set to \"test-value\"": "EAIV29133.key",
+    "And EAIV29133.to (EAIV29133.to) is set to \"test-value\"": "EAIV29133",
+    "And EAIV29133.base_revision (EAIV29133.base_revision) is set to \"test-value\"": "EAIV29133",
+    "When capability EALC28933 (Move Epic On Kanban) is invoked": "EALC28933"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV29133.key",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV29133.to",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV29133.base_revision",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28933"
+    }
+  ]
+}

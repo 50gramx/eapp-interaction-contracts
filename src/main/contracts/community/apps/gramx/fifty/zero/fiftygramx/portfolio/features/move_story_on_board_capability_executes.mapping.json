@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_move_story_on_board_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Move Story On Board capability executes",
+  "capability": "EALC28930",
+  "inputs": {
+    "EAIV29131.key": "test-value",
+    "EAIV29131.to": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV29131.base_revision": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31101"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31101 is populated",
+    "state": "EAIV31101 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV29131.key (EAIV29131.key) is set to \"test-value\"": "EAIV29131.key",
+    "And EAIV29131.to (EAIV29131.to) is set to \"test-value\"": "EAIV29131",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV29131.base_revision (EAIV29131.base_revision) is set to \"test-value\"": "EAIV29131",
+    "When capability EALC28930 (Move Story On Board) is invoked": "EALC28930",
+    "Then EAIV31101 (Move Story Answer) is not empty": "EAIV31101"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV29131.key",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV29131.to",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV29131.base_revision",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28930"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31101"
+    }
+  ]
+}
