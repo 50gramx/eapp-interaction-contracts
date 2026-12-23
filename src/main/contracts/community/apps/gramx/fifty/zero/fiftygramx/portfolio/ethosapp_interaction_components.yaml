@@ -828,13 +828,6 @@
     label: "Created"
     on-click: "EALC73213"
 
-- name-code: "EAIC73214"
-  name: "My Work tab Watching"
-  component:
-    name-code: EIC1008
-    label: "Watching"
-    on-click: "EALC73214"
-
 - name-code: EAIC73215
   name: My Work Counts
   component:

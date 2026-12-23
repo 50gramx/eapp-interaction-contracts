@@ -1366,13 +1366,6 @@
     - command: string-concat
       target: EAIV73201
       values: [EAIV73201, "Created: ", EAIV73203, "   "]
-    - command: get-map-value
-      target-map: EAIV73202
-      key: watching
-      assign-to: EAIV73203
-    - command: string-concat
-      target: EAIV73201
-      values: [EAIV73201, "Watching: ", EAIV73203, "   "]
 
 - name-code: "EALC73210"
   name: "Pick my work tab Assigned"
@@ -1411,16 +1404,6 @@
     - command: "set"
       target: EAIV73200
       value: "created"
-    - command: "call"
-      capability: EALC27090
-
-- name-code: "EALC73214"
-  name: "Pick my work tab Watching"
-  context:
-    steps:
-    - command: "set"
-      target: EAIV73200
-      value: "watching"
     - command: "call"
       capability: EALC27090
 
