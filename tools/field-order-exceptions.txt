@@ -1,0 +1,3 @@
+# Intended breaks of a message's field order, one per line, exactly as tools/check-field-order.mjs
+# prints it: "app|MESSAGE field N: OLD -> NEW  # reason". Every app built before the change reads the
+# message wrongly, so a line here needs a reason. Remove it once the change is on main.
