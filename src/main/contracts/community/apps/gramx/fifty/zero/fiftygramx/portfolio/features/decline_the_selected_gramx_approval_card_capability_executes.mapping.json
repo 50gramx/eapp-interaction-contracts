@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_decline_the_selected_gramx_approval_card_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Decline the selected gramx approval card capability executes",
+  "capability": "EALC73012",
+  "inputs": {
+    "EAIV27696": "test-value",
+    "EAIV72022": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV72021"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV72021 is populated",
+    "state": "EAIV72021 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27696 (New Company Id) is set to \"test-value\"": "EAIV27696",
+    "And EAIV72022 (Selected gramx card id) is set to \"test-value\"": "EAIV72022",
+    "When capability EALC73012 (Decline the selected gramx approval card) is invoked": "EALC73012",
+    "Then EAIV72021 (Gramx Card Decision Answer) is not empty": "EAIV72021"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27696",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV72022",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC73012"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV72021"
+    }
+  ]
+}
