@@ -10356,8 +10356,11 @@
         capability: "EAMC15006"
         request: "EAIV72020"
         assign-to: "EAIV72021"
-      - command: "notify"
-        text: "Decision recorded."
+      - command: "if"
+        condition: ["EAIV72024", "equals", ""]
+        then:
+          - command: "notify"
+            text: "Decision recorded."
       - command: "call"
         capability: "EALC27537"
       - command: "if"
@@ -10405,6 +10408,11 @@
         capability: "EAMC15006"
         request: "EAIV72020"
         assign-to: "EAIV72021"
+      - command: "if"
+        condition: ["EAIV72024", "equals", ""]
+        then:
+          - command: "notify"
+            text: "Decision recorded."
       - command: "call"
         capability: "EALC27537"
       - command: "if"
