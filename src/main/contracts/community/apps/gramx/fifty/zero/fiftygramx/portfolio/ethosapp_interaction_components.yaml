@@ -9923,7 +9923,7 @@
     title-field: title
     subtitle-field: when
     on-item-tap: EALC27637
-    empty-message: 'Nothing is booked yet.'
+    empty-message: 'No ceremonies booked. Evo can book planning, stand-up, review and retro on your sprint cadence.'
 
 - name-code: EAIC28302
   name: Book Heading

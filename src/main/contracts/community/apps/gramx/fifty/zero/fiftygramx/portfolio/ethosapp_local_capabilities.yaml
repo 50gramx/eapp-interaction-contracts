@@ -12340,6 +12340,20 @@
       capability: EAMC27184
       request: EAIV27612
       assign-to: EAIV27613
+    - command: notify
+      text: "Ceremony booked."
+    - command: set
+      target: EAIV27616
+      value: ""
+    - command: set
+      target: EAIV27617
+      value: ""
+    - command: set
+      target: EAIV27618
+      value: ""
+    - command: set
+      target: EAIV27619
+      value: ""
     - command: call
       capability: EALC27634
 
