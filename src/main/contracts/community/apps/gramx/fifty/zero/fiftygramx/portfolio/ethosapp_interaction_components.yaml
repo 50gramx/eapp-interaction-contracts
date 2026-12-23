@@ -1310,6 +1310,7 @@
     source: EAIV27113.eamvt27162
     title-field: title
     subtitle-field: level
+    on-item-tap: EALC73099
     empty-message: 'You are all caught up. New mentions, agent results and approvals show here.'
 
 - name-code: EAIC27223

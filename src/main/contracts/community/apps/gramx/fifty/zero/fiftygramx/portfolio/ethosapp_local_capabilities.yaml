@@ -45,6 +45,21 @@
     - command: open-page
       page: EAIP27002
       title: EAIV27011.eamvt27023.title
+- name-code: EALC73099
+  name: Open Inbox Item
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27010
+      value: id
+    - command: call
+      capability: EALC27011
+    - command: open-page
+      page: EAIP27002
+      title: EAIV27011.eamvt27023.title
+
 - name-code: EALC27011
   name: Reload Item
   context:
