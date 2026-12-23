@@ -13,7 +13,8 @@
     "EAIV31310": "test-value",
     "EAIV31311": "test-value",
     "EAIV31312": "test-value",
-    "EAIV31313": "test-value"
+    "EAIV31313": "test-value",
+    "EAIV31316": "test-value"
   },
   "expected": {
     "outputs": [
@@ -35,6 +36,7 @@
     "And EAIV31311 (Edit Story Title) is set to \"test-value\"": "EAIV31311",
     "And EAIV31312 (Edit Story Estimate) is set to \"test-value\"": "EAIV31312",
     "And EAIV31313 (Edit Story Acceptance) is set to \"test-value\"": "EAIV31313",
+    "And EAIV31316 (Edit Leave Out) is set to \"test-value\"": "EAIV31316",
     "When capability EALC31302 (Save Story Edit) is invoked": "EALC31302",
     "Then EAIV31315 (Edit Answer) is not empty": "EAIV31315"
   },
@@ -72,6 +74,11 @@
     {
       "type": "given",
       "variable": "EAIV31313",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31316",
       "value": "test-value"
     },
     {

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_keep_story_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Keep Story capability executes",
+  "capability": "EALC31305",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31316"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31316 is populated",
+    "state": "EAIV31316 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC31305",
+    "When capability EALC31305 (Keep Story) is invoked": "EALC31305",
+    "Then EAIV31316 (Edit Leave Out) is not empty": "EAIV31316"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31305"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31316"
+    }
+  ]
+}
