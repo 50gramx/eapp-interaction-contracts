@@ -7,6 +7,7 @@
   "scenario": "Accept Draft capability executes",
   "capability": "EALC31203",
   "inputs": {
+    "EAIV31300": "test-value",
     "EAIV27050.uid": "test-value",
     "EAIV27126.eamvt27182.gramx": "test-value",
     "EAIV31202.eamvt28618.id": "test-value",
@@ -26,7 +27,8 @@
     "experience": "n/a"
   },
   "textToCodeMapping": {
-    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "Given EAIV31300 (Scope Edits) is set to \"test-value\"": "EAIV31300",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "And EAIV27126.eamvt27182.gramx (EAIV27126.eamvt27182.gramx) is set to \"test-value\"": "EAIV27126",
     "And EAIV31202.eamvt28618.id (EAIV31202.eamvt28618.id) is set to \"test-value\"": "EAIV31202",
     "And EAIV31207 (Scope Key) is set to \"test-value\"": "EAIV31207",
@@ -35,6 +37,11 @@
     "Then EAIV31202 (Scope Answer) is not empty": "EAIV31202"
   },
   "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV31300",
+      "value": "test-value"
+    },
     {
       "type": "given",
       "variable": "EAIV27050.uid",

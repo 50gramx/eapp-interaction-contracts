@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_accept_all_draft_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Accept All Draft capability executes",
+  "capability": "EALC31301",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31206"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31206 is populated",
+    "state": "EAIV31206 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC31301",
+    "When capability EALC31301 (Accept All Draft) is invoked": "EALC31301",
+    "Then EAIV31206 (Scope Picks) is not empty": "EAIV31206"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31301"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31206"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_story_to_edit_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Story To Edit capability executes",
+  "capability": "EALC31303",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31310",
+      "EAIV31311",
+      "EAIV31312"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31310 is populated; EAIV31311 is populated; EAIV31312 is populated",
+    "state": "EAIV31310 populated, EAIV31311 populated, EAIV31312 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC31303",
+    "When capability EALC31303 (Pick Story To Edit) is invoked": "EALC31303",
+    "Then EAIV31310 (Edit Story Number) is not empty": "EAIV31310",
+    "Then EAIV31311 (Edit Story Title) is not empty": "EAIV31311",
+    "Then EAIV31312 (Edit Story Estimate) is not empty": "EAIV31312"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31303"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31310"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31311"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31312"
+    }
+  ]
+}

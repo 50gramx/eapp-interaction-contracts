@@ -1,0 +1,87 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_story_edit_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Story Edit capability executes",
+  "capability": "EALC31302",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27126.eamvt27182.gramx": "test-value",
+    "EAIV31202.eamvt28618.id": "test-value",
+    "EAIV31310": "test-value",
+    "EAIV31311": "test-value",
+    "EAIV31312": "test-value",
+    "EAIV31313": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31315"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31315 is populated",
+    "state": "EAIV31315 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27126.eamvt27182.gramx (EAIV27126.eamvt27182.gramx) is set to \"test-value\"": "EAIV27126",
+    "And EAIV31202.eamvt28618.id (EAIV31202.eamvt28618.id) is set to \"test-value\"": "EAIV31202",
+    "And EAIV31310 (Edit Story Number) is set to \"test-value\"": "EAIV31310",
+    "And EAIV31311 (Edit Story Title) is set to \"test-value\"": "EAIV31311",
+    "And EAIV31312 (Edit Story Estimate) is set to \"test-value\"": "EAIV31312",
+    "And EAIV31313 (Edit Story Acceptance) is set to \"test-value\"": "EAIV31313",
+    "When capability EALC31302 (Save Story Edit) is invoked": "EALC31302",
+    "Then EAIV31315 (Edit Answer) is not empty": "EAIV31315"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27126.eamvt27182.gramx",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31202.eamvt28618.id",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31310",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31311",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31312",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31313",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31302"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31315"
+    }
+  ]
+}
