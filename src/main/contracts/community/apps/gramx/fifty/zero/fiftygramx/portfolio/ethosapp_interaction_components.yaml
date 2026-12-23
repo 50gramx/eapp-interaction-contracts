@@ -652,7 +652,7 @@
   component:
     name-code: EIC1009
     label: Or an operator
-    hint-text: For example a coder operator
+    hint-text: For example fiftygramx.coder
     text-bind: EAIV27070
 
 - name-code: EAIC27131
@@ -667,7 +667,7 @@
   component:
     name-code: EIC1009
     label: Or a person
-    hint-text: Their name or email
+    hint-text: For example uid-ravi
     text-bind: EAIV27590
 
 - name-code: EAIC28173
@@ -8913,7 +8913,7 @@
   name: "Agent Text"
   component:
     name-code: "EIC1009"
-    label: "Agent operator, for example a coder"
+    label: "Agent operator, for example fiftygramx.coder"
     text-bind: "EAIV27573"
 - name-code: "EAIC28136"
   name: "Agent Permission Text"
