@@ -13032,3 +13032,60 @@
     text: 'Evo fills the summary here when it is done. Check Evo''s summary reads it again at any time.'
     variant: body01
     color: on-surface-subtle
+- name-code: EAIC29111
+  name: Item Key
+  component:
+    name-code: EIC1020
+    text: EAIV27054.eamvt27044.id
+    variant: label01
+    color: on-surface-subtle
+
+- name-code: EAIC29112
+  name: Item Estimate
+  component:
+    name-code: EIC1031
+    value: EAIV27054.eamvt27044.estimate
+    label: Estimate
+    status: neutral
+
+- name-code: EAIC29113
+  name: Description Header
+  component:
+    name-code: EIC1004
+    label: Description
+
+- name-code: EAIC29114
+  name: Description Text
+  component:
+    name-code: EIC1020
+    text: EAIV27054.eamvt27044.description
+    variant: body01
+
+- name-code: EAIC29115
+  name: Acceptance Header
+  component:
+    name-code: EIC1004
+    label: Acceptance criteria
+
+- name-code: EAIC29116
+  name: Acceptance List
+  component:
+    name-code: EIC1026
+    source: EAIV27054.eamvt27044.acceptance
+    title-field: text
+    empty-message: No acceptance criteria yet. Add them in Edit.
+
+- name-code: EAIC29117
+  name: History Header
+  component:
+    name-code: EIC1004
+    label: History
+
+- name-code: EAIC29118
+  name: History List
+  component:
+    name-code: EIC1026
+    source: EAIV27054.eamvt27044.status_log
+    title-field: status
+    trailing-text-field: at
+    empty-message: No changes yet.

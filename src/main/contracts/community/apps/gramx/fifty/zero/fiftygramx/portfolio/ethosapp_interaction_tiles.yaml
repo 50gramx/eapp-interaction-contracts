@@ -2853,3 +2853,27 @@
     - "EAIC73056"
     - "EAIC73057"
     - "EAIC73058"
+
+# Item details, in design order: key, estimate, description, acceptance criteria.
+- name-code: EAIT29111
+  name: Item Details
+  about: The key, estimate, description and acceptance criteria of the item
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC29111
+    - EAIC29112
+    - EAIC29113
+    - EAIC29114
+    - EAIC29115
+    - EAIC29116
+
+# History: the item's status changes, newest last.
+- name-code: EAIT29112
+  name: Item History
+  about: Every status change the item has had
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC29117
+    - EAIC29118
