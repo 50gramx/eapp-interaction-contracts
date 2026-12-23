@@ -9954,10 +9954,11 @@
         value: {}
       - command: "mesh-invoke"
         error-to: "EAIV27046"
+        continues: true
         on-error:
-          - command: "notify"
-            text: "EAIV27046"
-          - command: "return"
+          - command: "set"
+            target: "EAIV27501"
+            value: {}
         capability: "EAMC27140"
         request: "EAIV27500"
         assign-to: "EAIV27501"

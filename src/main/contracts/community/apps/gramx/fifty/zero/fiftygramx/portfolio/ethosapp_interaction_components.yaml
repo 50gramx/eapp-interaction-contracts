@@ -8094,12 +8094,12 @@
     caption-field: "detail"
     trailing-text-field: "priority_label"
     on-item-tap: "EALC27538"
-    empty-message: "The backlog is empty. Stories join it when a sprint is planned."
+    empty-message: "The backlog is empty. Add stories, or let Evo draft them from a goal."
 - name-code: "EAIC28036"
   name: "Backlog Error"
   component:
     name-code: "EIC1020"
-    text: "EAIV27501.eamvt28186"
+    text: "EAIV27046"
     variant: "body01"
     color: "negative"
 - name-code: "EAIC28037"
@@ -12651,3 +12651,11 @@
     text: "Paid"
     variant: label01
     color: on-surface-subtle
+
+# Backlog load or commit or rank error: shown while the last error is set; Try again reloads the backlog.
+- name-code: "EAIC29110"
+  name: "Backlog Try Again"
+  component:
+    name-code: "EIC1008"
+    label: "Try again"
+    on-click: "EALC27530"

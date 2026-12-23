@@ -664,6 +664,7 @@
     name-code: "EIC1005"
     children-components:
     - "EAIT27119"
+    - "EAIT29104"
 
 - name-code: "EAIP27041"
   name: "Search"

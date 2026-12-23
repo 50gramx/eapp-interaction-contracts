@@ -1591,8 +1591,6 @@
     - "EAIC28036"
     - "EAIC28061"
     - "EAIC28063"
-    - "EAIC28064"
-    - "EAIC28066"
     - "EAIC28170"
     - "EAIC28171"
 
@@ -2782,3 +2780,14 @@
     name-code: "EIC1005"
     children-components:
     - "EAIC31091"
+
+- name-code: "EAIT29104"
+  name: "Backlog Load Error"
+  about: "The backlog did not load, with Try again"
+  conditions:
+  - name-code: EAIV27046
+    not: ""
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC29110"
