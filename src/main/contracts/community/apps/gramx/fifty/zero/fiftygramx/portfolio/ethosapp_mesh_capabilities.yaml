@@ -2218,6 +2218,29 @@
   scope: gramx
   mesh: {context: discover, method: EAMC31019, expects: EAMV27011, returns: EAMV31038}
 
+# EAMC27229 - Ceremony Note: release 43, a person writes a note on a ceremony while it is open (release32.go ceremonyNote).
+- name-code: EAMC27229
+  name: Ceremony Note
+  operator: portfolio.ceremony.note
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27229, expects: EAMV27408, returns: EAMV27385}
+
+# EAMC27230 - Ceremony Evo Start: release 43, the host asks Evo for a summary; returns the notes, captions and the prompt (release43.go).
+- name-code: EAMC27230
+  name: Ceremony Evo Start
+  operator: portfolio.ceremony.evo_start
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27230, expects: EAMV27384, returns: EAMV27410}
+
+# EAMC27231 - Ceremony Evo: release 43, records Evo's summary as a pending proposal, or Evo's refusal (release43.go).
+- name-code: EAMC27231
+  name: Ceremony Evo
+  operator: portfolio.ceremony.evo
+  mode: action
+  scope: gramx
+  mesh: {context: discover, method: EAMC27231, expects: EAMV27411, returns: EAMV27412}
 # EAMC27424 - Ceremony Cancel: Cancel a ceremony: its host, an owner or an admin (release 43 F5).
 - name-code: EAMC27424
   name: Ceremony Cancel

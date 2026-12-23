@@ -12930,3 +12930,105 @@
     selected-source: EAIV27571
     selected-value: "All, in order"
 
+
+# Release 43, ceremony notes and Evo's summary (EAIC28670-28680).
+- name-code: EAIC28670
+  name: Notes Heading
+  component:
+    name-code: EIC1004
+    label: Notes
+
+- name-code: EAIC28671
+  name: Notes List
+  component:
+    name-code: EIC1026
+    source: EAIV27613.eamvt28512.notes_log
+    title-field: text
+    subtitle-field: by
+    empty-message: 'No notes yet. Write one below; it is kept as you save it.'
+
+- name-code: EAIC28672
+  name: Note Field
+  component:
+    name-code: EIC1009
+    label: Note
+    hint-text: 'What was said or decided'
+    text-bind: EAIV28623
+
+- name-code: EAIC28673
+  name: Save Note Button
+  component:
+    name-code: EIC1006
+    label: Save note
+    on-click: EALC28621
+
+- name-code: EAIC28674
+  name: Voice Note Coming
+  component:
+    name-code: EIC1020
+    text: 'Voice notes: coming.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28675
+  name: Ask Evo Summary Button
+  component:
+    name-code: EIC1008
+    label: Ask Evo to summarise
+    on-click: EALC28622
+
+- name-code: EAIC28676
+  name: Evo Working Text
+  component:
+    name-code: EIC1020
+    text: EAIV28628
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28677
+  name: Evo Cannot Text
+  component:
+    name-code: EIC1020
+    text: EAIV27613.eamvt28512.evo_reason
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28678
+  name: Write By Hand Text
+  component:
+    name-code: EIC1020
+    text: 'If Evo cannot summarise, write the summary below by hand.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28679
+  name: Check Evo Summary Button
+  component:
+    name-code: EIC1006
+    label: Check Evo's summary
+    on-click: EALC28623
+
+- name-code: EAIC28680
+  name: Proposal Hint
+  component:
+    name-code: EIC1020
+    text: 'Evo proposes the summary, decisions and actions below. Edit them, or leave a line out, then Save summary. Nothing is a decision until you Publish.'
+    variant: body01
+    color: on-surface-subtle
+
+# Release 43, the note's save state (EAIC28681) and the watch note (EAIC28682).
+- name-code: EAIC28681
+  name: Note Save State
+  component:
+    name-code: EIC1020
+    text: EAIV28635
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC28682
+  name: Evo Watch Note
+  component:
+    name-code: EIC1020
+    text: 'Evo fills the summary here when it is done. Check Evo''s summary reads it again at any time.'
+    variant: body01
+    color: on-surface-subtle
