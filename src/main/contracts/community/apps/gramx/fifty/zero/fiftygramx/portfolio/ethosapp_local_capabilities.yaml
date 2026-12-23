@@ -11092,6 +11092,12 @@
   name: "Save levels"
   context:
     steps:
+      - command: "if"
+        condition: [EAIV27566, equals, ""]
+        then:
+          - command: "notify"
+            text: "Type the levels that stay on, for example epics, pis, themes. A blank list would turn every level off."
+          - command: "return"
       - command: "set"
         target: "EAIV27554"
         value: {}
@@ -11116,6 +11122,8 @@
         capability: "EAMC27160"
         request: "EAIV27554"
         assign-to: "EAIV27555"
+      - command: "notify"
+        text: "Levels saved."
 - name-code: "EALC27569"
   name: "Save sign-in and security"
   context:
