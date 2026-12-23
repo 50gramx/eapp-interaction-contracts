@@ -2791,3 +2791,18 @@
     name-code: "EIC1005"
     children-components:
     - "EAIC29110"
+- name-code: "EAIT73050"
+  name: "General settings"
+  about: "The company's general settings: key, country, time zone, working days, estimate unit, sprint length, languages"
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC73050"
+    - "EAIC73051"
+    - "EAIC73052"
+    - "EAIC73053"
+    - "EAIC73054"
+    - "EAIC73055"
+    - "EAIC73056"
+    - "EAIC73057"
+    - "EAIC73058"

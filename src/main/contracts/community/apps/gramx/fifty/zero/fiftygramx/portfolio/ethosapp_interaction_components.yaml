@@ -12659,3 +12659,73 @@
     name-code: "EIC1008"
     label: "Try again"
     on-click: "EALC27530"
+- name-code: EAIC73050
+  name: General Item Key Field
+  component:
+    name-code: EIC1009
+    label: Item key
+    hint-text: 'Changing it keeps old keys working'
+    text-bind: EAIV72040
+
+- name-code: EAIC73051
+  name: General Country Field
+  component:
+    name-code: EIC1009
+    label: Country
+    hint-text: ''
+    text-bind: EAIV72041
+
+- name-code: EAIC73052
+  name: General Time Zone Field
+  component:
+    name-code: EIC1009
+    label: Time zone
+    hint-text: 'For example Asia/Kolkata'
+    text-bind: EAIV72042
+
+- name-code: EAIC73053
+  name: General Working Days Field
+  component:
+    name-code: EIC1009
+    label: Working days
+    hint-text: 'For example Mon to Fri'
+    text-bind: EAIV72043
+
+- name-code: EAIC73054
+  name: General Estimate Unit Field
+  component:
+    name-code: EIC1009
+    label: Estimate unit
+    hint-text: 'For example points'
+    text-bind: EAIV72044
+
+- name-code: EAIC73055
+  name: General Sprint Length Field
+  component:
+    name-code: EIC1009
+    label: Sprint length
+    hint-text: 'For example 2 weeks'
+    text-bind: EAIV72045
+
+- name-code: EAIC73056
+  name: General Languages Field
+  component:
+    name-code: EIC1009
+    label: Languages
+    hint-text: 'For example English, Hindi'
+    text-bind: EAIV72046
+
+- name-code: EAIC73057
+  name: General Save Button
+  component:
+    name-code: EIC1006
+    label: Save
+    on-click: EALC73050
+
+- name-code: EAIC73058
+  name: General Error
+  component:
+    name-code: EIC1020
+    text: EAIV72047
+    variant: body01
+    color: negative

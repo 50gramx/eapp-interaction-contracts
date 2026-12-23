@@ -2110,6 +2110,8 @@
               target: EAIV27128
               start: 0
               end: -10
+    - command: call
+      capability: EALC73051
 
 - name-code: EALC27122
   name: Save Settings
@@ -16241,3 +16243,108 @@
                   capability: EALC27001
                 - command: call
                   capability: EALC27090
+
+- name-code: "EALC73051"
+  name: "Load general settings"
+  context:
+    steps:
+    - command: "set"
+      target: "EAIV72047"
+      value: ""
+    - command: "set"
+      target: "EAIV72050"
+      value: {}
+    - command: "set-map-value"
+      target-map: "EAIV72050"
+      key: "EAMVT28321"
+      value: EAIV27050.uid
+    - command: "mesh-invoke"
+      error-to: "EAIV72047"
+      on-error:
+        - command: "notify"
+          text: "EAIV72047"
+        - command: "return"
+      capability: "EAMC27158"
+      request: "EAIV72050"
+      assign-to: "EAIV72049"
+    - command: "set"
+      target: "EAIV72040"
+      value: EAIV72049.eamvt28333
+    - command: "set"
+      target: "EAIV72041"
+      value: EAIV72049.eamvt28334
+    - command: "set"
+      target: "EAIV72042"
+      value: EAIV72049.eamvt28335
+    - command: "set"
+      target: "EAIV72043"
+      value: EAIV72049.eamvt28336
+    - command: "set"
+      target: "EAIV72044"
+      value: EAIV72049.eamvt28337
+    - command: "set"
+      target: "EAIV72045"
+      value: EAIV72049.eamvt28338
+    - command: "set"
+      target: "EAIV72046"
+      value: EAIV72049.eamvt28339
+
+- name-code: "EALC73050"
+  name: "Save general settings"
+  context:
+    steps:
+    - command: "set"
+      target: "EAIV72047"
+      value: ""
+    - command: "set"
+      target: "EAIV72048"
+      value: {}
+    - command: "set-map-value"
+      target-map: "EAIV72048"
+      key: "EAMVT28322"
+      value: EAIV27050.uid
+    - command: "set-map-value"
+      target-map: "EAIV72048"
+      key: "EAMVT28323"
+      value: EAIV27128
+    - command: "set-map-value"
+      target-map: "EAIV72048"
+      key: "EAMVT28324"
+      value: EAIV72040
+    - command: "set-map-value"
+      target-map: "EAIV72048"
+      key: "EAMVT28325"
+      value: EAIV72041
+    - command: "set-map-value"
+      target-map: "EAIV72048"
+      key: "EAMVT28326"
+      value: EAIV72042
+    - command: "set-map-value"
+      target-map: "EAIV72048"
+      key: "EAMVT28327"
+      value: EAIV72043
+    - command: "set-map-value"
+      target-map: "EAIV72048"
+      key: "EAMVT28328"
+      value: EAIV72044
+    - command: "set-map-value"
+      target-map: "EAIV72048"
+      key: "EAMVT28329"
+      value: EAIV72045
+    - command: "set-map-value"
+      target-map: "EAIV72048"
+      key: "EAMVT28330"
+      value: EAIV72046
+    - command: "mesh-invoke"
+      error-to: "EAIV72047"
+      on-error:
+        - command: "notify"
+          text: "EAIV72047"
+        - command: "return"
+      capability: "EAMC27159"
+      request: "EAIV72048"
+      assign-to: "EAIV72049"
+    - command: "notify"
+      text: "General settings saved. Old keys keep working."
+    - command: "call"
+      capability: "EALC73051"

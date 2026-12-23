@@ -4433,3 +4433,61 @@
   name: Pay Overview
   type: ELVT1021
   default: {}
+
+- name-code: EAIV72040
+  name: Settings Item Key
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72041
+  name: Settings Country
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72042
+  name: Settings Time Zone
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72043
+  name: Settings Working Days
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72044
+  name: Settings Estimate Unit
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72045
+  name: Settings Sprint Length
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72046
+  name: Settings Languages
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72047
+  name: Settings General Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV72048
+  name: Settings General Save Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV72049
+  name: Settings General Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV72050
+  name: Settings General Request
+  type: ELVT1021
+  modelled: true
+  default: {}
