@@ -8236,9 +8236,46 @@
   component:
     name-code: "EIC1026"
     source: "EAIV27625.eamvt15037"
-    title-field: "title"
-    subtitle-field: "detail"
-    empty-message: "No approval cards for this company are waiting on you."
+    title-field: "eamvt15033"
+    subtitle-field: "eamvt15034"
+    on-item-tap: "EALC73010"
+- name-code: "EAIC73030"
+  name: "Gramx Card Selected Title"
+  component:
+    name-code: EIC1020
+    text: "EAIV72023"
+    variant: "body01"
+- name-code: "EAIC73031"
+  name: "Button Approve Gramx Card"
+  component:
+    name-code: EIC1006
+    label: "Approve"
+    on-click: "EALC73011"
+- name-code: "EAIC73032"
+  name: "Button Decline Gramx Card"
+  component:
+    name-code: EIC1008
+    label: "Decline"
+    on-click: "EALC73012"
+- name-code: "EAIC73033"
+  name: "Gramx Card Decision Error"
+  component:
+    name-code: EIC1020
+    text: "EAIV72024"
+    variant: "body01"
+    color: "negative"
+- name-code: "EAIC73036"
+  name: "Gramx Card Waits On"
+  component:
+    name-code: EIC1020
+    text: "EAIV72032"
+    variant: "body01"
+- name-code: "EAIC73034"
+  name: "Approvals Empty Line"
+  component:
+    name-code: EIC1020
+    text: "EAIV72026"
+    variant: "body01"
 - name-code: "EAIC28049"
   name: "Approvals List"
   component:
@@ -8247,7 +8284,6 @@
     title-field: "title"
     subtitle-field: "detail"
     on-item-tap: "EALC27542"
-    empty-message: "Nothing is waiting on you."
 - name-code: "EAIC28050"
   name: "Approvals Error"
   component:

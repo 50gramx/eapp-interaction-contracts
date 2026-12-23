@@ -1617,6 +1617,31 @@
     - "EAIC28059"
     - "EAIC28067"
     - "EAIC28060"
+    - "EAIC73034"
+- name-code: "EAIT73040"
+  name: "Gramx Card Decision"
+  about: "Approve or decline the selected approval card of the gramx (the person's own decision, confirmed first). Shown only when the selected card can be decided by this person."
+  conditions:
+  - name-code: EAIV72031
+    not: ''
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC73030"
+    - "EAIC73031"
+    - "EAIC73032"
+    - "EAIC73033"
+- name-code: "EAIT73041"
+  name: "Gramx Card Waits On"
+  about: "The selected approval card of the gramx, when this person cannot decide it: who it waits on."
+  conditions:
+  - name-code: EAIV72032
+    not: ''
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC73030"
+    - "EAIC73036"
 - name-code: "EAIT27190"
   name: "Approval Decision"
   about: "The decision for the selected item, with who is recorded as deciding. Shown only when an item is selected."

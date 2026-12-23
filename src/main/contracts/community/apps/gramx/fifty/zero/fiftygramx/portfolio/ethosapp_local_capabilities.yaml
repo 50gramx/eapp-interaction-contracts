@@ -10114,6 +10114,34 @@
         capability: "EAMC27146"
         request: "EAIV27511"
         assign-to: "EAIV27512"
+      # One empty line for the whole page (23 Dec 2026): shown only when neither list has a row and nothing failed.
+      - command: "set"
+        target: "EAIV72026"
+        value: ""
+      - command: "set"
+        target: "EAIV72028"
+        value: "EAIV27625.eamvt15037"
+      - command: "list-length"
+        source: "EAIV72028"
+        assign-to: "EAIV72029"
+      - command: "set"
+        target: "EAIV72028"
+        value: "EAIV27512.eamvt28218"
+      - command: "list-length"
+        source: "EAIV72028"
+        assign-to: "EAIV72030"
+      - command: "if"
+        condition: ["EAIV72029", "equals", 0]
+        then:
+          - command: "if"
+            condition: ["EAIV72030", "equals", 0]
+            then:
+              - command: "if"
+                condition: ["EAIV27512.eamvt28219", "equals", ""]
+                then:
+                  - command: "set"
+                    target: "EAIV72026"
+                    value: "Nothing is waiting on you."
 - name-code: "EALC27538"
   name: "Select backlog story (moves it to the top)"
   context:
@@ -10212,6 +10240,134 @@
       - command: "set"
         target: "EAIV27517"
         value: kind
+- name-code: "EALC73010"
+  name: "Select gramx approval card"
+  context:
+    expects:
+    - eamvt15032: ELVT1007
+    - eamvt15033: ELVT1007
+    - eamvt15035: ELVT1007
+    - eamvt15036: ELVT1002
+    steps:
+      - command: "set"
+        target: "EAIV72022"
+        value: eamvt15032
+      - command: "set"
+        target: "EAIV72023"
+        value: eamvt15033
+      - command: "set"
+        target: "EAIV72024"
+        value: ""
+      - command: "set"
+        target: "EAIV72031"
+        value: ""
+      - command: "set"
+        target: "EAIV72032"
+        value: ""
+      - command: "if"
+        condition: ["eamvt15036", "equals", true]
+        then:
+          - command: "set"
+            target: "EAIV72031"
+            value: "yes"
+        else:
+          - command: "set"
+            target: "EAIV72032"
+            value: eamvt15035
+- name-code: "EALC73011"
+  name: "Approve the selected gramx card"
+  context:
+    steps:
+      - command: string-concat
+        target: EAIV72025
+        values: ["Approve this card? ", EAIV72023, ". Nothing else changes until you approve."]
+      - command: confirm
+        title: Approve this card?
+        message: EAIV72025
+        confirm-label: Approve
+      - command: "set"
+        target: "EAIV72020"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV72020"
+        key: "eamvt15028"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV72020"
+        key: "eamvt15029"
+        value: "EAIV72022"
+      - command: "set-map-value"
+        target-map: "EAIV72020"
+        key: "eamvt15030"
+        value: "approve"
+      - command: "set"
+        target: "EAIV72024"
+        value: ""
+      - command: "mesh-invoke"
+        app: "epn/epn_circle"
+        continues: true
+        error-to: "EAIV72024"
+        on-error:
+          - command: "notify"
+            text: "EAIV72024"
+        capability: "EAMC15006"
+        request: "EAIV72020"
+        assign-to: "EAIV72021"
+      - command: "call"
+        capability: "EALC27537"
+      - command: "if"
+        condition: ["EAIV72024", "equals", ""]
+        then:
+          - command: "set"
+            target: "EAIV72022"
+            value: ""
+- name-code: "EALC73012"
+  name: "Decline the selected gramx approval card"
+  context:
+    steps:
+      - command: string-concat
+        target: EAIV72025
+        values: ["Decline this card? ", EAIV72023, ". The call stays stopped."]
+      - command: confirm
+        title: Decline this card?
+        message: EAIV72025
+        confirm-label: Decline
+      - command: "set"
+        target: "EAIV72020"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV72020"
+        key: "eamvt15028"
+        value: "EAIV27696"
+      - command: "set-map-value"
+        target-map: "EAIV72020"
+        key: "eamvt15029"
+        value: "EAIV72022"
+      - command: "set-map-value"
+        target-map: "EAIV72020"
+        key: "eamvt15030"
+        value: "deny"
+      - command: "set"
+        target: "EAIV72024"
+        value: ""
+      - command: "mesh-invoke"
+        app: "epn/epn_circle"
+        continues: true
+        error-to: "EAIV72024"
+        on-error:
+          - command: "notify"
+            text: "EAIV72024"
+        capability: "EAMC15006"
+        request: "EAIV72020"
+        assign-to: "EAIV72021"
+      - command: "call"
+        capability: "EALC27537"
+      - command: "if"
+        condition: ["EAIV72024", "equals", ""]
+        then:
+          - command: "set"
+            target: "EAIV72022"
+            value: ""
 - name-code: "EALC27543"
   name: "Go on the selected epic"
   context:

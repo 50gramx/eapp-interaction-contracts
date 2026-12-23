@@ -693,6 +693,8 @@
     children-components:
     - "EAIT27122"
     - "EAIT27190"
+    - "EAIT73040"
+    - "EAIT73041"
 
 - name-code: "EAIP27043"
   name: "Home"
