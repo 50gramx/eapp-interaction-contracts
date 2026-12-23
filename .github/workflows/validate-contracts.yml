@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: '20'
       - run: npm install --no-save yaml
-      - run: node tools/check-duplicate-codes.mjs src/main/contracts
+      - run: node --test tools/test/check-duplicate-codes.test.mjs && node tools/check-duplicate-codes.mjs src/main/contracts
 
   # Action lifecycle (I6, docs/dev/ACTION_LIFECYCLE_2026-12-12.md in epn-daemon): a require says why,
   # an on-error ends with return or says continues, an error-to has its on-error, and the feedback

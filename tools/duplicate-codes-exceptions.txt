@@ -158,3 +158,20 @@ EAMV9008 gramx/fifty/zero/epn/epn_deployments,gramx/fifty/zero/fiftygramx/sites 
 EAMV9009 gramx/fifty/zero/epn/epn_deployments,gramx/fifty/zero/fiftygramx/sites  # grandfathered 11 Dec 2026
 EAMV9010 gramx/fifty/zero/epn/epn_deployments,gramx/fifty/zero/fiftygramx/sites  # grandfathered 11 Dec 2026
 EAMV9011 gramx/fifty/zero/epn/epn_deployments,gramx/fifty/zero/fiftygramx/sites  # grandfathered 11 Dec 2026
+
+# Within-message and cross-message field codes that existed on 23 Dec 2026 (origin/main 5ba2f76).
+# Each is a field code reused in two messages with different names or types. Not renumbered here: the
+# owning messages fix them one at a time; a new clash fails the check. Keys are printed by the check.
+field-clash EAMVT27146  # grandfathered 23 Dec 2026
+field-clash EAMVT27147  # grandfathered 23 Dec 2026
+field-clash EAMVT28389  # grandfathered 23 Dec 2026
+field-clash EAMVT28390  # grandfathered 23 Dec 2026
+field-clash EAMVT28391  # grandfathered 23 Dec 2026
+field-clash EAMVT6009  # grandfathered 23 Dec 2026
+field-clash EAMVT6010  # grandfathered 23 Dec 2026
+field-clash EAMVT6011  # grandfathered 23 Dec 2026
+field-clash EAMVT6012  # grandfathered 23 Dec 2026
+field-clash EAMVT6013  # grandfathered 23 Dec 2026
+field-clash EAMVT6014  # grandfathered 23 Dec 2026
+field-clash EAMVT6015  # grandfathered 23 Dec 2026
+field-clash EAMVT6016  # grandfathered 23 Dec 2026

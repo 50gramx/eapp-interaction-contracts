@@ -1,4 +1,5 @@
-// Cross-app duplicate name-codes (11 Dec 2026).
+// Cross-app duplicate name-codes (11 Dec 2026), extended 23 Dec 2026 with three checks on the
+// same walk (within one app, repeated fields in a message, fields that disagree across messages).
 //
 // A top-level `- name-code: XXXX` in an app's contract file DEFINES that code. Within one
 // app the validator (tools/validate-contracts.rb) already refuses a repeat. Across apps,
@@ -6,14 +7,16 @@
 // door EAMC9003 sits in both epn_deployments and fiftygramx/sites. The generated mesh
 // registry keys doors by code, so a shared code is one door for two apps.
 //
-// Every family is checked (EAMC EAMV EAMVT EAIC EAIT EAIP EAIV EALC EALV ...). A code
-// defined in apps that are not all listed for it in tools/duplicate-codes-exceptions.txt
-// fails the build. A new duplicate, or an existing one spreading to a new app, fails.
-// The exceptions list grandfathers what existed on 11 Dec 2026; remove a line when one
-// app renumbers. Other teams' apps are not renumbered to clear it.
+// Every family is checked (EAMC EAMV EAMVT EAIC EAIT EAIP EAIV EALC EALV ...). The checks:
+//   1. a code defined in apps that are not all listed for it fails (cross-app);
+//   2. a code defined twice inside one app fails (in-app);
+//   3. a message (an entry with properties) that repeats a field code or a field name fails;
+//   4. a field code defined in two messages with a different name or type fails (field-clash).
+// Anything that existed on the day a check was added is listed, exactly, in
+// tools/duplicate-codes-exceptions.txt. A listed line that no longer occurs is a warning.
 //
 // usage: node tools/check-duplicate-codes.mjs [contracts-root] [--list]
-//   --list prints every current duplicate in exceptions-file format (to regenerate it).
+//   --list prints every current cross-app duplicate in exceptions-file format.
 // needs: npm install yaml
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,82 +24,153 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const args = process.argv.slice(2);
-const list = args.includes('--list');
-const root = args.find((a) => !a.startsWith('--')) || path.join(here, '..', 'src/main/contracts');
-const appsRoot = path.join(root, 'community', 'apps');
-const exceptionsFile = path.join(here, 'duplicate-codes-exceptions.txt');
+const EXCEPTIONS_FILE = path.join(here, 'duplicate-codes-exceptions.txt');
+const KINDS = ['in-app', 'field-dup', 'field-name-dup', 'field-clash'];
 
-// code -> Map(app -> [files])
-const defs = new Map();
-function walk(dir) {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, e.name);
-    if (e.isDirectory()) walk(full);
-    else if (/\.ya?ml$/.test(e.name)) readFile(full);
+// Pure analysis over already-parsed files: [{app, file, doc}] (doc = parsed YAML array).
+// Returns the cross-app duplicates and the violations of checks 2-4 as keys.
+export function analyse(files) {
+  const defs = new Map(); // code -> Map(app -> [basename])
+  const messages = []; // {app, code, fields: [{code, name, type}]}
+  for (const { app, file, doc } of files) {
+    if (!Array.isArray(doc)) continue;
+    for (const entry of doc) {
+      if (!entry || typeof entry !== 'object' || !entry['name-code']) continue;
+      const code = String(entry['name-code']);
+      if (!defs.has(code)) defs.set(code, new Map());
+      const apps = defs.get(code);
+      if (!apps.has(app)) apps.set(app, []);
+      apps.get(app).push(path.basename(file));
+      if (Array.isArray(entry.properties)) {
+        messages.push({
+          app,
+          code,
+          fields: entry.properties
+            .filter((p) => p && typeof p === 'object' && p['name-code'])
+            .map((p) => ({ code: String(p['name-code']), name: String(p.name ?? ''), type: String(p.type ?? '') })),
+        });
+      }
+    }
   }
-}
-function readFile(file) {
-  let doc;
-  try {
-    doc = YAML.parse(fs.readFileSync(file, 'utf8'));
-  } catch {
-    return; // a file that does not parse is the validator's failure, not this check's
+  const crossApp = [];
+  const violations = new Map(); // key -> {kind, text}
+  const add = (key, text) => violations.set(key, text);
+
+  for (const [code, apps] of defs) {
+    if (apps.size > 1) crossApp.push({ code, apps: [...apps.keys()].sort() });
+    for (const [app, list] of apps) {
+      if (list.length > 1) add(`in-app ${code}|${app}`, `${code} is defined ${list.length} times in ${app}`);
+    }
   }
-  if (!Array.isArray(doc)) return;
-  const app = path.relative(appsRoot, path.dirname(file)).split(path.sep).join('/');
-  for (const entry of doc) {
-    if (!entry || typeof entry !== 'object' || !entry['name-code']) continue;
-    const code = String(entry['name-code']);
-    if (!defs.has(code)) defs.set(code, new Map());
-    const apps = defs.get(code);
-    if (!apps.has(app)) apps.set(app, []);
-    apps.get(app).push(path.basename(file));
+  crossApp.sort((a, b) => a.code.localeCompare(b.code));
+
+  const fieldDefs = new Map(); // field code -> Set of "name|type"
+  for (const m of messages) {
+    const byCode = new Map();
+    const byName = new Map();
+    for (const f of m.fields) {
+      byCode.set(f.code, (byCode.get(f.code) || 0) + 1);
+      if (f.name) byName.set(f.name, (byName.get(f.name) || 0) + 1);
+      if (!fieldDefs.has(f.code)) fieldDefs.set(f.code, new Map());
+      const shape = `${f.name}|${f.type}`;
+      const seen = fieldDefs.get(f.code);
+      seen.set(shape, (seen.get(shape) || 0) + 1);
+    }
+    for (const [c, n] of byCode) if (n > 1) add(`field-dup ${m.app}|${m.code}|${c}`, `message ${m.code} in ${m.app} repeats field code ${c} (${n} times)`);
+    for (const [nm, n] of byName) if (n > 1) add(`field-name-dup ${m.app}|${m.code}|${nm}`, `message ${m.code} in ${m.app} repeats field name "${nm}" (${n} times)`);
   }
+  for (const [c, shapes] of fieldDefs) {
+    if (shapes.size > 1) add(`field-clash ${c}`, `field code ${c} is defined with ${shapes.size} different names or types: ${[...shapes.keys()].join(' ; ')}`);
+  }
+  return { crossApp, violations };
 }
 
-if (!fs.existsSync(appsRoot)) {
-  console.error(`::error::${appsRoot} not found: wrong contracts root`);
-  process.exit(2);
-}
-walk(appsRoot);
-
-// Duplicates = a code defined in more than one app.
-const dups = [];
-for (const [code, apps] of defs) {
-  if (apps.size > 1) dups.push({ code, apps: [...apps.keys()].sort() });
-}
-dups.sort((a, b) => a.code.localeCompare(b.code));
-
-if (list) {
-  for (const d of dups) console.log(`${d.code} ${d.apps.join(',')}`);
-  process.exit(0);
-}
-
-// Exceptions: "CODE app1,app2 # reason". Allowed only for exactly the apps listed.
-const allowed = new Map();
-if (fs.existsSync(exceptionsFile)) {
-  for (const raw of fs.readFileSync(exceptionsFile, 'utf8').split('\n')) {
-    const line = raw.replace(/\s+#.*$/, '').trim();
+// Exceptions. Cross-app lines: "CODE app1,app2 # reason". Other lines: "<kind> <key> # reason",
+// where the key is written exactly as the check prints it (fields separated by |).
+export function parseExceptions(text) {
+  const cross = new Map();
+  const other = new Set();
+  for (const raw of text.split('\n')) {
+    const line = raw.replace(/\r/g, '').replace(/\s+#.*$/, '').trim();
     if (!line || line.startsWith('#')) continue;
-    const [code, apps] = line.split(/\s+/);
-    allowed.set(code, new Set(apps.split(',')));
+    const [first, ...rest] = line.split(/\s+/);
+    if (KINDS.includes(first)) other.add(`${first} ${rest.join(' ')}`);
+    else cross.set(first, new Set(rest.join('').split(',')));
   }
+  return { cross, other };
 }
 
-const failures = [];
-const byFamily = {};
-for (const d of dups) {
-  const family = d.code.match(/^[A-Z]+/)[0];
-  byFamily[family] = (byFamily[family] || 0) + 1;
-  const ok = allowed.get(d.code);
-  const grandfathered = ok && d.apps.every((a) => ok.has(a));
-  if (!grandfathered) failures.push(d);
+// Returns {failures: [crossApp...], otherFailures: [text], stale: [key]}.
+export function judge(analysis, exceptions) {
+  const failures = [];
+  let grandfathered = 0;
+  for (const d of analysis.crossApp) {
+    const ok = exceptions.cross.get(d.code);
+    if (ok && d.apps.every((a) => ok.has(a))) grandfathered++;
+    else failures.push(d);
+  }
+  const otherFailures = [];
+  const seen = new Set();
+  for (const [key, text] of analysis.violations) {
+    seen.add(key);
+    if (exceptions.other.has(key)) grandfathered++;
+    else otherFailures.push(`${key.split(' ')[0]}: ${text}`);
+  }
+  const stale = [...exceptions.other].filter((id) => !seen.has(id));
+  return { failures, otherFailures, stale, grandfathered };
 }
 
-for (const d of failures) {
-  console.log(`::error::name-code ${d.code} is defined in ${d.apps.length} apps: ${d.apps.join(', ')}. Give each app its own code (or list the exact apps in tools/duplicate-codes-exceptions.txt if that is intended).`);
+function readAll(appsRoot) {
+  const out = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) walk(full);
+      else if (/\.ya?ml$/.test(e.name)) {
+        let doc;
+        try {
+          doc = YAML.parse(fs.readFileSync(full, 'utf8'));
+        } catch {
+          continue; // a file that does not parse is the validator's failure, not this check's
+        }
+        out.push({ app: path.relative(appsRoot, path.dirname(full)).split(path.sep).join('/'), file: full, doc });
+      }
+    }
+  };
+  walk(appsRoot);
+  return out;
 }
-const summary = Object.entries(byFamily).map(([f, n]) => `${f} ${n}`).join(', ');
-console.log(`${dups.length} code(s) defined in more than one app (${summary || 'none'}); ${dups.length - failures.length} grandfathered, ${failures.length} not allowed.`);
-if (failures.length) process.exit(1);
+
+function main() {
+  const args = process.argv.slice(2);
+  const list = args.includes('--list');
+  const root = args.find((a) => !a.startsWith('--')) || path.join(here, '..', 'src/main/contracts');
+  const appsRoot = path.join(root, 'community', 'apps');
+  if (!fs.existsSync(appsRoot)) {
+    console.error(`::error::${appsRoot} not found: wrong contracts root`);
+    process.exit(2);
+  }
+  const analysis = analyse(readAll(appsRoot));
+  if (list) {
+    for (const d of analysis.crossApp) console.log(`${d.code} ${d.apps.join(',')}`);
+    process.exit(0);
+  }
+  const exceptions = parseExceptions(fs.existsSync(EXCEPTIONS_FILE) ? fs.readFileSync(EXCEPTIONS_FILE, 'utf8') : '');
+  const j = judge(analysis, exceptions);
+  for (const d of j.failures) {
+    console.log(`::error::name-code ${d.code} is defined in ${d.apps.length} apps: ${d.apps.join(', ')}. Give each app its own code (or list the exact apps in tools/duplicate-codes-exceptions.txt if that is intended).`);
+  }
+  for (const t of j.otherFailures) console.log(`::error::${t}. Fix it, or list the exact key in tools/duplicate-codes-exceptions.txt.`);
+  for (const s of j.stale) console.log(`::warning::exceptions line no longer occurs: ${s}. Remove it.`);
+  const byFamily = {};
+  for (const d of analysis.crossApp) {
+    const f = d.code.match(/^[A-Z]+/)[0];
+    byFamily[f] = (byFamily[f] || 0) + 1;
+  }
+  const summary = Object.entries(byFamily).map(([f, n]) => `${f} ${n}`).join(', ');
+  const failed = j.failures.length + j.otherFailures.length;
+  console.log(`${analysis.crossApp.length} code(s) defined in more than one app (${summary || 'none'}); ${j.grandfathered} grandfathered, ${failed} not allowed.`);
+  if (failed) process.exit(1);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main();
