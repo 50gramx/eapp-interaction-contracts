@@ -912,6 +912,29 @@
     title: 'Implementing is over its limit'
     body: 'Go is allowed only with a reason, and the column shows over limit.'
 
+- name-code: EAIC29131
+  name: Kanban Columns
+  component:
+    name-code: EIC1045
+    source: EAIV27076.eamvt27146
+    group-by: flow
+    columns:
+    - {value: funnel, label: Funnel}
+    - {value: reviewing, label: Reviewing}
+    - {value: analysing, label: Analysing}
+    - {value: ready, label: Ready}
+    - {value: implementing, label: Implementing}
+    - {value: done, label: Done}
+    key-field: id
+    title-field: title
+    tap-action: EALC28932
+    tap-target: EAIV29132
+    move-action: EALC28933
+    move-target: EAIV29133
+    may-move: EAIV27050.signed_in
+    undo-seconds: 10
+    empty-text: No epics yet.
+
 - name-code: EAIC27162
   name: Kanban Cards
   component:

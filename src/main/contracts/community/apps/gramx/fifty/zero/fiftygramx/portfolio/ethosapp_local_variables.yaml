@@ -290,6 +290,25 @@
 
 # Release 2 screens (8 Dec 2026): the Kanban, go or no-go, business case, releases.
 
+# Kanban (EIC1045): the card a tap opened, the column move asked for ({key, from, to}), and the flow answer.
+- name-code: EAIV29132
+  name: Kanban Opened Card
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV29133
+  name: Kanban Move Asked
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV29134
+  name: Kanban Flow Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
 - name-code: EAIV27076
   name: Kanban Answer
   type: ELVT1021

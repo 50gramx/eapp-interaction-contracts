@@ -1506,6 +1506,61 @@
 
 # Release 2 screens: local capabilities. Requests are keyed by EAMVT codes; answers are read by eamvt.
 
+# Kanban card tap: opens the epic's go / no-go page (as Open Epic does).
+- name-code: EALC28932
+  name: Open Kanban Epic
+  context:
+    steps:
+    - command: set
+      target: EAIV27078
+      value: EAIV29132.id
+    - command: call
+      capability: EALC27093
+    - command: open-page
+      page: EAIP27009
+      title: 'Go / no-go'
+
+# Kanban column move (drop, menu or keys). Implementing and Done are never column moves: a go or
+# no-go decides them. The flow door's refusal is shown as its reason.
+- name-code: EALC28933
+  name: Move Epic On Kanban
+  context:
+    steps:
+    - command: if
+      condition: [EAIV29133.to, equals, implementing]
+      then:
+        - command: notify
+          text: "A go decision moves an epic to Implementing: open the epic and decide."
+        - command: return
+    - command: if
+      condition: [EAIV29133.to, equals, done]
+      then:
+        - command: notify
+          text: "An epic reaches Done through its go decision, not a column move."
+        - command: return
+    - command: set
+      target: EAIV29134
+      value: {}
+    - command: set-map-value
+      target-map: EAIV29134
+      key: EAMVT27093
+      value: EAIV29133.key
+    - command: set-map-value
+      target-map: EAIV29134
+      key: EAMVT27094
+      value: EAIV29133.to
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27021
+      request: EAIV29134
+      assign-to: EAIV29134
+    - command: call
+      capability: EALC27091
+
 - name-code: EALC27091
   name: Load Kanban
   context:

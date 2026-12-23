@@ -534,7 +534,7 @@
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC27162
+    - EAIC29131
 
 - name-code: EAIT27072
   name: Decision Head
