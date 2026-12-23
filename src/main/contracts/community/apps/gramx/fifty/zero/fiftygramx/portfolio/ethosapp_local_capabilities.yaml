@@ -16539,15 +16539,29 @@
                 target: EAIV28907
                 value: "yes"
               - command: return
-          - command: set
-            target: EAIV28908
-            value: "No company chosen"
-          - command: set
-            target: EAIV28909
-            value: "Portfolio is not installed: no company yet."
-          - command: set
-            target: EAIV28910
-            value: "Next: press Choose company and pick the company to work in."
+          # An app that does not send companies_known is taken as knowing its companies (older builds).
+          - command: if
+            condition: [EAIV27050.companies_known, equals, false]
+            then:
+              - command: set
+                target: EAIV28908
+                value: "Checking your company..."
+              - command: set
+                target: EAIV28909
+                value: "Your companies are still loading. This page continues by itself."
+              - command: set
+                target: EAIV28910
+                value: ""
+            else:
+              - command: set
+                target: EAIV28908
+                value: "No company chosen"
+              - command: set
+                target: EAIV28909
+                value: "Portfolio is not installed: no company yet."
+              - command: set
+                target: EAIV28910
+                value: "Next: press Choose company and pick the company to work in."
           - command: set
             target: EAIV28905
             value: "yes"

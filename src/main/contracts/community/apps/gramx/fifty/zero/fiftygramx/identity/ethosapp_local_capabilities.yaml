@@ -787,6 +787,11 @@
   name: Authorize App
   context:
     steps:
+    # No waiting request (the page was opened without one): nothing is asked of the operator.
+    - command: if
+      condition: [EAIV31068.eamvt31061, equals, '']
+      then:
+        - command: return
     - command: mesh-invoke
       error-to: EAIV31002
       on-error:

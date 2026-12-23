@@ -67,7 +67,7 @@
   name: Rung And Proofs
   component:
     name-code: EIC1020
-    text: EAIV31001.rung
+    text: EAIV31001.trust
     variant: body01
     color: on-surface-subtle
 
