@@ -1866,7 +1866,11 @@
     children-components:
     - "EAIC28129"
     - "EAIC28130"
-    - "EAIC28131"
+    - "EAIC73075"
+    - "EAIC73076"
+    - "EAIC73077"
+    - "EAIC73078"
+    - "EAIC73079"
     - "EAIC28132"
     - "EAIC28133"
 - name-code: "EAIT27138"
@@ -2151,7 +2155,11 @@
     - EAIC28300
     - EAIC28301
     - EAIC28302
-    - EAIC28303
+    - EAIC73070
+    - EAIC73071
+    - EAIC73072
+    - EAIC73073
+    - EAIC73074
     - EAIC28304
     - EAIC28305
     - EAIC28306

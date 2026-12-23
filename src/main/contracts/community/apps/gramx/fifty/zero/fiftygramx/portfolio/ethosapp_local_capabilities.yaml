@@ -16569,3 +16569,84 @@
       text: "General settings saved. Old keys keep working."
     - command: "call"
       capability: "EALC73051"
+
+- name-code: "EALC73070"
+  name: "Choose ceremony kind Sprint planning"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27616
+      value: "planning"
+
+- name-code: "EALC73071"
+  name: "Choose ceremony kind Stand-up"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27616
+      value: "standup"
+
+- name-code: "EALC73072"
+  name: "Choose ceremony kind Review"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27616
+      value: "review"
+
+- name-code: "EALC73073"
+  name: "Choose ceremony kind Retro"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27616
+      value: "retro"
+
+- name-code: "EALC73074"
+  name: "Choose ceremony kind PI planning"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27616
+      value: "pi_planning"
+
+- name-code: "EALC73075"
+  name: "Choose approval rule No approval"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27571
+      value: "No approval"
+
+- name-code: "EALC73076"
+  name: "Choose approval rule One person"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27571
+      value: "One person"
+
+- name-code: "EALC73077"
+  name: "Choose approval rule Any one of"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27571
+      value: "Any one of"
+
+- name-code: "EALC73078"
+  name: "Choose approval rule 2 of 3"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27571
+      value: "2 of 3"
+
+- name-code: "EALC73079"
+  name: "Choose approval rule All, in order"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27571
+      value: "All, in order"
+

@@ -8901,12 +8901,6 @@
     name-code: "EIC1009"
     label: "Document kind"
     text-bind: "EAIV27570"
-- name-code: "EAIC28131"
-  name: "Document Rule Text"
-  component:
-    name-code: "EIC1009"
-    label: "Rule: No approval, One person, Any one of, 2 of 3, All in order"
-    text-bind: "EAIV27571"
 - name-code: "EAIC28132"
   name: "Document Approvers Text"
   component:
@@ -9944,14 +9938,6 @@
   component:
     name-code: EIC1004
     label: Book a ceremony
-
-- name-code: EAIC28303
-  name: Ceremony Kind Field
-  component:
-    name-code: EIC1009
-    label: Kind
-    hint-text: 'planning, standup, review, retro or pi_planning'
-    text-bind: EAIV27616
 
 - name-code: EAIC28304
   name: Ceremony Title Field
@@ -12852,3 +12838,94 @@
     text: EAIV72047
     variant: body01
     color: negative
+
+- name-code: "EAIC73070"
+  name: "Ceremony Kind Sprint planning"
+  component:
+    name-code: EIC1008
+    label: "Sprint planning"
+    on-click: EALC73070
+    selected-source: EAIV27616
+    selected-value: "planning"
+
+- name-code: "EAIC73071"
+  name: "Ceremony Kind Stand-up"
+  component:
+    name-code: EIC1008
+    label: "Stand-up"
+    on-click: EALC73071
+    selected-source: EAIV27616
+    selected-value: "standup"
+
+- name-code: "EAIC73072"
+  name: "Ceremony Kind Review"
+  component:
+    name-code: EIC1008
+    label: "Review"
+    on-click: EALC73072
+    selected-source: EAIV27616
+    selected-value: "review"
+
+- name-code: "EAIC73073"
+  name: "Ceremony Kind Retro"
+  component:
+    name-code: EIC1008
+    label: "Retro"
+    on-click: EALC73073
+    selected-source: EAIV27616
+    selected-value: "retro"
+
+- name-code: "EAIC73074"
+  name: "Ceremony Kind PI planning"
+  component:
+    name-code: EIC1008
+    label: "PI planning"
+    on-click: EALC73074
+    selected-source: EAIV27616
+    selected-value: "pi_planning"
+
+- name-code: "EAIC73075"
+  name: "Approval Rule No approval"
+  component:
+    name-code: EIC1008
+    label: "No approval"
+    on-click: EALC73075
+    selected-source: EAIV27571
+    selected-value: "No approval"
+
+- name-code: "EAIC73076"
+  name: "Approval Rule One person"
+  component:
+    name-code: EIC1008
+    label: "One person"
+    on-click: EALC73076
+    selected-source: EAIV27571
+    selected-value: "One person"
+
+- name-code: "EAIC73077"
+  name: "Approval Rule Any one of"
+  component:
+    name-code: EIC1008
+    label: "Any one of"
+    on-click: EALC73077
+    selected-source: EAIV27571
+    selected-value: "Any one of"
+
+- name-code: "EAIC73078"
+  name: "Approval Rule 2 of 3"
+  component:
+    name-code: EIC1008
+    label: "2 of 3"
+    on-click: EALC73078
+    selected-source: EAIV27571
+    selected-value: "2 of 3"
+
+- name-code: "EAIC73079"
+  name: "Approval Rule All, in order"
+  component:
+    name-code: EIC1008
+    label: "All, in order"
+    on-click: EALC73079
+    selected-source: EAIV27571
+    selected-value: "All, in order"
+
