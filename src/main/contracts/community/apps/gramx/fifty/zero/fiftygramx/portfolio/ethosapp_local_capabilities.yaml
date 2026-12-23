@@ -10273,7 +10273,7 @@
         else:
           - command: "set"
             target: "EAIV72032"
-            value: eamvt15035
+            value: "Waiting on an admin of this company."
 - name-code: "EALC73011"
   name: "Approve the selected gramx card"
   context:
