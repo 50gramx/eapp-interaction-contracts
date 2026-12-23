@@ -200,7 +200,7 @@
   name: Description Field
   component:
     name-code: EIC1009
-    label: Description
+    label: Description (optional)
     hint-text: Why it matters, and for whom
     text-bind: EAIV27021
 
@@ -208,7 +208,7 @@
   name: Estimate Field
   component:
     name-code: EIC1009
-    label: Estimate (stories)
+    label: Estimate (optional, stories)
     hint-text: Points or hours, as your company counts
     text-bind: EAIV27022
 
@@ -13089,3 +13089,9 @@
     title-field: status
     trailing-text-field: at
     empty-message: No changes yet.
+
+- name-code: EAIC29122
+  name: Sprint Header Label
+  component:
+    name-code: EIC1004
+    label: This sprint

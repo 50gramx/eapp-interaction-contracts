@@ -447,14 +447,23 @@
     - EAIC29102
     - EAIC29103
 
+# Sprint header: the sprint's name and counts, and its commit state (what the board door returns).
+- name-code: EAIT29120
+  name: Sprint Header
+  about: The sprint's name, its counts and its commit state
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC29122
+    - EAIC27134
+    - EAIC28998
+
 - name-code: EAIT27050
   name: Board
   about: The sprint's stories by status
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC27134
-    - EAIC28998
     - EAIC27139
     - EAIC27135
 
