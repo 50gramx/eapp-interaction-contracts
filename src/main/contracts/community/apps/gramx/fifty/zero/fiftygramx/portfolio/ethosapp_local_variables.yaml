@@ -4556,6 +4556,74 @@
   type: ELVT1007
   default: ''
 
+- name-code: EAIV73100
+  name: Role Flag 0
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73101
+  name: Role Flag 1
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73102
+  name: Role Flag 2
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73103
+  name: Role Flag 3
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73104
+  name: Role Flag 4
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73105
+  name: Role Flag 5
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73106
+  name: Role Flag 6
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73107
+  name: Role Flag 7
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73108
+  name: Role Flag 8
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73110
+  name: Roles Chosen Text
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73120
+  name: Level Flag 0
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73121
+  name: Level Flag 1
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73122
+  name: Level Flag 2
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73123
+  name: Level Flag 3
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73124
+  name: Level Flag 4
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73125
+  name: Level Flag 5
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73130
+  name: Levels Chosen Text
+  type: ELVT1007
+  default: ''
 - name-code: EAIV72048
   name: Settings General Save Request
   type: ELVT1021

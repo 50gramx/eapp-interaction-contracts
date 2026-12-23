@@ -17245,3 +17245,687 @@
     - command: "set"
       target: EAIV27567
       value: "move"
+
+- name-code: "EALC73080"
+  name: "Toggle role Owner"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73100, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73100
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73100
+          value: "yes"
+    - command: "call"
+      capability: EALC73109
+- name-code: "EALC73081"
+  name: "Toggle role Admin"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73101, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73101
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73101
+          value: "yes"
+    - command: "call"
+      capability: EALC73109
+- name-code: "EALC73082"
+  name: "Toggle role Release train engineer"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73102, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73102
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73102
+          value: "yes"
+    - command: "call"
+      capability: EALC73109
+- name-code: "EALC73083"
+  name: "Toggle role Lean portfolio manager"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73103, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73103
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73103
+          value: "yes"
+    - command: "call"
+      capability: EALC73109
+- name-code: "EALC73084"
+  name: "Toggle role Product manager"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73104, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73104
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73104
+          value: "yes"
+    - command: "call"
+      capability: EALC73109
+- name-code: "EALC73085"
+  name: "Toggle role Architect"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73105, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73105
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73105
+          value: "yes"
+    - command: "call"
+      capability: EALC73109
+- name-code: "EALC73086"
+  name: "Toggle role Business analyst"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73106, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73106
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73106
+          value: "yes"
+    - command: "call"
+      capability: EALC73109
+- name-code: "EALC73087"
+  name: "Toggle role Member"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73107, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73107
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73107
+          value: "yes"
+    - command: "call"
+      capability: EALC73109
+- name-code: "EALC73088"
+  name: "Toggle role Guest"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73108, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73108
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73108
+          value: "yes"
+    - command: "call"
+      capability: EALC73109
+- name-code: "EALC73089"
+  name: "Clear roles"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV73100
+      value: ""
+    - command: "set"
+      target: EAIV73101
+      value: ""
+    - command: "set"
+      target: EAIV73102
+      value: ""
+    - command: "set"
+      target: EAIV73103
+      value: ""
+    - command: "set"
+      target: EAIV73104
+      value: ""
+    - command: "set"
+      target: EAIV73105
+      value: ""
+    - command: "set"
+      target: EAIV73106
+      value: ""
+    - command: "set"
+      target: EAIV73107
+      value: ""
+    - command: "set"
+      target: EAIV73108
+      value: ""
+    - command: "call"
+      capability: EALC73109
+- name-code: "EALC73109"
+  name: "Rebuild roles"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27535
+      value: ""
+    - command: "set"
+      target: EAIV73110
+      value: ""
+    - command: "if"
+      condition: [EAIV73100, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27535, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27535
+              value: "owner"
+          else:
+            - command: "string-concat"
+              target: EAIV27535
+              values: [EAIV27535, ", ", "owner"]
+        - command: "if"
+          condition: [EAIV73110, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73110
+              value: "Owner"
+          else:
+            - command: "string-concat"
+              target: EAIV73110
+              values: [EAIV73110, ", ", "Owner"]
+    - command: "if"
+      condition: [EAIV73101, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27535, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27535
+              value: "admin"
+          else:
+            - command: "string-concat"
+              target: EAIV27535
+              values: [EAIV27535, ", ", "admin"]
+        - command: "if"
+          condition: [EAIV73110, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73110
+              value: "Admin"
+          else:
+            - command: "string-concat"
+              target: EAIV73110
+              values: [EAIV73110, ", ", "Admin"]
+    - command: "if"
+      condition: [EAIV73102, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27535, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27535
+              value: "rte"
+          else:
+            - command: "string-concat"
+              target: EAIV27535
+              values: [EAIV27535, ", ", "rte"]
+        - command: "if"
+          condition: [EAIV73110, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73110
+              value: "Release train engineer"
+          else:
+            - command: "string-concat"
+              target: EAIV73110
+              values: [EAIV73110, ", ", "Release train engineer"]
+    - command: "if"
+      condition: [EAIV73103, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27535, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27535
+              value: "lpm"
+          else:
+            - command: "string-concat"
+              target: EAIV27535
+              values: [EAIV27535, ", ", "lpm"]
+        - command: "if"
+          condition: [EAIV73110, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73110
+              value: "Lean portfolio manager"
+          else:
+            - command: "string-concat"
+              target: EAIV73110
+              values: [EAIV73110, ", ", "Lean portfolio manager"]
+    - command: "if"
+      condition: [EAIV73104, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27535, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27535
+              value: "pm"
+          else:
+            - command: "string-concat"
+              target: EAIV27535
+              values: [EAIV27535, ", ", "pm"]
+        - command: "if"
+          condition: [EAIV73110, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73110
+              value: "Product manager"
+          else:
+            - command: "string-concat"
+              target: EAIV73110
+              values: [EAIV73110, ", ", "Product manager"]
+    - command: "if"
+      condition: [EAIV73105, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27535, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27535
+              value: "architect"
+          else:
+            - command: "string-concat"
+              target: EAIV27535
+              values: [EAIV27535, ", ", "architect"]
+        - command: "if"
+          condition: [EAIV73110, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73110
+              value: "Architect"
+          else:
+            - command: "string-concat"
+              target: EAIV73110
+              values: [EAIV73110, ", ", "Architect"]
+    - command: "if"
+      condition: [EAIV73106, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27535, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27535
+              value: "ba"
+          else:
+            - command: "string-concat"
+              target: EAIV27535
+              values: [EAIV27535, ", ", "ba"]
+        - command: "if"
+          condition: [EAIV73110, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73110
+              value: "Business analyst"
+          else:
+            - command: "string-concat"
+              target: EAIV73110
+              values: [EAIV73110, ", ", "Business analyst"]
+    - command: "if"
+      condition: [EAIV73107, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27535, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27535
+              value: "member"
+          else:
+            - command: "string-concat"
+              target: EAIV27535
+              values: [EAIV27535, ", ", "member"]
+        - command: "if"
+          condition: [EAIV73110, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73110
+              value: "Member"
+          else:
+            - command: "string-concat"
+              target: EAIV73110
+              values: [EAIV73110, ", ", "Member"]
+    - command: "if"
+      condition: [EAIV73108, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27535, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27535
+              value: "guest"
+          else:
+            - command: "string-concat"
+              target: EAIV27535
+              values: [EAIV27535, ", ", "guest"]
+        - command: "if"
+          condition: [EAIV73110, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73110
+              value: "Guest"
+          else:
+            - command: "string-concat"
+              target: EAIV73110
+              values: [EAIV73110, ", ", "Guest"]
+    - command: "if"
+      condition: [EAIV73110, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV73110
+          value: "Nothing chosen yet."
+      else:
+        - command: "string-concat"
+          target: EAIV73110
+          values: ["Chosen: ", EAIV73110]
+- name-code: "EALC73090"
+  name: "Toggle level Epics"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73120, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73120
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73120
+          value: "yes"
+    - command: "call"
+      capability: EALC73126
+- name-code: "EALC73091"
+  name: "Toggle level PIs"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73121, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73121
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73121
+          value: "yes"
+    - command: "call"
+      capability: EALC73126
+- name-code: "EALC73092"
+  name: "Toggle level Themes"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73122, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73122
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73122
+          value: "yes"
+    - command: "call"
+      capability: EALC73126
+- name-code: "EALC73093"
+  name: "Toggle level Portfolios"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73123, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73123
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73123
+          value: "yes"
+    - command: "call"
+      capability: EALC73126
+- name-code: "EALC73094"
+  name: "Toggle level Capabilities"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73124, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73124
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73124
+          value: "yes"
+    - command: "call"
+      capability: EALC73126
+- name-code: "EALC73095"
+  name: "Toggle level Features"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV73125, equals, "yes"]
+      then:
+        - command: "set"
+          target: EAIV73125
+          value: ""
+      else:
+        - command: "set"
+          target: EAIV73125
+          value: "yes"
+    - command: "call"
+      capability: EALC73126
+- name-code: "EALC73096"
+  name: "Clear levels"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV73120
+      value: ""
+    - command: "set"
+      target: EAIV73121
+      value: ""
+    - command: "set"
+      target: EAIV73122
+      value: ""
+    - command: "set"
+      target: EAIV73123
+      value: ""
+    - command: "set"
+      target: EAIV73124
+      value: ""
+    - command: "set"
+      target: EAIV73125
+      value: ""
+    - command: "call"
+      capability: EALC73126
+- name-code: "EALC73126"
+  name: "Rebuild levels"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27566
+      value: ""
+    - command: "set"
+      target: EAIV73130
+      value: ""
+    - command: "if"
+      condition: [EAIV73120, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27566, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27566
+              value: "epics"
+          else:
+            - command: "string-concat"
+              target: EAIV27566
+              values: [EAIV27566, ", ", "epics"]
+        - command: "if"
+          condition: [EAIV73130, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73130
+              value: "Epics"
+          else:
+            - command: "string-concat"
+              target: EAIV73130
+              values: [EAIV73130, ", ", "Epics"]
+    - command: "if"
+      condition: [EAIV73121, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27566, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27566
+              value: "pis"
+          else:
+            - command: "string-concat"
+              target: EAIV27566
+              values: [EAIV27566, ", ", "pis"]
+        - command: "if"
+          condition: [EAIV73130, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73130
+              value: "PIs"
+          else:
+            - command: "string-concat"
+              target: EAIV73130
+              values: [EAIV73130, ", ", "PIs"]
+    - command: "if"
+      condition: [EAIV73122, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27566, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27566
+              value: "themes"
+          else:
+            - command: "string-concat"
+              target: EAIV27566
+              values: [EAIV27566, ", ", "themes"]
+        - command: "if"
+          condition: [EAIV73130, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73130
+              value: "Themes"
+          else:
+            - command: "string-concat"
+              target: EAIV73130
+              values: [EAIV73130, ", ", "Themes"]
+    - command: "if"
+      condition: [EAIV73123, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27566, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27566
+              value: "portfolios"
+          else:
+            - command: "string-concat"
+              target: EAIV27566
+              values: [EAIV27566, ", ", "portfolios"]
+        - command: "if"
+          condition: [EAIV73130, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73130
+              value: "Portfolios"
+          else:
+            - command: "string-concat"
+              target: EAIV73130
+              values: [EAIV73130, ", ", "Portfolios"]
+    - command: "if"
+      condition: [EAIV73124, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27566, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27566
+              value: "capabilities"
+          else:
+            - command: "string-concat"
+              target: EAIV27566
+              values: [EAIV27566, ", ", "capabilities"]
+        - command: "if"
+          condition: [EAIV73130, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73130
+              value: "Capabilities"
+          else:
+            - command: "string-concat"
+              target: EAIV73130
+              values: [EAIV73130, ", ", "Capabilities"]
+    - command: "if"
+      condition: [EAIV73125, equals, "yes"]
+      then:
+        - command: "if"
+          condition: [EAIV27566, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV27566
+              value: "features"
+          else:
+            - command: "string-concat"
+              target: EAIV27566
+              values: [EAIV27566, ", ", "features"]
+        - command: "if"
+          condition: [EAIV73130, equals, ""]
+          then:
+            - command: "set"
+              target: EAIV73130
+              value: "Features"
+          else:
+            - command: "string-concat"
+              target: EAIV73130
+              values: [EAIV73130, ", ", "Features"]
+    - command: "if"
+      condition: [EAIV73130, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV73130
+          value: "Nothing chosen yet."
+      else:
+        - command: "string-concat"
+          target: EAIV73130
+          values: ["Chosen: ", EAIV73130]
+

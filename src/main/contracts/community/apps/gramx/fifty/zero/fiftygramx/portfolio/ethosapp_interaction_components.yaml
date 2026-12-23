@@ -13163,6 +13163,8 @@
     name-code: EIC1008
     label: "Add Owner"
     on-click: EALC73080
+    selected-source: EAIV73100
+    selected-value: "yes"
 
 - name-code: "EAIC73081"
   name: "Role Admin"
@@ -13170,6 +13172,8 @@
     name-code: EIC1008
     label: "Add Admin"
     on-click: EALC73081
+    selected-source: EAIV73101
+    selected-value: "yes"
 
 - name-code: "EAIC73082"
   name: "Role Release train engineer"
@@ -13177,6 +13181,8 @@
     name-code: EIC1008
     label: "Add Release train engineer"
     on-click: EALC73082
+    selected-source: EAIV73102
+    selected-value: "yes"
 
 - name-code: "EAIC73083"
   name: "Role Lean portfolio manager"
@@ -13184,6 +13190,8 @@
     name-code: EIC1008
     label: "Add Lean portfolio manager"
     on-click: EALC73083
+    selected-source: EAIV73103
+    selected-value: "yes"
 
 - name-code: "EAIC73084"
   name: "Role Product manager"
@@ -13191,6 +13199,8 @@
     name-code: EIC1008
     label: "Add Product manager"
     on-click: EALC73084
+    selected-source: EAIV73104
+    selected-value: "yes"
 
 - name-code: "EAIC73085"
   name: "Role Architect"
@@ -13198,6 +13208,8 @@
     name-code: EIC1008
     label: "Add Architect"
     on-click: EALC73085
+    selected-source: EAIV73105
+    selected-value: "yes"
 
 - name-code: "EAIC73086"
   name: "Role Business analyst"
@@ -13205,6 +13217,8 @@
     name-code: EIC1008
     label: "Add Business analyst"
     on-click: EALC73086
+    selected-source: EAIV73106
+    selected-value: "yes"
 
 - name-code: "EAIC73087"
   name: "Role Member"
@@ -13212,6 +13226,8 @@
     name-code: EIC1008
     label: "Add Member"
     on-click: EALC73087
+    selected-source: EAIV73107
+    selected-value: "yes"
 
 - name-code: "EAIC73088"
   name: "Role Guest"
@@ -13219,6 +13235,8 @@
     name-code: EIC1008
     label: "Add Guest"
     on-click: EALC73088
+    selected-source: EAIV73108
+    selected-value: "yes"
 
 - name-code: "EAIC73089"
   name: "Clear Roles Button"
@@ -13233,6 +13251,8 @@
     name-code: EIC1008
     label: "Turn on Epics"
     on-click: EALC73090
+    selected-source: EAIV73120
+    selected-value: "yes"
 
 - name-code: "EAIC73091"
   name: "Level PIs"
@@ -13240,6 +13260,8 @@
     name-code: EIC1008
     label: "Turn on PIs"
     on-click: EALC73091
+    selected-source: EAIV73121
+    selected-value: "yes"
 
 - name-code: "EAIC73092"
   name: "Level Themes"
@@ -13247,6 +13269,8 @@
     name-code: EIC1008
     label: "Turn on Themes"
     on-click: EALC73092
+    selected-source: EAIV73122
+    selected-value: "yes"
 
 - name-code: "EAIC73093"
   name: "Level Portfolios"
@@ -13254,6 +13278,8 @@
     name-code: EIC1008
     label: "Turn on Portfolios"
     on-click: EALC73093
+    selected-source: EAIV73123
+    selected-value: "yes"
 
 - name-code: "EAIC73094"
   name: "Level Capabilities"
@@ -13261,6 +13287,8 @@
     name-code: EIC1008
     label: "Turn on Capabilities"
     on-click: EALC73094
+    selected-source: EAIV73124
+    selected-value: "yes"
 
 - name-code: "EAIC73095"
   name: "Level Features"
@@ -13268,6 +13296,8 @@
     name-code: EIC1008
     label: "Turn on Features"
     on-click: EALC73095
+    selected-source: EAIV73125
+    selected-value: "yes"
 
 - name-code: "EAIC73096"
   name: "Clear Levels Button"
@@ -13289,4 +13319,20 @@
     name-code: EIC1008
     label: "Move stories up"
     on-click: EALC73098
+
+- name-code: "EAIC73110"
+  name: "Roles Chosen Text"
+  component:
+    name-code: EIC1020
+    text: EAIV73110
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: "EAIC73130"
+  name: "Levels Chosen Text"
+  component:
+    name-code: EIC1020
+    text: EAIV73130
+    variant: body01
+    color: on-surface-subtle
 
