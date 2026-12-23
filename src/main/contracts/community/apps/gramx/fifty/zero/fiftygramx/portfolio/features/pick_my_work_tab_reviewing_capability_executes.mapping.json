@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_my_work_tab_reviewing_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick my work tab Reviewing capability executes",
+  "capability": "EALC73211",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV73200"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73200 is populated",
+    "state": "EAIV73200 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73211",
+    "When capability EALC73211 (Pick my work tab Reviewing) is invoked": "EALC73211",
+    "Then EAIV73200 (My Work Tab) is not empty": "EAIV73200"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73211"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73200"
+    }
+  ]
+}

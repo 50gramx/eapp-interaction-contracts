@@ -7,7 +7,8 @@
   "scenario": "Load My Work capability executes",
   "capability": "EALC27090",
   "inputs": {
-    "EAIV27050.uid": "test-value"
+    "EAIV27050.uid": "test-value",
+    "EAIV73200": "test-value"
   },
   "expected": {
     "outputs": [
@@ -23,6 +24,7 @@
   },
   "textToCodeMapping": {
     "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV73200 (My Work Tab) is set to \"test-value\"": "EAIV73200",
     "When capability EALC27090 (Load My Work) is invoked": "EALC27090",
     "Then EAIV27068 (My Work) is not empty": "EAIV27068"
   },
@@ -30,6 +32,11 @@
     {
       "type": "given",
       "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV73200",
       "value": "test-value"
     },
     {

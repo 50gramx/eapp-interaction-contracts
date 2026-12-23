@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_the_picked_person_s_roles_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load the picked person's roles capability executes",
+  "capability": "EALC73230",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27536": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV73141"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73141 is populated",
+    "state": "EAIV73141 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27536 (Roles Person Text) is set to \"hello from scenario test\"": "EAIV27536",
+    "When capability EALC73230 (Load the picked person's roles) is invoked": "EALC73230",
+    "Then EAIV73141 (Roles Loaded) is not empty": "EAIV73141"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27536",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC73230"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73141"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_levels_keep_items_hidden_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Levels: keep items hidden capability executes",
+  "capability": "EALC73097",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27567"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27567 is populated",
+    "state": "EAIV27567 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73097",
+    "When capability EALC73097 (Levels: keep items hidden) is invoked": "EALC73097",
+    "Then EAIV27567 (Settings Levels Mode) is not empty": "EAIV27567"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73097"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27567"
+    }
+  ]
+}

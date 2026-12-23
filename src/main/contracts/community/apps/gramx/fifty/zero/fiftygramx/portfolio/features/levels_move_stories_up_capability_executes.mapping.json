@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_levels_move_stories_up_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Levels: move stories up capability executes",
+  "capability": "EALC73098",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27567"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27567 is populated",
+    "state": "EAIV27567 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73098",
+    "When capability EALC73098 (Levels: move stories up) is invoked": "EALC73098",
+    "Then EAIV27567 (Settings Levels Mode) is not empty": "EAIV27567"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73098"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27567"
+    }
+  ]
+}
