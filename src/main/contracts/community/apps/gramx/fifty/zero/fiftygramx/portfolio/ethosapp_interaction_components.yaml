@@ -652,7 +652,7 @@
   component:
     name-code: EIC1009
     label: Or an operator
-    hint-text: For example fiftygramx.coder
+    hint-text: For example a coder operator
     text-bind: EAIV27070
 
 - name-code: EAIC27131
@@ -667,7 +667,7 @@
   component:
     name-code: EIC1009
     label: Or a person
-    hint-text: For example uid-ravi
+    hint-text: Their name or email
     text-bind: EAIV27590
 
 - name-code: EAIC28173
@@ -8913,7 +8913,7 @@
   name: "Agent Text"
   component:
     name-code: "EIC1009"
-    label: "Agent operator, for example fiftygramx.coder"
+    label: "Agent operator, for example a coder"
     text-bind: "EAIV27573"
 - name-code: "EAIC28136"
   name: "Agent Permission Text"
@@ -9662,7 +9662,7 @@
   component:
     name-code: EIC1009
     label: Needs enabler
-    hint-text: 'The enabler epic id'
+    hint-text: 'The enabler epic key, for example KLN-E1'
     text-bind: EAIV27604
 
 - name-code: EAIC28253
@@ -11801,13 +11801,6 @@
       - "EAIC28976"
 
 
-- name-code: EAIC28800
-  name: Story Title
-  component:
-    name-code: EIC1020
-    text: "Agent story"
-    variant: "heading03"
-
 - name-code: EAIC28801
   name: Story Gate Pill
   component:
@@ -12585,3 +12578,19 @@
     name-code: EIC1006
     label: Create story
     on-click: EALC28911
+
+# Item: a failed load or save keeps the page and offers Try again (reloads the item).
+- name-code: EAIC29105
+  name: Item Load Error Text
+  component:
+    name-code: EIC1020
+    text: EAIV27046
+    variant: body01
+    color: negative
+
+- name-code: EAIC29104
+  name: Item Try Again
+  component:
+    name-code: EIC1008
+    label: Try again
+    on-click: EALC27011

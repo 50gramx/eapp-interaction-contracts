@@ -2498,7 +2498,6 @@
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC28800
     - EAIC28801
     - EAIC28802
     - EAIC28803
@@ -2730,3 +2729,16 @@
     tile: EAIT64330
     gives:
       EAIV64202: EAIV27930
+
+# Item load error: shown while the last error is set; Try again reloads the item.
+- name-code: EAIT29102
+  name: Item Load Error
+  about: The item did not load, with Try again
+  conditions:
+  - name-code: EAIV27046
+    not: ""
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC29105
+    - EAIC29104
