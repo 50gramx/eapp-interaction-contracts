@@ -32,14 +32,6 @@
       name: items
       type: ELVT1018
       default: []
-    - name-code: EAMVT28811
-      name: counts
-      type: ELVT1034
-      default: {}
-    - name-code: EAMVT28812
-      name: role
-      type: ELVT1007
-      default: ""
     - name-code: EAMVT27005
       name: error
       type: ELVT1007
@@ -49,6 +41,14 @@
       type: ELVT1007
       default: ""
 
+    - name-code: EAMVT28811
+      name: counts
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT28812
+      name: role
+      type: ELVT1007
+      default: ""
 # EAMV27003 - New Item Request: a parent one level up (portfolio and solution may be skipped); estimate in the company unit.
 - name-code: EAMV27003
   name: New Item Request
@@ -296,10 +296,6 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT28810
-      name: cost_visible
-      type: ELVT1002
-      default: false
     - name-code: EAMVT27044
       name: item
       type: ELVT1034
@@ -335,6 +331,10 @@
       name: changed
       type: ELVT1018
 
+    - name-code: EAMVT28810
+      name: cost_visible
+      type: ELVT1002
+      default: false
 # EAMV27022 - Edit Item Request: base_revision: the revision being edited; a stale one is refused (R7).
 - name-code: EAMV27022
   name: Edit Item Request
@@ -5796,6 +5796,25 @@
   type: "ELVT1021"
   modelled: true
   properties:
+    - name-code: "EAMVT28268"
+      name: "person"
+      type: "ELVT1007"
+    - name-code: "EAMVT28269"
+      name: "roles"
+      type: "EAMV27330"
+      repeated: true
+    - name-code: "EAMVT28270"
+      name: "roles_detail"
+      type: "ELVT1007"
+    - name-code: "EAMVT28271"
+      name: "primary"
+      type: "ELVT1007"
+    - name-code: "EAMVT28272"
+      name: "can_manage"
+      type: "ELVT1002"
+    - name-code: "EAMVT28273"
+      name: "error"
+      type: "ELVT1007"
     - name-code: EAMVT28790
       name: has_owner
       type: ELVT1002
@@ -5836,25 +5855,6 @@
       name: roles_flags_ready
       type: ELVT1002
       default: false
-    - name-code: "EAMVT28268"
-      name: "person"
-      type: "ELVT1007"
-    - name-code: "EAMVT28269"
-      name: "roles"
-      type: "EAMV27330"
-      repeated: true
-    - name-code: "EAMVT28270"
-      name: "roles_detail"
-      type: "ELVT1007"
-    - name-code: "EAMVT28271"
-      name: "primary"
-      type: "ELVT1007"
-    - name-code: "EAMVT28272"
-      name: "can_manage"
-      type: "ELVT1002"
-    - name-code: "EAMVT28273"
-      name: "error"
-      type: "ELVT1007"
 - name-code: "EAMV27335"
   name: "Roles Set Request"
   type: "ELVT1021"
@@ -6103,35 +6103,6 @@
   type: "ELVT1021"
   modelled: true
   properties:
-    - name-code: EAMVT28800
-      name: levels_epics
-      type: ELVT1002
-      default: false
-    - name-code: EAMVT28801
-      name: levels_pis
-      type: ELVT1002
-      default: false
-    - name-code: EAMVT28802
-      name: levels_themes
-      type: ELVT1002
-      default: false
-    - name-code: EAMVT28803
-      name: levels_portfolios
-      type: ELVT1002
-      default: false
-    - name-code: EAMVT28804
-      name: levels_capabilities
-      type: ELVT1002
-      default: false
-    - name-code: EAMVT28805
-      name: levels_features
-      type: ELVT1002
-      default: false
-    - name-code: EAMVT28806
-      name: levels_flags_ready
-      type: ELVT1002
-      default: false
-
     - name-code: "EAMVT28331"
       name: "by"
       type: "ELVT1007"
@@ -6168,6 +6139,35 @@
     - name-code: "EAMVT28342"
       name: "error"
       type: "ELVT1007"
+    - name-code: EAMVT28800
+      name: levels_epics
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28801
+      name: levels_pis
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28802
+      name: levels_themes
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28803
+      name: levels_portfolios
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28804
+      name: levels_capabilities
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28805
+      name: levels_features
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT28806
+      name: levels_flags_ready
+      type: ELVT1002
+      default: false
+
 - name-code: "EAMV27349"
   name: "Levels Set Request"
   type: "ELVT1021"
@@ -7413,38 +7413,6 @@
       name: key
       type: ELVT1007
       default: ""
-    # Review page (scope accept): the person's edits to ticked stories, as JSON (story number -> title, estimate, acceptance).
-    - name-code: EAMVT28747
-      name: edits
-      type: ELVT1007
-      default: ""
-    # Review page (scope reject): the reason the person gives.
-    - name-code: EAMVT28748
-      name: reason
-      type: ELVT1007
-      default: ""
-    # Review page (scope edit): one story's edit, kept on the session until accept.
-    - name-code: EAMVT28750
-      name: edit n
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT28751
-      name: edit title
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT28752
-      name: edit estimate
-      type: ELVT1007
-      default: ""
-    - name-code: EAMVT28753
-      name: edit acceptance
-      type: ELVT1007
-      default: ""
-    # Review page: leave one story out of the draft ("true") or keep it again ("false").
-    - name-code: EAMVT28754
-      name: edit leave out
-      type: ELVT1007
-      default: ""
     - name-code: EAMVT28610
       name: measures
       type: ELVT1007
@@ -7458,6 +7426,38 @@
       type: ELVT1007
       default: ""
 
+    # Review page (scope accept): the person's edits to ticked stories, as JSON (story number -> title, estimate, acceptance).
+    - name-code: EAMVT28747
+      name: edits
+      type: ELVT1007
+      default: ""
+    # Review page (scope reject): the reason the person gives.
+    - name-code: EAMVT28748
+      name: reason
+      type: ELVT1007
+      default: ""
+    # Review page (scope edit): one story's edit, kept on the session until accept.
+    - name-code: EAMVT28750
+      name: n
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28751
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28752
+      name: estimate
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT28753
+      name: acceptance
+      type: ELVT1007
+      default: ""
+    # Review page: leave one story out of the draft ("true") or keep it again ("false").
+    - name-code: EAMVT28754
+      name: leave_out
+      type: ELVT1007
+      default: ""
 # EAMV27397 - Scope Answer: release 36, day one, Scope and the pilot scorecard (release36.go)
 - name-code: EAMV27397
   name: Scope Answer
@@ -8495,6 +8495,9 @@
       type: ELVT1007
       default: ""
     - name-code: EAMVT28762
+      name: status
+      type: ELVT1007
+      default: ""
 # EAMV27435 - Ceremony Cancel Request (release 44, the Evo contracts agent's codes are EAMC27229-27231 / EAMV27408-27412; these follow main)
 - name-code: EAMV27435
   name: Ceremony Cancel Request
