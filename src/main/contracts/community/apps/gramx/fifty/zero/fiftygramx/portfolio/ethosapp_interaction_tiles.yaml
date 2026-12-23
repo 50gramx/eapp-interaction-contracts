@@ -1879,13 +1879,17 @@
     name-code: "EIC1005"
     children-components:
     - "EAIC28139"
+    - "EAIC31092"
     - "EAIC28140"
-    - "EAIC28528"
+    - "EAIC31093"
     - "EAIC28141"
+    - "EAIC31094"
     - "EAIC28142"
+    - "EAIC28528"
     - "EAIC28143"
     - "EAIC28144"
     - "EAIC28145"
+    - "EAIC31090"
 - name-code: "EAIT31005"
   name: "Team"
   about: "People and agents"
@@ -2756,3 +2760,25 @@
     children-components:
     - EAIC29106
     - EAIC29107
+
+- name-code: "EAIT31090"
+  name: "Cost Retry"
+  about: "Try again, shown only when the cost of work did not load"
+  conditions:
+  - name-code: EAIV31009
+    not: ''
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC31090"
+
+- name-code: "EAIT31091"
+  name: "Team Retry"
+  about: "Try again, shown only when the team did not load"
+  conditions:
+  - name-code: EAIV31009
+    not: ''
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC31091"

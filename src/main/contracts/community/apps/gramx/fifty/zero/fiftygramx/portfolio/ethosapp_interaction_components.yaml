@@ -9025,7 +9025,6 @@
     source: EAIV31005.eamvt28430
     title-field: agent
     subtitle-field: work_open
-    trailing-text-field: cost_to_date
     empty-message: "No agents yet. An agent appears once it has a permission or owns a story."
 
 - name-code: EAIC28151
@@ -12618,3 +12617,37 @@
     name-code: EIC1008
     label: Open the sprint
     on-click: EALC27085
+
+- name-code: EAIC31090
+  name: Cost Try Again
+  component:
+    name-code: EIC1006
+    label: "Try again"
+    on-click: EALC27573
+- name-code: EAIC31091
+  name: Team Try Again
+  component:
+    name-code: EIC1006
+    label: "Try again"
+    on-click: EALC27574
+- name-code: EAIC31092
+  name: Cost This Month Label
+  component:
+    name-code: EIC1020
+    text: "This month"
+    variant: label01
+    color: on-surface-subtle
+- name-code: EAIC31093
+  name: Cost Credited Label
+  component:
+    name-code: EIC1020
+    text: "Credited back to your machines"
+    variant: label01
+    color: on-surface-subtle
+- name-code: EAIC31094
+  name: Cost Paid Label
+  component:
+    name-code: EIC1020
+    text: "Paid"
+    variant: label01
+    color: on-surface-subtle

@@ -781,6 +781,7 @@
     name-code: "EIC1005"
     children-components:
     - "EAIT31004"
+    - "EAIT31090"
 
 - name-code: "EAIP27048"
   name: "Team"
@@ -794,6 +795,7 @@
     name-code: "EIC1005"
     children-components:
     - "EAIT31005"
+    - "EAIT31091"
 
 - name-code: "EAIP27049"
   name: "Discussions"
