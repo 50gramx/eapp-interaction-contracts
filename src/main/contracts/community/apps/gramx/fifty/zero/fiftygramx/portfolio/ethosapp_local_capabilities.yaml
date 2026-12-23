@@ -10956,6 +10956,8 @@
         capability: "EAMC27157"
         request: "EAIV27543"
         assign-to: "EAIV27544"
+      - command: open-page
+        page: EAIP27071
 - name-code: "EALC27563"
   name: "Start company space from Jira"
   context:
@@ -11012,6 +11014,8 @@
         capability: "EAMC27157"
         request: "EAIV27543"
         assign-to: "EAIV27544"
+      - command: open-page
+        page: EAIP27001
 - name-code: "EALC27565"
   name: "Open company spaces"
   context:

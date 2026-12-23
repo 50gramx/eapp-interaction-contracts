@@ -8740,11 +8740,12 @@
     label: "Tell Evo about a project (fastest)"
     on-click: "EALC27562"
 - name-code: "EAIC28104"
-  name: "Button Import Jira"
+  name: "Text Import Jira coming"
   component:
-    name-code: "EIC1008"
-    label: "Import from Jira"
-    on-click: "EALC27563"
+    name-code: "EIC1020"
+    text: "Importing from Jira is coming. Start empty or Tell Evo for now."
+    variant: body01
+    color: on-surface-subtle
 - name-code: "EAIC28105"
   name: "Button Start Empty"
   component:
