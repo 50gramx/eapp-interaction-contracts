@@ -735,7 +735,7 @@
     columns: [Status, Story, Owner, Estimate, Work may start]
     column-types: [status, text, text, number, text]
     fields: [status, title, owner, estimate, gate_open]
-    empty-message: No stories in this sprint yet.
+    empty-message: No stories yet. Write the first one below.
 
 - name-code: EAIC27136
   name: Capacity Header
@@ -12555,3 +12555,32 @@
       "true": "Yes"
       "false": "No"
 
+- name-code: EAIC29100
+  name: Board Load Error Text
+  component:
+    name-code: EIC1020
+    text: EAIV27046
+    variant: body01
+    color: negative
+
+- name-code: EAIC29101
+  name: Board Try Again
+  component:
+    name-code: EIC1008
+    label: Try again
+    on-click: EALC28910
+
+- name-code: EAIC29102
+  name: New Story Title
+  component:
+    name-code: EIC1009
+    label: Story title
+    hint-text: Write the story in a few words
+    text-bind: EAIV27020
+
+- name-code: EAIC29103
+  name: New Story Create
+  component:
+    name-code: EIC1006
+    label: Create story
+    on-click: EALC28911

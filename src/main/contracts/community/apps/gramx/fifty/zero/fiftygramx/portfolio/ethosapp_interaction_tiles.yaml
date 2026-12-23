@@ -424,6 +424,29 @@
     children-components:
     - EAIC27133
 
+# Board load error: shown only while the last error is set; Try again reloads the board.
+- name-code: EAIT29100
+  name: Board Load Error
+  about: The board did not load, with Try again
+  conditions:
+  - name-code: EAIV27046
+    not: ""
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC29100
+    - EAIC29101
+
+# Board: a quick create under the table (title, then Create story), the empty state's one next step.
+- name-code: EAIT29101
+  name: New Story On Board
+  about: Write a story into this sprint
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC29102
+    - EAIC29103
+
 - name-code: EAIT27050
   name: Board
   about: The sprint's stories by status

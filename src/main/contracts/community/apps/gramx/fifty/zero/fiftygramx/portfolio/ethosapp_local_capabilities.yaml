@@ -1141,10 +1141,24 @@
       capability: EAMC31017
       request: EAIV27073
       assign-to: EAIV27074
-- name-code: EALC27085
-  name: Open Board
+- name-code: EALC28910
+  name: Load Board
   context:
     steps:
+    # Sign in first (native): the same gate as the other loaders. Nothing loads before the person is signed in.
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
+    # A failed load keeps the page open and shows the error with Try again (EAIV27046); it does not stop the page.
+    - command: set
+      target: EAIV27046
+      value: ""
     - command: set
       target: EAIV27063
       value: {}
@@ -1154,10 +1168,11 @@
       value: EAIV27010
     - command: mesh-invoke
       error-to: EAIV27046
+      continues: true
       on-error:
-      - command: notify
-        text: EAIV27046
-      - command: return
+      - command: set
+        target: EAIV27064
+        value: {}
       capability: EAMC27017
       request: EAIV27063
       assign-to: EAIV27064
@@ -1181,6 +1196,32 @@
       capability: EAMC31019
       request: EAIV27063
       assign-to: EAIV28942
+
+# Quick create on the board: on success the board reloads and says so; on failure the error and the typed title stay.
+- name-code: EALC28911
+  name: Create Story On Board
+  context:
+    steps:
+    - command: set
+      target: EAIV27046
+      value: ""
+    - command: call
+      capability: EALC27067
+    - command: if
+      condition: [EAIV27046, not-equals, ""]
+      then:
+        - command: return
+    - command: notify
+      text: "Story added to this sprint."
+    - command: call
+      capability: EALC28910
+
+- name-code: EALC27085
+  name: Open Board
+  context:
+    steps:
+    - command: call
+      capability: EALC28910
     - command: open-page
       page: EAIP27006
       title: EAIV27011.eamvt27023.title
@@ -13787,7 +13828,7 @@
     - command: notify
       text: EAIV31105
     - command: call
-      capability: EALC27085
+      capability: EALC28910
 
 - name-code: EALC31102
   name: Move To In Progress
@@ -13828,7 +13869,7 @@
     - command: notify
       text: EAIV31105
     - command: call
-      capability: EALC27085
+      capability: EALC28910
 
 - name-code: EALC31103
   name: Move To In Review
@@ -13869,7 +13910,7 @@
     - command: notify
       text: EAIV31105
     - command: call
-      capability: EALC27085
+      capability: EALC28910
 
 - name-code: EALC31104
   name: Move To Blocked
@@ -13910,7 +13951,7 @@
     - command: notify
       text: EAIV31105
     - command: call
-      capability: EALC27085
+      capability: EALC28910
 
 - name-code: EALC31105
   name: Move To Done
@@ -13951,7 +13992,7 @@
     - command: notify
       text: EAIV31105
     - command: call
-      capability: EALC27085
+      capability: EALC28910
 
 # Release 34, calendar: a ceremony is booked as a calendar event of the gramx (the calendar app's EAMC62002).
 # The event is the ceremony's time, host and id (its post); attendees and an end time are not passed yet.

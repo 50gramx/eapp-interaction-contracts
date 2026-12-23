@@ -91,12 +91,15 @@
     icon: board
     order: 30
     bar: 2
+  on-appear: EALC28910
   composition:
     name-code: EIC1005
     children-components:
+    - EAIT29100
     - EAIT27760
     - EAIT27761
     - EAIT27050
+    - EAIT29101
     - EAIT27051
     - EAIT31100
     - EAIT28803
