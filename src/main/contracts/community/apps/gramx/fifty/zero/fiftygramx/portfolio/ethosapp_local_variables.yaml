@@ -4473,6 +4473,14 @@
   name: Settings General Error
   type: ELVT1007
   default: ''
+- name-code: EAIV72051
+  name: Settings General Loaded
+  type: ELVT1007
+  default: ''
+- name-code: EAIV72052
+  name: Settings Limit Loaded
+  type: ELVT1007
+  default: ''
 
 - name-code: EAIV72048
   name: Settings General Save Request

@@ -2068,6 +2068,9 @@
     - command: set
       target: EAIV27125
       value: {}
+    - command: set
+      target: EAIV72052
+      value: ""
     - command: mesh-invoke
       error-to: EAIV27121
       on-error:
@@ -2077,6 +2080,9 @@
       capability: EAMC27037
       request: EAIV27125
       assign-to: EAIV27126
+    - command: set
+      target: EAIV72052
+      value: "yes"
     - command: set
       target: EAIV27128
       value: EAIV27126.eamvt27182.name
@@ -2117,6 +2123,13 @@
   name: Save Settings
   context:
     steps:
+    - command: if
+      condition: [EAIV72052, equals, ""]
+      then:
+        - command: set
+          target: EAIV27121
+          value: "Your settings haven't loaded yet. Try again."
+        - command: return
     - command: set
       target: EAIV27127
       value: {}
@@ -16249,6 +16262,9 @@
   context:
     steps:
     - command: "set"
+      target: "EAIV72051"
+      value: ""
+    - command: "set"
       target: "EAIV72047"
       value: ""
     - command: "set"
@@ -16288,11 +16304,21 @@
     - command: "set"
       target: "EAIV72046"
       value: EAIV72049.eamvt28339
+    - command: "set"
+      target: "EAIV72051"
+      value: "yes"
 
 - name-code: "EALC73050"
   name: "Save general settings"
   context:
     steps:
+    - command: "if"
+      condition: [EAIV72051, equals, ""]
+      then:
+        - command: "set"
+          target: "EAIV72047"
+          value: "Your settings haven't loaded yet. Try again."
+        - command: "return"
     - command: "set"
       target: "EAIV72047"
       value: ""
