@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_ask_evo_to_summarise_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Ask Evo To Summarise capability executes",
+  "capability": "EALC28622",
+  "inputs": {
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value",
+    "EAIV27678": "test-value",
+    "EAIV28627": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV28626"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV28626 is populated",
+    "state": "EAIV28626 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
+    "And EAIV27678 (Room Conversation) is set to \"test-value\"": "EAIV27678",
+    "And EAIV28627 (Ceremony Evo Prompt Text) is set to \"hello from scenario test\"": "EAIV28627",
+    "When capability EALC28622 (Ask Evo To Summarise) is invoked": "EALC28622",
+    "Then EAIV28626 (Ceremony Evo Start Answer) is not empty": "EAIV28626"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27678",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV28627",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28622"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV28626"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_ceremony_note_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save Ceremony Note capability executes",
+  "capability": "EALC28621",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27010": "test-value",
+    "EAIV28623": "hello from scenario test"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27613"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27613 is populated",
+    "state": "EAIV27613 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV28623 (Ceremony Note Text) is set to \"hello from scenario test\"": "EAIV28623",
+    "When capability EALC28621 (Save Ceremony Note) is invoked": "EALC28621",
+    "Then EAIV27613 (Ceremony Answer) is not empty": "EAIV27613"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV28623",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28621"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27613"
+    }
+  ]
+}
