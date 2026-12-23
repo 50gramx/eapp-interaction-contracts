@@ -4435,6 +4435,19 @@
   type: ELVT1007
   default: ''
 
+# Which companies may not be archived and why, as the app states it (person state archive_refusals, 23 Dec
+# 2026), and the reason for the one pressed: "none" when it may be archived.
+- name-code: EAIV72060
+  name: Archive Company Refusals
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV72061
+  name: Archive Company Refusal
+  type: ELVT1007
+  default: ''
+
 - name-code: EAIV28933
   name: Archive Company Question
   type: ELVT1007

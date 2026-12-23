@@ -16843,6 +16843,29 @@
     - id: ELVT1007
     - name: ELVT1007
     steps:
+    # Refused here, before anything is asked of the operator, unless the app says this company may be
+    # archived ("none", 23 Dec 2026): a company that publishes apps others use, the foundation, the
+    # personal space and the company in use never may. A company the app never checked is refused too.
+    - command: get-map-value
+      target-map: EAIV27050
+      key: archive_refusals
+      assign-to: EAIV72060
+    - command: get-map-value
+      target-map: EAIV72060
+      key: id
+      assign-to: EAIV72061
+    - command: if
+      condition: [EAIV72061, not-equals, none]
+      then:
+        - command: if
+          condition: [EAIV72061, equals, '']
+          then:
+            - command: set
+              target: EAIV72061
+              value: "This app can't tell yet whether this company may be archived. Try again in a moment."
+        - command: notify
+          text: EAIV72061
+        - command: return
     - command: string-concat
       target: EAIV28933
       values: ["Archive ", name, "?"]
@@ -16912,6 +16935,29 @@
     - id: ELVT1007
     - name: ELVT1007
     steps:
+    # Refused here, before anything is asked of the operator, unless the app says this company may be
+    # archived ("none", 23 Dec 2026): a company that publishes apps others use, the foundation, the
+    # personal space and the company in use never may. A company the app never checked is refused too.
+    - command: get-map-value
+      target-map: EAIV27050
+      key: archive_refusals
+      assign-to: EAIV72060
+    - command: get-map-value
+      target-map: EAIV72060
+      key: id
+      assign-to: EAIV72061
+    - command: if
+      condition: [EAIV72061, not-equals, none]
+      then:
+        - command: if
+          condition: [EAIV72061, equals, '']
+          then:
+            - command: set
+              target: EAIV72061
+              value: "This app can't tell yet whether this company may be archived. Try again in a moment."
+        - command: notify
+          text: EAIV72061
+        - command: return
     - command: set
       target: EAIV28930
       value: {}

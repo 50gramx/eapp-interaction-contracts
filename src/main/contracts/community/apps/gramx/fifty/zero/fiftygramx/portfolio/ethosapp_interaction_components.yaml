@@ -8747,7 +8747,9 @@
   name: "Archive Companies List"
   component:
     name-code: EIC1026
-    source: "EAIV27050.companies"
+    # Only the companies this person may archive (eapp-live person_companies.dart archiveState): never one
+    # that publishes apps others use, and none while the app doesn't know (23 Dec 2026).
+    source: "EAIV27050.companies_archivable"
     title-field: "name"
     trailing-text-field: "mark"
     empty-message: "No company to archive."
