@@ -1724,6 +1724,18 @@
     - "EAIC28078"
 
 # Release 23, roles.
+- name-code: "EAIT73060"
+  name: "Roles Retry"
+  about: "The error and Try again, shown only when the roles page did not load or save"
+  conditions:
+  - name-code: EAIV27046
+    not: ''
+  composition:
+    name-code: "EIC1005"
+    children-components:
+    - "EAIC73060"
+    - "EAIC73061"
+
 - name-code: "EAIT27126"
   name: "Your roles"
   about: "The roles this person holds"

@@ -8556,6 +8556,21 @@
     label: "Save roles"
     on-click: "EALC27553"
 
+- name-code: "EAIC73061"
+  name: "Roles Retry Button"
+  component:
+    name-code: EIC1006
+    label: "Try again"
+    on-click: EALC27554
+
+- name-code: "EAIC73060"
+  name: "Roles Load Error"
+  component:
+    name-code: EIC1020
+    text: EAIV27046
+    variant: body01
+    color: negative
+
 - name-code: "EAIC28087"
   name: "Roles Error"
   component:

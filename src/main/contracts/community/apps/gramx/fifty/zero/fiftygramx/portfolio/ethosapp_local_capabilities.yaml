@@ -10675,6 +10675,20 @@
   name: "Save roles"
   context:
     steps:
+      - command: "if"
+        condition: [EAIV27536, equals, ""]
+        then:
+          - command: "set"
+            target: "EAIV27046"
+            value: "Type the name of the person first."
+          - command: "return"
+      - command: "if"
+        condition: [EAIV27535, equals, ""]
+        then:
+          - command: "set"
+            target: "EAIV27046"
+            value: "Type at least one role. Saving no roles would remove all of this person's roles."
+          - command: "return"
       - command: "set"
         target: "EAIV27533"
         value: {}
@@ -10699,6 +10713,8 @@
         capability: "EAMC27153"
         request: "EAIV27533"
         assign-to: "EAIV27534"
+      - command: "notify"
+        text: "Roles saved."
       - command: "call"
         capability: "EALC27551"
 - name-code: "EALC27554"
