@@ -15018,9 +15018,13 @@
             capability: "EALC27559"
           - command: call
             capability: EALC28900
+          - command: notify
+            text: "Portfolio is installed for this company. Start with Home."
+          - command: open-page
+            page: EAIP27043
         else:
           - command: notify
-            text: "Portfolio is not in this company yet. Its owner has to license it to this company first; the request is with them. Your company is open; its space is created once Portfolio answers."
+            text: "Portfolio is not in this company yet. Its owner has to allow it first, and the request is waiting for them. Your company is saved."
           - command: call
             capability: EALC27559
           - command: call
