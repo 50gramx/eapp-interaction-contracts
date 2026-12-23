@@ -32,11 +32,11 @@
       name: items
       type: ELVT1018
       default: []
-    - name-code: EAMVT28761
+    - name-code: EAMVT28811
       name: counts
       type: ELVT1034
       default: {}
-    - name-code: EAMVT28762
+    - name-code: EAMVT28812
       name: role
       type: ELVT1007
       default: ""
@@ -296,7 +296,7 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT28760
+    - name-code: EAMVT28810
       name: cost_visible
       type: ELVT1002
       default: false
@@ -576,10 +576,6 @@
   type: ELVT1021
   modelled: true
   properties:
-    - name-code: EAMVT28763
-      name: role
-      type: ELVT1007
-      default: "assigned"
     - name-code: EAMVT27088
       name: who
       type: ELVT1007
