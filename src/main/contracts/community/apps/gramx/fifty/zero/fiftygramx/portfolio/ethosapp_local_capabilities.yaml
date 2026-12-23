@@ -14317,10 +14317,6 @@
   name: Accept Draft
   context:
     steps:
-- name-code: EALC31203
-  name: Accept Draft
-  context:
-    steps:
     # Accept selected and Accept all: the person's edits to ticked stories go with the picks (EAIV31300).
     - command: set-map-value
       target-map: EAIV31201
