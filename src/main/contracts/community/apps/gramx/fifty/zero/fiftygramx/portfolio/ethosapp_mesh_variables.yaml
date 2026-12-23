@@ -288,6 +288,10 @@
   type: ELVT1021
   modelled: true
   properties:
+    - name-code: EAMVT28760
+      name: cost_visible
+      type: ELVT1002
+      default: false
     - name-code: EAMVT27044
       name: item
       type: ELVT1034

@@ -372,6 +372,9 @@
 - name-code: EAIT27044
   name: Cost
   about: From the receipts of the runs that served it
+  conditions:
+  - name-code: EAIV27054.cost_visible
+    value: true
   composition:
     name-code: EIC1005
     children-components:
@@ -2870,7 +2873,11 @@
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC29111
+    - EAIC29123
+    - EAIC29124
+    - EAIC29125
+    - EAIC29126
+    - EAIC29127
     - EAIC29112
     - EAIC29113
     - EAIC29114

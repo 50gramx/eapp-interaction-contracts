@@ -13036,11 +13036,41 @@
     color: on-surface-subtle
 - name-code: EAIC29111
   name: Item Key
+- name-code: EAIC29123
+  name: Item State
   component:
     name-code: EIC1020
-    text: EAIV27054.eamvt27044.id
+    text: EAIV27054.eamvt27044.state_label
     variant: label01
     color: on-surface-subtle
+
+- name-code: EAIC29124
+  name: Item Sprint
+  component:
+    name-code: EIC1020
+    text: EAIV27054.eamvt27044.sprint_title
+    variant: body01
+
+- name-code: EAIC29125
+  name: Item Epic
+  component:
+    name-code: EIC1020
+    text: EAIV27054.eamvt27044.epic_title
+    variant: body01
+
+- name-code: EAIC29126
+  name: Item Next Step
+  component:
+    name-code: EIC1020
+    text: EAIV27054.eamvt27044.next_step.text
+    variant: body01
+
+- name-code: EAIC29127
+  name: Item Owner
+  component:
+    name-code: EIC1020
+    text: EAIV27054.eamvt27044.owner_label
+    variant: body01
 
 - name-code: EAIC29112
   name: Item Estimate
@@ -13088,7 +13118,7 @@
   component:
     name-code: EIC1026
     source: EAIV27054.eamvt27044.status_log
-    title-field: status
+    title-field: label
     trailing-text-field: at
     empty-message: No changes yet.
 
