@@ -13336,3 +13336,24 @@
     variant: body01
     color: on-surface-subtle
 
+- name-code: "EAIC28085"
+  name: "Field Roles Text"
+  component:
+    name-code: "EIC1009"
+    label: "Roles"
+    hint-text: "Comma-separated, for example lpm, architect"
+    text-bind: "EAIV27535"
+
+- name-code: "EAIC28122"
+  name: "Levels On Text"
+  component:
+    name-code: "EIC1009"
+    label: "Levels on, comma-separated"
+    text-bind: "EAIV27566"
+
+- name-code: "EAIC28123"
+  name: "Levels Mode Text"
+  component:
+    name-code: "EIC1009"
+    label: "When items sit on a level turned off: hide or move"
+    text-bind: "EAIV27567"
