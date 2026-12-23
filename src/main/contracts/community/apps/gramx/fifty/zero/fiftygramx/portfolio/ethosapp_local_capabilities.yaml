@@ -14398,7 +14398,7 @@
       value: EAIV31202.eamvt28618.id
     - command: string-concat
       target: EAIV31212
-      values: ["Draft my Portfolio board in this company, scope session ", EAIV31211, " (by ", EAIV27050.uid, ") - the project: ", EAIV31203, " - Keep the draft on the session with the scope evo operator: a proposal with the project (name and a key of 3 to 5 capital letters), Sprint 1 with a goal, and the first stories with estimates - Nothing is saved until I accept it"]
+      values: ["Draft my Portfolio board in this company: scope session ", EAIV31211, " (by ", EAIV27050.uid, "). The project, in the person's words: ", EAIV31203, ". Read the session with portfolio.scope.get: its brief, questions and answers. Then record your answer with portfolio.scope.evo: evo=question (at most three, one at a time), evo=proposal (JSON as the operator describes it: project, vision, personas, themes, epics, sprint, and stories, each story with acceptance statements and an estimate that is your guess), evo=cannot with a reason, or evo=unavailable. Nothing is saved until I accept it."]
     - command: set
       target: EAIV27680
       value: {}
