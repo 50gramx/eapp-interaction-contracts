@@ -491,6 +491,7 @@
   composition:
     name-code: EIC1005
     children-components:
+    - EAIC29108
     - EAIC27150
     - EAIC27152
     - EAIC27151
@@ -2742,3 +2743,16 @@
     children-components:
     - EAIC29105
     - EAIC29104
+
+# My Work load error: shown while the last error is set; Try again reloads the list.
+- name-code: EAIT29103
+  name: My Work Load Error
+  about: The list did not load, with Try again
+  conditions:
+  - name-code: EAIV27046
+    not: ""
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC29106
+    - EAIC29107

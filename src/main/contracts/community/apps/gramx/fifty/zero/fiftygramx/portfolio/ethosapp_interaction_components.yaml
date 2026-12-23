@@ -809,13 +809,13 @@
     subtitle-field: status
     trailing-text-field: sprint_title
     on-item-tap: EALC27010
-    empty-message: Nothing is yours yet. A story becomes yours when it is given to you.
+    empty-message: Nothing assigned to you. Pick something from the sprint, or ask your release train engineer.
 
 - name-code: EAIC27152
   name: My Work Error
   component:
     name-code: EIC1020
-    text: EAIV27068.eamvt27005
+    text: EAIV27046
     variant: body01
     color: negative
 
@@ -12594,3 +12594,27 @@
     name-code: EIC1008
     label: Try again
     on-click: EALC27011
+
+# My Work: a failed load says so and offers Try again (reloads the list).
+- name-code: EAIC29106
+  name: My Work Load Error Text
+  component:
+    name-code: EIC1020
+    text: EAIV27046
+    variant: body01
+    color: negative
+
+- name-code: EAIC29107
+  name: My Work Try Again
+  component:
+    name-code: EIC1008
+    label: Try again
+    on-click: EALC27090
+
+# Empty state's one next step: open the sprint board.
+- name-code: EAIC29108
+  name: My Work Open Sprint
+  component:
+    name-code: EIC1008
+    label: Open the sprint
+    on-click: EALC27085
