@@ -735,7 +735,7 @@
 - name-code: "EAIP27045"
   name: "Company spaces"
   navigation:
-    section: "Portfolio"
+    section: "Company"
     label: "Company spaces"
     icon: team
     order: 170
@@ -766,10 +766,11 @@
 - name-code: "EAIP27047"
   name: "Cost of work"
   navigation:
-    section: "Strategy and product"
+    # Bottom of the rail (design 01 1.4), not in the Strategy group (23 Dec).
+    section: ""
     label: Cost of work
     icon: cost
-    order: 260
+    order: 300
   on-appear: "EALC27573"
   composition:
     name-code: "EIC1005"
@@ -1035,7 +1036,7 @@
 - name-code: EAIP27069
   name: Works with
   navigation:
-    section: "Portfolio"
+    section: "Company"
     label: Works with
     icon: link
     order: 175
@@ -1069,7 +1070,7 @@
 - name-code: EAIP27073
   name: Pilot Scorecard
   navigation:
-    section: "Portfolio"
+    section: "Company"
     label: Pilot scorecard
     icon: report
     order: 111
