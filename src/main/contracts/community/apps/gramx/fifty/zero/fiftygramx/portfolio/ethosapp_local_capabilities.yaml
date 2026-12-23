@@ -16989,3 +16989,259 @@
         target: EAIV28628
         values: ["Evo could not summarise: ", EAIV27613.eamvt28512.evo_reason, ". Write the summary below by hand."]
 
+- name-code: "EALC73080"
+  name: "Add role Owner"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27535, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27535
+          value: "owner"
+      else:
+        - command: "string-concat"
+          target: EAIV27535
+          values: [EAIV27535, ", ", "owner"]
+
+- name-code: "EALC73081"
+  name: "Add role Admin"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27535, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27535
+          value: "admin"
+      else:
+        - command: "string-concat"
+          target: EAIV27535
+          values: [EAIV27535, ", ", "admin"]
+
+- name-code: "EALC73082"
+  name: "Add role Release train engineer"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27535, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27535
+          value: "rte"
+      else:
+        - command: "string-concat"
+          target: EAIV27535
+          values: [EAIV27535, ", ", "rte"]
+
+- name-code: "EALC73083"
+  name: "Add role Lean portfolio manager"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27535, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27535
+          value: "lpm"
+      else:
+        - command: "string-concat"
+          target: EAIV27535
+          values: [EAIV27535, ", ", "lpm"]
+
+- name-code: "EALC73084"
+  name: "Add role Product manager"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27535, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27535
+          value: "pm"
+      else:
+        - command: "string-concat"
+          target: EAIV27535
+          values: [EAIV27535, ", ", "pm"]
+
+- name-code: "EALC73085"
+  name: "Add role Architect"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27535, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27535
+          value: "architect"
+      else:
+        - command: "string-concat"
+          target: EAIV27535
+          values: [EAIV27535, ", ", "architect"]
+
+- name-code: "EALC73086"
+  name: "Add role Business analyst"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27535, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27535
+          value: "ba"
+      else:
+        - command: "string-concat"
+          target: EAIV27535
+          values: [EAIV27535, ", ", "ba"]
+
+- name-code: "EALC73087"
+  name: "Add role Member"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27535, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27535
+          value: "member"
+      else:
+        - command: "string-concat"
+          target: EAIV27535
+          values: [EAIV27535, ", ", "member"]
+
+- name-code: "EALC73088"
+  name: "Add role Guest"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27535, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27535
+          value: "guest"
+      else:
+        - command: "string-concat"
+          target: EAIV27535
+          values: [EAIV27535, ", ", "guest"]
+
+- name-code: "EALC73089"
+  name: "Clear roles"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27535
+      value: ""
+
+- name-code: "EALC73090"
+  name: "Add level Epics"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27566, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27566
+          value: "epics"
+      else:
+        - command: "string-concat"
+          target: EAIV27566
+          values: [EAIV27566, ", ", "epics"]
+
+- name-code: "EALC73091"
+  name: "Add level PIs"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27566, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27566
+          value: "pis"
+      else:
+        - command: "string-concat"
+          target: EAIV27566
+          values: [EAIV27566, ", ", "pis"]
+
+- name-code: "EALC73092"
+  name: "Add level Themes"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27566, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27566
+          value: "themes"
+      else:
+        - command: "string-concat"
+          target: EAIV27566
+          values: [EAIV27566, ", ", "themes"]
+
+- name-code: "EALC73093"
+  name: "Add level Portfolios"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27566, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27566
+          value: "portfolios"
+      else:
+        - command: "string-concat"
+          target: EAIV27566
+          values: [EAIV27566, ", ", "portfolios"]
+
+- name-code: "EALC73094"
+  name: "Add level Capabilities"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27566, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27566
+          value: "capabilities"
+      else:
+        - command: "string-concat"
+          target: EAIV27566
+          values: [EAIV27566, ", ", "capabilities"]
+
+- name-code: "EALC73095"
+  name: "Add level Features"
+  context:
+    steps:
+    - command: "if"
+      condition: [EAIV27566, equals, ""]
+      then:
+        - command: "set"
+          target: EAIV27566
+          value: "features"
+      else:
+        - command: "string-concat"
+          target: EAIV27566
+          values: [EAIV27566, ", ", "features"]
+
+- name-code: "EALC73096"
+  name: "Clear levels"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27566
+      value: ""
+
+- name-code: "EALC73097"
+  name: "Levels: keep items hidden"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27567
+      value: "hide"
+
+- name-code: "EALC73098"
+  name: "Levels: move stories up"
+  context:
+    steps:
+    - command: "set"
+      target: EAIV27567
+      value: "move"
