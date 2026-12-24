@@ -4773,3 +4773,8 @@
   type: ELVT1021
   default: {}
 
+# The sprint the Sprint board shows; empty = the company's current sprint (24 Dec 2026).
+- name-code: EAIV31318
+  name: Board Sprint
+  type: ELVT1007
+  default: ''

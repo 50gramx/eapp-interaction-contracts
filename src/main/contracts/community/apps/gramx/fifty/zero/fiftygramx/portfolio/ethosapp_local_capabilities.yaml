@@ -1225,10 +1225,19 @@
     - command: set
       target: EAIV27063
       value: {}
+    # The board's own sprint (EAIV31318): the sprint page last opened, else the one the board shows.
+    # Empty, the operator answers with the company's current sprint. The item last opened is not sent:
+    # after a story was opened the board asked for that story as a sprint and was refused.
+    - command: if
+      condition: [EAIV27011.eamvt27023.level, equals, sprint]
+      then:
+        - command: set
+          target: EAIV31318
+          value: EAIV27011.eamvt27023.id
     - command: set-map-value
       target-map: EAIV27063
       key: EAMVT27039
-      value: EAIV27010
+      value: EAIV31318
     - command: mesh-invoke
       error-to: EAIV27046
       continues: true
@@ -1236,9 +1245,18 @@
       - command: set
         target: EAIV27064
         value: {}
+      - command: set
+        target: EAIV31318
+        value: ""
       capability: EAMC27017
       request: EAIV27063
       assign-to: EAIV27064
+    - command: if
+      condition: [EAIV27064.eamvt27076, not-equals, ""]
+      then:
+        - command: set
+          target: EAIV31318
+          value: EAIV27064.eamvt27076
     - command: mesh-invoke
       error-to: EAIV27046
       continues: true
@@ -1268,6 +1286,10 @@
     - command: set
       target: EAIV27046
       value: ""
+    # The new story goes under the sprint on the board.
+    - command: set
+      target: EAIV27024
+      value: EAIV31318
     - command: call
       capability: EALC27067
     - command: if
@@ -14891,9 +14913,12 @@
       capability: EAMC27216
       request: EAIV31201
       assign-to: EAIV31202
+    - command: set
+      target: EAIV31318
+      value: ""
     - command: open-page
-      page: EAIP27001
-      title: Portfolio
+      page: EAIP27006
+      title: Sprint board
 
 - name-code: EALC31203
   name: Accept Draft
@@ -14933,9 +14958,12 @@
       capability: EAMC27215
       request: EAIV31201
       assign-to: EAIV31202
+    - command: set
+      target: EAIV31318
+      value: ""
     - command: open-page
-      page: EAIP27001
-      title: Portfolio
+      page: EAIP27006
+      title: Sprint board
 
 # Accept all: every story of the draft is accepted (the operator reads picks "all"), with the same
 # accept as Accept Draft (EALC31203), so the person sees one path to the board.

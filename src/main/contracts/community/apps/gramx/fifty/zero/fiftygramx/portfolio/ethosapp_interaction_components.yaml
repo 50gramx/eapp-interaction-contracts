@@ -8277,7 +8277,7 @@
   name: "Ask Evo Note"
   component:
     name-code: "EIC1020"
-    text: "Evo's chat opens with this search as the goal. The person sends it there."
+    text: "Opens Evo's chat with this search as your question. Press Send there."
     variant: "body01"
 
 # Release 26, backlog: Plan with Evo opens Evo's chat (the backlog is not carried yet).
@@ -8292,7 +8292,7 @@
   name: "Plan With Evo Note"
   component:
     name-code: "EIC1020"
-    text: "Evo's chat opens with the backlog's size as context. The person sends the goal there."
+    text: "Opens Evo's chat. Tell Evo your goal there and it plans the next sprint with you."
     variant: "body01"
 - name-code: "EAIC28043"
   name: "Save View Name Field"
