@@ -176,16 +176,15 @@
 - name-code: EAIC27051
   name: Gate Open
   component:
-    name-code: EIC1031
-    value: EAIV27045.eamvt27027
-    label: Work may start
-    status: neutral
+    name-code: EIC1020
+    text: Yes, work can start.
+    variant: body01
 
 - name-code: EAIC27052
   name: Gate Why
   component:
     name-code: EIC1020
-    text: EAIV27045.eamvt27028
+    text: EAIV27045.eamvt72050
     variant: body01
 
 - name-code: EAIC27060
@@ -9928,7 +9927,7 @@
   name: Run State
   component:
     name-code: EIC1020
-    text: EAIV27610.eamvt28500.state
+    text: EAIV27610.eamvt28500.state_name
     variant: body01
     color: on-surface-subtle
 
@@ -9936,7 +9935,7 @@
   name: Run Operator
   component:
     name-code: EIC1020
-    text: EAIV27610.eamvt28500.operator
+    text: EAIV27610.eamvt28500.owner_name
     variant: body01
     color: on-surface-subtle
 
@@ -9952,7 +9951,7 @@
   name: Run Committed At
   component:
     name-code: EIC1020
-    text: EAIV27610.eamvt28500.committed_at
+    text: EAIV27610.eamvt28500.committed_says
     variant: body01
     color: on-surface-subtle
 

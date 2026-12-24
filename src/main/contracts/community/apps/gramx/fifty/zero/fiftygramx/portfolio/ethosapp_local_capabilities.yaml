@@ -11743,6 +11743,28 @@
           - command: set
             target: EAIV27565
             value: EAIV73143
+      # Sign-in methods: the saved value, unless the person already typed one.
+      - command: get-map-value
+        target-map: EAIV27552
+        key: eamvt72048
+        assign-to: EAIV73143
+      - command: if
+        condition: [EAIV27568, equals, ""]
+        then:
+          - command: set
+            target: EAIV27568
+            value: EAIV73143
+      # Session length: the saved value, unless the person already typed one.
+      - command: get-map-value
+        target-map: EAIV27552
+        key: eamvt72049
+        assign-to: EAIV73143
+      - command: if
+        condition: [EAIV27569, equals, ""]
+        then:
+          - command: set
+            target: EAIV27569
+            value: EAIV73143
       - command: set
         target: EAIV73142
         value: ""

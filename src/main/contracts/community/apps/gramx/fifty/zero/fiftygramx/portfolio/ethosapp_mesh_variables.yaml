@@ -182,6 +182,11 @@
       name: why
       type: ELVT1007
       default: ""
+    # The same for a person: plain words, empty when work can start (operator 81).
+    - name-code: EAMVT72050
+      name: says
+      type: ELVT1007
+      default: ""
 
 # EAMV27009 - Plan Epic Request: owners: JSON {story_id: {operator, run} | {reason}}; empty asks what is left to plan.
 - name-code: EAMV27009
@@ -6181,6 +6186,15 @@
       name: agent_rules
       type: EAMV72044
       repeated: true
+    # The saved sign-in methods and session length; empty until saved (operator 81).
+    - name-code: EAMVT72048
+      name: sign_in
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72049
+      name: session_days
+      type: ELVT1007
+      default: ""
 
 - name-code: "EAMV27349"
   name: "Levels Set Request"
