@@ -1529,7 +1529,7 @@
       value: ""
     - command: get-map-value
       target-map: EAIV27068
-      key: EAMVT28811
+      key: eamvt28811
       assign-to: EAIV73202
     - command: get-map-value
       target-map: EAIV73202

@@ -883,7 +883,7 @@
     name-code: EIC1026
     source: EAIV27068.eamvt27004
     title-field: title
-    subtitle-field: status
+    subtitle-field: state_label
     trailing-text-field: sprint_title
     on-item-tap: EALC27010
     empty-message: Nothing assigned to you. Pick something from the sprint, or ask your release train engineer.
