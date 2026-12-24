@@ -1320,6 +1320,10 @@
       target-map: EAIV27063
       key: EAMVT27039
       value: EAIV31318
+    - command: set-map-value
+      target-map: EAIV27063
+      key: EAMVT72043
+      value: EAIV27050.uid
     - command: mesh-invoke
       error-to: EAIV27046
       continues: true

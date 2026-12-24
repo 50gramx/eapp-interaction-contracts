@@ -251,6 +251,11 @@
       name: sprint
       type: ELVT1007
       default: ""
+    # Who is asking, so the board says "You" on their own stories (operator 78).
+    - name-code: EAMVT72043
+      name: by
+      type: ELVT1007
+      default: ""
 
 # EAMV27012 - Sprint Committed: or error: which stories have no commitment.
 - name-code: EAMV27012
