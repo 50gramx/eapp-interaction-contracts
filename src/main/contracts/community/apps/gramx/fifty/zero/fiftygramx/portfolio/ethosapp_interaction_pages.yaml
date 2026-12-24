@@ -1087,6 +1087,7 @@
     name-code: EIC1005
     children-components:
     - EAIT31203
+    - EAIT73076
 
 - name-code: EAIP27073
   name: Pilot Scorecard

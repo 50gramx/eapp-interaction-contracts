@@ -2576,6 +2576,18 @@
     # Evo's summary, or why it could not draft (the words are kept; Start empty is below).
     - EAIC28708
     - EAIC31201
+    - EAIC28715
+
+# Only when there is a draft to review (25 Dec 2026: the edit, accept and reject parts stood there with no draft).
+- name-code: EAIT73076
+  name: Draft To Review
+  about: "Evo's draft, to edit, accept or reject"
+  conditions:
+  - name-code: EAIV31202.eamvt28613
+    value: review
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC28711
     - EAIC31310
     - EAIC31311
@@ -2590,7 +2602,6 @@
     - EAIC31306
     - EAIC31308
     - EAIC31309
-    - EAIC28715
 
 - name-code: EAIT31204
   name: Pilot Scorecard
