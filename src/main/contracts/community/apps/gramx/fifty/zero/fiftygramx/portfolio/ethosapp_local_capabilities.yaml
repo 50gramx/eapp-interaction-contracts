@@ -15428,7 +15428,7 @@
       condition: [EAIV31213.eamvt28613, not-equals, "review"]
       then:
       - command: notify
-        text: "Evo is still drafting. Check again in a minute."
+        text: EAIV31213.eamvt28614
     - command: open-page
       page: EAIP27072
       title: Check Evo's draft
@@ -15494,6 +15494,11 @@
       target-map: EAIV31202
       key: eamvt28613
       value: EAIV31213.eamvt28613
+    # Where the draft stands, in the operator's words: still drafting, a question, or why there is none.
+    - command: set-map-value
+      target-map: EAIV31202
+      key: eamvt28614
+      value: EAIV31213.eamvt28614
     - command: set-map-value
       target-map: EAIV31202
       key: eamvt28621
@@ -15519,7 +15524,7 @@
         text: "Evo's draft is here. Nothing is saved until you accept it."
       else:
       - command: notify
-        text: "Evo is still drafting. Check again in a minute."
+        text: EAIV31213.eamvt28614
 
 # Draft my board hands the scope session to Evo in the company room. Evo plans it, the Portfolio
 # specialist keeps the draft on the session (portfolio.scope.evo, mode propose), and the person
