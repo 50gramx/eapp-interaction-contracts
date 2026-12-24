@@ -10095,15 +10095,13 @@
     name-code: EIC1020
     text: EAIV27613.eamvt28512.title
     variant: label01
-    color: on-surface-subtle
 
 - name-code: EAIC28312
   name: Ceremony Kind
   component:
     name-code: EIC1020
-    text: EAIV27613.eamvt28512.kind
+    text: EAIV27613.eamvt28512.kind_name
     variant: body01
-    color: on-surface-subtle
 
 - name-code: EAIC28313
   name: Ceremony When
@@ -10111,15 +10109,13 @@
     name-code: EIC1020
     text: EAIV27613.eamvt28512.when
     variant: body01
-    color: on-surface-subtle
 
 - name-code: EAIC28314
   name: Ceremony Host
   component:
     name-code: EIC1020
-    text: EAIV27613.eamvt28512.host
+    text: EAIV27613.eamvt28512.host_name
     variant: body01
-    color: on-surface-subtle
 
 - name-code: EAIC28315
   name: Ceremony Status
@@ -10127,7 +10123,6 @@
     name-code: EIC1020
     text: EAIV27613.eamvt28512.status
     variant: body01
-    color: on-surface-subtle
 
 - name-code: EAIC28316
   name: Ceremony Room
@@ -13047,7 +13042,7 @@
     name-code: EIC1026
     source: EAIV27613.eamvt28512.notes_log
     title-field: text
-    subtitle-field: by
+    subtitle-field: by_name
     empty-message: 'No notes yet. Write one below; it is kept as you save it.'
 
 - name-code: EAIC28672
