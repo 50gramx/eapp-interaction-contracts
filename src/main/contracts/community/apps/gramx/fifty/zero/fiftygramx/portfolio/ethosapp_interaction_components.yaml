@@ -8468,8 +8468,14 @@
   name: "Backlog Hint"
   component:
     name-code: "EIC1020"
-    text: "Tap a story to move it to the top. Tap a sprint to select it, then commit it."
+    text: "Tap a story to open it. Tap a sprint to select it, then commit it."
     variant: "body01"
+- name-code: "EAIC31321"
+  name: "Button Story To Top"
+  component:
+    name-code: "EIC1008"
+    label: "Move to the top of the backlog"
+    on-click: "EALC31321"
 - name-code: "EAIC31318"
   name: "Button Add Backlog Story"
   component:
@@ -8689,7 +8695,7 @@
   name: "Roles Guide"
   component:
     name-code: "EIC1020"
-    text: "Only an owner or an admin sets roles. The roles are owner, admin, rte, lpm, pm, architect, ba, member, guest and the business roles exec, finance, cto, marketing, sales, cs, research and bo."
+    text: "Only an owner or an admin sets roles. Type them as shown: owner, admin, rte (release train engineer), lpm (lean portfolio manager), pm (product manager), architect, ba (business analyst), member, guest, exec, finance, cto, marketing, sales, cs (customer success), research (research and design) and bo (business owner)."
     variant: "body01"
 
 - name-code: "EAIC28091"

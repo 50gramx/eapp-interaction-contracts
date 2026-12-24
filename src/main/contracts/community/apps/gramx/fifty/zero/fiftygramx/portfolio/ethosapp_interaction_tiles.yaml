@@ -33,6 +33,17 @@
     - EAIC27030
     - EAIC27031
 
+- name-code: EAIT31321
+  name: Story Actions
+  about: What can be done with one story from its page
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31321
+
 - name-code: EAIT27004
   name: Sprint Actions
   conditions:
