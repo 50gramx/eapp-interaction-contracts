@@ -40,11 +40,14 @@
     - command: set
       target: EAIV27010
       value: id
-    - command: call
-      capability: EALC27011
+    # The page reads the item when it appears (EALC27011). Reading it here first left the tap without
+    # any sign for up to half a minute (24 Dec 2026). The last item's answer must not show meanwhile.
+    - command: set
+      target: EAIV27011
+      value: {}
     - command: open-page
       page: EAIP27002
-      title: EAIV27011.eamvt27023.title
+      title: Item
 - name-code: EALC73099
   name: Open Inbox Item
   context:
@@ -54,11 +57,14 @@
     - command: set
       target: EAIV27010
       value: id
-    - command: call
-      capability: EALC27011
+    # The page reads the item when it appears (EALC27011). Reading it here first left the tap without
+    # any sign for up to half a minute (24 Dec 2026). The last item's answer must not show meanwhile.
+    - command: set
+      target: EAIV27011
+      value: {}
     - command: open-page
       page: EAIP27002
-      title: EAIV27011.eamvt27023.title
+      title: Item
 
 - name-code: EALC27011
   name: Reload Item
@@ -1383,11 +1389,14 @@
     - command: set
       target: EAIV27010
       value: EAIV29130.id
-    - command: call
-      capability: EALC27011
+    # The page reads the item when it appears (EALC27011). Reading it here first left the tap without
+    # any sign for up to half a minute (24 Dec 2026). The last item's answer must not show meanwhile.
+    - command: set
+      target: EAIV27011
+      value: {}
     - command: open-page
       page: EAIP27002
-      title: EAIV27011.eamvt27023.title
+      title: EAIV29130.title
 
 # Board move (drop, menu or keys). Done is never a board move: a person accepts it on the item page.
 # Committed and planned both move to To do (the operator's move columns). The operator's refusal

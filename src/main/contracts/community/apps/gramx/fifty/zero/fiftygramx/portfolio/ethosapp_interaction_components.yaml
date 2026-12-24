@@ -13315,7 +13315,7 @@
   name: "Level Epics"
   component:
     name-code: EIC1008
-    label: "Turn on Epics"
+    label: "Epics"
     on-click: EALC73090
     selected-source: EAIV73120
     selected-value: "yes"
@@ -13324,7 +13324,7 @@
   name: "Level PIs"
   component:
     name-code: EIC1008
-    label: "Turn on PIs"
+    label: "PIs"
     on-click: EALC73091
     selected-source: EAIV73121
     selected-value: "yes"
@@ -13333,7 +13333,7 @@
   name: "Level Themes"
   component:
     name-code: EIC1008
-    label: "Turn on Themes"
+    label: "Themes"
     on-click: EALC73092
     selected-source: EAIV73122
     selected-value: "yes"
@@ -13342,7 +13342,7 @@
   name: "Level Portfolios"
   component:
     name-code: EIC1008
-    label: "Turn on Portfolios"
+    label: "Portfolios"
     on-click: EALC73093
     selected-source: EAIV73123
     selected-value: "yes"
@@ -13351,7 +13351,7 @@
   name: "Level Capabilities"
   component:
     name-code: EIC1008
-    label: "Turn on Capabilities"
+    label: "Capabilities"
     on-click: EALC73094
     selected-source: EAIV73124
     selected-value: "yes"
@@ -13360,7 +13360,7 @@
   name: "Level Features"
   component:
     name-code: EIC1008
-    label: "Turn on Features"
+    label: "Features"
     on-click: EALC73095
     selected-source: EAIV73125
     selected-value: "yes"
