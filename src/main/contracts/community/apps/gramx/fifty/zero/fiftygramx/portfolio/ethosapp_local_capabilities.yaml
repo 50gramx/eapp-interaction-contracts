@@ -15274,6 +15274,7 @@
     - n: ELVT1007
     - title: ELVT1007
     - estimate: ELVT1007
+    - checks: ELVT1007
     steps:
     - command: set
       target: EAIV31310
@@ -15289,7 +15290,7 @@
       value: ""
     - command: set
       target: EAIV31314
-      value: "Change the title, the estimate or the acceptance statements, then Save edit."
+      value: checks
 
 # Review page: save the edit of one story. Nothing is saved to the board until Accept.
 - name-code: EALC31302
@@ -15499,6 +15500,10 @@
       target-map: EAIV31202
       key: eamvt28614
       value: EAIV31213.eamvt28614
+    - command: set-map-value
+      target-map: EAIV31202
+      key: eamvt28622
+      value: EAIV31213.eamvt28622
     - command: set-map-value
       target-map: EAIV31202
       key: eamvt28621

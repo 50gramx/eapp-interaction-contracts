@@ -11723,7 +11723,7 @@
     name-code: EIC1026
     source: EAIV31202.eamvt28621
     title-field: title
-    subtitle-field: estimate
+    subtitle-field: line
     trailing-text-field: edit_mark
     on-item-tap: EALC31303
     empty-message: No stories from Evo here yet. A draft takes a few minutes; then tap Check again.
