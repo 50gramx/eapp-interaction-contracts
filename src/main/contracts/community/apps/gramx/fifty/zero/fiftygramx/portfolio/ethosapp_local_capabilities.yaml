@@ -17839,6 +17839,23 @@
       capability: EAMC27230
       request: EAIV28625
       assign-to: EAIV28626
+    # A refusal is an answer, not a failed call: a ceremony still to come, not its host, nothing written.
+    # Unread, it sent Evo an empty prompt and Evo greeted the person instead (25 Dec 2026).
+    - command: set
+      target: EAIV27615
+      value: EAIV28626.eamvt72052
+    - command: if
+      condition: [EAIV27615, not-equals, ""]
+      then:
+      - command: set
+        target: EAIV28628
+        value: EAIV27615
+      - command: notify
+        kind: failure
+        text: EAIV27615
+      - command: require
+        condition: [EAIV27615, equals, ""]
+        message: "Evo was not asked. The reason is under the button."
     # Evo's prompt (from the operator) names the door it records its summary on; nobody copies anything.
     - command: string-concat
       target: EAIV28627

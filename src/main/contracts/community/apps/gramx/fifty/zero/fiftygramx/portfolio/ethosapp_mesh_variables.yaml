@@ -8531,6 +8531,10 @@
       name: status
       type: ELVT1007
       default: ""
+    - name-code: EAMVT72052
+      name: error
+      type: ELVT1007
+      default: ""
 # EAMV27435 - Ceremony Cancel Request (release 44, the Evo contracts agent's codes are EAMC27229-27231 / EAMV27408-27412; these follow main)
 - name-code: EAMV27435
   name: Ceremony Cancel Request
