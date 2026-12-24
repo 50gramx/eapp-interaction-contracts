@@ -35,7 +35,7 @@ const COMMANDS = new Set([
   'string-replace', 'string-substring', 'string-length', 'list-append', 'list-remove',
   'list-get', 'list-length', 'return', 'platform-invoke', 'platform-subscribe', 'mesh-invoke',
   'mesh-subscribe', 'list-filter', 'list-sort', 'open-page', 'close-page', 'confirm', 'copy',
-  'notify',
+  'notify', 'together',
 ]);
 
 const FEEDBACK_VALUES = {
@@ -100,6 +100,9 @@ function walkCommands(node, code, problems) {
     }
     if (cmd === 'mesh-invoke' && node['error-to'] !== undefined && !Array.isArray(node['on-error'])) {
       add('error-to-on-error', `mesh-invoke ${node.capability ?? ''} sets error-to but has no on-error block`);
+    }
+    if (cmd === 'together' && !(Array.isArray(node.steps) && node.steps.length > 1 && node.steps.every((s) => s?.command === 'call'))) {
+      add('together-calls', 'together needs two or more steps, each a call');
     }
     if (cmd === 'call' && node['on-failure'] !== undefined && String(node['on-failure']) !== 'continue') {
       add('call-on-failure', `call ${node.capability ?? ''} on-failure is "${node['on-failure']}"; only continue`);

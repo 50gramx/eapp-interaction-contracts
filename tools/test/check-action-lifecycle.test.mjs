@@ -115,3 +115,10 @@ test('an answer read by name is refused; by code, a free-form map and another ap
   const tile = [{ 'name-code': 'EAIT1', conditions: [{ 'name-code': 'EAIV1.tell_user', value: true }] }];
   assert.equal(lintAnswerKeysOfApp([mesh, steps('eamvt3'), tile]).length, 1);
 });
+
+test('together runs calls only, two or more (together-calls)', () => {
+  const call = (c) => `      - command: call\n        capability: ${c}\n`;
+  assert.deepEqual(rules(entry(`    - command: together\n      steps:\n${call('EALC1')}${call('EALC2')}`)), []);
+  assert.deepEqual(rules(entry(`    - command: together\n      steps:\n${call('EALC1')}`)), ['together-calls']);
+  assert.deepEqual(rules(entry(`    - command: together\n      steps:\n${call('EALC1')}      - command: copy\n        value: x\n`)), ['together-calls']);
+});

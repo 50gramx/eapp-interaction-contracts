@@ -11105,12 +11105,13 @@
         capability: "EAMC27150"
         request: "EAIV27528"
         assign-to: "EAIV27529"
-      - command: "call"
-        capability: "EALC31204"
-      - command: "call"
-        capability: "EALC27905"
-      - command: "call"
-        capability: "EALC28830"
+      # The page's first read is in; the rest do not need each other.
+      - command: together
+        steps:
+        - command: call
+          capability: EALC73234
+        - command: call
+          capability: EALC28830
 
 # Release 23, roles.
 - name-code: "EALC27551"
@@ -16745,6 +16746,18 @@
   name: Load Home lists
   context:
     steps:
+    # Two rows of reads at a time: none uses another's variables, and nine at once is too many
+    # for one gram to answer in time.
+    - command: together
+      steps:
+      - command: call
+        capability: EALC73232
+      - command: call
+        capability: EALC73233
+- name-code: EALC73232
+  name: Load Home lists, first half
+  context:
+    steps:
     - command: call
       capability: EALC28821
     - command: call
@@ -16753,6 +16766,10 @@
       capability: EALC28823
     - command: call
       capability: EALC28824
+- name-code: EALC73233
+  name: Load Home lists, second half
+  context:
+    steps:
     - command: call
       capability: EALC28825
     - command: call
@@ -16763,6 +16780,14 @@
       capability: EALC28828
     - command: call
       capability: EALC28829
+- name-code: EALC73234
+  name: Load Home scorecards
+  context:
+    steps:
+    - command: call
+      capability: EALC31204
+    - command: call
+      capability: EALC27905
 
 
 # Terms and install status (12 Dec). Reads the company the person works in: which company, whether
