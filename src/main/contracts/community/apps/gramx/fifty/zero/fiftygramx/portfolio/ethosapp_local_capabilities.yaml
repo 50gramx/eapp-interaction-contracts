@@ -17876,10 +17876,20 @@
       on-done:
       - command: call
         capability: EALC28623
+      # A closed link does not stop Evo (the front door ends a long call; 25 Dec 2026: the page said Evo had
+      # failed after a minute). The ceremony is read again, and the page says where the summary stands.
       on-error:
-      - command: notify
-        kind: failure
-        text: "Evo could not finish the summary. Write it by hand below, or ask again."
+      - command: set
+        target: EAIV28633
+        value: ""
+      - command: call
+        capability: EALC28623
+      - command: if
+        condition: [EAIV28633, equals, "asking"]
+        then:
+        - command: set
+          target: EAIV28628
+          value: "Evo is still working on the summary. Tap Check Evo's summary in a few minutes, or write it below by hand."
       - command: return
 
 - name-code: EALC28623
