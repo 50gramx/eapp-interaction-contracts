@@ -74,6 +74,7 @@
     - EAIC27060
     - EAIC27061
     - EAIC27062
+    - EAIC27064
 
 - name-code: EAIT27011
   name: Create Under None
@@ -160,11 +161,16 @@
 
 - name-code: EAIT27020
   name: New Item Result
+  # Shown once an item was made (its id is in the answer); a failure shows under the fields.
+  conditions:
+  - name-code: EAIV27031.eamvt27015
+    not: ""
+  - name-code: EAIV27031.eamvt27015
+    not: null
   composition:
     name-code: EIC1005
     children-components:
     - EAIC27063
-    - EAIC27064
     - EAIC73220
     - EAIC73221
     - EAIC27065
@@ -1608,6 +1614,7 @@
     - "EAIC28034"
     - "EAIC28035"
     - "EAIC28036"
+    - "EAIC31318"
     - "EAIC28061"
     - "EAIC28063"
     - "EAIC28170"

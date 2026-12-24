@@ -8470,6 +8470,12 @@
     name-code: "EIC1020"
     text: "Tap a story to move it to the top. Tap a sprint to select it, then commit it."
     variant: "body01"
+- name-code: "EAIC31318"
+  name: "Button Add Backlog Story"
+  component:
+    name-code: "EIC1006"
+    label: "Add a story"
+    on-click: "EALC31319"
 - name-code: "EAIC28063"
   name: "Button Commit Selected Backlog Sprint"
   component:

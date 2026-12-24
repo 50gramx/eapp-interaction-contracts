@@ -164,6 +164,74 @@
     - command: open-page
       page: EAIP27003
       title: New theme
+# The header's plus: most new items are stories, so it adds one to the sprint on the board. With no
+# sprint yet it starts at the top, with a theme.
+- name-code: EALC31318
+  name: New
+  context:
+    steps:
+    - command: if
+      condition: [EAIV31318, equals, ""]
+      then:
+        - command: call
+          capability: EALC27020
+        - command: return
+    - command: set
+      target: EAIV27024
+      value: EAIV31318
+    - command: call
+      capability: EALC31320
+# Add a story from the backlog: into the sprint selected there, else the first upcoming one.
+- name-code: EALC31319
+  name: Add Backlog Story
+  context:
+    steps:
+    - command: set
+      target: EAIV27024
+      value: ""
+    - command: if
+      condition: [EAIV27517, equals, sprint]
+      then:
+        - command: set
+          target: EAIV27024
+          value: EAIV27516
+    - command: if
+      condition: [EAIV27024, equals, ""]
+      then:
+        - command: set
+          target: EAIV27671
+          value: EAIV27501.eamvt28185
+        - command: list-length
+          source: EAIV27671
+          assign-to: EAIV27670
+        - command: if
+          condition: [EAIV27670, equals, 0]
+          then:
+            - command: notify
+              text: "A story goes into a sprint, and there is no upcoming one yet. Tell Evo about a project on Home to make one."
+            - command: return
+        - command: list-get
+          source: EAIV27671
+          index: 0
+          assign-to: EAIV31319
+        - command: set
+          target: EAIV27024
+          value: EAIV31319.eamvt28178
+    - command: call
+      capability: EALC31320
+- name-code: EALC31320
+  name: Open New Story
+  context:
+    steps:
+    - command: set
+      target: EAIV27023
+      value: sprint
+    - command: set
+      target: EAIV27031
+      value: {}
+    - command: open-page
+      page: EAIP27003
+      title: New story
 - name-code: EALC27021
   name: Add Inside
   context:
