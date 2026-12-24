@@ -744,7 +744,7 @@
     - {value: cancelled, label: Cancelled}
     key-field: id
     title-field: title
-    person-field: owner
+    person-field: owner_name
     estimate-field: estimate
     tap-action: EALC28931
     tap-target: EAIV29130
