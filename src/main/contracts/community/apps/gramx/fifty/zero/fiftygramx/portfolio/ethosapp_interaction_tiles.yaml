@@ -1929,6 +1929,8 @@
     name-code: "EIC1005"
     children-components:
     - "EAIC28129"
+    - EAIC73223
+    - EAIC73222
     - "EAIC28130"
     - "EAIC73075"
     - "EAIC73076"
@@ -1944,6 +1946,7 @@
     name-code: "EIC1005"
     children-components:
     - "EAIC28134"
+    - EAIC73224
     - "EAIC28135"
     - "EAIC28136"
     - "EAIC28137"

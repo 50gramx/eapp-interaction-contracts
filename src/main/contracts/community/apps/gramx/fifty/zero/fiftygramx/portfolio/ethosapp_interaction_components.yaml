@@ -1546,7 +1546,7 @@
   name: Implementing Note
   component:
     name-code: EIC1020
-    text: How many stories can be in Implementing at once. Going over it still works, with a reason.
+    text: How many epics can be in Implementing at once. Going over it still works, with a reason.
     variant: body01
     color: on-surface-subtle
 
@@ -13423,3 +13423,30 @@
     name-code: "EIC1009"
     label: "When items sit on a level turned off: hide or move"
     text-bind: "EAIV27567"
+
+# The rules a company saved (operator 79): the form took a rule and never showed it again.
+- name-code: EAIC73222
+  name: Saved Document Rules
+  component:
+    name-code: EIC1026
+    source: EAIV27552.eamvt72044
+    title-field: title
+    subtitle-field: says
+    empty-message: "No rule saved yet."
+
+- name-code: EAIC73223
+  name: Saved Document Rules Note
+  component:
+    name-code: EIC1020
+    text: "Rules are kept here. Documents do not ask for approval yet."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC73224
+  name: Saved Agent Permissions
+  component:
+    name-code: EIC1026
+    source: EAIV27552.eamvt72045
+    title-field: title
+    subtitle-field: says
+    empty-message: "No permission saved yet."

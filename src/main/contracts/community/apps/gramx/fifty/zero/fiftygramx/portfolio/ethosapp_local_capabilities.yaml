@@ -11981,6 +11981,8 @@
         assign-to: "EAIV27559"
       - command: "notify"
         text: "Approval rule saved."
+      - command: "call"
+        capability: EALC73231
 - name-code: "EALC27571"
   name: "Save agent permission"
   context:
@@ -12013,6 +12015,10 @@
         capability: "EAMC27164"
         request: "EAIV27560"
         assign-to: "EAIV27561"
+      - command: "notify"
+        text: "Agent permission saved."
+      - command: "call"
+        capability: EALC73231
 - name-code: "EALC27572"
   name: "Open settings sections"
   context:
@@ -18446,3 +18452,25 @@
           target: EAIV73130
           values: ["Chosen: ", EAIV73130]
 
+# After a rule or a permission is saved: read the saved ones again. The form and the level
+# choices the person has not saved yet stay as they are.
+- name-code: EALC73231
+  name: Read saved rules again
+  context:
+    steps:
+    - command: set
+      target: EAIV27562
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27562
+      key: eamvt28321
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27158
+      request: EAIV27562
+      assign-to: EAIV27552

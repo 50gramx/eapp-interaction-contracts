@@ -6172,6 +6172,15 @@
       name: levels_flags_ready
       type: ELVT1002
       default: false
+    # What the company saved for its documents and its agents (operator 79).
+    - name-code: EAMVT72044
+      name: document_rules
+      type: EAMV72044
+      repeated: true
+    - name-code: EAMVT72045
+      name: agent_rules
+      type: EAMV72044
+      repeated: true
 
 - name-code: "EAMV27349"
   name: "Levels Set Request"
@@ -8707,3 +8716,18 @@
   type: ELVT1021
   modelled: true
   properties: []
+
+# EAMV72044 - Saved Rule: one rule the company saved, for a kind of document or an agent (operator 79).
+- name-code: EAMV72044
+  name: Saved Rule
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72046
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72047
+      name: says
+      type: ELVT1007
+      default: ""
