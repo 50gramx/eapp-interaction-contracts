@@ -11727,7 +11727,7 @@
     subtitle-field: estimate
     trailing-text-field: edit_mark
     on-item-tap: EALC31303
-    empty-message: Evo has not proposed stories yet.
+    empty-message: No stories from Evo here yet. A draft takes a few minutes; then tap Check again.
 
 - name-code: EAIC31311
   name: Edit Result Text
@@ -11832,7 +11832,7 @@
     source: EAIV31202.eamvt28621
     title-field: title
     subtitle-field: estimate
-    empty-message: Evo has not proposed stories yet.
+    empty-message: No stories from Evo here yet. A draft takes a few minutes; then tap Check again.
 
 - name-code: EAIC28711
   name: Backlog Count
