@@ -11388,6 +11388,7 @@
     steps:
       - command: "open-page"
         page: "EAIP27044"
+        title: "Roles and permissions"
 
 # Release 24, getting in.
 - name-code: "EALC27559"
@@ -15377,51 +15378,56 @@
       - command: set
         target: EAIV31211
         value: EAIV31202.eamvt28618.id
-    - command: if
-      condition: [EAIV31211, not-equals, ""]
-      then:
-      - command: set-map-value
-        target-map: EAIV31201
-        key: EAMVT28601
-        value: EAIV27050.uid
-      - command: set-map-value
-        target-map: EAIV31201
-        key: EAMVT31166
-        value: EAIV27126.eamvt27182.gramx
-      - command: set-map-value
-        target-map: EAIV31201
-        key: EAMVT28602
-        value: EAIV31211
-      - command: mesh-invoke
-        error-to: EAIV27046
-        on-error:
+    # The app keeps the id in memory only. After a reload it is empty, and the gram answers with the
+    # person's newest open draft; with none, the id stays empty and the button that asked says so.
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28601
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT31166
+      value: EAIV27126.eamvt27182.gramx
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28602
+      value: EAIV31211
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: if
+        condition: [EAIV31211, not-equals, ""]
+        then:
         - command: notify
           text: EAIV27046
-        - command: return
-        capability: EAMC27214
-        request: EAIV31201
-        assign-to: EAIV31213
-      - command: set
-        target: EAIV31214
-        value: EAIV31213.eamvt28618
-      - command: set
-        target: EAIV31215
-        value: EAIV31214.proposal
-      - command: set
-        target: EAIV31317
-        value: EAIV31215.kept_count
-      - command: set-map-value
-        target-map: EAIV31202
-        key: eamvt28618
-        value: EAIV31214
-      - command: set-map-value
-        target-map: EAIV31202
-        key: eamvt28613
-        value: EAIV31213.eamvt28613
-      - command: set-map-value
-        target-map: EAIV31202
-        key: eamvt28621
-        value: EAIV31215.stories
+      - command: return
+      capability: EAMC27214
+      request: EAIV31201
+      assign-to: EAIV31213
+    - command: set
+      target: EAIV31214
+      value: EAIV31213.eamvt28618
+    - command: set
+      target: EAIV31211
+      value: EAIV31214.id
+    - command: set
+      target: EAIV31215
+      value: EAIV31214.proposal
+    - command: set
+      target: EAIV31317
+      value: EAIV31215.kept_count
+    - command: set-map-value
+      target-map: EAIV31202
+      key: eamvt28618
+      value: EAIV31214
+    - command: set-map-value
+      target-map: EAIV31202
+      key: eamvt28613
+      value: EAIV31213.eamvt28613
+    - command: set-map-value
+      target-map: EAIV31202
+      key: eamvt28621
+      value: EAIV31215.stories
 
 # Review page button: read the draft again and say where it stands.
 - name-code: EALC31307
