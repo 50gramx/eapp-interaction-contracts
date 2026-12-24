@@ -17705,6 +17705,10 @@
     - command: set
       target: EAIV28633
       value: EAIV27613.eamvt28512.evo_status
+    # Whatever the status, the button answers: no summary yet unless Evo proposed one or said it cannot.
+    - command: set
+      target: EAIV28628
+      value: "There is no summary from Evo yet. Your notes are kept. Check again in a minute, or write the summary below by hand."
     # Proposed: the edit fields take Evo's summary, decisions, risks and actions; a person changes them, then saves.
     - command: if
       condition: [EAIV28633, equals, "proposed"]
@@ -17724,13 +17728,6 @@
       - command: set
         target: EAIV28628
         value: "Evo's summary is in the edit fields below. Change it, leave out what you do not want, then Save summary. Nothing is a decision until you Publish."
-    # Still asking: Evo has not answered. The page says so and offers writing the summary by hand.
-    - command: if
-      condition: [EAIV28633, equals, "asking"]
-      then:
-      - command: set
-        target: EAIV28628
-        value: "Evo has not answered yet. Your notes are kept. Write the summary below by hand, or Ask Evo to summarise again."
     - command: if
       condition: [EAIV28633, equals, "cannot"]
       then:
