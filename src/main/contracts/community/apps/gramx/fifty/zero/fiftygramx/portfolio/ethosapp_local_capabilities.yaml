@@ -1451,7 +1451,7 @@
       assign-to: EAIV31101
     - command: get-map-value
       target-map: EAIV31101
-      key: tell_user
+      key: eamvt28586
       assign-to: EAIV31105
     - command: notify
       text: EAIV31105
@@ -11123,10 +11123,7 @@
         target-map: "EAIV27530"
         key: "eamvt28266"
         value: "EAIV27050.uid"
-      - command: "set-map-value"
-        target-map: "EAIV27530"
-        key: "eamvt28267"
-        value: "EAIV27050.uid"
+      # No person named: the answer is for the person the gram verified.
       - command: "mesh-invoke"
         error-to: "EAIV27046"
         on-error:
@@ -11243,7 +11240,7 @@
       assign-to: EAIV73140
     - command: get-map-value
       target-map: EAIV73140
-      key: roles_flags_ready
+      key: eamvt28799
       assign-to: EAIV73143
     - command: if
       condition: [EAIV73143, not-equals, true]
@@ -11280,7 +11277,7 @@
       value: ""
     - command: get-map-value
       target-map: EAIV73140
-      key: has_owner
+      key: eamvt28790
       assign-to: EAIV73143
     - command: if
       condition: [EAIV73143, equals, true]
@@ -11290,7 +11287,7 @@
           value: "yes"
     - command: get-map-value
       target-map: EAIV73140
-      key: has_admin
+      key: eamvt28791
       assign-to: EAIV73143
     - command: if
       condition: [EAIV73143, equals, true]
@@ -11300,7 +11297,7 @@
           value: "yes"
     - command: get-map-value
       target-map: EAIV73140
-      key: has_rte
+      key: eamvt28792
       assign-to: EAIV73143
     - command: if
       condition: [EAIV73143, equals, true]
@@ -11310,7 +11307,7 @@
           value: "yes"
     - command: get-map-value
       target-map: EAIV73140
-      key: has_lpm
+      key: eamvt28793
       assign-to: EAIV73143
     - command: if
       condition: [EAIV73143, equals, true]
@@ -11320,7 +11317,7 @@
           value: "yes"
     - command: get-map-value
       target-map: EAIV73140
-      key: has_pm
+      key: eamvt28794
       assign-to: EAIV73143
     - command: if
       condition: [EAIV73143, equals, true]
@@ -11330,7 +11327,7 @@
           value: "yes"
     - command: get-map-value
       target-map: EAIV73140
-      key: has_architect
+      key: eamvt28795
       assign-to: EAIV73143
     - command: if
       condition: [EAIV73143, equals, true]
@@ -11340,7 +11337,7 @@
           value: "yes"
     - command: get-map-value
       target-map: EAIV73140
-      key: has_ba
+      key: eamvt28796
       assign-to: EAIV73143
     - command: if
       condition: [EAIV73143, equals, true]
@@ -11350,7 +11347,7 @@
           value: "yes"
     - command: get-map-value
       target-map: EAIV73140
-      key: has_member
+      key: eamvt28797
       assign-to: EAIV73143
     - command: if
       condition: [EAIV73143, equals, true]
@@ -11360,7 +11357,7 @@
           value: "yes"
     - command: get-map-value
       target-map: EAIV73140
-      key: has_guest
+      key: eamvt28798
       assign-to: EAIV73143
     - command: if
       condition: [EAIV73143, equals, true]
@@ -11695,12 +11692,45 @@
         capability: "EAMC27158"
         request: "EAIV27562"
         assign-to: "EAIV27552"
+      # Name: the saved value, unless the person already typed one.
+      - command: get-map-value
+        target-map: EAIV27552
+        key: eamvt28332
+        assign-to: EAIV73143
+      - command: if
+        condition: [EAIV27563, equals, ""]
+        then:
+          - command: set
+            target: EAIV27563
+            value: EAIV73143
+      # Item key: the saved value, unless the person already typed one.
+      - command: get-map-value
+        target-map: EAIV27552
+        key: eamvt28333
+        assign-to: EAIV73143
+      - command: if
+        condition: [EAIV27564, equals, ""]
+        then:
+          - command: set
+            target: EAIV27564
+            value: EAIV73143
+      # Country: the saved value, unless the person already typed one.
+      - command: get-map-value
+        target-map: EAIV27552
+        key: eamvt28334
+        assign-to: EAIV73143
+      - command: if
+        condition: [EAIV27565, equals, ""]
+        then:
+          - command: set
+            target: EAIV27565
+            value: EAIV73143
       - command: set
         target: EAIV73142
         value: ""
       - command: get-map-value
         target-map: EAIV27552
-        key: levels_flags_ready
+        key: eamvt28806
         assign-to: EAIV73143
       - command: if
         condition: [EAIV73143, not-equals, true]
@@ -11728,7 +11758,7 @@
         value: ""
       - command: get-map-value
         target-map: EAIV27552
-        key: levels_epics
+        key: eamvt28800
         assign-to: EAIV73143
       - command: if
         condition: [EAIV73143, equals, true]
@@ -11738,7 +11768,7 @@
             value: "yes"
       - command: get-map-value
         target-map: EAIV27552
-        key: levels_pis
+        key: eamvt28801
         assign-to: EAIV73143
       - command: if
         condition: [EAIV73143, equals, true]
@@ -11748,7 +11778,7 @@
             value: "yes"
       - command: get-map-value
         target-map: EAIV27552
-        key: levels_themes
+        key: eamvt28802
         assign-to: EAIV73143
       - command: if
         condition: [EAIV73143, equals, true]
@@ -11758,7 +11788,7 @@
             value: "yes"
       - command: get-map-value
         target-map: EAIV27552
-        key: levels_portfolios
+        key: eamvt28803
         assign-to: EAIV73143
       - command: if
         condition: [EAIV73143, equals, true]
@@ -11768,7 +11798,7 @@
             value: "yes"
       - command: get-map-value
         target-map: EAIV27552
-        key: levels_capabilities
+        key: eamvt28804
         assign-to: EAIV73143
       - command: if
         condition: [EAIV73143, equals, true]
@@ -11778,7 +11808,7 @@
             value: "yes"
       - command: get-map-value
         target-map: EAIV27552
-        key: levels_features
+        key: eamvt28805
         assign-to: EAIV73143
       - command: if
         condition: [EAIV73143, equals, true]
@@ -11965,10 +11995,19 @@
   name: "Open settings sections"
   context:
     steps:
-      - command: "call"
-        capability: "EALC27566"
+      # The page loads itself when it opens (EALC27566) and fills these from the saved values.
+      - command: set
+        target: EAIV27563
+        value: ""
+      - command: set
+        target: EAIV27564
+        value: ""
+      - command: set
+        target: EAIV27565
+        value: ""
       - command: "open-page"
         page: "EAIP27046"
+        title: "Settings sections"
 
 # Release 35, Ask Evo (search): Evo's chat opens with this search as the goal. The text
 # and the company context travel with the open (epn.nav.open); Evo's chat puts the goal
@@ -13291,7 +13330,7 @@
       assign-to: EAIV27729
     - command: get-map-value
       target-map: EAIV27729
-      key: room
+      key: eamvt28560
       assign-to: EAIV27730
     # Not joinable (not invited, or the ceremony has ended): say why, and open nothing.
     - command: get-map-value
@@ -14642,7 +14681,7 @@
       assign-to: EAIV31101
     - command: get-map-value
       target-map: EAIV31101
-      key: tell_user
+      key: eamvt28586
       assign-to: EAIV31105
     - command: notify
       text: EAIV31105
@@ -14683,7 +14722,7 @@
       assign-to: EAIV31101
     - command: get-map-value
       target-map: EAIV31101
-      key: tell_user
+      key: eamvt28586
       assign-to: EAIV31105
     - command: notify
       text: EAIV31105
@@ -14724,7 +14763,7 @@
       assign-to: EAIV31101
     - command: get-map-value
       target-map: EAIV31101
-      key: tell_user
+      key: eamvt28586
       assign-to: EAIV31105
     - command: notify
       text: EAIV31105
@@ -14765,7 +14804,7 @@
       assign-to: EAIV31101
     - command: get-map-value
       target-map: EAIV31101
-      key: tell_user
+      key: eamvt28586
       assign-to: EAIV31105
     - command: notify
       text: EAIV31105
@@ -14806,7 +14845,7 @@
       assign-to: EAIV31101
     - command: get-map-value
       target-map: EAIV31101
-      key: tell_user
+      key: eamvt28586
       assign-to: EAIV31105
     - command: notify
       text: EAIV31105
@@ -15950,7 +15989,7 @@
       assign-to: EAIV28801
     - command: get-map-value
       target-map: EAIV28801
-      key: tell_user
+      key: eamvt28649
       assign-to: EAIV28802
     - command: notify
       text: EAIV28802
@@ -15983,7 +16022,7 @@
       assign-to: EAIV28801
     - command: get-map-value
       target-map: EAIV28801
-      key: tell_user
+      key: eamvt28649
       assign-to: EAIV28802
     - command: notify
       text: EAIV28802
@@ -16020,7 +16059,7 @@
       assign-to: EAIV28801
     - command: get-map-value
       target-map: EAIV28801
-      key: tell_user
+      key: eamvt28649
       assign-to: EAIV28802
     - command: notify
       text: EAIV28802
@@ -16057,7 +16096,7 @@
       assign-to: EAIV28801
     - command: get-map-value
       target-map: EAIV28801
-      key: tell_user
+      key: eamvt28649
       assign-to: EAIV28802
     - command: notify
       text: EAIV28802
@@ -16094,7 +16133,7 @@
       assign-to: EAIV28811
     - command: get-map-value
       target-map: EAIV28811
-      key: tell_user
+      key: eamvt28656
       assign-to: EAIV28802
     - command: notify
       text: EAIV28802
@@ -16127,7 +16166,7 @@
       assign-to: EAIV28808
     - command: get-map-value
       target-map: EAIV28808
-      key: tell_user
+      key: eamvt28665
       assign-to: EAIV28810
     - command: call
       capability: EALC28810
@@ -16156,7 +16195,7 @@
       assign-to: EAIV28808
     - command: get-map-value
       target-map: EAIV28808
-      key: tell_user
+      key: eamvt28665
       assign-to: EAIV28810
     - command: call
       capability: EALC28810

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
-import { lintEntries, lintChildrenOfApp } from '../check-action-lifecycle.mjs';
+import { lintEntries, lintAnswerKeysOfApp, lintChildrenOfApp } from '../check-action-lifecycle.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const rules = (yaml) => lintEntries(YAML.parse(yaml)).map((p) => p.rule);
@@ -91,4 +91,27 @@ test('a child named under uses: resolves', () => {
 
 test('a reasoned exception passes a child that is not defined', () => {
   assert.deepEqual(childRules([parent(['Child'])], [{ app: 'x/app', child: 'Child' }]), []);
+});
+
+test('an answer read by name is refused; by code, a free-form map and another app pass', () => {
+  const mesh = [
+    { 'name-code': 'EAMC1', mesh: { returns: 'EAMV2' } },
+    { 'name-code': 'EAMV2', properties: [{ 'name-code': 'EAMVT3', name: 'tell_user' }] },
+  ];
+  const steps = (key, extra = {}) => [
+    {
+      'name-code': 'EALC1',
+      context: {
+        steps: [
+          { command: 'mesh-invoke', capability: 'EAMC1', 'assign-to': 'EAIV1', ...extra },
+          { command: 'get-map-value', 'target-map': 'EAIV1', key, 'assign-to': 'EAIV9' },
+        ],
+      },
+    },
+  ];
+  assert.equal(lintAnswerKeysOfApp([mesh, steps('tell_user')])[0].rule, 'answer-by-code');
+  assert.deepEqual(lintAnswerKeysOfApp([mesh, steps('eamvt3')]), []);
+  assert.deepEqual(lintAnswerKeysOfApp([mesh, steps('tell_user', { app: 'epn/other' })]), []);
+  const tile = [{ 'name-code': 'EAIT1', conditions: [{ 'name-code': 'EAIV1.tell_user', value: true }] }];
+  assert.equal(lintAnswerKeysOfApp([mesh, steps('eamvt3'), tile]).length, 1);
 });

@@ -17,6 +17,8 @@
 //   feedback-keys     a capability's or interaction's `feedback:` block only names the
 //                     keys and values the engine reads (busy, success, success-message,
 //                     failure, timeout, retry).
+//   answer-by-code    an answer's own fields are read by code (eamvt28586), never by name
+//                     (tell_user): the engine keys them by code, so a name reads nothing.
 //
 // usage: node tools/check-action-lifecycle.mjs [contracts-root]
 // needs: npm install yaml
@@ -154,6 +156,57 @@ export function lintChildrenOfApp(appDir, docs, exceptions = []) {
   return problems;
 }
 
+// An answer of a mesh capability is keyed by name code at its top (flow-bob, answer_row_names.dart).
+// A get-map-value or a "variable.field" that names a declared field by its name reads nothing: a
+// story moved without a word, Join opened no room, saved levels never loaded (Portfolio, 24 Dec 2026).
+export function lintAnswerKeysOfApp(docs) {
+  const problems = [];
+  const messages = new Map(); // EAMV code -> Map(field name -> field code)
+  const returns = new Map(); // EAMC code -> EAMV code
+  for (const doc of docs) {
+    if (!Array.isArray(doc)) continue;
+    for (const e of doc) {
+      if (!e || typeof e !== 'object') continue;
+      if (Array.isArray(e.properties)) {
+        const fields = e.properties.filter((f) => f?.name && f['name-code']);
+        messages.set(String(e['name-code']), new Map(fields.map((f) => [String(f.name), String(f['name-code']).toLowerCase()])));
+      }
+      if (e.mesh?.returns) returns.set(String(e['name-code']), String(e.mesh.returns));
+    }
+  }
+  const answers = new Map(); // variable -> Map(field name -> field code)
+  const visit = (node, see) => {
+    if (Array.isArray(node)) node.forEach((n) => visit(n, see));
+    else if (node && typeof node === 'object') {
+      see(node);
+      Object.values(node).forEach((n) => visit(n, see));
+    }
+  };
+  visit(docs, (n) => {
+    if ((n.command !== 'mesh-invoke' && n.command !== 'mesh-subscribe') || n.app || !n['assign-to']) return;
+    const fields = messages.get(returns.get(String(n.capability)));
+    if (fields) answers.set(String(n['assign-to']), fields);
+  });
+  const check = (entry, variable, field) => {
+    const code = answers.get(variable)?.get(field);
+    if (code) problems.push({ rule: 'answer-by-code', entry, message: `${variable} is read by "${field}"; its answer has it as ${code}` });
+  };
+  for (const doc of docs) {
+    if (!Array.isArray(doc)) continue;
+    for (const e of doc) {
+      const entry = String(e?.['name-code'] ?? '');
+      visit(e, (n) => {
+        if (n.command === 'get-map-value') check(entry, String(n['target-map']), String(n.key));
+        for (const v of Object.values(n).flat()) {
+          const m = typeof v === 'string' ? /^(EAIV\d+)\.([a-z_]+)(\.|$)/.exec(v) : null;
+          if (m) check(entry, m[1], m[2]);
+        }
+      });
+    }
+  }
+  return problems;
+}
+
 // Every code a uses: block names (tile or component), anywhere in a contract document.
 function collectUses(node, used) {
   if (Array.isArray(node)) {
@@ -218,7 +271,8 @@ function main() {
   }
   for (const [dir, files] of byApp) {
     const appKey = dir.split(path.sep).join('/');
-    for (const p of lintChildrenOfApp(appKey, files.map((f) => f.doc), childExceptions)) {
+    const docs = files.map((f) => f.doc);
+    for (const p of [...lintChildrenOfApp(appKey, docs, childExceptions), ...lintAnswerKeysOfApp(docs)]) {
       count++;
       console.log(`::error file=${path.relative(root, dir).split(path.sep).join('/')}::[${p.rule}] ${p.entry}: ${p.message}`);
     }
