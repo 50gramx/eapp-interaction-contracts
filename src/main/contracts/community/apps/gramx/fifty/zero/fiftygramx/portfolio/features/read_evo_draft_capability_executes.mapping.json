@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_read_evo_draft_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Read Evo Draft capability executes",
+  "capability": "EALC31306",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27126.eamvt27182.gramx": "test-value",
+    "EAIV31211": "test-value",
+    "EAIV31214": "test-value",
+    "EAIV31213.eamvt28613": "test-value",
+    "EAIV31215.stories": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV31213"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31213 is populated",
+    "state": "EAIV31213 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27126.eamvt27182.gramx (EAIV27126.eamvt27182.gramx) is set to \"test-value\"": "EAIV27126",
+    "And EAIV31211 (Scope Session Id) is set to \"test-value\"": "EAIV31211",
+    "And EAIV31214 (Scope Session) is set to \"test-value\"": "EAIV31214",
+    "And EAIV31213.eamvt28613 (EAIV31213.eamvt28613) is set to \"test-value\"": "EAIV31213",
+    "And EAIV31215.stories (EAIV31215.stories) is set to \"test-value\"": "EAIV31215",
+    "When capability EALC31306 (Read Evo Draft) is invoked": "EALC31306",
+    "Then EAIV31213 (Scope Read) is not empty": "EAIV31213"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27126.eamvt27182.gramx",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31211",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31214",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31213.eamvt28613",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31215.stories",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC31306"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31213"
+    }
+  ]
+}
