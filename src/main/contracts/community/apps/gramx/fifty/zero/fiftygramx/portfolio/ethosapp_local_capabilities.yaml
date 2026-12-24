@@ -15420,10 +15420,15 @@
     - command: call
       capability: EALC31306
     - command: if
-      condition: [EAIV31211, equals, ""]
+      condition: [EAIV31213.eamvt28613, equals, "none"]
       then:
       - command: notify
-        text: "There is no draft yet. Say what the project is and tap Draft my board."
+        text: EAIV31213.eamvt28614
+      - command: return
+    # The read failed and said so.
+    - command: if
+      condition: [EAIV31213.eamvt28613, equals, "failed"]
+      then:
       - command: return
     - command: if
       condition: [EAIV31213.eamvt28613, not-equals, "review"]
@@ -15465,12 +15470,18 @@
       value: EAIV31211
     - command: mesh-invoke
       error-to: EAIV27046
+      # A read that did not arrive is said, never shown as "no draft" (25 Dec 2026: the button did nothing).
       on-error:
-      - command: if
-        condition: [EAIV31211, not-equals, ""]
-        then:
-        - command: notify
-          text: EAIV27046
+      - command: set
+        target: EAIV31213
+        value: {}
+      - command: set-map-value
+        target-map: EAIV31213
+        key: eamvt28613
+        value: "failed"
+      - command: notify
+        kind: failure
+        text: EAIV27046
       - command: return
       capability: EAMC27214
       request: EAIV31201
@@ -15517,10 +15528,15 @@
     - command: call
       capability: EALC31306
     - command: if
-      condition: [EAIV31211, equals, ""]
+      condition: [EAIV31213.eamvt28613, equals, "none"]
       then:
       - command: notify
-        text: "There is no draft yet. Say what the project is and tap Draft my board."
+        text: EAIV31213.eamvt28614
+      - command: return
+    # The read failed and said so.
+    - command: if
+      condition: [EAIV31213.eamvt28613, equals, "failed"]
+      then:
       - command: return
     - command: if
       condition: [EAIV31213.eamvt28613, equals, "review"]
