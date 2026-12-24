@@ -8184,7 +8184,7 @@
     title-field: "title"
     subtitle-field: "detail"
     on-item-tap: "EALC27540"
-    empty-message: "No upcoming sprint. Plan one and it appears here."
+    empty-message: "No sprint is planned next. A running sprint is on the Sprint board."
 - name-code: "EAIC28035"
   name: "Backlog List"
   component:
@@ -8195,7 +8195,7 @@
     caption-field: "detail"
     trailing-text-field: "priority_label"
     on-item-tap: "EALC27538"
-    empty-message: "The backlog is empty. Add stories, or let Evo draft them from a goal."
+    empty-message: "No story is waiting for a sprint. Stories already in one are on the Sprint board. Add a story, or let Evo draft some from a goal."
 - name-code: "EAIC28036"
   name: "Backlog Error"
   component:
