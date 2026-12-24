@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_read_item_inside_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Read Item Inside capability executes",
+  "capability": "EALC73240",
+  "inputs": {
+    "EAIV27010": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27013"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27013 is populated",
+    "state": "EAIV27013 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "When capability EALC73240 (Read Item Inside) is invoked": "EALC73240",
+    "Then EAIV27013 (Children) is not empty": "EAIV27013"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC73240"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27013"
+    }
+  ]
+}
