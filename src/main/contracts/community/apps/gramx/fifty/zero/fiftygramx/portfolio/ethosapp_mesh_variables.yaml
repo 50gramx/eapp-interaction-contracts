@@ -299,6 +299,11 @@
       name: id
       type: ELVT1007
       default: ""
+    # The app's own id for the person asking: their story is theirs on the page too (operator 83).
+    - name-code: EAMVT72051
+      name: by
+      type: ELVT1007
+      default: ""
 
 # EAMV27021 - Item Detail: item, parents (breadcrumb, theme first), children, revision, cost so far, move_to: [{id, level, title}] where it may move (R7).
 - name-code: EAMV27021
