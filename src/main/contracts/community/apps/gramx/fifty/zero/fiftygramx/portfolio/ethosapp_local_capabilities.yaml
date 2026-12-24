@@ -95,6 +95,25 @@
     - command: set
       target: EAIV27191
       value: ''
+    - command: set
+      target: EAIV27043
+      value: {}
+    - command: set
+      target: EAIV27045
+      value: {}
+    # The three reads do not use each other's answers. One after another they took 15 seconds.
+    - command: together
+      steps:
+      - command: call
+        capability: EALC73239
+      - command: call
+        capability: EALC73240
+      - command: call
+        capability: EALC73241
+- name-code: EALC73239
+  name: Read Item Status
+  context:
+    steps:
     - command: set-map-value
       target-map: EAIV27032
       key: EAMVT27021
@@ -111,6 +130,10 @@
     - command: set
       target: EAIV27017
       value: EAIV27011.eamvt27023.level
+- name-code: EALC73240
+  name: Read Item Inside
+  context:
+    steps:
     - command: set-map-value
       target-map: EAIV27033
       key: EAMVT27002
@@ -124,12 +147,10 @@
       capability: EAMC27001
       request: EAIV27033
       assign-to: EAIV27013
-    - command: set
-      target: EAIV27043
-      value: {}
-    - command: set
-      target: EAIV27045
-      value: {}
+- name-code: EALC73241
+  name: Read Item Detail
+  context:
+    steps:
     - command: set
       target: EAIV27053
       value: {}
@@ -16200,43 +16221,66 @@
   context:
     steps:
     - command: set
-      target: EAIV31102
-      value: EAIV27010
-    - command: set
-      target: EAIV31104
-      value: ""
+      target: EAIV73204
+      value: in_progress
     - command: call
-      capability: EALC31102
-    - command: call
-      capability: EALC27011
+      capability: EALC73242
 
 - name-code: EALC73237
   name: Hand In My Story
   context:
     steps:
     - command: set
-      target: EAIV31102
-      value: EAIV27010
-    - command: set
-      target: EAIV31104
-      value: ""
+      target: EAIV73204
+      value: in_review
     - command: call
-      capability: EALC31103
-    - command: call
-      capability: EALC27011
+      capability: EALC73242
 
 - name-code: EALC73238
   name: Accept This Story
   context:
     steps:
     - command: set
-      target: EAIV31102
-      value: EAIV27010
-    - command: set
-      target: EAIV31104
-      value: ""
+      target: EAIV73204
+      value: done
     - command: call
-      capability: EALC31105
+      capability: EALC73242
+
+- name-code: EALC73242
+  name: Move The Open Story
+  context:
+    steps:
+    # The story page's own move: the board is not read here, it reads itself when it opens.
+    - command: set
+      target: EAIV31100
+      value: {}
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28573
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28574
+      value: EAIV73204
+    - command: set-map-value
+      target-map: EAIV31100
+      key: EAMVT28575
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV31105
+      on-error:
+      - command: notify
+        text: EAIV31105
+      - command: return
+      capability: EAMC27210
+      request: EAIV31100
+      assign-to: EAIV31101
+    - command: get-map-value
+      target-map: EAIV31101
+      key: eamvt28586
+      assign-to: EAIV31105
+    - command: notify
+      text: EAIV31105
     - command: call
       capability: EALC27011
 
