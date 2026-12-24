@@ -2694,15 +2694,13 @@
     - EAIC28808
 
 - name-code: EAIT73074
-  name: Send Back To Agent
-  about: "In review and done by an agent"
+  name: Send Back
+  about: "In review: back to whoever did it, with a note"
   conditions:
   - name-code: EAIV27017
     value: story
   - name-code: EAIV27054.eamvt27044.status
     value: in_review
-  - name-code: EAIV27054.eamvt27044.owner_kind
-    value: operator
   composition:
     name-code: EIC1005
     children-components:

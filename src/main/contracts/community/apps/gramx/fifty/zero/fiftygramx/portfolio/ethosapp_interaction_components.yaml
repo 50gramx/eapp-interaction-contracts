@@ -12070,7 +12070,7 @@
   component:
     name-code: EIC1041
     title: "Ready for review"
-    text: "Read what was done, then accept it."
+    text: "Read what was done, then accept it, or send it back with a note."
     tone: "success"
 
 - name-code: EAIC28808
@@ -12085,7 +12085,7 @@
   component:
     name-code: EIC1009
     label: "Send back with a note"
-    hint-text: "What should the agent change?"
+    hint-text: "What should change?"
     text-bind: "EAIV28804"
 
 - name-code: EAIC28810
