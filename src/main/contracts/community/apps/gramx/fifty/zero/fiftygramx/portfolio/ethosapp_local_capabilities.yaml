@@ -11015,6 +11015,37 @@
         text: "Decision recorded."
       - command: "call"
         capability: "EALC27537"
+# The top bar's count of what waits on the person. The bar loaded all of Home for this one number
+# (24 Dec 2026): twelve reads at every start, going on while the person was on another page.
+# It says nothing when it fails: Home reads the same door and says it.
+- name-code: "EALC28831"
+  name: "Load the top bar count"
+  context:
+    steps:
+      - command: if
+        condition: [EAIV27050.handoff, equals, true]
+        then:
+          - command: if
+            condition: [EAIV27050.signed_in, not-equals, true]
+            then:
+              - command: return
+      - command: "set"
+        target: "EAIV27528"
+        value: {}
+      - command: "set-map-value"
+        target-map: "EAIV27528"
+        key: "eamvt28235"
+        value: "EAIV27050.uid"
+      - command: "set-map-value"
+        target-map: "EAIV27528"
+        key: "eamvt28249"
+        value: "EAIV27576"
+      - command: "mesh-invoke"
+        on-error:
+          - command: "return"
+        capability: "EAMC27150"
+        request: "EAIV27528"
+        assign-to: "EAIV27529"
 - name-code: "EALC27547"
   name: "Load home"
   context:

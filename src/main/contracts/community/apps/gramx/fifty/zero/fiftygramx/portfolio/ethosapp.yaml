@@ -1,7 +1,7 @@
 name-code: portfolio
 name: Portfolio
 org: fiftygramx
-version: 1.0.42
+version: 1.0.43
 about: Plan software from strategy to story, give each story an owner, and start work only from a committed sprint.
 icon: work
 platform: core
@@ -53,7 +53,7 @@ top-bar:
     variable: EAIV27050
     field: name
   load:
-    - EALC27547
+    - EALC28831
     - EALC27112
 
 # Live tiles in the docked drawer (doc 16 section 4). Each widget is a tile code of this app
