@@ -10641,10 +10641,19 @@
       - command: "set"
         target: "EAIV27517"
         value: sprint
+      - command: "notify"
+        text: "Sprint selected. Add a story to it, or commit it."
 - name-code: "EALC27541"
   name: "Commit the selected sprint"
   context:
     steps:
+      # The selection is shared with stories and approvals, so anything else would commit the wrong thing.
+      - command: "if"
+        condition: ["EAIV27517", "not-equals", "sprint"]
+        then:
+          - command: "notify"
+            text: "Tap a sprint above first, then commit it."
+          - command: "return"
       - command: "set"
         target: "EAIV27522"
         value: {}
