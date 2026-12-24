@@ -7,7 +7,7 @@
   "scenario": "Load Board capability executes",
   "capability": "EALC28910",
   "inputs": {
-    "EAIV27010": "test-value"
+    "EAIV31318": "test-value"
   },
   "expected": {
     "outputs": [
@@ -24,7 +24,7 @@
     "experience": "n/a"
   },
   "textToCodeMapping": {
-    "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "Given EAIV31318 (Board Sprint) is set to \"test-value\"": "EAIV31318",
     "When capability EALC28910 (Load Board) is invoked": "EALC28910",
     "Then EAIV27064 (Board) is not empty": "EAIV27064",
     "Then EAIV27065 (Capacity) is not empty": "EAIV27065",
@@ -33,7 +33,7 @@
   "steps": [
     {
       "type": "given",
-      "variable": "EAIV27010",
+      "variable": "EAIV31318",
       "value": "test-value"
     },
     {
