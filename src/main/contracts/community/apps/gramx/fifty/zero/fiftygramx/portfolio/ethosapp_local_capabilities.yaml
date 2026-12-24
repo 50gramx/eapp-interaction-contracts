@@ -1456,6 +1456,9 @@
       on-error:
       - command: notify
         text: EAIV31105
+      # An answer that came too late may still have moved the card: the board reads where it is.
+      - command: call
+        capability: EALC28910
       - command: return
       capability: EAMC27210
       request: EAIV31100
