@@ -2516,24 +2516,12 @@
     - command: if
       condition: [EAIV27128, equals, '']
       then:
+        - command: call
+          capability: EALC73235
+          assign-to: EAIV73143
         - command: set
           target: EAIV27128
-          value: EAIV27050.working_in_name
-        # Companies that share a name are listed as "name · …xxxxxx" (eapp-live person_companies.dart): the
-        # Company name field keeps the plain name only, so the 10-character display suffix is cut here.
-        - command: string-substring
-          source: EAIV27128
-          target: EAIV28949
-          start: -10
-          end: -6
-        - command: if
-          condition: [EAIV28949, equals, " · …"]
-          then:
-            - command: string-substring
-              source: EAIV27128
-              target: EAIV27128
-              start: 0
-              end: -10
+          value: EAIV73143
     - command: call
       capability: EALC73051
 
@@ -11720,6 +11708,13 @@
         target-map: EAIV27552
         key: eamvt28332
         assign-to: EAIV73143
+      # No name is saved until someone saves one: the company's own, as the Settings page shows it.
+      - command: if
+        condition: [EAIV73143, equals, ""]
+        then:
+          - command: call
+            capability: EALC73235
+            assign-to: EAIV73143
       - command: if
         condition: [EAIV27563, equals, ""]
         then:
@@ -16780,6 +16775,30 @@
       capability: EALC28828
     - command: call
       capability: EALC28829
+- name-code: EALC73235
+  name: Plain name of the company the person works in
+  context:
+    steps:
+    # Handed back to the caller. Companies that share a name are listed as "name · …xxxxxx" (eapp-live
+    # person_companies.dart): a name field keeps the plain name, so the 10-character suffix is cut.
+    - command: set
+      target: EAIV73143
+      value: EAIV27050.working_in_name
+    - command: string-substring
+      source: EAIV73143
+      target: EAIV28949
+      start: -10
+      end: -6
+    - command: if
+      condition: [EAIV28949, equals, " · …"]
+      then:
+      - command: string-substring
+        source: EAIV73143
+        target: EAIV73143
+        start: 0
+        end: -10
+    - command: return
+      value: EAIV73143
 - name-code: EALC73234
   name: Load Home scorecards
   context:
