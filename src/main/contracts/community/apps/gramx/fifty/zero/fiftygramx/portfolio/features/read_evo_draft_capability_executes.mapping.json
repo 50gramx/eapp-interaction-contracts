@@ -13,6 +13,7 @@
     "EAIV31214": "test-value",
     "EAIV31213.eamvt28613": "test-value",
     "EAIV31213.eamvt28614": "test-value",
+    "EAIV31213.eamvt28622": "test-value",
     "EAIV31215.stories": "test-value"
   },
   "expected": {
@@ -34,6 +35,7 @@
     "And EAIV31214 (Scope Session) is set to \"test-value\"": "EAIV31214",
     "And EAIV31213.eamvt28613 (EAIV31213.eamvt28613) is set to \"test-value\"": "EAIV31213",
     "And EAIV31213.eamvt28614 (EAIV31213.eamvt28614) is set to \"test-value\"": "EAIV31213",
+    "And EAIV31213.eamvt28622 (EAIV31213.eamvt28622) is set to \"test-value\"": "EAIV31213",
     "And EAIV31215.stories (EAIV31215.stories) is set to \"test-value\"": "EAIV31215",
     "When capability EALC31306 (Read Evo Draft) is invoked": "EALC31306",
     "Then EAIV31213 (Scope Read) is not empty": "EAIV31213"
@@ -67,6 +69,11 @@
     {
       "type": "given",
       "variable": "EAIV31213.eamvt28614",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31213.eamvt28622",
       "value": "test-value"
     },
     {

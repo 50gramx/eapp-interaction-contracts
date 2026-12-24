@@ -11,12 +11,13 @@
     "outputs": [
       "EAIV31310",
       "EAIV31311",
-      "EAIV31312"
+      "EAIV31312",
+      "EAIV31314"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV31310 is populated; EAIV31311 is populated; EAIV31312 is populated",
-    "state": "EAIV31310 populated, EAIV31311 populated, EAIV31312 populated",
+    "behavioral": "EAIV31310 is populated; EAIV31311 is populated; EAIV31312 is populated; EAIV31314 is populated",
+    "state": "EAIV31310 populated, EAIV31311 populated, EAIV31312 populated, EAIV31314 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -26,7 +27,8 @@
     "When capability EALC31303 (Pick Story To Edit) is invoked": "EALC31303",
     "Then EAIV31310 (Edit Story Number) is not empty": "EAIV31310",
     "Then EAIV31311 (Edit Story Title) is not empty": "EAIV31311",
-    "Then EAIV31312 (Edit Story Estimate) is not empty": "EAIV31312"
+    "Then EAIV31312 (Edit Story Estimate) is not empty": "EAIV31312",
+    "Then EAIV31314 (Edit Result) is not empty": "EAIV31314"
   },
   "steps": [
     {
@@ -47,6 +49,11 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV31312"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31314"
     }
   ]
 }
