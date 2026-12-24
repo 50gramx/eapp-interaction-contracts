@@ -65,8 +65,18 @@
     name-code: EIC1005
     children-components:
     - EAIC27050
-    - EAIC27051
     - EAIC27052
+
+- name-code: EAIT29113
+  name: Work May Start
+  # Only once the check says yes; it stood there unasked beside "not committed yet" (24 Dec 2026).
+  conditions:
+  - name-code: EAIV27045.eamvt27027
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27051
 
 - name-code: EAIT27006
   name: Inside

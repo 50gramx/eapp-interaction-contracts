@@ -84,6 +84,14 @@
     - command: "set"
       target: "EAIV27046"
       value: ""
+    # The reason and note fields empty before the reads, never after: at the end this wiped what a
+    # person typed while the page still loaded (24 Dec 2026).
+    - command: set
+      target: EAIV27059
+      value: ''
+    - command: set
+      target: EAIV27071
+      value: ''
     - command: set
       target: EAIV27191
       value: ''
@@ -148,12 +156,6 @@
     - command: set
       target: EAIV27058
       value: EAIV27054.eamvt27044.estimate
-    - command: set
-      target: EAIV27059
-      value: ''
-    - command: set
-      target: EAIV27071
-      value: ''
 - name-code: EALC27020
   name: New Theme
   context:
@@ -10617,11 +10619,14 @@
       - command: "set"
         target: "EAIV27010"
         value: id
-      - command: "call"
-        capability: "EALC27011"
+      # The page reads the story when it appears (EALC27011); reading it here first kept the tap
+      # waiting over 20 s (24 Dec 2026). The last story's answer must not show meanwhile.
+      - command: "set"
+        target: "EAIV27011"
+        value: {}
       - command: "open-page"
         page: "EAIP27002"
-        title: "EAIV27011.eamvt27023.title"
+        title: "Story"
 # From the story's own page: first in the backlog.
 - name-code: "EALC31321"
   name: "Move this story to the top of the backlog"

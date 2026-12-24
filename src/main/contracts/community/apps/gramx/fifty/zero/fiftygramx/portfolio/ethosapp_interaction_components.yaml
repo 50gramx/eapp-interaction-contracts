@@ -637,7 +637,7 @@
   name: Why Field
   component:
     name-code: EIC1009
-    label: Why the owner changes
+    label: Why the owner changes (not needed for the first owner)
     text-bind: EAIV27071
 
 - name-code: EAIC27129
