@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_the_top_bar_count_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load the top bar count capability executes",
+  "capability": "EALC28831",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27576": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV27529"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27529 is populated",
+    "state": "EAIV27529 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27576 (Surface Device) is set to \"test-value\"": "EAIV27576",
+    "When capability EALC28831 (Load the top bar count) is invoked": "EALC28831",
+    "Then EAIV27529 (Home) is not empty": "EAIV27529"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27576",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC28831"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27529"
+    }
+  ]
+}
