@@ -7,7 +7,8 @@
   "scenario": "Reload Item capability executes",
   "capability": "EALC27011",
   "inputs": {
-    "EAIV27010": "test-value"
+    "EAIV27010": "test-value",
+    "EAIV27050.uid": "test-value"
   },
   "expected": {
     "outputs": [
@@ -25,6 +26,7 @@
   },
   "textToCodeMapping": {
     "Given EAIV27010 (Current Item) is set to \"test-value\"": "EAIV27010",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "When capability EALC27011 (Reload Item) is invoked": "EALC27011",
     "Then EAIV27011 (Current Status) is not empty": "EAIV27011",
     "Then EAIV27013 (Children) is not empty": "EAIV27013",
@@ -34,6 +36,11 @@
     {
       "type": "given",
       "variable": "EAIV27010",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
       "value": "test-value"
     },
     {
