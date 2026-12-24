@@ -15070,7 +15070,7 @@
     - command: notify
       text: "Edited. Nothing is saved until you accept."
     - command: call
-      capability: EALC31206
+      capability: EALC31306
 
 # Review page: leave the tapped story out of the draft, then save it (Accept skips it).
 - name-code: EALC31304
@@ -15139,6 +15139,29 @@
   name: Open Draft Review
   context:
     steps:
+    - command: call
+      capability: EALC31306
+    - command: if
+      condition: [EAIV31211, equals, ""]
+      then:
+      - command: notify
+        text: "There is no draft yet. Say what the project is and tap Draft my board."
+      - command: return
+    - command: if
+      condition: [EAIV31213.eamvt28613, not-equals, "review"]
+      then:
+      - command: notify
+        text: "Evo is still drafting. Check again in a minute."
+    - command: open-page
+      page: EAIP27072
+      title: Check Evo's draft
+
+# Reads the draft session again into the review page. It opens no page and says nothing, so it is safe when
+# Evo's turn ends while the person is somewhere else (24 Dec 2026: the page never showed a finished draft).
+- name-code: EALC31306
+  name: Read Evo Draft
+  context:
+    steps:
     # Read the session again: Evo keeps its draft on it while the person waits (EAMC27214).
     # The id Draft my board kept (EALC31208) is used as it is; only when it is empty is it read from the
     # scope answer, so a later read of that answer cannot blank it.
@@ -15193,17 +15216,28 @@
         target-map: EAIV31202
         key: eamvt28621
         value: EAIV31215.stories
-      - command: if
-        condition: [EAIV31213.eamvt28613, not-equals, "review"]
-        then:
-        - command: notify
-          text: "Evo is still drafting. Check again in a minute."
-      else:
+
+# Review page button: read the draft again and say where it stands.
+- name-code: EALC31307
+  name: Check Draft Again
+  context:
+    steps:
+    - command: call
+      capability: EALC31306
+    - command: if
+      condition: [EAIV31211, equals, ""]
+      then:
       - command: notify
         text: "There is no draft yet. Say what the project is and tap Draft my board."
-    - command: open-page
-      page: EAIP27072
-      title: Check Evo's draft
+      - command: return
+    - command: if
+      condition: [EAIV31213.eamvt28613, equals, "review"]
+      then:
+      - command: notify
+        text: "Evo's draft is here. Nothing is saved until you accept it."
+      else:
+      - command: notify
+        text: "Evo is still drafting. Check again in a minute."
 
 # Draft my board hands the scope session to Evo in the company room. Evo plans it, the Portfolio
 # specialist keeps the draft on the session (portfolio.scope.evo, mode propose), and the person
@@ -15249,12 +15283,30 @@
       handle: EAIV31220
       assign-to: EAIV27681
       on-done:
-      - command: notify
-        text: "Evo's draft is ready. Check Evo's draft shows it."
+      - command: call
+        capability: EALC31306
+      - command: if
+        condition: [EAIV31213.eamvt28613, equals, "review"]
+        then:
+        - command: notify
+          text: "Evo's draft is ready. Check Evo's draft shows it."
+        else:
+        - command: notify
+          kind: failure
+          text: "Evo answered but left no draft. Its answer is in the company room. Try Draft my board again."
+      # A closed link does not stop Evo: the turn goes on in the company room and keeps its draft.
       on-error:
-      - command: notify
-        kind: failure
-        text: "Evo could not finish the draft. Try Draft my board again."
+      - command: call
+        capability: EALC31306
+      - command: if
+        condition: [EAIV31213.eamvt28613, equals, "review"]
+        then:
+        - command: notify
+          text: "Evo's draft is ready. Check Evo's draft shows it."
+        else:
+        - command: notify
+          kind: failure
+          text: "The link to Evo closed before the draft was ready. Evo goes on working. Press Check again in a few minutes."
       - command: return
 
 # The company room (EAIV27678): the chat EAMC6005 lists with the working company's gramx_id, or ""
@@ -15278,9 +15330,8 @@
           - command: mesh-invoke
             app: epn/epn_agent_chat
             error-to: EAIV27665
+            # No list in time: the room stays "", and the turn opens a chat. Not the person's problem.
             on-error:
-              - command: notify
-                text: EAIV27665
               - command: return
             capability: EAMC6005
             request: EAIV27672
