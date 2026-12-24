@@ -2611,28 +2611,111 @@
     children-components:
       - "EAIC28724"
 
+# One part per state, so a person sees only the next step (all of them stood there at once, 24 Dec 2026).
 - name-code: EAIT28800
-  name: Story Panel
-  about: "An agent's story: gate, start, progress, cost, review and questions"
+  name: Agent Can Start
+  about: "Committed and given to an agent"
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  - name-code: EAIV27054.eamvt27044.status
+    value: committed
+  - name-code: EAIV27054.eamvt27044.owner_kind
+    value: operator
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC28801
-    - EAIC28802
     - EAIC28803
+
+- name-code: EAIT73070
+  name: Person Can Start
+  about: "Committed and given to a person"
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  - name-code: EAIV27054.eamvt27044.status
+    value: committed
+  - name-code: EAIV27054.eamvt27044.owner_kind
+    value: person
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73225
+
+- name-code: EAIT73071
+  name: Person Can Hand In
+  about: "A person is working on it"
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  - name-code: EAIV27054.eamvt27044.status
+    value: in_progress
+  - name-code: EAIV27054.eamvt27044.owner_kind
+    value: person
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73226
+
+- name-code: EAIT73072
+  name: Run Failed
+  about: "The agent run failed"
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  - name-code: EAIV27054.eamvt27044.status
+    value: failed
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC28804
-    - EAIC28805
-    - EAIC28806
+
+- name-code: EAIT73073
+  name: Ready For Review
+  about: "Waiting for a person to accept it"
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  - name-code: EAIV27054.eamvt27044.status
+    value: in_review
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC28807
     - EAIC28808
+
+- name-code: EAIT73074
+  name: Send Back To Agent
+  about: "In review and done by an agent"
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  - name-code: EAIV27054.eamvt27044.status
+    value: in_review
+  - name-code: EAIV27054.eamvt27044.owner_kind
+    value: operator
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC28809
     - EAIC28810
-    - EAIC28811
-    - EAIC28812
+
+- name-code: EAIT73075
+  name: Agent Has A Question
+  about: "Blocked on a question from the agent"
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  - name-code: EAIV27054.eamvt27044.status
+    value: blocked
+  - name-code: EAIV27054.eamvt27044.owner_kind
+    value: operator
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC28813
     - EAIC28814
     - EAIC28815
-    - EAIC28816
 
 - name-code: EAIT28801
   name: GitHub Sheet

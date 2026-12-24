@@ -12029,6 +12029,20 @@
     label: "Start"
     on-click: "EALC28800"
 
+- name-code: EAIC73225
+  name: Start My Story Button
+  component:
+    name-code: EIC1008
+    label: "Start work"
+    on-click: "EALC73236"
+
+- name-code: EAIC73226
+  name: Hand In My Story Button
+  component:
+    name-code: EIC1008
+    label: "Send for review"
+    on-click: "EALC73237"
+
 - name-code: EAIC28804
   name: Retry Button
   component:
@@ -12055,8 +12069,8 @@
   name: Review Banner
   component:
     name-code: EIC1041
-    title: "Ready for your review"
-    text: "EAIV28802"
+    title: "Ready for review"
+    text: "Read what was done, then accept it."
     tone: "success"
 
 - name-code: EAIC28808
@@ -12064,7 +12078,7 @@
   component:
     name-code: EIC1008
     label: "Accept story"
-    on-click: "EALC31105"
+    on-click: "EALC73238"
 
 - name-code: EAIC28809
   name: Send Back Note Field
@@ -12101,7 +12115,7 @@
   component:
     name-code: EIC1041
     title: "The agent has a question"
-    text: "EAIV28815"
+    text: "EAIV27054.eamvt27044.reason"
     tone: "warn"
 
 - name-code: EAIC28814
@@ -12332,8 +12346,9 @@
   component:
     name-code: "EIC1026"
     source: "EAIV27054.eamvt28711"
-    title-field: "decision"
+    title-field: "says"
     subtitle-field: "note"
+    trailing-text-field: "when"
     empty-message: "Nothing has changed on the artifacts this story serves."
 
 - name-code: "EAIC28916"
@@ -13214,7 +13229,7 @@
     name-code: EIC1026
     source: EAIV27054.eamvt27044.status_log
     title-field: label
-    trailing-text-field: at
+    trailing-text-field: when
     empty-message: No changes yet.
 
 - name-code: EAIC29122

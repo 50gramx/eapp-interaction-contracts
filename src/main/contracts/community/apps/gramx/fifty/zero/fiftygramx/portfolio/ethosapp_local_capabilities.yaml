@@ -16045,7 +16045,7 @@
     - command: notify
       text: EAIV28802
     - command: call
-      capability: EALC28809
+      capability: EALC27011
 
 - name-code: EALC28801
   name: Story Retry
@@ -16078,7 +16078,7 @@
     - command: notify
       text: EAIV28802
     - command: call
-      capability: EALC28809
+      capability: EALC27011
 
 - name-code: EALC28802
   name: Story Send Back
@@ -16115,7 +16115,7 @@
     - command: notify
       text: EAIV28802
     - command: call
-      capability: EALC28809
+      capability: EALC27011
 
 - name-code: EALC28803
   name: Story Answer
@@ -16152,7 +16152,7 @@
     - command: notify
       text: EAIV28802
     - command: call
-      capability: EALC28809
+      capability: EALC27011
 
 - name-code: EALC28804
   name: Story Give
@@ -16189,7 +16189,52 @@
     - command: notify
       text: EAIV28802
     - command: call
-      capability: EALC28809
+      capability: EALC27011
+
+- name-code: EALC73236
+  name: Start My Story
+  context:
+    steps:
+    - command: set
+      target: EAIV31102
+      value: EAIV27010
+    - command: set
+      target: EAIV31104
+      value: ""
+    - command: call
+      capability: EALC31102
+    - command: call
+      capability: EALC27011
+
+- name-code: EALC73237
+  name: Hand In My Story
+  context:
+    steps:
+    - command: set
+      target: EAIV31102
+      value: EAIV27010
+    - command: set
+      target: EAIV31104
+      value: ""
+    - command: call
+      capability: EALC31103
+    - command: call
+      capability: EALC27011
+
+- name-code: EALC73238
+  name: Accept This Story
+  context:
+    steps:
+    - command: set
+      target: EAIV31102
+      value: EAIV27010
+    - command: set
+      target: EAIV31104
+      value: ""
+    - command: call
+      capability: EALC31105
+    - command: call
+      capability: EALC27011
 
 - name-code: EALC28805
   name: GitHub Link
