@@ -843,6 +843,9 @@
     - command: set
       target: EAIV27022
       value: ''
+    # The backlog under this page shows what was just made, not what it held before.
+    - command: call
+      capability: EALC27530
     - command: mesh-invoke
       error-to: EAIV27046
       on-error:
@@ -912,6 +915,9 @@
     - command: set
       target: EAIV27022
       value: ''
+    # The backlog under this page shows what was just made, not what it held before.
+    - command: call
+      capability: EALC27530
     - command: mesh-invoke
       error-to: EAIV27046
       on-error:
