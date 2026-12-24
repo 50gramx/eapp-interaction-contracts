@@ -2,7 +2,7 @@
 Feature: Portfolio
   # As a user, I want Accept Draft to work so I can use Portfolio.
 
-  @EALC31203 @EAIV31300 @EAIV27050.uid @EAIV27126.eamvt27182.gramx @EAIV31202.eamvt28618.id @EAIV31207 @EAIV31206 @EAIV31202
+  @EALC31203 @EAIV31300 @EAIV27050.uid @EAIV27126.eamvt27182.gramx @EAIV31202.eamvt28618.id @EAIV31207 @EAIV31206 @EAIV31315
   Scenario: Accept Draft capability executes
     Given EAIV31300 (Scope Edits) is set to "test-value"
     And EAIV27050.uid (EAIV27050.uid) is set to "test-value"
@@ -11,4 +11,4 @@ Feature: Portfolio
     And EAIV31207 (Scope Key) is set to "test-value"
     And EAIV31206 (Scope Picks) is set to "test-value"
     When capability EALC31203 (Accept Draft) is invoked
-    Then EAIV31202 (Scope Answer) is not empty
+    Then EAIV31315 (Edit Answer) is not empty

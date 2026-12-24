@@ -16,12 +16,12 @@
   },
   "expected": {
     "outputs": [
-      "EAIV31202"
+      "EAIV31315"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV31202 is populated",
-    "state": "EAIV31202 populated",
+    "behavioral": "EAIV31315 is populated",
+    "state": "EAIV31315 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -34,7 +34,7 @@
     "And EAIV31207 (Scope Key) is set to \"test-value\"": "EAIV31207",
     "And EAIV31206 (Scope Picks) is set to \"test-value\"": "EAIV31206",
     "When capability EALC31203 (Accept Draft) is invoked": "EALC31203",
-    "Then EAIV31202 (Scope Answer) is not empty": "EAIV31202"
+    "Then EAIV31315 (Edit Answer) is not empty": "EAIV31315"
   },
   "steps": [
     {
@@ -74,7 +74,7 @@
     {
       "type": "then",
       "assert": "not-empty",
-      "variable": "EAIV31202"
+      "variable": "EAIV31315"
     }
   ]
 }
