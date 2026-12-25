@@ -2280,19 +2280,11 @@
     empty-message: No epics yet. Plan one on the backlog.
 
 - name-code: EAIC27293
-
-  name: Field Epic
-
+  name: Chosen epic
   component:
-
-    name-code: EIC1009
-
-    label: Epic
-
-    hint-text: The chosen epic's id (optional)
-
-    text-bind: EAIV27149
-
+    name-code: EIC1020
+    text: EAIV73229
+    variant: body01
 - name-code: EAIC27294
 
   name: Button Save box
@@ -3126,19 +3118,11 @@
     label: Vote
 
 - name-code: EAIC27356
-
-  name: Field Entry id
-
+  name: Chosen SWOT entry
   component:
-
-    name-code: EIC1009
-
-    label: Entry id
-
-    hint-text: Tap an entry above, or type its id
-
-    text-bind: EAIV27171
-
+    name-code: EIC1020
+    text: EAIV73230
+    variant: body01
 - name-code: EAIC27357
 
   name: Button Vote
@@ -3488,19 +3472,11 @@
     label: Change a profile
 
 - name-code: EAIC27381
-
-  name: Field Competitor id
-
+  name: Chosen competitor
   component:
-
-    name-code: EIC1009
-
-    label: Competitor id
-
-    hint-text: Tap a competitor above, or type its id
-
-    text-bind: EAIV27175
-
+    name-code: EIC1020
+    text: EAIV73231
+    variant: body01
 - name-code: EAIC27382
 
   name: Button Save profile
@@ -3746,19 +3722,11 @@
     on-click: EALC27192
 
 - name-code: EAIC27401
-
-  name: Field Proposal id
-
+  name: Chosen proposal
   component:
-
-    name-code: EIC1009
-
-    label: Proposal id
-
-    hint-text: The proposal to decide
-
-    text-bind: EAIV27189
-
+    name-code: EIC1020
+    text: EAIV73233
+    variant: body01
 - name-code: EAIC27402
 
   name: Choice decision accept
@@ -10701,13 +10669,11 @@
     on-click: EALC27656
 
 - name-code: EAIC28394
-  name: Improvement Sprint Field
+  name: Chosen improvement sprint
   component:
-    name-code: EIC1009
-    label: Improve under sprint
-    hint-text: 'The sprint id'
-    text-bind: EAIV27653
-
+    name-code: EIC1020
+    text: EAIV73234
+    variant: body01
 - name-code: EAIC28395
   name: Make Improvement Button
   component:
@@ -13696,3 +13662,24 @@
     text: EAIV73228
     variant: body01
 
+
+- name-code: EAIC73254
+  name: Competitor proposals list
+  component:
+    name-code: EIC1026
+    source: EAIV73232
+    title-field: value
+    subtitle-field: source
+    trailing-text-field: state
+    on-item-tap: EALC73257
+    empty-message: No proposed changes for this competitor.
+
+- name-code: EAIC73255
+  name: Improvement sprints list
+  component:
+    name-code: EIC1026
+    source: EAIV27501.eamvt28185
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC73258
+    empty-message: No sprint is planned next. Plan one on the backlog, then come back.

@@ -3443,21 +3443,21 @@
       value: future
 
 - name-code: EALC27158
-
   name: Pick canvas epic
-
   context:
-
     steps:
-
+    - command: list-filter
+      source: EAIV27133.eamvt27414
+      by-field: id
+      equals: id
+      assign-to: EAIV73235
     - command: set
-
       target: EAIV27149
-
       value: id
-
+    - command: set
+      target: EAIV73229
+      value: EAIV73235[0].title
     expects:
-
     - id: ELVT1007
 
 - name-code: EALC27159
@@ -3758,34 +3758,33 @@
   context:
     expects:
     - id: ELVT1007
-    - name: ELVT1007
-    - target: ELVT1007
-    - actual: ELVT1007
-    - unit: ELVT1007
-    - source: ELVT1007
-    - direction: ELVT1007
     steps:
+    - command: list-filter
+      source: EAIV27150.eamvt27313.eamvt27267
+      by-field: id
+      equals: id
+      assign-to: EAIV73235
     - command: set
       target: EAIV27154
       value: id
     - command: set
       target: EAIV27155
-      value: name
+      value: EAIV73235[0].name
     - command: set
       target: EAIV27156
-      value: target
+      value: EAIV73235[0].target
     - command: set
       target: EAIV27157
-      value: actual
+      value: EAIV73235[0].actual
     - command: set
       target: EAIV27158
-      value: unit
+      value: EAIV73235[0].unit
     - command: set
       target: EAIV27159
-      value: source
+      value: EAIV73235[0].source
     - command: set
       target: EAIV27160
-      value: direction
+      value: EAIV73235[0].direction
     - command: set
       target: EAIV73227
       value: Higher is better.
@@ -4052,95 +4051,95 @@
       capability: EALC27169
 
 - name-code: EALC27172
-
   name: Pick swot strengths
-
   context:
-
     steps:
-
+    - command: list-filter
+      source: EAIV27164.eamvt27315
+      by-field: id
+      equals: id
+      assign-to: EAIV73235
     - command: set
-
       target: EAIV27171
-
       value: id
-    - command: "set"
-      target: "EAIV27904"
-      value: "EAIV27171"
-    - command: "call"
-      capability: "EALC27900"
-
+    - command: set
+      target: EAIV73230
+      value: EAIV73235[0].statement
+    - command: set
+      target: EAIV27904
+      value: EAIV27171
+    - command: call
+      capability: EALC27900
     expects:
-
     - id: ELVT1007
 
 - name-code: EALC27173
-
   name: Pick swot weaknesses
-
   context:
-
     steps:
-
+    - command: list-filter
+      source: EAIV27164.eamvt27316
+      by-field: id
+      equals: id
+      assign-to: EAIV73235
     - command: set
-
       target: EAIV27171
-
       value: id
-    - command: "set"
-      target: "EAIV27904"
-      value: "EAIV27171"
-    - command: "call"
-      capability: "EALC27900"
-
+    - command: set
+      target: EAIV73230
+      value: EAIV73235[0].statement
+    - command: set
+      target: EAIV27904
+      value: EAIV27171
+    - command: call
+      capability: EALC27900
     expects:
-
     - id: ELVT1007
 
 - name-code: EALC27174
-
   name: Pick swot opportunities
-
   context:
-
     steps:
-
+    - command: list-filter
+      source: EAIV27164.eamvt27317
+      by-field: id
+      equals: id
+      assign-to: EAIV73235
     - command: set
-
       target: EAIV27171
-
       value: id
-    - command: "set"
-      target: "EAIV27904"
-      value: "EAIV27171"
-    - command: "call"
-      capability: "EALC27900"
-
+    - command: set
+      target: EAIV73230
+      value: EAIV73235[0].statement
+    - command: set
+      target: EAIV27904
+      value: EAIV27171
+    - command: call
+      capability: EALC27900
     expects:
-
     - id: ELVT1007
 
 - name-code: EALC27175
-
   name: Pick swot threats
-
   context:
-
     steps:
-
+    - command: list-filter
+      source: EAIV27164.eamvt27318
+      by-field: id
+      equals: id
+      assign-to: EAIV73235
     - command: set
-
       target: EAIV27171
-
       value: id
-    - command: "set"
-      target: "EAIV27904"
-      value: "EAIV27171"
-    - command: "call"
-      capability: "EALC27900"
-
+    - command: set
+      target: EAIV73230
+      value: EAIV73235[0].statement
+    - command: set
+      target: EAIV27904
+      value: EAIV27171
+    - command: call
+      capability: EALC27900
     expects:
-
     - id: ELVT1007
 
 - name-code: EALC27176
@@ -4714,6 +4713,15 @@
     - command: call
 
       capability: EALC27188
+    - command: set
+      target: EAIV73232
+      value: []
+    - command: set
+      target: EAIV27189
+      value: ''
+    - command: set
+      target: EAIV73233
+      value: 'Saved. Tap the competitor again to see its proposed changes.'
 
 - name-code: EALC27193
 
@@ -4788,28 +4796,58 @@
     - command: call
 
       capability: EALC27188
+    - command: set
+      target: EAIV73232
+      value: []
+    - command: set
+      target: EAIV27189
+      value: ''
+    - command: set
+      target: EAIV73233
+      value: 'Saved. Tap the competitor again to see its proposed changes.'
 
 - name-code: EALC27194
-
   name: Pick competitor
-
   context:
-
     steps:
-
+    - command: list-filter
+      source: EAIV27173.eamvt27325
+      by-field: id
+      equals: id
+      assign-to: EAIV73235
     - command: set
-
       target: EAIV27175
-
       value: id
-    - command: "set"
-      target: "EAIV27904"
-      value: "EAIV27175"
-    - command: "call"
-      capability: "EALC27900"
-
+    - command: set
+      target: EAIV73231
+      value: EAIV73235[0].name
+    - command: set
+      target: EAIV73232
+      value: EAIV73235[0].proposals
+    - command: set
+      target: EAIV27189
+      value: ''
+    - command: set
+      target: EAIV73233
+      value: 'Tap a proposed change above to decide it.'
+    - command: set
+      target: EAIV27178
+      value: EAIV73235[0].price
+    - command: set
+      target: EAIV27179
+      value: EAIV73235[0].strength
+    - command: set
+      target: EAIV27180
+      value: EAIV73235[0].weakness
+    - command: set
+      target: EAIV27181
+      value: EAIV73235[0].momentum
+    - command: set
+      target: EAIV27904
+      value: EAIV27175
+    - command: call
+      capability: EALC27900
     expects:
-
     - id: ELVT1007
 
 - name-code: EALC27195
@@ -13942,6 +13980,8 @@
       capability: EAMC27200
       request: EAIV27627
       assign-to: EAIV27628
+    - command: call
+      capability: EALC27530
 
 - name-code: EALC27656
   name: Add Cause
@@ -19190,3 +19230,40 @@
     - command: set
       target: EAIV73228
       value: ''
+
+- name-code: EALC73257
+  name: Pick competitor proposal
+  context:
+    steps:
+    - command: list-filter
+      source: EAIV73232
+      by-field: id
+      equals: id
+      assign-to: EAIV73235
+    - command: set
+      target: EAIV27189
+      value: id
+    - command: set
+      target: EAIV73233
+      value: EAIV73235[0].value
+    expects:
+    - id: ELVT1007
+
+- name-code: EALC73258
+  name: Pick improvement sprint
+  context:
+    steps:
+    - command: list-filter
+      source: EAIV27501.eamvt28185
+      by-field: id
+      equals: id
+      assign-to: EAIV73235
+    - command: set
+      target: EAIV27653
+      value: id
+    - command: set
+      target: EAIV73234
+      value: EAIV73235[0].title
+    expects:
+    - id: ELVT1007
+

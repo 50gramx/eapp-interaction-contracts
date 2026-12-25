@@ -4900,3 +4900,38 @@
   name: Chosen Quarter Action Words
   type: ELVT1007
   default: ''
+
+- name-code: EAIV73229
+  name: Chosen Epic Words
+  type: ELVT1007
+  default: 'No epic chosen. Tap one above, or leave it.'
+
+- name-code: EAIV73230
+  name: Chosen SWOT Entry Words
+  type: ELVT1007
+  default: 'Tap an entry above to vote for it.'
+
+- name-code: EAIV73231
+  name: Chosen Competitor Words
+  type: ELVT1007
+  default: 'Tap a competitor above first.'
+
+- name-code: EAIV73232
+  name: Chosen Competitor Proposals
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV73233
+  name: Chosen Proposal Words
+  type: ELVT1007
+  default: 'Tap a proposed change above to decide it.'
+
+- name-code: EAIV73234
+  name: Chosen Sprint Words
+  type: ELVT1007
+  default: 'No sprint chosen. Tap one above.'
+
+- name-code: EAIV73235
+  name: Tapped Row
+  type: ELVT1018
+  default: []
