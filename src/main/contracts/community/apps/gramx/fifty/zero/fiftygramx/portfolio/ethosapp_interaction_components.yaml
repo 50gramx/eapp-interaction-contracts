@@ -5430,7 +5430,7 @@
   name: "Text Empathy map intro"
   component:
     name-code: "EIC1020"
-    text: "Says, thinks, does and feels for one persona, with its pains and gains. Pick a persona, then change one section at a time."
+    text: What one persona says, thinks, does and feels, with their pains and gains.
     variant: "body01"
 - name-code: "EAIC27583"
   name: "Pick Persona"
@@ -5440,6 +5440,38 @@
     title-field: "title"
     on-item-tap: "EALC27302"
     empty-message: "No personas yet. Add one on the Personas screen first."
+- name-code: EAIC73372
+  name: Whose empathy map is being read
+  component:
+    name-code: EIC1020
+    text: EAIV27272.eamvt27628.eamvt27616
+    variant: heading03
+- name-code: EAIC73373
+  name: Empathy map cards
+  component:
+    name-code: EIC1026
+    source: EAIV27272.eamvt27628.eamvt72088
+    title-field: title
+    subtitle-field: said
+    item-type: card
+    eyebrow-until: " · "
+    item-actions:
+    - label: Edit
+      on-click: EALC73282
+    hide-empty: true
+- name-code: EAIC73374
+  name: Empathy map personas heading
+  component:
+    name-code: EIC1004
+    label: Personas
+- name-code: EAIC73375
+  name: Evidence behind the empathy map part
+  component:
+    name-code: EIC1013
+    label: Evidence
+    hint-text: How far this is proven
+    options: ["Vision", "Designed", "Simulated", "Experimentally tested", "Human tested", "Customer validated", "Customer accepted", "Operational"]
+    text-bind: EAIV27280
 - name-code: "EAIC27584"
   name: "Empathy map Error Text"
   component:
@@ -5478,9 +5510,8 @@
   name: "Text Empathy map section being changed"
   component:
     name-code: "EIC1020"
-    text: "EAIV27277"
-    variant: "body01"
-    color: "on-surface-subtle"
+    text: EAIV73260
+    variant: heading03
 - name-code: "EAIC27588"
   name: "Choice Empathy map section Says"
   component:
@@ -5535,6 +5566,7 @@
     label: "Words"
     hint-text: "Up to 2000 characters"
     text-bind: "EAIV27278"
+    max-lines: 4
 - name-code: "EAIC27596"
   name: "Field Empathy map owner"
   component:
@@ -5634,7 +5666,7 @@
   name: "Text Journey map intro"
   component:
     name-code: "EIC1020"
-    text: "The journey of one persona, lane by lane. Write each lane one line per stage. Drop-off is measured once Watch is connected."
+    text: The journey of one persona, lane by lane. Write one line for each stage. Drop-off is measured once Watch is connected.
     variant: "body01"
 - name-code: "EAIC27611"
   name: "Pick Persona"
@@ -5644,6 +5676,38 @@
     title-field: "title"
     on-item-tap: "EALC27320"
     empty-message: "No personas yet. Add one on the Personas screen first."
+- name-code: EAIC73377
+  name: Whose journey map is being read
+  component:
+    name-code: EIC1020
+    text: EAIV27284.eamvt27654.eamvt27642
+    variant: heading03
+- name-code: EAIC73378
+  name: Journey map cards
+  component:
+    name-code: EIC1026
+    source: EAIV27284.eamvt27654.eamvt72089
+    title-field: title
+    subtitle-field: said
+    item-type: card
+    eyebrow-until: " · "
+    item-actions:
+    - label: Edit
+      on-click: EALC73283
+    hide-empty: true
+- name-code: EAIC73379
+  name: Journey map personas heading
+  component:
+    name-code: EIC1004
+    label: Personas
+- name-code: EAIC73380
+  name: Evidence behind the journey map part
+  component:
+    name-code: EIC1013
+    label: Evidence
+    hint-text: How far this is proven
+    options: ["Vision", "Designed", "Simulated", "Experimentally tested", "Human tested", "Customer validated", "Customer accepted", "Operational"]
+    text-bind: EAIV27292
 - name-code: "EAIC27612"
   name: "Journey map Error Text"
   component:
@@ -5682,9 +5746,8 @@
   name: "Text Journey map section being changed"
   component:
     name-code: "EIC1020"
-    text: "EAIV27289"
-    variant: "body01"
-    color: "on-surface-subtle"
+    text: EAIV73260
+    variant: heading03
 - name-code: "EAIC27616"
   name: "Choice Journey map section Does"
   component:
@@ -5739,6 +5802,7 @@
     label: "Words"
     hint-text: "Up to 2000 characters"
     text-bind: "EAIV27290"
+    max-lines: 4
 - name-code: "EAIC27624"
   name: "Field Journey map owner"
   component:

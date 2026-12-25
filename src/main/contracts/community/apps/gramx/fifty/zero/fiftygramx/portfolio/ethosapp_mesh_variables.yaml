@@ -3013,6 +3013,11 @@
       name: "sections"
       type: "EAMV27152"
       repeated: true
+    # The page's cards in reading order: {id, title, said, text, owner, label}.
+    - name-code: EAMVT72088
+      name: cards
+      type: ELVT1018
+      default: []
 - name-code: "EAMV27154"
   name: "Empathy map Get Request"
   type: "ELVT1021"
@@ -3136,6 +3141,11 @@
       name: "sections"
       type: "EAMV27160"
       repeated: true
+    # The page's cards in reading order: {id, title, said, text, owner, label}.
+    - name-code: EAMVT72089
+      name: cards
+      type: ELVT1018
+      default: []
 - name-code: "EAMV27162"
   name: "Journey map Get Request"
   type: "ELVT1021"
