@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_change_empathy_map_part_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Change Empathy map Part capability executes",
+  "capability": "EALC73282",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27277",
+      "EAIV73260",
+      "EAIV27278",
+      "EAIV27279",
+      "EAIV27280"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27277 is populated; EAIV73260 is populated; EAIV27278 is populated; EAIV27279 is populated; EAIV27280 is populated",
+    "state": "EAIV27277 populated, EAIV73260 populated, EAIV27278 populated, EAIV27279 populated, EAIV27280 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73282",
+    "When capability EALC73282 (Change Empathy map Part) is invoked": "EALC73282",
+    "Then EAIV27277 (Empathy map Section Key) is not empty": "EAIV27277",
+    "Then EAIV73260 (Persona Section Being Changed) is not empty": "EAIV73260",
+    "Then EAIV27278 (Empathy map Words) is not empty": "EAIV27278",
+    "Then EAIV27279 (Empathy map Owner) is not empty": "EAIV27279",
+    "Then EAIV27280 (Empathy map Label) is not empty": "EAIV27280"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73282"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27277"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73260"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27278"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27279"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27280"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_change_journey_map_part_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Change Journey map Part capability executes",
+  "capability": "EALC73283",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27289",
+      "EAIV73260",
+      "EAIV27290",
+      "EAIV27291",
+      "EAIV27292"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27289 is populated; EAIV73260 is populated; EAIV27290 is populated; EAIV27291 is populated; EAIV27292 is populated",
+    "state": "EAIV27289 populated, EAIV73260 populated, EAIV27290 populated, EAIV27291 populated, EAIV27292 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73283",
+    "When capability EALC73283 (Change Journey map Part) is invoked": "EALC73283",
+    "Then EAIV27289 (Journey map Section Key) is not empty": "EAIV27289",
+    "Then EAIV73260 (Persona Section Being Changed) is not empty": "EAIV73260",
+    "Then EAIV27290 (Journey map Words) is not empty": "EAIV27290",
+    "Then EAIV27291 (Journey map Owner) is not empty": "EAIV27291",
+    "Then EAIV27292 (Journey map Label) is not empty": "EAIV27292"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73283"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27289"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73260"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27290"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27291"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27292"
+    }
+  ]
+}
