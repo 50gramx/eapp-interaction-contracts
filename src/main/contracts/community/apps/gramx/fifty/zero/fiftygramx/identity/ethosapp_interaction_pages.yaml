@@ -3,7 +3,9 @@
   navigation:
     heading: Account
     label: Account
-    order: 90
+    icon: person
+    order: 10
+    bar: 1
   # The home page reads the authorize request from the URL (the gram's consent_url is the identity
   # route with the request's own query); each query key fills one field of the Authorize App Request
   # map (EAIV31068, keys as EAMV31025 declares them). EALC31018 then opens the Authorize App page.
@@ -24,12 +26,55 @@
     - EAIT31001
     - EAIT31004
     - EAIT31002
-    - EAIT31003
-    - EAIT31006
-    - EAIT31026
-    - EAIT31027
-    - EAIT31007
+
+# The design's five destinations (operators/identity/v1/design 01, 26 Dec 2026): Account, Approvals,
+# Devices, Linked, Companies. Signed out, each shows the sign-in cards only.
+- name-code: EAIP31006
+  name: Approvals
+  navigation:
+    heading: Approvals
+    label: Approvals
+    icon: bell
+    order: 20
+    bar: 2
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT31005
+    - EAIT31001
+    - EAIT31322
     - EAIT31008
+
+- name-code: EAIP31007
+  name: Linked
+  navigation:
+    heading: Linked accounts
+    label: Linked
+    icon: link
+    order: 40
+    bar: 4
+  on-appear: EALC31322
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT31005
+    - EAIT31001
+    - EAIT31007
+
+- name-code: EAIP31008
+  name: Companies
+  navigation:
+    heading: Companies
+    label: Companies
+    icon: team
+    order: 50
+    bar: 5
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT31005
+    - EAIT31001
+    - EAIT31003
 
 # Authorize app: an app asked to sign the person in (OpenID Connect). Opened by the home page (EAIP31001)
 # when the gram's consent_url carries an authorize request (EALC31018), so it is not in the navigation.
@@ -52,14 +97,19 @@
 # Add a passkey: the signed-in person adds a passkey for this device (gram /passkey/enrol/*),
 # and sees the passkeys already on them.
 - name-code: EAIP31004
-  name: Add Passkey
+  name: Devices
   navigation:
-    heading: Passkeys
-    label: Passkeys
-    order: 91
+    heading: Devices
+    label: Devices
+    icon: machine
+    order: 30
+    bar: 3
+  on-appear: EALC31322
   composition:
     name-code: EIC1005
     children-components:
+    - EAIT31005
+    - EAIT31001
     - EAIT31006
     - EAIT31026
     - EAIT31027

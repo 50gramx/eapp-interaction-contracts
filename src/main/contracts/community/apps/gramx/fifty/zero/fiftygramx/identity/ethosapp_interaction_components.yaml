@@ -47,14 +47,40 @@
     name-code: EIC1004
     label: Your companies
 
+- name-code: EAIC31324
+  name: Companies Explanation
+  component:
+    name-code: EIC1020
+    text: The company you work in now is the one your 50GRAMx apps open with.
+    variant: body01
+    color: on-surface-subtle
+
 - name-code: EAIC31008
   name: Companies List
   component:
     name-code: EIC1026
     source: EAIV31001.companies
     title-field: name
-    trailing-text-field: mark
-    on-item-tap: EALC31003
+    subtitle-field: mark
+    item-type: card
+    item-actions:
+    - label: Work in this one
+      on-click: EALC31003
+      when: {working: false}
+
+- name-code: EAIC31322
+  name: Requests Heading
+  component:
+    name-code: EIC1004
+    label: Requests from your apps
+
+- name-code: EAIC31323
+  name: Requests Explanation
+  component:
+    name-code: EIC1020
+    text: When one of your apps asks for your approval, it opens here by itself. You see who asks and what they get before you decide.
+    variant: body01
+    color: on-surface-subtle
 
 - name-code: EAIC31009
   name: Refresh Account
@@ -154,8 +180,11 @@
     name-code: EIC1026
     source: EAIV31025.eamvt31038
     title-field: name
-    trailing-text-field: kind
-    on-item-tap: EALC31010
+    subtitle-field: detail
+    item-type: card
+    item-actions:
+    - label: Remove
+      on-click: EALC31010
 
 - name-code: EAIC31022
   name: Linked Heading
@@ -176,8 +205,9 @@
   component:
     name-code: EIC1026
     source: EAIV31025.eamvt31039
-    title-field: provider
-    trailing-text-field: state
+    title-field: name
+    subtitle-field: detail
+    item-type: card
 
 - name-code: EAIC31024
   name: Link Google

@@ -719,6 +719,46 @@
       handler: person.sign-out
       assign-to: EAIV31003
 
+# Devices and Linked read the record as they open. Two answers are the plain state of a new person
+# (signed out, or no passkey yet), which the page already shows, so they raise no notice.
+- name-code: EALC31322
+  name: Read Account As The Page Opens
+  context:
+    steps:
+    - command: mesh-invoke
+      error-to: EAIV31002
+      on-error:
+        - command: notify
+          text: EAIV31002
+        - command: return
+      capability: EAMC31008
+      request: EAIV31024
+      assign-to: EAIV31025
+    - command: get-map-value
+      target-map: EAIV31025
+      key: eamvt31158
+      assign-to: EAIV31218
+    - command: if
+      condition: [EAIV31218, equals, NoPasskeyYet]
+      then:
+        - command: return
+    - command: if
+      condition: [EAIV31218, equals, SignInFirst]
+      then:
+        - command: return
+    - command: set
+      target: EAIV31002
+      value: EAIV31025.eamvt31042
+    - command: if
+      condition: [EAIV31002, not-equals, '']
+      then:
+        - command: get-map-value
+          target-map: EAIV31219
+          key: EAIV31218
+          assign-to: EAIV31002
+        - command: notify
+          text: EAIV31002
+
 - name-code: EALC31003
   name: Work In
   context:

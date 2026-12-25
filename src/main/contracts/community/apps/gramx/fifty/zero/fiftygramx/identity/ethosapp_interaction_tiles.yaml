@@ -65,6 +65,19 @@
     - EAIC31006
 
 
+- name-code: EAIT31322
+  name: Approvals
+  about: "Where requests from the person's other apps come from"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31322
+    - EAIC31323
+
+
 - name-code: EAIT31003
   name: Companies
   about: "Choose the company to work in"
@@ -75,6 +88,7 @@
     name-code: EIC1005
     children-components:
     - EAIC31007
+    - EAIC31324
     - EAIC31008
 
 
