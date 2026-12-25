@@ -566,6 +566,10 @@
       "class": "control",
       "owner": "engine.person"
     },
+    "platform.state": {
+      "class": "read",
+      "owner": "engine.platform"
+    },
     "pod.call": {
       "class": "control",
       "owner": "browser.pods"
