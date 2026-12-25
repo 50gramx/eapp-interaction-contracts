@@ -13183,6 +13183,9 @@
       target: "EAIV27046"
       value: ""
     - command: set
+      target: EAIV27615
+      value: ""
+    - command: set
       target: EAIV27612
       value: {}
     - command: set-map-value
@@ -13298,6 +13301,29 @@
     - command: set
       target: EAIV27010
       value: id
+    # Nothing of the ceremony opened before stays: its refusal was shown on this one, and its summary
+    # text stood in the edit fields, where Save would have written it here (25 Dec 2026).
+    - command: set
+      target: EAIV27613
+      value: {}
+    - command: set
+      target: EAIV27615
+      value: ""
+    - command: set
+      target: EAIV28628
+      value: ""
+    - command: set
+      target: EAIV27620
+      value: ""
+    - command: set
+      target: EAIV27621
+      value: ""
+    - command: set
+      target: EAIV27622
+      value: ""
+    - command: set
+      target: EAIV27623
+      value: ""
     - command: open-page
       page: EAIP27061
       title: Ceremony
