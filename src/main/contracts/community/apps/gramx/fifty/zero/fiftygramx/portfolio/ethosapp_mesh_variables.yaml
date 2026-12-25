@@ -2655,6 +2655,11 @@
     - name-code: "EAMVT28099"
       name: "persona_count"
       type: "ELVT1007"
+    # The page's cards in reading order: {id, title, said, text, owner, label}; id positioning is the statement.
+    - name-code: EAMVT72085
+      name: cards
+      type: ELVT1018
+      default: []
 - name-code: "EAMV27134"
   name: "Product Vision Get Request"
   type: "ELVT1021"

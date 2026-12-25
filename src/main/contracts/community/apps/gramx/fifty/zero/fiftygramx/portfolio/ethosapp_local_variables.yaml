@@ -1392,6 +1392,18 @@
   type: "ELVT1021"
   modelled: true
   default: {}
+- name-code: EAIV73257
+  name: Section Being Changed
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73258
+  name: Products Of The Company
+  type: ELVT1018
+  default: []
+- name-code: EAIV73259
+  name: Products Count
+  type: ELVT1007
+  default: '0'
 - name-code: "EAIV27236"
   name: "Product Vision Error"
   type: "ELVT1007"

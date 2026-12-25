@@ -5953,6 +5953,85 @@
       - command: "set"
         target: "EAIV27236"
         value: "EAIV27234.eamvt27566"
+      # The page opens on a product, not on a list: the one read last, else the first.
+      - command: if
+        condition: [EAIV27239, equals, '']
+        then:
+          - command: set
+            target: EAIV73258
+            value: EAIV27234.eamvt27565
+          - command: list-length
+            source: EAIV73258
+            assign-to: EAIV73259
+          - command: if
+            condition: [EAIV73259, greater-than, 0]
+            then:
+              - command: set
+                target: EAIV27239
+                value: EAIV73258[0].id
+      - command: if
+        condition: [EAIV27239, not-equals, '']
+        then:
+          - command: call
+            capability: EALC27264
+          - command: set
+            target: EAIV27904
+            value: EAIV27239
+          - command: call
+            capability: EALC27900
+# A card's Edit: its words go to the form, then the form opens beside the page.
+- name-code: EALC73279
+  name: Change A Product Section
+  context:
+    expects:
+    - id: ELVT1007
+    - title: ELVT1007
+    - text: ELVT1007
+    - owner: ELVT1007
+    - label: ELVT1007
+    steps:
+      - command: set
+        target: EAIV27237
+        value: ''
+      - command: if
+        condition: [id, equals, positioning]
+        then:
+          - command: if
+            condition: [EAIV27251, equals, '']
+            then:
+              - command: set
+                target: EAIV27251
+                value: EAIV27050.name
+          - command: open-page
+            page: EAIP27083
+            title: Change the positioning
+            as: panel
+          - command: return
+      - command: set
+        target: EAIV27240
+        value: id
+      - command: set
+        target: EAIV73257
+        value: title
+      - command: set
+        target: EAIV27241
+        value: text
+      - command: set
+        target: EAIV27242
+        value: owner
+      - command: set
+        target: EAIV27243
+        value: label
+      - command: if
+        condition: [EAIV27242, equals, '']
+        then:
+          - command: set
+            target: EAIV27242
+            value: EAIV27050.name
+      - command: open-page
+        page: EAIP27082
+        title: Change a section
+        as: panel
 - name-code: "EALC27264"
   name: "Load Product Vision"
   context:
@@ -6151,6 +6230,11 @@
       - command: "set"
         target: "EAIV27237"
         value: "EAIV27238.eamvt27561"
+      - command: if
+        condition: [EAIV27237, equals, '']
+        then:
+          - command: notify
+            text: Saved.
       - command: "call"
         capability: "EALC27264"
 - name-code: "EALC27279"
@@ -6212,6 +6296,11 @@
       - command: "set"
         target: "EAIV27237"
         value: "EAIV27238.eamvt27561"
+      - command: if
+        condition: [EAIV27237, equals, '']
+        then:
+          - command: notify
+            text: Saved.
       - command: "call"
         capability: "EALC27264"
 

@@ -4815,13 +4815,66 @@
   name: "Heading Product Vision"
   component:
     name-code: "EIC1004"
-    label: "Product Vision"
+    label: "Product vision"
 - name-code: "EAIC27510"
   name: "Text Product Vision intro"
   component:
     name-code: "EIC1020"
     text: "Pick a product, then change one section at a time. Positioning is written as one statement."
     variant: "body01"
+- name-code: EAIC73360
+  name: Product documents row
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28444
+    - EAIC28445
+    - EAIC28446
+    - EAIC28447
+    - EAIC28448
+    - EAIC28449
+    - EAIC28450
+    - EAIC28451
+- name-code: EAIC73361
+  name: Product being read
+  component:
+    name-code: EIC1020
+    text: EAIV27235.eamvt27560.eamvt27537
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC73362
+  name: Product vision cards
+  component:
+    name-code: EIC1026
+    source: EAIV27235.eamvt27560.eamvt72085
+    title-field: title
+    subtitle-field: said
+    item-type: card
+    eyebrow-until: " · "
+    item-actions:
+    - label: Edit
+      on-click: EALC73279
+    hide-empty: true
+- name-code: EAIC73363
+  name: Products heading
+  component:
+    name-code: EIC1004
+    label: Products
+- name-code: EAIC73364
+  name: Section being changed
+  component:
+    name-code: EIC1020
+    text: EAIV73257
+    variant: heading03
+- name-code: EAIC73365
+  name: Evidence behind the section
+  component:
+    name-code: EIC1013
+    label: Evidence
+    hint-text: How far this is proven
+    options: ["Vision", "Designed", "Simulated", "Experimentally tested", "Human tested", "Customer validated", "Customer accepted", "Operational"]
+    text-bind: EAIV27243
 - name-code: "EAIC27511"
   name: "Pick Product"
   component:
@@ -4909,6 +4962,7 @@
     label: "Words"
     hint-text: "Up to 2000 characters"
     text-bind: "EAIV27241"
+    max-lines: 4
 - name-code: "EAIC27522"
   name: "Field Product Vision owner"
   component:
