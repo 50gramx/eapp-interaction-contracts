@@ -106,6 +106,20 @@
     - EAIC31021
 
 
+- name-code: EAIT31323
+  name: Your Grams
+  about: "Every computer and phone that works as the person"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31325
+    - EAIC31326
+    - EAIC31327
+
+
 - name-code: EAIT31007
   name: Linked Accounts
   about: "Accounts linked to the person"

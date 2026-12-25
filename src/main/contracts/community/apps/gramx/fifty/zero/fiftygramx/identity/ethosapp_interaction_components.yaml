@@ -186,6 +186,29 @@
     - label: Remove
       on-click: EALC31010
 
+- name-code: EAIC31325
+  name: Your Grams Heading
+  component:
+    name-code: EIC1004
+    label: Your grams
+
+- name-code: EAIC31326
+  name: Your Grams Line
+  component:
+    name-code: EIC1020
+    text: EAIV31324
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC31327
+  name: Your Grams List
+  component:
+    name-code: EIC1026
+    source: EAIV31323.eamvt17002
+    title-field: name
+    subtitle-field: device
+    trailing-text-field: status
+
 - name-code: EAIC31022
   name: Linked Heading
   component:

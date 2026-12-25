@@ -283,6 +283,24 @@
   type: ELVT1021
   default: {}
 
+# The person's grams (epn_my_grams EAMV17001 / EAMV17002), and the line above them.
+- name-code: EAIV31322
+  name: My Grams Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31323
+  name: My Grams Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31324
+  name: My Grams Line
+  type: ELVT1007
+  default: ''
+
 # The device, from the engine (doc 16 / docs/PLATFORM_FACTS.md): platform, has_own_gram, can_hold_passkey.
 - name-code: EAIV31080
   name: Platform

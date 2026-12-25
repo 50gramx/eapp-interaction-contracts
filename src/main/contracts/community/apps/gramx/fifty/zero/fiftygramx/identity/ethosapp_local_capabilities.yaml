@@ -738,17 +738,21 @@
       target-map: EAIV31025
       key: eamvt31158
       assign-to: EAIV31218
-    - command: if
-      condition: [EAIV31218, equals, NoPasskeyYet]
-      then:
-        - command: return
-    - command: if
-      condition: [EAIV31218, equals, SignInFirst]
-      then:
-        - command: return
     - command: set
       target: EAIV31002
       value: EAIV31025.eamvt31042
+    - command: if
+      condition: [EAIV31218, equals, NoPasskeyYet]
+      then:
+        - command: set
+          target: EAIV31002
+          value: ''
+    - command: if
+      condition: [EAIV31218, equals, SignInFirst]
+      then:
+        - command: set
+          target: EAIV31002
+          value: ''
     - command: if
       condition: [EAIV31002, not-equals, '']
       then:
@@ -758,6 +762,28 @@
           assign-to: EAIV31002
         - command: notify
           text: EAIV31002
+
+# Devices also shows every gram of the person (epn_my_grams EAMC17001, 26 Dec 2026): the computers and
+# phones that work as them. A gram missing here does not yet act as this person.
+- name-code: EALC31323
+  name: Open Devices
+  context:
+    steps:
+    - command: call
+      capability: EALC31322
+    - command: mesh-invoke
+      error-to: EAIV31324
+      on-error:
+        - command: set
+          target: EAIV31324
+          value: 'Your grams could not be read just now. Open this page again in a moment.'
+        - command: return
+      capability: EAMC17001
+      request: EAIV31322
+      assign-to: EAIV31323
+    - command: set
+      target: EAIV31324
+      value: EAIV31323.eamvt17003
 
 - name-code: EALC31003
   name: Work In

@@ -104,7 +104,7 @@
     icon: machine
     order: 30
     bar: 3
-  on-appear: EALC31322
+  on-appear: EALC31323
   composition:
     name-code: EIC1005
     children-components:
@@ -113,6 +113,7 @@
     - EAIT31006
     - EAIT31026
     - EAIT31027
+    - EAIT31323
 
 # Approve request: opened by an inbound handoff request link. It shows the waiting request and lets the
 # person approve or decline it; the answer goes back to the calling app.
