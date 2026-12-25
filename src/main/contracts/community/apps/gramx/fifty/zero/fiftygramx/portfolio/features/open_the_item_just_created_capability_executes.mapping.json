@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_the_item_just_created_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open the item just created capability executes",
+  "capability": "EALC73220",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV73263"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73263 is populated",
+    "state": "EAIV73263 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73220",
+    "When capability EALC73220 (Open the item just created) is invoked": "EALC73220",
+    "Then EAIV73263 (Item Tab) is not empty": "EAIV73263"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73220"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73263"
+    }
+  ]
+}

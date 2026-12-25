@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_item_tab_cost_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Item tab cost capability executes",
+  "capability": "EALC73293",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV73263"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73263 is populated",
+    "state": "EAIV73263 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73293",
+    "When capability EALC73293 (Item tab cost) is invoked": "EALC73293",
+    "Then EAIV73263 (Item Tab) is not empty": "EAIV73263"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73293"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73263"
+    }
+  ]
+}

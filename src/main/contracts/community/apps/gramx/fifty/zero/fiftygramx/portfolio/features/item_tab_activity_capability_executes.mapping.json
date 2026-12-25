@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_item_tab_activity_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Item tab activity capability executes",
+  "capability": "EALC73291",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV73263"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73263 is populated",
+    "state": "EAIV73263 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73291",
+    "When capability EALC73291 (Item tab activity) is invoked": "EALC73291",
+    "Then EAIV73263 (Item Tab) is not empty": "EAIV73263"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73291"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73263"
+    }
+  ]
+}
