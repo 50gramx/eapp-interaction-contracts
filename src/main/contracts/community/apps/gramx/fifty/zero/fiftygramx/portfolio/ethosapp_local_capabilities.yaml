@@ -3633,6 +3633,8 @@
       value: EAIV27150.eamvt27314
 
     - *id001
+    - command: call
+      capability: EALC73256
 
 - name-code: EALC27161
 
@@ -3729,6 +3731,8 @@
       value: EAIV27150.eamvt27314
 
     - *id001
+    - command: call
+      capability: EALC73256
 
 - name-code: EALC27162
   name: Pick theme
@@ -16727,6 +16731,14 @@
         target-map: "EAIV27907"
         key: "eamvt28588"
         value: "EAIV27904"
+      - command: set-map-value
+        target-map: EAIV27907
+        key: eamvt28589
+        value: '0'
+      - command: set-map-value
+        target-map: EAIV27907
+        key: eamvt28590
+        value: EAIV27050.uid
       - command: "set"
         target: "EAIV27901"
         value: {}
