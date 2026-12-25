@@ -264,7 +264,8 @@
 - name-code: EAIV73200
   name: My Work Tab
   type: ELVT1007
-  default: "assigned"
+  default:
+    value: "assigned"
 - name-code: EAIV73201
   name: My Work Counts Text
   type: ELVT1007
@@ -535,7 +536,8 @@
 - name-code: EAIV27111
   name: Inbox Section
   type: ELVT1007
-  default: 'all'
+  default:
+    value: 'all'
 
 - name-code: EAIV27112
   name: Inbox Request
@@ -3039,7 +3041,8 @@
 - name-code: EAIV31008
   name: Discussions Filter
   type: ELVT1007
-  default: all
+  default:
+    value: all
 - name-code: EAIV31009
   name: Area D Last Error
   type: ELVT1007

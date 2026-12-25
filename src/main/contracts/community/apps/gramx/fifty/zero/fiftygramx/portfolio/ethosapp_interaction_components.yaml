@@ -842,6 +842,8 @@
     name-code: EIC1008
     label: "Assigned"
     on-click: "EALC73210"
+    selected-source: EAIV73200
+    selected-value: assigned
 
 - name-code: "EAIC73211"
   name: "My Work tab Reviewing"
@@ -849,6 +851,8 @@
     name-code: EIC1008
     label: "Reviewing"
     on-click: "EALC73211"
+    selected-source: EAIV73200
+    selected-value: reviewing
 
 - name-code: "EAIC73212"
   name: "My Work tab Mentioned"
@@ -856,6 +860,8 @@
     name-code: EIC1008
     label: "Mentioned"
     on-click: "EALC73212"
+    selected-source: EAIV73200
+    selected-value: mentioned
 
 - name-code: "EAIC73213"
   name: "My Work tab Created"
@@ -863,6 +869,8 @@
     name-code: EIC1008
     label: "Created"
     on-click: "EALC73213"
+    selected-source: EAIV73200
+    selected-value: created
 
 - name-code: EAIC73215
   name: My Work Counts
@@ -9081,7 +9089,7 @@
     title-field: title
     subtitle-field: total
     trailing-text-field: paid
-    empty-message: "Nothing spent yet. Cost and receipts show when an agent or ceremony does work."
+    empty-message: "Nothing spent yet. Work done on your own machines is free. Paid work shows here with its receipts."
 
 - name-code: EAIC28144
   name: Cost Receipts
