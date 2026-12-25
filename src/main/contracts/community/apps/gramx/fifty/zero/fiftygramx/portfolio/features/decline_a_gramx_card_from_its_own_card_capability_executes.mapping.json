@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_decline_a_gramx_card_from_its_own_card_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Decline a gramx card from its own card capability executes",
+  "capability": "EALC73270",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV72022",
+      "EAIV72023"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV72022 is populated; EAIV72023 is populated",
+    "state": "EAIV72022 populated, EAIV72023 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73270",
+    "When capability EALC73270 (Decline a gramx card from its own card) is invoked": "EALC73270",
+    "Then EAIV72022 (Selected gramx card id) is not empty": "EAIV72022",
+    "Then EAIV72023 (Selected gramx card title) is not empty": "EAIV72023"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73270"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV72022"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV72023"
+    }
+  ]
+}

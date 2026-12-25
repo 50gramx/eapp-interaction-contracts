@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_approve_from_its_own_card_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Approve from its own card capability executes",
+  "capability": "EALC73268",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV73225",
+      "EAIV27516",
+      "EAIV27517"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73225 is populated; EAIV27516 is populated; EAIV27517 is populated",
+    "state": "EAIV73225 populated, EAIV27516 populated, EAIV27517 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73268",
+    "When capability EALC73268 (Approve from its own card) is invoked": "EALC73268",
+    "Then EAIV73225 (Selected Approval Title) is not empty": "EAIV73225",
+    "Then EAIV27516 (Selected item id) is not empty": "EAIV27516",
+    "Then EAIV27517 (Selected item kind) is not empty": "EAIV27517"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73268"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73225"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27516"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27517"
+    }
+  ]
+}
