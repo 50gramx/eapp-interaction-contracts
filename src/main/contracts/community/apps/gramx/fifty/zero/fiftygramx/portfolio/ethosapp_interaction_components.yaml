@@ -10789,6 +10789,23 @@
     label: Capture
     on-click: EALC27671
 
+# The way to the drafts, on the Backlog and on a ceremony: publishing turns each action into a draft, and
+# nothing opened the page they wait on (25 Dec 2026).
+- name-code: EAIC73227
+  name: Open Drafts Button
+  component:
+    name-code: EIC1008
+    label: Your drafts
+    on-click: EALC73243
+
+- name-code: EAIC73228
+  name: Published Actions Note
+  component:
+    name-code: EIC1020
+    text: 'Publish keeps the summary as written. Each decision is proposed for a person to decide, and each action becomes one of your drafts.'
+    variant: body01
+    color: on-surface-subtle
+
 - name-code: EAIC28411
   name: Drafts Heading
   component:
@@ -10810,7 +10827,7 @@
   component:
     name-code: EIC1009
     label: Sprint
-    hint-text: 'The sprint it goes into'
+    hint-text: 'Its title; empty for the sprint that is running'
     text-bind: EAIV27667
 
 - name-code: EAIC28414

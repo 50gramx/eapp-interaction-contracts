@@ -14119,6 +14119,14 @@
     - command: call
       capability: EALC27670
 
+- name-code: EALC73243
+  name: Open Drafts
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27066
+      title: Your drafts
+
 - name-code: EALC27672
   name: Pick Draft
   context:
