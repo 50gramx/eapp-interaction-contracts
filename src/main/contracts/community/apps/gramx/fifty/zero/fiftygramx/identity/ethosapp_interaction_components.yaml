@@ -179,6 +179,7 @@
   component:
     name-code: EIC1026
     source: EAIV31025.eamvt31038
+    hide-empty: true
     title-field: name
     subtitle-field: detail
     item-type: card
@@ -205,6 +206,7 @@
   component:
     name-code: EIC1026
     source: EAIV31323.eamvt17002
+    hide-empty: true
     title-field: name
     subtitle-field: device
     trailing-text-field: status
@@ -228,9 +230,18 @@
   component:
     name-code: EIC1026
     source: EAIV31025.eamvt31039
+    hide-empty: true
     title-field: name
     subtitle-field: detail
     item-type: card
+
+- name-code: EAIC31328
+  name: Linked Accounts Elsewhere Words
+  component:
+    name-code: EIC1020
+    text: Linked accounts are seen and changed in the Identity app, on a device of yours that holds your passkey.
+    variant: body01
+    color: on-surface-subtle
 
 - name-code: EAIC31024
   name: Link Google

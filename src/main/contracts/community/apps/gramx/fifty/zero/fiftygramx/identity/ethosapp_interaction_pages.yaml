@@ -48,18 +48,19 @@
 - name-code: EAIP31007
   name: Linked
   navigation:
-    heading: Linked accounts
+    heading: Linked
     label: Linked
     icon: link
     order: 40
     bar: 4
-  on-appear: EALC31322
+  on-appear: EALC31324
   composition:
     name-code: EIC1005
     children-components:
     - EAIT31005
     - EAIT31001
     - EAIT31007
+    - EAIT31324
 
 - name-code: EAIP31008
   name: Companies

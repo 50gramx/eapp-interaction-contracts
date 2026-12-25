@@ -98,6 +98,8 @@
   conditions:
   - name-code: EAIV31001.signed_in
     value: true
+  - name-code: EAIV31080.can_hold_passkey
+    value: true
   composition:
     name-code: EIC1005
     children-components:
@@ -120,11 +122,28 @@
     - EAIC31327
 
 
+- name-code: EAIT31324
+  name: Linked Accounts Elsewhere
+  about: "Where this device cannot act for the person's passkeys, say where linked accounts are kept"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  - name-code: EAIV31080.can_hold_passkey
+    value: false
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31022
+    - EAIC31328
+
+
 - name-code: EAIT31007
   name: Linked Accounts
   about: "Accounts linked to the person"
   conditions:
   - name-code: EAIV31001.signed_in
+    value: true
+  - name-code: EAIV31080.can_hold_passkey
     value: true
   composition:
     name-code: EIC1005

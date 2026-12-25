@@ -719,6 +719,18 @@
       handler: person.sign-out
       assign-to: EAIV31003
 
+# The record is this device's own (scope: device): a browser's key does not open it, so there it is not
+# asked, and the page says where it is kept.
+- name-code: EALC31324
+  name: Read Account Where It Is Kept
+  context:
+    steps:
+    - command: if
+      condition: [EAIV31080.can_hold_passkey, equals, true]
+      then:
+        - command: call
+          capability: EALC31322
+
 # Devices and Linked read the record as they open. Two answers are the plain state of a new person
 # (signed out, or no passkey yet), which the page already shows, so they raise no notice.
 - name-code: EALC31322
@@ -770,20 +782,27 @@
   context:
     steps:
     - command: call
-      capability: EALC31322
+      capability: EALC31324
+    - command: set
+      target: EAIV31325
+      value: ''
     - command: mesh-invoke
-      error-to: EAIV31324
+      app: epn/epn_my_grams
+      continues: true
+      error-to: EAIV31325
       on-error:
         - command: set
           target: EAIV31324
-          value: 'Your grams could not be read just now. Open this page again in a moment.'
-        - command: return
+          value: 'Your grams cannot be shown here just now.'
       capability: EAMC17001
       request: EAIV31322
       assign-to: EAIV31323
-    - command: set
-      target: EAIV31324
-      value: EAIV31323.eamvt17003
+    - command: if
+      condition: [EAIV31325, equals, '']
+      then:
+        - command: set
+          target: EAIV31324
+          value: EAIV31323.eamvt17003
 
 - name-code: EALC31003
   name: Work In

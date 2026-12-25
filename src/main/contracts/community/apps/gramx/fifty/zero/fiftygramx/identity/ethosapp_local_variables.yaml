@@ -301,6 +301,11 @@
   type: ELVT1007
   default: ''
 
+- name-code: EAIV31325
+  name: My Grams Error
+  type: ELVT1007
+  default: ''
+
 # The device, from the engine (doc 16 / docs/PLATFORM_FACTS.md): platform, has_own_gram, can_hold_passkey.
 - name-code: EAIV31080
   name: Platform
