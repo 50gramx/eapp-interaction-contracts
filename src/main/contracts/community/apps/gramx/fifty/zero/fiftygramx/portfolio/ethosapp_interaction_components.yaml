@@ -3809,9 +3809,9 @@
 
     kind: warning
 
-    title: Your change was not saved
+    title: Your change may not be saved
 
-    body: The item changed while you were editing, or the gram could not take the change. Reload to see the latest, then make the change again.
+    body: The item changed while you were editing, or no answer came in time. Reload shows what is saved. If your change is missing, make it again.
 
 - name-code: EAIC27407
 
