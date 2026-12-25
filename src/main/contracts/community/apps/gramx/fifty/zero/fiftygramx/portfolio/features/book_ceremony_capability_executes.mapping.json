@@ -15,12 +15,12 @@
   },
   "expected": {
     "outputs": [
-      "EAIV27613"
+      "EAIV73205"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27613 is populated",
-    "state": "EAIV27613 populated",
+    "behavioral": "EAIV73205 is populated",
+    "state": "EAIV73205 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -32,7 +32,7 @@
     "And EAIV27618 (Ceremony When) is set to \"test-value\"": "EAIV27618",
     "And EAIV27619 (Ceremony Attendees) is set to \"test-value\"": "EAIV27619",
     "When capability EALC27635 (Book Ceremony) is invoked": "EALC27635",
-    "Then EAIV27613 (Ceremony Answer) is not empty": "EAIV27613"
+    "Then EAIV73205 (Ceremony Write Answer) is not empty": "EAIV73205"
   },
   "steps": [
     {
@@ -67,7 +67,7 @@
     {
       "type": "then",
       "assert": "not-empty",
-      "variable": "EAIV27613"
+      "variable": "EAIV73205"
     }
   ]
 }
