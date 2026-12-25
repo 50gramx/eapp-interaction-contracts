@@ -787,12 +787,11 @@
   composition:
     name-code: "EIC1005"
     children-components:
-    - "EAIT27134"
     - "EAIT27135"
     - "EAIT27136"
     - "EAIT27137"
     - "EAIT27138"
-    - "EAMVT62081"
+    - "EAIT73085"
 
 # Release 26, Area D first batch: cost of work, team and discussions.
 - name-code: "EAIP27047"

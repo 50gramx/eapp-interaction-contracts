@@ -1765,11 +1765,7 @@
     children-components:
     - "EAIC28072"
     - "EAIC28073"
-    - "EAIC28074"
     - "EAIC28162"
-    - "EAIC28075"
-    - "EAIC28163"
-    - "EAIC28164"
 
 - name-code: "EAIT27160"
   name: "My work today"
@@ -1916,6 +1912,7 @@
     - "EAIC73130"
     - EAIC73296
     - EAIC73297
+    - EAIC28120
 - name-code: "EAIT27136"
   name: "Sign-in and security"
   about: "Methods, session length; the audit log stays on"
@@ -2401,15 +2398,15 @@
     - EAIC28508
 
 # Company verification: the honest status of this company. Set from the KYB operator; defaults to Not verified.
-- name-code: EAMVT62081
+- name-code: EAIT73085
   name: Verified company
   about: Whether this company is verified, and from which source
   composition:
     name-code: EIC1005
     children-components:
-    - EAMVT62082
-    - EAMVT62083
-    - EAMVT62084
+    - EAIC73322
+    - EAIC73323
+    - EAIC73324
 
 # Works with: every service Portfolio links to, with its status and an Open action
 # (epn.nav.open per row). Statuses are checked on 10 Dec 2026 (12_LINKED_SERVICES).
@@ -3001,6 +2998,7 @@
   composition:
     name-code: "EIC1005"
     children-components:
+    - "EAIC28115"
     - "EAIC73050"
     - "EAIC73051"
     - "EAIC73052"

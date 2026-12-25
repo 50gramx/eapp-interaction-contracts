@@ -11661,21 +11661,21 @@
     variant: body01
     color: on-surface-subtle
 
-- name-code: EAMVT62082
+- name-code: EAIC73322
   name: Verified Company Heading
   component:
     name-code: EIC1004
     label: Verified company
 
-- name-code: EAMVT62083
+- name-code: EAIC73323
   name: Verified Company Status
   component:
     name-code: EIC1020
-    text: EAMVT62085
+    text: EAIV73241
     variant: body01
     color: on-surface-subtle
 
-- name-code: EAMVT62084
+- name-code: EAIC73324
   name: Verified Company Note
   component:
     name-code: EIC1020
