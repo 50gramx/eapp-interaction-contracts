@@ -3052,7 +3052,8 @@
 - name-code: EAIV27502
   name: Share Page Scope
   type: ELVT1007
-  default: 'roadmap'
+  default:
+    value: 'roadmap'
 
 - name-code: EAIV27503
   name: Share Page Target

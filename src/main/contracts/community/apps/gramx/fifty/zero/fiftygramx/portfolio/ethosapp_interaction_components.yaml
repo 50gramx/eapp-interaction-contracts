@@ -19,6 +19,34 @@
   name: Themes List
   component:
     name-code: EIC1026
+    value-labels:
+      planned: "Planned"
+      ready: "Ready"
+      committed: "Committed"
+      in_progress: "In progress"
+      in_review: "In review"
+      review: "In review"
+      blocked: "Blocked"
+      done: "Done"
+      draft: "Draft"
+      proposed: "Proposed"
+      accepted: "Accepted"
+      approved: "Approved"
+      rejected: "Rejected"
+      pending: "Waiting"
+      cancelled: "Cancelled"
+      dropped: "Dropped"
+      backlog: "Backlog"
+      scheduled: "Scheduled"
+      published: "Published"
+      superseded: "Replaced"
+      needs_owners: "Needs owners"
+      asking: "Evo is asking"
+      cannot_draft: "Evo could not draft it"
+      evo_unavailable: "Evo was not available"
+      wallet_empty: "No money left"
+      started_empty: "Started empty"
+      failed: "Failed"
     source: EAIV27002.eamvt27004
     title-field: title
     subtitle-field: status
@@ -115,6 +143,34 @@
   name: Children List
   component:
     name-code: EIC1026
+    value-labels:
+      planned: "Planned"
+      ready: "Ready"
+      committed: "Committed"
+      in_progress: "In progress"
+      in_review: "In review"
+      review: "In review"
+      blocked: "Blocked"
+      done: "Done"
+      draft: "Draft"
+      proposed: "Proposed"
+      accepted: "Accepted"
+      approved: "Approved"
+      rejected: "Rejected"
+      pending: "Waiting"
+      cancelled: "Cancelled"
+      dropped: "Dropped"
+      backlog: "Backlog"
+      scheduled: "Scheduled"
+      published: "Published"
+      superseded: "Replaced"
+      needs_owners: "Needs owners"
+      asking: "Evo is asking"
+      cannot_draft: "Evo could not draft it"
+      evo_unavailable: "Evo was not available"
+      wallet_empty: "No money left"
+      started_empty: "Started empty"
+      failed: "Failed"
     source: EAIV27013.eamvt27004
     title-field: title
     subtitle-field: status
@@ -1214,6 +1270,34 @@
   name: Scope List
   component:
     name-code: EIC1026
+    value-labels:
+      planned: "Planned"
+      ready: "Ready"
+      committed: "Committed"
+      in_progress: "In progress"
+      in_review: "In review"
+      review: "In review"
+      blocked: "Blocked"
+      done: "Done"
+      draft: "Draft"
+      proposed: "Proposed"
+      accepted: "Accepted"
+      approved: "Approved"
+      rejected: "Rejected"
+      pending: "Waiting"
+      cancelled: "Cancelled"
+      dropped: "Dropped"
+      backlog: "Backlog"
+      scheduled: "Scheduled"
+      published: "Published"
+      superseded: "Replaced"
+      needs_owners: "Needs owners"
+      asking: "Evo is asking"
+      cannot_draft: "Evo could not draft it"
+      evo_unavailable: "Evo was not available"
+      wallet_empty: "No money left"
+      started_empty: "Started empty"
+      failed: "Failed"
     source: EAIV27095.eamvt27144
     title-field: title
     subtitle-field: status
@@ -1624,6 +1708,12 @@
   component:
 
     name-code: EIC1032
+    value-labels:
+      why: "Why"
+      who: "Who it is for"
+      future: "The future we want"
+      wont: "What we will not do"
+      know: "How we will know"
 
     source: EAIV27136.eamvt27309.eamvt27237
 
@@ -2276,6 +2366,34 @@
   component:
 
     name-code: EIC1026
+    value-labels:
+      planned: "Planned"
+      ready: "Ready"
+      committed: "Committed"
+      in_progress: "In progress"
+      in_review: "In review"
+      review: "In review"
+      blocked: "Blocked"
+      done: "Done"
+      draft: "Draft"
+      proposed: "Proposed"
+      accepted: "Accepted"
+      approved: "Approved"
+      rejected: "Rejected"
+      pending: "Waiting"
+      cancelled: "Cancelled"
+      dropped: "Dropped"
+      backlog: "Backlog"
+      scheduled: "Scheduled"
+      published: "Published"
+      superseded: "Replaced"
+      needs_owners: "Needs owners"
+      asking: "Evo is asking"
+      cannot_draft: "Evo could not draft it"
+      evo_unavailable: "Evo was not available"
+      wallet_empty: "No money left"
+      started_empty: "Started empty"
+      failed: "Failed"
 
     source: EAIV27133.eamvt27414
 
@@ -2322,6 +2440,34 @@
   component:
 
     name-code: EIC1026
+    value-labels:
+      planned: "Planned"
+      ready: "Ready"
+      committed: "Committed"
+      in_progress: "In progress"
+      in_review: "In review"
+      review: "In review"
+      blocked: "Blocked"
+      done: "Done"
+      draft: "Draft"
+      proposed: "Proposed"
+      accepted: "Accepted"
+      approved: "Approved"
+      rejected: "Rejected"
+      pending: "Waiting"
+      cancelled: "Cancelled"
+      dropped: "Dropped"
+      backlog: "Backlog"
+      scheduled: "Scheduled"
+      published: "Published"
+      superseded: "Replaced"
+      needs_owners: "Needs owners"
+      asking: "Evo is asking"
+      cannot_draft: "Evo could not draft it"
+      evo_unavailable: "Evo was not available"
+      wallet_empty: "No money left"
+      started_empty: "Started empty"
+      failed: "Failed"
 
     source: EAIV27132.eamvt27409
 
@@ -2410,6 +2556,34 @@
   component:
 
     name-code: EIC1026
+    value-labels:
+      planned: "Planned"
+      ready: "Ready"
+      committed: "Committed"
+      in_progress: "In progress"
+      in_review: "In review"
+      review: "In review"
+      blocked: "Blocked"
+      done: "Done"
+      draft: "Draft"
+      proposed: "Proposed"
+      accepted: "Accepted"
+      approved: "Approved"
+      rejected: "Rejected"
+      pending: "Waiting"
+      cancelled: "Cancelled"
+      dropped: "Dropped"
+      backlog: "Backlog"
+      scheduled: "Scheduled"
+      published: "Published"
+      superseded: "Replaced"
+      needs_owners: "Needs owners"
+      asking: "Evo is asking"
+      cannot_draft: "Evo could not draft it"
+      evo_unavailable: "Evo was not available"
+      wallet_empty: "No money left"
+      started_empty: "Started empty"
+      failed: "Failed"
 
     source: EAIV27150.eamvt27313.eamvt27267
 
@@ -3861,6 +4035,16 @@
   name: "Solution vision sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      context: "Context"
+      overview: "Overview"
+      scope: "Scope"
+      interdeps: "What depends on what"
+      alignment: "Alignment"
+      architecture: "Architecture"
+      features: "Features"
+      personas: "Personas"
+      benefits: "Benefits"
     source: "EAIV27194.eamvt27426.eamvt27435"
     columns:
       - "Section"
@@ -4109,6 +4293,12 @@
   name: "Solution context sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      customers: "Customers"
+      environment: "Environment"
+      interfaces: "Interfaces"
+      regulation: "Regulation"
+      deployment: "Deployment"
     source: "EAIV27204.eamvt27452.eamvt27458"
     columns:
       - "Section"
@@ -4645,6 +4835,11 @@
   name: "Product Vision sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      problem: "The problem"
+      audience: "Who it is for"
+      features: "Top features"
+      not_built: "What we will not build"
     source: "EAIV27235.eamvt27560.eamvt27539"
     columns:
       - "Section"
@@ -4881,6 +5076,13 @@
   name: "Personas sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      jobs: "Jobs to be done"
+      goals: "Goals"
+      pains: "Dislikes"
+      gains: "Likes"
+      how_they_buy: "How they buy"
+      features: "Features that serve them"
     source: "EAIV27254.eamvt27599.eamvt27581"
     columns:
       - "Section"
@@ -5133,6 +5335,13 @@
   name: "Empathy map sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      says: "Says"
+      thinks: "Thinks"
+      does: "Does"
+      feels: "Feels"
+      pains: "Pains"
+      gains: "Gains"
     source: "EAIV27272.eamvt27628.eamvt27618"
     columns:
       - "Section"
@@ -5330,6 +5539,13 @@
   name: "Journey map sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      actions: "Does"
+      touchpoints: "Where"
+      thoughts: "Thinks"
+      feelings: "Feels"
+      pains: "Pains"
+      opportunities: "Opportunities"
     source: "EAIV27284.eamvt27654.eamvt27644"
     columns:
       - "Section"
@@ -5527,6 +5743,14 @@
   name: "Roadmap sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      summary: "Summary"
+      vision_goals: "Vision and goals"
+      themes: "Themes"
+      release_details: "Release details"
+      milestones: "Milestones"
+      dependencies: "Dependencies"
+      metrics: "Metrics"
     source: "EAIV27296.eamvt27680.eamvt27670"
     columns:
       - "Section"
@@ -5731,6 +5955,9 @@
   name: "Research log sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      findings: "Findings"
+      changed: "What it changed"
     source: "EAIV27308.eamvt27721.eamvt27702"
     columns:
       - "Section"
@@ -5967,6 +6194,11 @@
   name: "Business figures sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      revenue: "Revenue"
+      cost_of_work: "Cost of work"
+      other_cost: "Other cost"
+      headcount: "People"
     source: "EAIV27327.eamvt27776.eamvt27750"
     columns:
       - "Section"
@@ -6251,6 +6483,9 @@
   name: "Suppliers and contracts sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      work: "Work they own"
+      spend: "Spend, this quarter"
     source: "EAIV27349.eamvt27820.eamvt27801"
     columns:
       - "Section"
@@ -6484,6 +6719,14 @@
   name: "Lean UX hypothesis sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      problem: "Business problem"
+      users: "Users"
+      outcome: "Outcome"
+      solution: "Solution"
+      hypothesis: "Hypothesis"
+      mvp: "Smallest test"
+      result: "Result"
     source: "EAIV27368.eamvt27873.eamvt27848"
     columns:
       - "Section"
@@ -6776,6 +7019,11 @@
   name: "Definition of Done sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      nfr: "Non-functional requirements"
+      dod_team: "Definition of Done: team"
+      dod_train: "Definition of Done: release train"
+      dod_solution: "Definition of Done: solution"
     source: "EAIV27389.eamvt27913.eamvt27896"
     columns:
       - "Section"
@@ -6988,6 +7236,11 @@
   name: "Team charter sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      purpose: "Purpose"
+      agreements: "Working agreements"
+      agents: "How agents work with us"
+      dod: "Definition of Done"
     source: "EAIV27404.eamvt27950.eamvt27933"
     columns:
       - "Section"
@@ -7220,6 +7473,10 @@
   name: "Value streams sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      operational: "How a customer gets value, step by step"
+      development: "Who builds it"
+      improvements: "Improvement items"
     source: "EAIV27421.eamvt27992.eamvt27974"
     columns:
       - "Section"
@@ -7452,6 +7709,9 @@
   name: "Budgets and guardrails sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      intent: "What this budget pays for"
+      rules: "How spend is decided"
     source: "EAIV27439.eamvt28055.eamvt28025"
     columns:
       - "Section"
@@ -7715,6 +7975,10 @@
   name: "Portfolio metrics sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      flow: "Flow"
+      outcomes: "Outcomes: the key results this increment moved"
+      competency: "Competency"
     source: "EAIV27463.eamvt28092.eamvt28075"
     columns:
       - "Section"
@@ -7935,6 +8199,8 @@
   name: "TOWS strategies sections"
   component:
     name-code: "EIC1032"
+    value-labels:
+      notes: "How these strategies are used"
     source: "EAIV27478.eamvt28163.eamvt28125"
     columns:
       - "Section"
@@ -9277,6 +9543,8 @@
     name-code: EIC1008
     label: Roadmap
     on-click: EALC27600
+    selected-source: EAIV27502
+    selected-value: roadmap
 
 - name-code: EAIC28159
   name: Scope Release Button
@@ -9284,6 +9552,8 @@
     name-code: EIC1008
     label: Release
     on-click: EALC27601
+    selected-source: EAIV27502
+    selected-value: release
 
 - name-code: EAIC28186
   name: Scope Sprint Button
@@ -9291,6 +9561,8 @@
     name-code: EIC1008
     label: Sprint
     on-click: EALC27602
+    selected-source: EAIV27502
+    selected-value: sprint
 
 - name-code: EAIC28187
   name: Scope Note
@@ -9634,6 +9906,34 @@
   name: Decisions List
   component:
     name-code: EIC1026
+    value-labels:
+      planned: "Planned"
+      ready: "Ready"
+      committed: "Committed"
+      in_progress: "In progress"
+      in_review: "In review"
+      review: "In review"
+      blocked: "Blocked"
+      done: "Done"
+      draft: "Draft"
+      proposed: "Proposed"
+      accepted: "Accepted"
+      approved: "Approved"
+      rejected: "Rejected"
+      pending: "Waiting"
+      cancelled: "Cancelled"
+      dropped: "Dropped"
+      backlog: "Backlog"
+      scheduled: "Scheduled"
+      published: "Published"
+      superseded: "Replaced"
+      needs_owners: "Needs owners"
+      asking: "Evo is asking"
+      cannot_draft: "Evo could not draft it"
+      evo_unavailable: "Evo was not available"
+      wallet_empty: "No money left"
+      started_empty: "Started empty"
+      failed: "Failed"
     source: EAIV27605.eamvt28489
     title-field: title
     subtitle-field: status
@@ -10830,6 +11130,34 @@
   name: Drafts List
   component:
     name-code: EIC1026
+    value-labels:
+      planned: "Planned"
+      ready: "Ready"
+      committed: "Committed"
+      in_progress: "In progress"
+      in_review: "In review"
+      review: "In review"
+      blocked: "Blocked"
+      done: "Done"
+      draft: "Draft"
+      proposed: "Proposed"
+      accepted: "Accepted"
+      approved: "Approved"
+      rejected: "Rejected"
+      pending: "Waiting"
+      cancelled: "Cancelled"
+      dropped: "Dropped"
+      backlog: "Backlog"
+      scheduled: "Scheduled"
+      published: "Published"
+      superseded: "Replaced"
+      needs_owners: "Needs owners"
+      asking: "Evo is asking"
+      cannot_draft: "Evo could not draft it"
+      evo_unavailable: "Evo was not available"
+      wallet_empty: "No money left"
+      started_empty: "Started empty"
+      failed: "Failed"
     source: EAIV27664.eamvt28555
     title-field: title
     subtitle-field: status
@@ -13696,6 +14024,34 @@
   name: Items to share list
   component:
     name-code: EIC1026
+    value-labels:
+      planned: "Planned"
+      ready: "Ready"
+      committed: "Committed"
+      in_progress: "In progress"
+      in_review: "In review"
+      review: "In review"
+      blocked: "Blocked"
+      done: "Done"
+      draft: "Draft"
+      proposed: "Proposed"
+      accepted: "Accepted"
+      approved: "Approved"
+      rejected: "Rejected"
+      pending: "Waiting"
+      cancelled: "Cancelled"
+      dropped: "Dropped"
+      backlog: "Backlog"
+      scheduled: "Scheduled"
+      published: "Published"
+      superseded: "Replaced"
+      needs_owners: "Needs owners"
+      asking: "Evo is asking"
+      cannot_draft: "Evo could not draft it"
+      evo_unavailable: "Evo was not available"
+      wallet_empty: "No money left"
+      started_empty: "Started empty"
+      failed: "Failed"
     source: EAIV73237.eamvt27004
     title-field: title
     subtitle-field: status
