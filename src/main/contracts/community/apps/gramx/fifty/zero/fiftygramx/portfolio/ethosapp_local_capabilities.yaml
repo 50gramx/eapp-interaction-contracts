@@ -45,9 +45,12 @@
     - command: set
       target: EAIV27011
       value: {}
+    - command: set
+      target: EAIV73263
+      value: activity
     - command: open-page
       page: EAIP27002
-      title: Item
+      title: Details
 - name-code: EALC73099
   name: Open Inbox Item
   context:
@@ -62,9 +65,12 @@
     - command: set
       target: EAIV27011
       value: {}
+    - command: set
+      target: EAIV73263
+      value: activity
     - command: open-page
       page: EAIP27002
-      title: Item
+      title: Details
 
 - name-code: EALC27011
   name: Reload Item
@@ -1079,6 +1085,56 @@
     - command: close-page
     - command: call
       capability: EALC27001
+- name-code: EALC73291
+  name: Item tab activity
+  context:
+    steps:
+    - command: set
+      target: EAIV73263
+      value: activity
+- name-code: EALC73292
+  name: Item tab links
+  context:
+    steps:
+    - command: set
+      target: EAIV73263
+      value: links
+- name-code: EALC73293
+  name: Item tab cost
+  context:
+    steps:
+    - command: set
+      target: EAIV73263
+      value: cost
+- name-code: EALC73294
+  name: Item tab history
+  context:
+    steps:
+    - command: set
+      target: EAIV73263
+      value: history
+- name-code: EALC73295
+  name: Open Change Item
+  context:
+    steps:
+    - command: set
+      target: EAIV27191
+      value: ''
+    - command: set
+      target: EAIV27075
+      value: {}
+    - command: open-page
+      page: EAIP27102
+      title: Edit
+      as: panel
+- name-code: EALC73296
+  name: Open Share Item
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27103
+      title: Share
+      as: panel
 - name-code: EALC27080
   name: Save Edit
   context:
@@ -1120,8 +1176,19 @@
       capability: EAMC27011
       request: EAIV27055
       assign-to: EAIV27075
+    - command: set
+      target: EAIV73264
+      value: EAIV27075.eamvt27050
+    - command: if
+      condition: [EAIV73264, not-equals, '']
+      then:
+      - command: return
     - command: call
       capability: EALC27011
+    - command: notify
+      text: Saved.
+    - command: close-page
+      as: panel
 - name-code: EALC27081
   name: Move Here
   context:
@@ -1156,8 +1223,19 @@
       capability: EAMC27012
       request: EAIV27061
       assign-to: EAIV27075
+    - command: set
+      target: EAIV73264
+      value: EAIV27075.eamvt27050
+    - command: if
+      condition: [EAIV73264, not-equals, '']
+      then:
+      - command: return
     - command: call
       capability: EALC27011
+    - command: notify
+      text: Moved.
+    - command: close-page
+      as: panel
 - name-code: EALC27082
   name: Cancel Item
   context:
@@ -1190,8 +1268,19 @@
       capability: EAMC27013
       request: EAIV27060
       assign-to: EAIV27075
+    - command: set
+      target: EAIV73264
+      value: EAIV27075.eamvt27050
+    - command: if
+      condition: [EAIV73264, not-equals, '']
+      then:
+      - command: return
     - command: call
       capability: EALC27011
+    - command: notify
+      text: Cancelled.
+    - command: close-page
+      as: panel
 - name-code: EALC27083
   name: Give It To Me
   context:
@@ -1461,6 +1550,9 @@
     - command: set
       target: EAIV27011
       value: {}
+    - command: set
+      target: EAIV73263
+      value: activity
     - command: open-page
       page: EAIP27002
       title: EAIV29130.title
@@ -1672,9 +1764,12 @@
     - command: set
       target: EAIV27010
       value: EAIV27031.eamvt27015
+    - command: set
+      target: EAIV73263
+      value: activity
     - command: open-page
       page: EAIP27002
-      title: Item
+      title: Details
 
 - name-code: "EALC73221"
   name: "Add another item"
@@ -11585,6 +11680,9 @@
       - command: "set"
         target: "EAIV27011"
         value: {}
+      - command: set
+        target: EAIV73263
+        value: activity
       - command: "open-page"
         page: "EAIP27002"
         title: "Story"

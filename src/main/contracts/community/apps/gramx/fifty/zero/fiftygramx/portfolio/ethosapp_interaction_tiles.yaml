@@ -418,6 +418,8 @@
   name: Cost
   about: From the receipts of the runs that served it
   conditions:
+  - name-code: EAIV73263
+    value: cost
   - name-code: EAIV27054.eamvt28810
     value: true
   composition:
@@ -747,11 +749,13 @@
 
 - name-code: EAIT27088
   name: Activity
+  conditions:
+  - name-code: EAIV73263
+    value: activity
   composition:
     name-code: EIC1005
     children-components:
     - EAIC27213
-    - EAIC27214
     - EAIC27215
     - EAIC27216
     - EAIC27217
@@ -761,6 +765,8 @@
   name: Older Comments
   about: Shown only when the answer says more comments are there.
   conditions:
+  - name-code: EAIV73263
+    value: activity
   - name-code: EAIV27110.eamvt27158.more
     value: true
   composition:
@@ -3043,6 +3049,8 @@
 - name-code: "EAIT27901"
   name: "Item Serves"
   conditions:
+  - name-code: EAIV73263
+    value: links
   - name-code: EAIV27017
     value: story
   composition:
@@ -3295,16 +3303,57 @@
     - "EAIC73058"
 
 # Item details, in design order: key, estimate, description, acceptance criteria.
-- name-code: EAIT29111
-  name: Item Details
-  about: The description and acceptance criteria of the item
+- name-code: EAIT73139
+  name: Item Description
+  about: What it is, when somebody wrote it down
+  conditions:
+  - name-code: EAIV27054.eamvt27044.description
+    not: ""
+  - name-code: EAIV27054.eamvt27044.description
+    not: null
   composition:
     name-code: EIC1005
     children-components:
     - EAIC29113
     - EAIC29114
+
+- name-code: EAIT29111
+  name: Item Details
+  about: What has to be true for it to be done
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC29115
     - EAIC29116
+
+- name-code: EAIT73140
+  name: Item Tabs
+  about: Which part of the item is read
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73404
+
+- name-code: EAIT73141
+  name: Cost Not Shown
+  about: Says why the cost is empty for a person who may not see it
+  conditions:
+  - name-code: EAIV73263
+    value: cost
+  - name-code: EAIV27054.eamvt28810
+    not: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73405
+
+- name-code: EAIT73142
+  name: Item Change And Share
+  about: The ways to the forms for changing and sharing
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73408
 
 - name-code: EAIT73095
   name: Item Facts
@@ -3324,6 +3373,9 @@
 - name-code: EAIT29112
   name: Item History
   about: Every status change the item has had
+  conditions:
+  - name-code: EAIV73263
+    value: history
   composition:
     name-code: EIC1005
     children-components:

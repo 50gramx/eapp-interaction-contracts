@@ -13063,39 +13063,48 @@
   name: "Serves List"
   component:
     name-code: "EIC1026"
+    value-labels:
+      pi: "PI"
+      epic: "Epic"
+      theme: "Theme"
+      product: "Product"
+      persona: "Persona"
+      competitor: "Rival"
+      swot: "SWOT entry"
+      swot_entry: "SWOT entry"
     source: "EAIV27054.eamvt28710"
     title-field: "title"
     subtitle-field: "level"
-    empty-message: "Serves no strategy or product yet. Link the artifact it moves."
+    empty-message: "It serves no strategy or product yet. Link what it moves."
 
 - name-code: "EAIC28909"
   name: "Serves Artifact Field"
   component:
     name-code: "EIC1009"
-    label: "Artifact (id)"
-    hint-text: "The theme, product, persona, competitor or SWOT entry this serves"
+    label: "What it serves"
+    hint-text: "The name of a theme, product, persona, rival or SWOT entry"
     text-bind: "EAIV27909"
 
 - name-code: "EAIC28910"
   name: "Serves Key Result Field"
   component:
     name-code: "EIC1009"
-    label: "Key result (id, optional)"
-    hint-text: "The key result it moves, when the artifact is a theme"
+    label: "Key result, if it moves one"
+    hint-text: "Its name, when what it serves is a theme"
     text-bind: "EAIV27910"
 
 - name-code: "EAIC28911"
   name: "Serve Artifact Button"
   component:
     name-code: "EIC1006"
-    label: "Serve this artifact"
+    label: "Link it"
     on-click: "EALC27903"
 
 - name-code: "EAIC28912"
   name: "Stop Serving Button"
   component:
     name-code: "EIC1008"
-    label: "Stop serving"
+    label: "Remove the link"
     on-click: "EALC27904"
 
 - name-code: "EAIC28913"
@@ -13967,6 +13976,75 @@
     label: Estimate
     variant: body01
 
+- name-code: EAIC73400
+  name: Item tab Activity
+  component:
+    name-code: EIC1008
+    label: Activity
+    on-click: EALC73291
+    selected-source: EAIV73263
+    selected-value: activity
+- name-code: EAIC73401
+  name: Item tab Links
+  component:
+    name-code: EIC1008
+    label: Links
+    on-click: EALC73292
+    selected-source: EAIV73263
+    selected-value: links
+- name-code: EAIC73402
+  name: Item tab Cost
+  component:
+    name-code: EIC1008
+    label: Cost
+    on-click: EALC73293
+    selected-source: EAIV73263
+    selected-value: cost
+- name-code: EAIC73403
+  name: Item tab History
+  component:
+    name-code: EIC1008
+    label: History
+    on-click: EALC73294
+    selected-source: EAIV73263
+    selected-value: history
+- name-code: EAIC73404
+  name: Item tabs
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73400
+    - EAIC73401
+    - EAIC73402
+    - EAIC73403
+- name-code: EAIC73405
+  name: Cost not shown text
+  component:
+    name-code: EIC1020
+    text: Only people who may see cost can read it here.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC73406
+  name: Change item button
+  component:
+    name-code: EIC1008
+    label: Edit
+    on-click: EALC73295
+- name-code: EAIC73407
+  name: Share item button
+  component:
+    name-code: EIC1008
+    label: Share
+    on-click: EALC73296
+- name-code: EAIC73408
+  name: Change and share buttons
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73406
+    - EAIC73407
 - name-code: EAIC29113
   name: Description Header
   component:
@@ -14006,6 +14084,7 @@
     name-code: EIC1026
     source: EAIV27054.eamvt27044.status_log
     title-field: label
+    subtitle-field: note
     trailing-text-field: when
     empty-message: No changes yet.
 

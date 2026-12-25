@@ -52,22 +52,40 @@
     - EAIT28996
     - EAIT31321
     - EAIT27150
+    - EAIT73142
   composition:
     name-code: EIC1005
     children-components:
+    - EAIT73139
     - EAIT29111
     - EAIT73078
     - EAIT27903
+    - EAIT27006
+    # One part at a time, as the design's tabs: Activity, Links, Cost, History.
+    - EAIT73140
     - EAIT27088
     - EAIT73093
-    - EAIT27006
-    - EAIT29112
+    - EAIT27901
     - EAIT27044
+    - EAIT73141
+    - EAIT29112
+
+# Changing an item, beside its page: its words, its place, or stopping it.
+- name-code: EAIP27102
+  name: Change Item
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIT27041
     - EAIT27042
     - EAIT27043
-    - EAIT27901
-    - EAIT27902
+
+# Sharing an item, beside its page.
+- name-code: EAIP27103
+  name: Share Item
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIT27091
     - EAIT27092
 
