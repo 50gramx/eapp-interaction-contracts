@@ -8605,6 +8605,27 @@
       - command: "set"
         target: "EAIV27369"
         value: "EAIV27367.eamvt27879"
+      # The page opens on a document, not on a list: the one read last, else the first.
+      - command: if
+        condition: [EAIV27372, equals, '']
+        then:
+          - command: set
+            target: EAIV73261
+            value: EAIV27367.eamvt27878
+          - command: list-length
+            source: EAIV73261
+            assign-to: EAIV73262
+          - command: if
+            condition: [EAIV73262, greater-than, 0]
+            then:
+              - command: set
+                target: EAIV27372
+                value: EAIV73261[0].id
+      - command: if
+        condition: [EAIV27372, not-equals, '']
+        then:
+          - command: call
+            capability: EALC27408
 - name-code: "EALC27408"
   name: "Load Lean UX hypothesis"
   context:
@@ -8684,11 +8705,22 @@
         capability: "EAMC27108"
         request: "EAIV27366"
         assign-to: "EAIV27371"
+      - command: set
+        target: EAIV27370
+        value: EAIV27371.eamvt27874
+      - command: if
+        condition: [EAIV27370, not-equals, '']
+        then:
+          - command: return
       - command: "set"
         target: "EAIV27372"
         value: "EAIV27371.eamvt27873.eamvt27845"
-      - command: "call"
-        capability: "EALC27408"
+      - command: call
+        capability: EALC27407
+      - command: notify
+        text: Saved.
+      - command: close-page
+        as: panel
 - name-code: "EALC27410"
   name: "Pick Hypothesis"
   context:
@@ -8805,6 +8837,93 @@
       - command: "set"
         target: "EAIV27376"
         value: "Operational"
+# A card's Edit: its words go to the form, then the form opens beside the page.
+- name-code: EALC73284
+  name: Change Lean UX hypothesis Part
+  context:
+    expects:
+    - id: ELVT1007
+    - title: ELVT1007
+    - text: ELVT1007
+    - owner: ELVT1007
+    - label: ELVT1007
+    steps:
+      - command: set
+        target: EAIV27370
+        value: ''
+      - command: if
+        condition: [id, equals, test]
+        then:
+          - command: set
+            target: EAIV27383
+            value: owner
+          - command: if
+            condition: [EAIV27383, equals, '']
+            then:
+              - command: set
+                target: EAIV27383
+                value: EAIV27050.name
+          - command: open-page
+            page: EAIP27092
+            title: Change a part
+            as: panel
+          - command: return
+      - command: if
+        condition: [id, equals, verdict]
+        then:
+          - command: set
+            target: EAIV27386
+            value: owner
+          - command: if
+            condition: [EAIV27386, equals, '']
+            then:
+              - command: set
+                target: EAIV27386
+                value: EAIV27050.name
+          - command: open-page
+            page: EAIP27093
+            title: Change a part
+            as: panel
+          - command: return
+      - command: set
+        target: EAIV27373
+        value: id
+      - command: set
+        target: EAIV73260
+        value: title
+      - command: set
+        target: EAIV27374
+        value: text
+      - command: set
+        target: EAIV27375
+        value: owner
+      - command: set
+        target: EAIV27376
+        value: label
+      - command: if
+        condition: [EAIV27375, equals, '']
+        then:
+          - command: set
+            target: EAIV27375
+            value: EAIV27050.name
+      - command: open-page
+        page: EAIP27090
+        title: Change a part
+        as: panel
+- name-code: EALC73285
+  name: Open Add a hypothesis
+  context:
+    steps:
+      - command: set
+        target: EAIV27370
+        value: ''
+      - command: set
+        target: EAIV27378
+        value: ''
+      - command: open-page
+        page: EAIP27091
+        title: Add a hypothesis
+        as: panel
 - name-code: "EALC27426"
   name: "Save Lean UX hypothesis section"
   context:
@@ -8852,8 +8971,16 @@
       - command: "set"
         target: "EAIV27370"
         value: "EAIV27371.eamvt27874"
-      - command: "call"
-        capability: "EALC27408"
+      - command: if
+        condition: [EAIV27370, not-equals, '']
+        then:
+          - command: return
+      - command: call
+        capability: EALC27408
+      - command: notify
+        text: Saved.
+      - command: close-page
+        as: panel
 - name-code: "EALC27427"
   name: "Save Lean UX hypothesis We will measure"
   context:
@@ -8901,8 +9028,16 @@
       - command: "set"
         target: "EAIV27370"
         value: "EAIV27371.eamvt27874"
-      - command: "call"
-        capability: "EALC27408"
+      - command: if
+        condition: [EAIV27370, not-equals, '']
+        then:
+          - command: return
+      - command: call
+        capability: EALC27408
+      - command: notify
+        text: Saved.
+      - command: close-page
+        as: panel
 - name-code: "EALC27428"
   name: "Save Lean UX hypothesis Verdict"
   context:
@@ -8946,8 +9081,16 @@
       - command: "set"
         target: "EAIV27370"
         value: "EAIV27371.eamvt27874"
-      - command: "call"
-        capability: "EALC27408"
+      - command: if
+        condition: [EAIV27370, not-equals, '']
+        then:
+          - command: return
+      - command: call
+        capability: EALC27408
+      - command: notify
+        text: Saved.
+      - command: close-page
+        as: panel
 
 
 # Generated by tools/gen_document.py from definition-of-done.yaml (Definition of Done).
@@ -8988,6 +9131,27 @@
       - command: "set"
         target: "EAIV27390"
         value: "EAIV27388.eamvt27919"
+      # The page opens on a document, not on a list: the one read last, else the first.
+      - command: if
+        condition: [EAIV27393, equals, '']
+        then:
+          - command: set
+            target: EAIV73261
+            value: EAIV27388.eamvt27918
+          - command: list-length
+            source: EAIV73261
+            assign-to: EAIV73262
+          - command: if
+            condition: [EAIV73262, greater-than, 0]
+            then:
+              - command: set
+                target: EAIV27393
+                value: EAIV73261[0].id
+      - command: if
+        condition: [EAIV27393, not-equals, '']
+        then:
+          - command: call
+            capability: EALC27430
 - name-code: "EALC27430"
   name: "Load Definition of Done"
   context:
@@ -9122,6 +9286,62 @@
       - command: "set"
         target: "EAIV27397"
         value: "Operational"
+# A card's Edit: its words go to the form, then the form opens beside the page.
+- name-code: EALC73286
+  name: Change Definition of Done Part
+  context:
+    expects:
+    - id: ELVT1007
+    - title: ELVT1007
+    - text: ELVT1007
+    - owner: ELVT1007
+    - label: ELVT1007
+    steps:
+      - command: set
+        target: EAIV27391
+        value: ''
+      - command: if
+        condition: [id, equals, change]
+        then:
+          - command: set
+            target: EAIV27401
+            value: owner
+          - command: if
+            condition: [EAIV27401, equals, '']
+            then:
+              - command: set
+                target: EAIV27401
+                value: EAIV27050.name
+          - command: open-page
+            page: EAIP27095
+            title: Change a part
+            as: panel
+          - command: return
+      - command: set
+        target: EAIV27394
+        value: id
+      - command: set
+        target: EAIV73260
+        value: title
+      - command: set
+        target: EAIV27395
+        value: text
+      - command: set
+        target: EAIV27396
+        value: owner
+      - command: set
+        target: EAIV27397
+        value: label
+      - command: if
+        condition: [EAIV27396, equals, '']
+        then:
+          - command: set
+            target: EAIV27396
+            value: EAIV27050.name
+      - command: open-page
+        page: EAIP27094
+        title: Change a part
+        as: panel
 - name-code: "EALC27444"
   name: "Save Definition of Done section"
   context:
@@ -9169,8 +9389,16 @@
       - command: "set"
         target: "EAIV27391"
         value: "EAIV27392.eamvt27914"
-      - command: "call"
-        capability: "EALC27430"
+      - command: if
+        condition: [EAIV27391, not-equals, '']
+        then:
+          - command: return
+      - command: call
+        capability: EALC27430
+      - command: notify
+        text: Saved.
+      - command: close-page
+        as: panel
 - name-code: "EALC27445"
   name: "Save Definition of Done Change to the Definition of Done"
   context:
@@ -9214,8 +9442,16 @@
       - command: "set"
         target: "EAIV27391"
         value: "EAIV27392.eamvt27914"
-      - command: "call"
-        capability: "EALC27430"
+      - command: if
+        condition: [EAIV27391, not-equals, '']
+        then:
+          - command: return
+      - command: call
+        capability: EALC27430
+      - command: notify
+        text: Saved.
+      - command: close-page
+        as: panel
 
 
 # Generated by tools/gen_document.py from team-charter.yaml (Team charter).
@@ -9256,6 +9492,27 @@
       - command: "set"
         target: "EAIV27405"
         value: "EAIV27403.eamvt27956"
+      # The page opens on a document, not on a list: the one read last, else the first.
+      - command: if
+        condition: [EAIV27408, equals, '']
+        then:
+          - command: set
+            target: EAIV73261
+            value: EAIV27403.eamvt27955
+          - command: list-length
+            source: EAIV73261
+            assign-to: EAIV73262
+          - command: if
+            condition: [EAIV73262, greater-than, 0]
+            then:
+              - command: set
+                target: EAIV27408
+                value: EAIV73261[0].id
+      - command: if
+        condition: [EAIV27408, not-equals, '']
+        then:
+          - command: call
+            capability: EALC27447
 - name-code: "EALC27447"
   name: "Load Team charter"
   context:
@@ -9323,11 +9580,22 @@
         capability: "EAMC27118"
         request: "EAIV27402"
         assign-to: "EAIV27407"
+      - command: set
+        target: EAIV27406
+        value: EAIV27407.eamvt27951
+      - command: if
+        condition: [EAIV27406, not-equals, '']
+        then:
+          - command: return
       - command: "set"
         target: "EAIV27408"
         value: "EAIV27407.eamvt27950.eamvt27930"
-      - command: "call"
-        capability: "EALC27447"
+      - command: call
+        capability: EALC27446
+      - command: notify
+        text: Saved.
+      - command: close-page
+        as: panel
 - name-code: "EALC27449"
   name: "Pick Team"
   context:
@@ -9423,6 +9691,76 @@
       - command: "set"
         target: "EAIV27412"
         value: "Operational"
+# A card's Edit: its words go to the form, then the form opens beside the page.
+- name-code: EALC73287
+  name: Change Team charter Part
+  context:
+    expects:
+    - id: ELVT1007
+    - title: ELVT1007
+    - text: ELVT1007
+    - owner: ELVT1007
+    - label: ELVT1007
+    steps:
+      - command: set
+        target: EAIV27406
+        value: ''
+      - command: if
+        condition: [id, equals, members]
+        then:
+          - command: set
+            target: EAIV27418
+            value: owner
+          - command: if
+            condition: [EAIV27418, equals, '']
+            then:
+              - command: set
+                target: EAIV27418
+                value: EAIV27050.name
+          - command: open-page
+            page: EAIP27098
+            title: Change a part
+            as: panel
+          - command: return
+      - command: set
+        target: EAIV27409
+        value: id
+      - command: set
+        target: EAIV73260
+        value: title
+      - command: set
+        target: EAIV27410
+        value: text
+      - command: set
+        target: EAIV27411
+        value: owner
+      - command: set
+        target: EAIV27412
+        value: label
+      - command: if
+        condition: [EAIV27411, equals, '']
+        then:
+          - command: set
+            target: EAIV27411
+            value: EAIV27050.name
+      - command: open-page
+        page: EAIP27096
+        title: Change a part
+        as: panel
+- name-code: EALC73288
+  name: Open Add a team
+  context:
+    steps:
+      - command: set
+        target: EAIV27406
+        value: ''
+      - command: set
+        target: EAIV27414
+        value: ''
+      - command: open-page
+        page: EAIP27097
+        title: Add a team
+        as: panel
 - name-code: "EALC27462"
   name: "Save Team charter section"
   context:
@@ -9470,8 +9808,16 @@
       - command: "set"
         target: "EAIV27406"
         value: "EAIV27407.eamvt27951"
-      - command: "call"
-        capability: "EALC27447"
+      - command: if
+        condition: [EAIV27406, not-equals, '']
+        then:
+          - command: return
+      - command: call
+        capability: EALC27447
+      - command: notify
+        text: Saved.
+      - command: close-page
+        as: panel
 - name-code: "EALC27463"
   name: "Save Team charter Members"
   context:
@@ -9515,8 +9861,16 @@
       - command: "set"
         target: "EAIV27406"
         value: "EAIV27407.eamvt27951"
-      - command: "call"
-        capability: "EALC27447"
+      - command: if
+        condition: [EAIV27406, not-equals, '']
+        then:
+          - command: return
+      - command: call
+        capability: EALC27447
+      - command: notify
+        text: Saved.
+      - command: close-page
+        as: panel
 
 
 # Generated by tools/gen_document.py from value-streams.yaml (Value streams).
@@ -9557,6 +9911,27 @@
       - command: "set"
         target: "EAIV27422"
         value: "EAIV27420.eamvt27998"
+      # The page opens on a document, not on a list: the one read last, else the first.
+      - command: if
+        condition: [EAIV27425, equals, '']
+        then:
+          - command: set
+            target: EAIV73261
+            value: EAIV27420.eamvt27997
+          - command: list-length
+            source: EAIV73261
+            assign-to: EAIV73262
+          - command: if
+            condition: [EAIV73262, greater-than, 0]
+            then:
+              - command: set
+                target: EAIV27425
+                value: EAIV73261[0].id
+      - command: if
+        condition: [EAIV27425, not-equals, '']
+        then:
+          - command: call
+            capability: EALC27465
 - name-code: "EALC27465"
   name: "Load Value streams"
   context:
@@ -9627,11 +10002,22 @@
         capability: "EAMC27123"
         request: "EAIV27419"
         assign-to: "EAIV27424"
+      - command: set
+        target: EAIV27423
+        value: EAIV27424.eamvt27993
+      - command: if
+        condition: [EAIV27423, not-equals, '']
+        then:
+          - command: return
       - command: "set"
         target: "EAIV27425"
         value: "EAIV27424.eamvt27992.eamvt27971"
-      - command: "call"
-        capability: "EALC27465"
+      - command: call
+        capability: EALC27464
+      - command: notify
+        text: Saved.
+      - command: close-page
+        as: panel
 - name-code: "EALC27467"
   name: "Pick Value stream"
   context:
@@ -9720,6 +10106,76 @@
       - command: "set"
         target: "EAIV27429"
         value: "Operational"
+# A card's Edit: its words go to the form, then the form opens beside the page.
+- name-code: EALC73289
+  name: Change Value streams Part
+  context:
+    expects:
+    - id: ELVT1007
+    - title: ELVT1007
+    - text: ELVT1007
+    - owner: ELVT1007
+    - label: ELVT1007
+    steps:
+      - command: set
+        target: EAIV27423
+        value: ''
+      - command: if
+        condition: [id, equals, flow]
+        then:
+          - command: set
+            target: EAIV27436
+            value: owner
+          - command: if
+            condition: [EAIV27436, equals, '']
+            then:
+              - command: set
+                target: EAIV27436
+                value: EAIV27050.name
+          - command: open-page
+            page: EAIP27101
+            title: Change a part
+            as: panel
+          - command: return
+      - command: set
+        target: EAIV27426
+        value: id
+      - command: set
+        target: EAIV73260
+        value: title
+      - command: set
+        target: EAIV27427
+        value: text
+      - command: set
+        target: EAIV27428
+        value: owner
+      - command: set
+        target: EAIV27429
+        value: label
+      - command: if
+        condition: [EAIV27428, equals, '']
+        then:
+          - command: set
+            target: EAIV27428
+            value: EAIV27050.name
+      - command: open-page
+        page: EAIP27099
+        title: Change a part
+        as: panel
+- name-code: EALC73290
+  name: Open Add a value stream
+  context:
+    steps:
+      - command: set
+        target: EAIV27423
+        value: ''
+      - command: set
+        target: EAIV27431
+        value: ''
+      - command: open-page
+        page: EAIP27100
+        title: Add a value stream
+        as: panel
 - name-code: "EALC27479"
   name: "Save Value streams section"
   context:
@@ -9767,8 +10223,16 @@
       - command: "set"
         target: "EAIV27423"
         value: "EAIV27424.eamvt27993"
-      - command: "call"
-        capability: "EALC27465"
+      - command: if
+        condition: [EAIV27423, not-equals, '']
+        then:
+          - command: return
+      - command: call
+        capability: EALC27465
+      - command: notify
+        text: Saved.
+      - command: close-page
+        as: panel
 - name-code: "EALC27480"
   name: "Save Value streams The value stream map"
   context:
@@ -9816,8 +10280,16 @@
       - command: "set"
         target: "EAIV27423"
         value: "EAIV27424.eamvt27993"
-      - command: "call"
-        capability: "EALC27465"
+      - command: if
+        condition: [EAIV27423, not-equals, '']
+        then:
+          - command: return
+      - command: call
+        capability: EALC27465
+      - command: notify
+        text: Saved.
+      - command: close-page
+        as: panel
 
 
 # Generated by tools/gen_document.py from budgets.yaml (Budgets and guardrails).

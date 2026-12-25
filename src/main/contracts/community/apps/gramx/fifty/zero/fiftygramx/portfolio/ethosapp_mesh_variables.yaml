@@ -4054,6 +4054,11 @@
     - name-code: "EAMVT27850"
       name: "verdict"
       type: "EAMV27213"
+    # The page's cards in reading order: {id, title, said, text, owner, label}.
+    - name-code: EAMVT72090
+      name: cards
+      type: ELVT1018
+      default: []
 - name-code: "EAMV27215"
   name: "Lean UX hypothesis Get Request"
   type: "ELVT1021"
@@ -4260,6 +4265,11 @@
     - name-code: "EAMVT27897"
       name: "change"
       type: "EAMV27225"
+    # The page's cards in reading order: {id, title, said, text, owner, label}.
+    - name-code: EAMVT72091
+      name: cards
+      type: ELVT1018
+      default: []
 - name-code: "EAMV27227"
   name: "Definition of Done Get Request"
   type: "ELVT1021"
@@ -4426,6 +4436,11 @@
     - name-code: "EAMVT27934"
       name: "members"
       type: "EAMV27235"
+    # The page's cards in reading order: {id, title, said, text, owner, label}.
+    - name-code: EAMVT72092
+      name: cards
+      type: ELVT1018
+      default: []
 - name-code: "EAMV27237"
   name: "Team charter Get Request"
   type: "ELVT1021"
@@ -4609,6 +4624,11 @@
     - name-code: "EAMVT27975"
       name: "flow"
       type: "EAMV27246"
+    # The page's cards in reading order: {id, title, said, text, owner, label}.
+    - name-code: EAMVT72093
+      name: cards
+      type: ELVT1018
+      default: []
 - name-code: "EAMV27248"
   name: "Value streams Get Request"
   type: "ELVT1021"
