@@ -5719,6 +5719,47 @@
       name: "sections"
       type: "EAMV27329"
       repeated: true
+    # Home's lists travel with Home (25 Dec 2026): nine more reads made the page wait for each.
+    - name-code: "EAMVT72054"
+      name: "agents_now"
+      type: "EAMV28003"
+      repeated: true
+    - name-code: "EAMVT72055"
+      name: "roadmap_changes"
+      type: "EAMV28003"
+      repeated: true
+    - name-code: "EAMVT72056"
+      name: "themes_off_track"
+      type: "EAMV28003"
+      repeated: true
+    - name-code: "EAMVT72057"
+      name: "epics_go_no_go"
+      type: "EAMV28003"
+      repeated: true
+    - name-code: "EAMVT72058"
+      name: "features_awaiting_acceptance"
+      type: "EAMV28003"
+      repeated: true
+    - name-code: "EAMVT72059"
+      name: "decisions_proposed"
+      type: "EAMV28003"
+      repeated: true
+    - name-code: "EAMVT72060"
+      name: "runway_behind"
+      type: "EAMV28003"
+      repeated: true
+    - name-code: "EAMVT72061"
+      name: "feedback_in"
+      type: "EAMV28003"
+      repeated: true
+    - name-code: "EAMVT72062"
+      name: "spend"
+      type: "EAMV28003"
+      repeated: true
+    - name-code: "EAMVT72063"
+      name: "spend_note"
+      type: "ELVT1007"
+      default: ""
 - name-code: "EAMV27328"
   name: "Home Need"
   type: "ELVT1021"

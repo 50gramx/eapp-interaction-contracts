@@ -11132,13 +11132,9 @@
         capability: "EAMC27150"
         request: "EAIV27528"
         assign-to: "EAIV27529"
-      # The page's first read is in; the rest do not need each other.
-      - command: together
-        steps:
-        - command: call
-          capability: EALC73234
-        - command: call
-          capability: EALC28830
+      # Home's lists came with that answer; only the scorecards are read apart.
+      - command: call
+        capability: EALC73234
 
 # Release 23, roles.
 - name-code: "EALC27551"
