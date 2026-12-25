@@ -2841,6 +2841,11 @@
     - name-code: "EAMVT27582"
       name: "profile"
       type: "EAMV27142"
+    # The persona's cards in reading order: {id, title, said, text, owner, label}; id profile is who they are.
+    - name-code: EAMVT72086
+      name: cards
+      type: ELVT1018
+      default: []
 - name-code: "EAMV27144"
   name: "Personas Get Request"
   type: "ELVT1021"
@@ -2926,6 +2931,10 @@
     - name-code: "EAMVT27602"
       name: "title"
       type: "ELVT1007"
+    # Who they are, what they like and dislike, in one line for the card.
+    - name-code: EAMVT72087
+      name: said
+      type: ELVT1007
 - name-code: "EAMV27149"
   name: "Persona List Request"
   type: "ELVT1021"

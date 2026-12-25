@@ -5123,8 +5123,64 @@
     name-code: "EIC1026"
     source: "EAIV27253.eamvt27604"
     title-field: "title"
-    on-item-tap: "EALC27283"
-    empty-message: "No personas yet. Add one on this screen."
+    subtitle-field: said
+    item-type: card
+    eyebrow-until: " · "
+    item-actions:
+    - label: Open
+      on-click: EALC27283
+    empty-message: "No personas yet. Add the first person who uses the product."
+- name-code: EAIC73366
+  name: Add a persona, opens the form
+  component:
+    name-code: EIC1008
+    label: Add a persona
+    on-click: EALC73281
+- name-code: EAIC73367
+  name: Persona being read
+  component:
+    name-code: EIC1020
+    text: EAIV27254.eamvt27599.eamvt27579
+    variant: heading03
+- name-code: EAIC73368
+  name: Persona cards
+  component:
+    name-code: EIC1026
+    source: EAIV27254.eamvt27599.eamvt72086
+    title-field: title
+    subtitle-field: said
+    item-type: card
+    eyebrow-until: " · "
+    item-actions:
+    - label: Edit
+      on-click: EALC73280
+    hide-empty: true
+- name-code: EAIC73369
+  name: Evidence behind the persona's section
+  component:
+    name-code: EIC1013
+    label: Evidence
+    hint-text: How far this is proven
+    options: ["Vision", "Designed", "Simulated", "Experimentally tested", "Human tested", "Customer validated", "Customer accepted", "Operational"]
+    text-bind: EAIV27262
+- name-code: EAIC73370
+  name: Product the persona uses
+  component:
+    name-code: EIC1013
+    label: Product
+    hint-text: The product this person uses
+    options-from: EAIV73258
+    option-field: title
+    text-bind: EAIV27267
+- name-code: EAIC73371
+  name: Product the new persona uses
+  component:
+    name-code: EIC1013
+    label: Product
+    hint-text: The product this person uses
+    options-from: EAIV73258
+    option-field: title
+    text-bind: EAIV27265
 - name-code: "EAIC27547"
   name: "Personas Error Text"
   component:
@@ -5163,9 +5219,8 @@
   name: "Text Personas section being changed"
   component:
     name-code: "EIC1020"
-    text: "EAIV27259"
-    variant: "body01"
-    color: "on-surface-subtle"
+    text: EAIV73260
+    variant: heading03
 - name-code: "EAIC27551"
   name: "Choice Personas section Jobs to be done"
   component:
@@ -5220,6 +5275,7 @@
     label: "Words"
     hint-text: "Up to 2000 characters"
     text-bind: "EAIV27260"
+    max-lines: 4
 - name-code: "EAIC27559"
   name: "Field Personas owner"
   component:
