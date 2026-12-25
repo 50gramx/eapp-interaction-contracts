@@ -11,7 +11,8 @@
     "EAIV27054.eamvt27047": "test-value",
     "EAIV27056": "test-value",
     "EAIV27057": "test-value",
-    "EAIV27058": "test-value"
+    "EAIV27058": "test-value",
+    "EAIV73208": "test-value"
   },
   "expected": {
     "outputs": [
@@ -31,6 +32,7 @@
     "And EAIV27056 (Edit Title) is set to \"test-value\"": "EAIV27056",
     "And EAIV27057 (Edit Description) is set to \"test-value\"": "EAIV27057",
     "And EAIV27058 (Edit Estimate) is set to \"test-value\"": "EAIV27058",
+    "And EAIV73208 (Edit Criteria) is set to \"test-value\"": "EAIV73208",
     "When capability EALC27080 (Save Edit) is invoked": "EALC27080",
     "Then EAIV27075 (Change Answer) is not empty": "EAIV27075"
   },
@@ -58,6 +60,11 @@
     {
       "type": "given",
       "variable": "EAIV27058",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV73208",
       "value": "test-value"
     },
     {
