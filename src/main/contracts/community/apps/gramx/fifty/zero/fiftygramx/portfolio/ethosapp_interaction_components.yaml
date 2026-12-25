@@ -11130,37 +11130,9 @@
   name: Drafts List
   component:
     name-code: EIC1026
-    value-labels:
-      planned: "Planned"
-      ready: "Ready"
-      committed: "Committed"
-      in_progress: "In progress"
-      in_review: "In review"
-      review: "In review"
-      blocked: "Blocked"
-      done: "Done"
-      draft: "Draft"
-      proposed: "Proposed"
-      accepted: "Accepted"
-      approved: "Approved"
-      rejected: "Rejected"
-      pending: "Waiting"
-      cancelled: "Cancelled"
-      dropped: "Dropped"
-      backlog: "Backlog"
-      scheduled: "Scheduled"
-      published: "Published"
-      superseded: "Replaced"
-      needs_owners: "Needs owners"
-      asking: "Evo is asking"
-      cannot_draft: "Evo could not draft it"
-      evo_unavailable: "Evo was not available"
-      wallet_empty: "No money left"
-      started_empty: "Started empty"
-      failed: "Failed"
     source: EAIV27664.eamvt28555
     title-field: title
-    subtitle-field: status
+    subtitle-field: detail
     on-item-tap: EALC27672
     empty-message: 'No drafts waiting.'
 
@@ -11477,6 +11449,34 @@
   name: Move Pick List
   component:
     name-code: EIC1026
+    value-labels:
+      planned: "Planned"
+      ready: "Ready"
+      committed: "Committed"
+      in_progress: "In progress"
+      in_review: "In review"
+      review: "In review"
+      blocked: "Blocked"
+      done: "Done"
+      draft: "Draft"
+      proposed: "Proposed"
+      accepted: "Accepted"
+      approved: "Approved"
+      rejected: "Rejected"
+      pending: "Waiting"
+      cancelled: "Cancelled"
+      dropped: "Dropped"
+      backlog: "Backlog"
+      scheduled: "Scheduled"
+      published: "Published"
+      superseded: "Replaced"
+      needs_owners: "Needs owners"
+      asking: "Evo is asking"
+      cannot_draft: "Evo could not draft it"
+      evo_unavailable: "Evo was not available"
+      wallet_empty: "No money left"
+      started_empty: "Started empty"
+      failed: "Failed"
     source: EAIV27064.eamvt27078
     title-field: title
     trailing-text-field: status
