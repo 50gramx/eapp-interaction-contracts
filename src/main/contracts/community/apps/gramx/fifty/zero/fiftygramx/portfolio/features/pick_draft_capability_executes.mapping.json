@@ -9,12 +9,12 @@
   "inputs": {},
   "expected": {
     "outputs": [
-      "EAIV27010"
+      "EAIV73243"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27010 is populated",
-    "state": "EAIV27010 populated",
+    "behavioral": "EAIV73243 is populated",
+    "state": "EAIV73243 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -22,7 +22,7 @@
   "textToCodeMapping": {
     "Given the Portfolio eApp is open": "EALC27672",
     "When capability EALC27672 (Pick Draft) is invoked": "EALC27672",
-    "Then EAIV27010 (Current Item) is not empty": "EAIV27010"
+    "Then EAIV73243 (Chosen draft) is not empty": "EAIV73243"
   },
   "steps": [
     {
@@ -32,7 +32,7 @@
     {
       "type": "then",
       "assert": "not-empty",
-      "variable": "EAIV27010"
+      "variable": "EAIV73243"
     }
   ]
 }
