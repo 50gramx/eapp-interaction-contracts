@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_add_a_value_stream_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Add a value stream capability executes",
+  "capability": "EALC73290",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27432"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27432 is populated",
+    "state": "EAIV27432 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73290",
+    "When capability EALC73290 (Open Add a value stream) is invoked": "EALC73290",
+    "Then EAIV27432 (Value streams New Product) is not empty": "EAIV27432"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73290"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27432"
+    }
+  ]
+}
