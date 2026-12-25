@@ -12219,23 +12219,15 @@
   name: "Open Evo"
   context:
     steps:
-      - command: set
-        target: EAIV27668
-        value: "Help me search my Portfolio."
+      # A search the person typed goes to Evo as the question; words already typed there stay.
       - command: if
         condition: [EAIV27513, not-equals, ""]
         then:
           - command: string-concat
-            target: EAIV27668
+            target: EAIV73247
             values: ["Search my Portfolio for: ", EAIV27513]
       - command: call
-        capability: EALC27676
-      - command: platform-invoke
-        handler: epn.nav.open
-        params:
-          app: epn_agent_chat
-          text: EAIV27668
-          context: EAIV27669
+        capability: EALC73275
 
 # Release 26, search example filters: each fills the query box; the person runs the search.
 - name-code: "EALC27591"
@@ -14542,27 +14534,17 @@
   name: Plan Backlog With Evo
   context:
     steps:
-      - command: call
-        capability: EALC27676
       - command: set
         target: EAIV27671
         value: EAIV27501.eamvt28184
       - command: list-length
         source: EAIV27671
         assign-to: EAIV27670
-      - command: set-map-value
-        target-map: EAIV27669
-        key: backlog_stories
-        value: EAIV27670
-      - command: set
-        target: EAIV27668
-        value: "Plan my Portfolio backlog: sequence the stories, say what is blocked, and propose what fits the next sprint."
-      - command: platform-invoke
-        handler: epn.nav.open
-        params:
-          app: epn_agent_chat
-          text: EAIV27668
-          context: EAIV27669
+      - command: string-concat
+        target: EAIV73247
+        values: ["Plan my backlog of ", EAIV27670, " stories: put them in order, say what is blocked, and propose what fits the next sprint."]
+      - command: call
+        capability: EALC73275
 
 # Release 35, ceremonies: Book with Evo hands Evo the booking as a goal. No calendar
 # door is in the contracts yet, so nothing is booked by this action: Evo plans it in
@@ -14575,17 +14557,11 @@
         condition: [EAIV27617, not-equals, ""]
         message: "Name the ceremony first."
         target: EAIV27617
-      - command: call
-        capability: EALC27676
       - command: string-concat
-        target: EAIV27668
+        target: EAIV73247
         values: ["Plan a ", EAIV27616, " ceremony called ", EAIV27617, " at ", EAIV27618, " with ", EAIV27619, ". Calendar booking is not connected yet: plan it and say what to confirm."]
-      - command: platform-invoke
-        handler: epn.nav.open
-        params:
-          app: epn_agent_chat
-          text: EAIV27668
-          context: EAIV27669
+      - command: call
+        capability: EALC73275
 
 # Release 35, agent run detail: Evo's record of this run, read from the gram's chat
 # activity (EAMC6007, every run begun from a chat). Steps, files and model are kept in
@@ -19650,3 +19626,186 @@
       handler: surface.appearance.set
       params:
         mode: device
+
+# Ask Evo, the panel (26 Dec 2026). The question goes to Evo's chat door with the company the person works
+# in; the turn is watched in the background, so a long answer never meets the deadline of a single call.
+- name-code: EALC73274
+  name: Send To Evo
+  context:
+    steps:
+    - command: if
+      condition: [EAIV73247, equals, ""]
+      then:
+      - command: return
+    - command: if
+      condition: [EAIV73255, not-equals, ""]
+      then:
+      - command: notify
+        text: "Evo is still answering. Your words stay here until it is done."
+      - command: return
+    - command: call
+      capability: EALC27676
+    - command: set
+      target: EAIV73256
+      value: EAIV73247
+    # Which company the question is about: said once, when the chat starts.
+    - command: if
+      condition: [EAIV73248, equals, ""]
+      then:
+      - command: if
+        condition: [EAIV27669.company_id, not-equals, ""]
+        then:
+        - command: string-concat
+          target: EAIV73256
+          values: [EAIV73247, " (I am in Portfolio, working in the company ", EAIV27669.company, ", gramx ", EAIV27669.company_id, ".)"]
+    - command: set
+      target: EAIV73251
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73251
+      key: eamvt6004
+      value: You
+    - command: set-map-value
+      target-map: EAIV73251
+      key: eamvt6008
+      value: EAIV73247
+    - command: list-append
+      target: EAIV73245
+      value: EAIV73251
+    - command: set
+      target: EAIV73254
+      value: asked
+    - command: set
+      target: EAIV73255
+      value: asking
+    - command: set
+      target: EAIV73247
+      value: ""
+    - command: set
+      target: EAIV73251
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73251
+      key: thinking
+      value: true
+    - command: set
+      target: EAIV73246
+      value: []
+    - command: list-append
+      target: EAIV73246
+      value: EAIV73251
+    - command: set
+      target: EAIV73249
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73249
+      key: EAMVT6001
+      value: ""
+    - command: set-map-value
+      target-map: EAIV73249
+      key: EAMVT6002
+      value: EAIV73248
+    - command: set-map-value
+      target-map: EAIV73249
+      key: EAMVT6003
+      value: EAIV73256
+    - command: mesh-subscribe
+      app: epn/epn_agent_chat
+      capability: EAMC6003
+      request: EAIV73249
+      background: true
+      label: "Evo's answer"
+      handle: EAIV73253
+      assign-to: EAIV73250
+      error-to: EAIV73252
+      on-item:
+      - command: set
+        target: EAIV73246
+        value: []
+      - command: list-append
+        target: EAIV73246
+        value: EAIV73250
+      on-done:
+      - command: set
+        target: EAIV73246
+        value: []
+      - command: list-append
+        target: EAIV73245
+        value: EAIV73250
+      - command: set
+        target: EAIV73248
+        value: EAIV73250.eamvt6016
+      - command: set
+        target: EAIV73255
+        value: ""
+      on-error:
+      - command: set
+        target: EAIV73246
+        value: []
+      - command: set
+        target: EAIV73255
+        value: ""
+      - command: set
+        target: EAIV73251
+        value: {}
+      - command: set-map-value
+        target-map: EAIV73251
+        key: eamvt6004
+        value: error
+      - command: set-map-value
+        target-map: EAIV73251
+        key: eamvt6008
+        value: EAIV73252
+      - command: list-append
+        target: EAIV73245
+        value: EAIV73251
+      - command: return
+
+- name-code: EALC73275
+  name: Show Ask Evo
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27081
+      title: Ask Evo
+      as: panel
+
+- name-code: EALC73276
+  name: Ask What Is Next
+  context:
+    steps:
+    - command: set
+      target: EAIV73247
+      value: "What should I do next?"
+    - command: call
+      capability: EALC73274
+
+- name-code: EALC73277
+  name: Ask What Is Blocked
+  context:
+    steps:
+    - command: set
+      target: EAIV73247
+      value: "What is blocked, and why?"
+    - command: call
+      capability: EALC73274
+
+- name-code: EALC73278
+  name: New Evo Chat
+  context:
+    steps:
+    - command: if
+      condition: [EAIV73255, not-equals, ""]
+      then:
+      - command: notify
+        text: "Evo is still answering. Start a new chat when it is done."
+      - command: return
+    - command: set
+      target: EAIV73245
+      value: []
+    - command: set
+      target: EAIV73248
+      value: ""
+    - command: set
+      target: EAIV73254
+      value: ""

@@ -1171,3 +1171,15 @@
     children-components:
     - EAIT27770
     - EAIT27170
+
+# Ask Evo: opened beside the page the person is on (open-page as: panel), a sheet on a phone. No menu entry.
+- name-code: EAIP27081
+  name: Ask Evo
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT73108
+    - EAIT73109
+  shell:
+    footer: EAIC73359
+    pin-footer: true

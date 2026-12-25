@@ -4997,3 +4997,66 @@
   name: What happened to the draft
   type: ELVT1007
   default: ''
+
+# Ask Evo, the panel beside any page (26 Dec 2026): the conversation, what is running, and the words typed.
+- name-code: EAIV73245
+  name: Evo Conversation
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV73246
+  name: Evo Working
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV73247
+  name: Evo Ask Words
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73248
+  name: Evo Chat Id
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73249
+  name: Evo Ask Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV73250
+  name: Evo Ask Answer
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV73251
+  name: Evo Conversation Row
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV73252
+  name: Evo Ask Error
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73253
+  name: Evo Ask Watch
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV73254
+  name: Evo Ask State
+  about: "Empty, or asked once the first question went to Evo"
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73255
+  name: Evo Ask Busy
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73256
+  name: Evo Ask Prompt
+  about: The words sent, with the company the person works in
+  type: ELVT1007
+  default: ''

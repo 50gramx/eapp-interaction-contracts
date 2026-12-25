@@ -3237,3 +3237,31 @@
     - EAIT73104
     - EAIT73105
     - EAIT73106
+
+# Ask Evo, the panel beside any page (26 Dec 2026).
+- name-code: EAIT73108
+  name: Evo Panel Start
+  about: What to ask, before the first question
+  surface: none
+  conditions:
+  - name-code: EAIV73254
+    value: ''
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73352
+    - EAIC73353
+    - EAIC73354
+
+- name-code: EAIT73109
+  name: Evo Panel Conversation
+  about: What was asked and what Evo answered
+  surface: none
+  conditions:
+  - name-code: EAIV73254
+    not: ''
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73350
+    - EAIC73351

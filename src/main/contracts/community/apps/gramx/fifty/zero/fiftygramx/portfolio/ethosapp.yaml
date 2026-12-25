@@ -1,7 +1,7 @@
 name-code: portfolio
 name: Portfolio
 org: fiftygramx
-version: 1.0.107
+version: 1.0.108
 about: Plan software from strategy to story, give each story an owner, and start work only from a committed sprint.
 icon: work
 platform: core
@@ -19,7 +19,7 @@ keywords:
   - epic
   - safe
 # The top bar (10 Dec, design parity): search or ask Evo with ctrl+k; the Evo button
-# opens Evo (EALC27590); counters: the waiting-on-you count (Home's needs_count)
+# opens Ask Evo beside the page (EALC27590); counters: the waiting-on-you count (Home's needs_count)
 # and the inbox count; the avatar is the signed-in person. load: the capabilities
 # that fill the counters, run when the app opens.
 # The company at the top of the menu (design, the frame): its name, and a tap opens Company spaces.

@@ -14930,3 +14930,101 @@
     label: Time to restore
     caption: needs incident records
     surface: card
+
+# Ask Evo, the panel beside any page (26 Dec 2026). The conversation is Evo's own chat part, fed by
+# Evo's door (epn/epn_agent_chat EAMC6003); the page under the panel stays.
+- name-code: EAIC73350
+  name: Evo Conversation List
+  component:
+    name-code: EIC1026
+    source: EAIV73245
+    item-type: chat-message
+    text-field: eamvt6008
+    sender-field: eamvt6004
+    ai-field: eamvt6009
+    persona-id-field: eamvt6010
+    evidence-field: eamvt6014
+    errors-field: eamvt6015
+    self-sender-values:
+    - You
+    error-sender-values:
+    - error
+    show-sender-label: true
+    hide-empty: true
+
+- name-code: EAIC73351
+  name: Evo Working Row
+  component:
+    name-code: EIC1026
+    source: EAIV73246
+    item-type: chat-message
+    thinking-field: thinking
+    text-field: eamvt6008
+    sender-field: eamvt6004
+    ai-field: eamvt6009
+    activity-field: eamvt6013
+    hide-empty: true
+    show-sender-label: false
+
+- name-code: EAIC73352
+  name: Evo Panel Invitation
+  component:
+    name-code: EIC1020
+    text: "Ask about your work, or say what you want planned. Evo answers here; nothing on your board changes until you accept it."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC73353
+  name: Ask What Is Next
+  component:
+    name-code: EIC1006
+    label: What should I do next?
+    variant: tertiary
+    on-click: EALC73276
+
+- name-code: EAIC73354
+  name: Ask What Is Blocked
+  component:
+    name-code: EIC1006
+    label: What is blocked, and why?
+    variant: tertiary
+    on-click: EALC73277
+
+- name-code: EAIC73355
+  name: Evo Ask Field
+  component:
+    name-code: EIC1009
+    hint-text: Ask Evo
+    text-bind: EAIV73247
+    on-submit: EALC73274
+
+- name-code: EAIC73356
+  name: Send To Evo
+  component:
+    name-code: EIC1006
+    label: Send
+    on-click: EALC73274
+
+- name-code: EAIC73357
+  name: New Evo Chat
+  component:
+    name-code: EIC1006
+    label: New chat
+    variant: ghost
+    on-click: EALC73278
+
+- name-code: EAIC73358
+  name: Evo Panel Buttons
+  component:
+    name-code: EIC1012
+    children-components:
+    - EAIC73356
+    - EAIC73357
+
+- name-code: EAIC73359
+  name: Evo Panel Composer
+  component:
+    name-code: EIC1005
+    children-components:
+    - EAIC73355
+    - EAIC73358
