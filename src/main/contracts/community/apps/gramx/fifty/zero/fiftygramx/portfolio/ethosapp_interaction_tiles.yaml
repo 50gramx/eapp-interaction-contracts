@@ -16,11 +16,23 @@
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC27010
+    - EAIC27110
     - EAIC27011
     - EAIC27012
-    - EAIC27017
     - EAIC27018
+
+# How many stories sit under it, by where they stand. A story has none under it.
+- name-code: EAIT73094
+  name: Item Progress
+  about: Its stories, counted by where they stand
+  conditions:
+  - name-code: EAIV27017
+    not: story
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27010
+    - EAIC27017
 
 - name-code: EAIT27003
   name: Epic Actions
@@ -369,13 +381,6 @@
     - EAIC27407
     - EAIC27408
 
-- name-code: EAIT27040
-  name: Where It Sits
-  about: The ladder above it, theme first
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC27110
 
 - name-code: EAIT27041
   name: Edit
@@ -3093,20 +3098,28 @@
 # Item details, in design order: key, estimate, description, acceptance criteria.
 - name-code: EAIT29111
   name: Item Details
-  about: The key, estimate, description and acceptance criteria of the item
+  about: The description and acceptance criteria of the item
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC29123
-    - EAIC29124
-    - EAIC29125
-    - EAIC29126
-    - EAIC29127
-    - EAIC29112
     - EAIC29113
     - EAIC29114
     - EAIC29115
     - EAIC29116
+
+- name-code: EAIT73095
+  name: Item Facts
+  about: Its state, owner, estimate, sprint and epic, and what comes next
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73335
+    - EAIC29123
+    - EAIC29127
+    - EAIC29112
+    - EAIC29124
+    - EAIC29125
+    - EAIC29126
 
 # History: the item's status changes, newest last.
 - name-code: EAIT29112

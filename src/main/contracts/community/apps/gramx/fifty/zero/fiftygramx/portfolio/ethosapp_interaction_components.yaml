@@ -538,8 +538,8 @@
   component:
     name-code: EIC1026
     source: EAIV27054.eamvt27045
+    item-type: trail
     title-field: title
-    trailing-text-field: kind
     on-item-tap: EALC27010
     # A theme has nothing above it: the empty list renders no card at all.
     hide-empty: true
@@ -13570,14 +13570,15 @@
   component:
     name-code: EIC1020
     text: EAIV27054.eamvt27044.state_label
-    variant: label01
-    color: on-surface-subtle
+    label: State
+    variant: body01
 
 - name-code: EAIC29124
   name: Item Sprint
   component:
     name-code: EIC1020
     text: EAIV27054.eamvt27044.sprint_title
+    label: Sprint
     variant: body01
 
 - name-code: EAIC29125
@@ -13585,6 +13586,7 @@
   component:
     name-code: EIC1020
     text: EAIV27054.eamvt27044.epic_title
+    label: Epic
     variant: body01
 
 - name-code: EAIC29126
@@ -13599,15 +13601,16 @@
   component:
     name-code: EIC1020
     text: EAIV27054.eamvt27044.owner_label
+    label: Owner
     variant: body01
 
 - name-code: EAIC29112
   name: Item Estimate
   component:
-    name-code: EIC1031
-    value: EAIV27054.eamvt27044.estimate
+    name-code: EIC1020
+    text: EAIV27054.eamvt27044.estimate
     label: Estimate
-    status: neutral
+    variant: body01
 
 - name-code: EAIC29113
   name: Description Header
@@ -14765,3 +14768,9 @@
     text: EAIV73244
     variant: body01
     color: on-surface-subtle
+
+- name-code: EAIC73335
+  name: Item Details Heading
+  component:
+    name-code: EIC1004
+    label: Details

@@ -21,47 +21,55 @@
 - name-code: EAIP27002
   name: Item
   on-appear: EALC27011
-  composition:
-    name-code: EIC1005
-    children-components:
+  # The design's item page: its name on top, then its content beside its facts and next actions.
+  # On a phone the facts and actions come first.
+  shell:
+    side-panel-from: 900
+    side-panel-stacked: first
+    header:
     - EAIT29102
     - EAIT27100
-    - EAIT27040
     - EAIT27002
-    - EAIT29111
-    - EAIT31321
-    - EAIT27003
-    - EAIT27004
-    - EAIT27046
+    - EAIT73094
+    side-panel:
+    - EAIT73095
     - EAIT28800
     - EAIT73070
     - EAIT73071
     - EAIT73077
     - EAIT73072
-    - EAIT73078
     - EAIT73073
     - EAIT73074
     - EAIT73075
     - EAIT27005
     - EAIT29113
+    - EAIT27003
+    - EAIT27004
+    - EAIT27046
     - EAIT27144
     - EAIT27147
-    - EAIT27150
     - EAIT27045
     - EAIT28996
+    - EAIT31321
+    - EAIT27150
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT29111
+    - EAIT73078
+    - EAIT27903
+    - EAIT27088
+    - EAIT73093
     - EAIT27006
+    - EAIT29112
     - EAIT27044
     - EAIT27041
     - EAIT27042
     - EAIT27043
-    - EAIT27088
-    - EAIT73093
-    - EAIT29112
+    - EAIT27901
+    - EAIT27902
     - EAIT27091
     - EAIT27092
-    - "EAIT27901"
-    - "EAIT27902"
-    - "EAIT27903"
 
 - name-code: EAIP27003
   name: New Item
