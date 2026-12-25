@@ -3229,6 +3229,24 @@
   default: {}
   modelled: true
 
+# What a booking, note, summary or publish answers. Not the page's own ceremony: a refusal carries none,
+# and it blanked the page (25 Dec 2026).
+- name-code: EAIV73205
+  name: Ceremony Write Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV73206
+  name: Ceremony Edit Fields Together
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV73207
+  name: Ceremony Status Read
+  type: ELVT1007
+  default: ""
+
 - name-code: EAIV27614
   name: Ceremonies List Answer
   type: ELVT1021

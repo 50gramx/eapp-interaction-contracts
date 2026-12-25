@@ -13237,20 +13237,7 @@
         - command: return
       capability: EAMC27184
       request: EAIV27612
-      assign-to: EAIV27613
-    # A refusal is an answer: without this it read as done (25 Dec 2026).
-    - command: set
-      target: EAIV27615
-      value: EAIV27613.eamvt28515
-    - command: if
-      condition: [EAIV27615, not-equals, ""]
-      then:
-      - command: notify
-        kind: failure
-        text: EAIV27615
-      - command: require
-        condition: [EAIV27615, equals, ""]
-        message: "This was not saved."
+      assign-to: EAIV73205
     - command: notify
       text: "Ceremony booked."
     - command: set
@@ -13306,6 +13293,32 @@
       capability: EAMC27186
       request: EAIV27612
       assign-to: EAIV27613
+    # A saved summary stands in the edit fields, so changing one line and saving does not drop the
+    # others (25 Dec 2026). Only into empty fields: nothing a person has typed is replaced.
+    - command: string-concat
+      target: EAIV73206
+      values: [EAIV27620, EAIV27621, EAIV27622, EAIV27623]
+    - command: if
+      condition: [EAIV73206, equals, ""]
+      then:
+      - command: set
+        target: EAIV73207
+        value: EAIV27613.eamvt28512.status
+      - command: if
+        condition: [EAIV73207, equals, "pending"]
+        then:
+        - command: set
+          target: EAIV27620
+          value: EAIV27613.eamvt28512.notes
+        - command: set
+          target: EAIV27621
+          value: EAIV27613.eamvt28512.decisions_text
+        - command: set
+          target: EAIV27622
+          value: EAIV27613.eamvt28512.risks_text
+        - command: set
+          target: EAIV27623
+          value: EAIV27613.eamvt28512.actions_text
 
 - name-code: EALC27637
   name: Open Ceremony
@@ -13380,20 +13393,7 @@
         - command: return
       capability: EAMC27187
       request: EAIV27612
-      assign-to: EAIV27613
-    # A refusal is an answer: without this it read as done (25 Dec 2026).
-    - command: set
-      target: EAIV27615
-      value: EAIV27613.eamvt28515
-    - command: if
-      condition: [EAIV27615, not-equals, ""]
-      then:
-      - command: notify
-        kind: failure
-        text: EAIV27615
-      - command: require
-        condition: [EAIV27615, equals, ""]
-        message: "This was not saved."
+      assign-to: EAIV73205
     - command: call
       capability: EALC27636
 
@@ -13420,20 +13420,7 @@
         - command: return
       capability: EAMC27188
       request: EAIV27612
-      assign-to: EAIV27613
-    # A refusal is an answer: without this it read as done (25 Dec 2026).
-    - command: set
-      target: EAIV27615
-      value: EAIV27613.eamvt28515
-    - command: if
-      condition: [EAIV27615, not-equals, ""]
-      then:
-      - command: notify
-        kind: failure
-        text: EAIV27615
-      - command: require
-        condition: [EAIV27615, equals, ""]
-        message: "This was not saved."
+      assign-to: EAIV73205
     - command: call
       capability: EALC27636
 
@@ -17870,26 +17857,7 @@
         - command: return
       capability: EAMC27229
       request: EAIV28624
-      assign-to: EAIV27613
-    # A refusal is an answer: without this it read as done (25 Dec 2026).
-    - command: set
-      target: EAIV27615
-      value: EAIV27613.eamvt28515
-    - command: if
-      condition: [EAIV27615, not-equals, ""]
-      then:
-      - command: set
-        target: EAIV28635
-        value: "Not saved. Your note is still in the box."
-    - command: if
-      condition: [EAIV27615, not-equals, ""]
-      then:
-      - command: notify
-        kind: failure
-        text: EAIV27615
-      - command: require
-        condition: [EAIV27615, equals, ""]
-        message: "This was not saved."
+      assign-to: EAIV73205
     - command: set
       target: EAIV28623
       value: ""
