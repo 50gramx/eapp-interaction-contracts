@@ -483,7 +483,7 @@
     name-code: EIC1026
     source: EAIV27054.eamvt27045
     title-field: title
-    trailing-text-field: level
+    trailing-text-field: kind
     on-item-tap: EALC27010
     # A theme has nothing above it: the empty list renders no card at all.
     hide-empty: true

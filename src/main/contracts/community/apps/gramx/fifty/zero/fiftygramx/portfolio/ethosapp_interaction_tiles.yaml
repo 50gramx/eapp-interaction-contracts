@@ -448,10 +448,10 @@
 
 - name-code: EAIT27045
   name: Owner
-  about: Give the story to a person or an operator
+  about: Give the story to a person or an operator, until work starts
   conditions:
-  - name-code: EAIV27017
-    value: story
+  - name-code: EAIV27054.eamvt27044.owner_open
+    value: true
   composition:
     name-code: EIC1005
     children-components:

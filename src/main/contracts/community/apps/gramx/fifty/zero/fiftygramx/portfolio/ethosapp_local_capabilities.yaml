@@ -16247,6 +16247,9 @@
       assign-to: EAIV28802
     - command: notify
       text: EAIV28802
+    - command: set
+      target: EAIV28804
+      value: ""
     - command: call
       capability: EALC73244
     - command: call
