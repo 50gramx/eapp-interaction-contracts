@@ -946,9 +946,13 @@
   composition:
     name-code: EIC1005
     children-components:
-    - "EAIT31206"
+    - EAIT31206
     - EAIT27148
-    - "EAIT27904"
+    - EAIT73099
+    - EAIT73100
+    - EAIT73101
+    - EAIT73107
+    - EAIT27904
 
 # Release 31, agent run detail: one story's run.
 - name-code: EAIP27059

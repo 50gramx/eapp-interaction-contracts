@@ -10134,28 +10134,31 @@
     color: on-surface-subtle
 
 - name-code: EAIC28260
-  name: Velocity Metric
+  name: Flow Velocity
   component:
     name-code: EIC1031
     value: EAIV27607.eamvt28495.velocity
-    label: Velocity
-    status: neutral
+    label: Flow velocity
+    caption: points done per sprint
+    surface: card
 
 - name-code: EAIC28261
-  name: Predictability Metric
+  name: Predictability
   component:
     name-code: EIC1031
     value: EAIV27607.eamvt28495.predictability
     label: Predictability
-    status: primary
+    caption: done against committed
+    surface: card
 
 - name-code: EAIC28262
-  name: Agent Share Metric
+  name: Agent Share
   component:
     name-code: EIC1031
     value: EAIV27607.eamvt28495.agent_share
     label: Agent share
-    status: neutral
+    caption: stories owned by agents
+    surface: card
 
 - name-code: EAIC28263
   name: Stories Metric
@@ -10195,13 +10198,15 @@
     label: Load by status
 
 - name-code: EAIC28268
-  name: Load List
+  name: Stories by Status
   component:
-    name-code: EIC1026
+    name-code: EIC1040
+    kind: shares
     source: EAIV27607.eamvt28495.load
-    title-field: status
-    subtitle-field: stories
-    empty-message: 'No stories yet.'
+    x-field: status
+    y-field: stories
+    title: Stories by status
+    x-header: Status
 
 - name-code: EAIC28269
   name: Flow Time Note
@@ -10231,16 +10236,20 @@
   name: Cost per Epic Heading
   component:
     name-code: EIC1004
-    label: Cost per epic
+    label: Cost per epic against plan
 
 - name-code: EAIC28273
-  name: Cost per Epic List
+  name: Cost per Epic Table
   component:
-    name-code: EIC1026
+    name-code: EIC1032
     source: EAIV27607.eamvt28495.cost_per_epic
-    title-field: title
-    subtitle-field: total
-    empty-message: 'Cost is for the owner, an admin, the portfolio manager, a product manager or the release train engineer.'
+    columns: [Epic, Business case, Spent, Status]
+    fields: [title, plan, spent, status]
+    column-weights: [2, 1, 1, 1]
+    column-types: [text, text, text, status]
+    wrap-columns: [0]
+    min-width: 520
+    empty-message: 'No epic has stories yet, or cost is not shown to you: it is for the owner, an admin, the portfolio manager, a product manager or the release train engineer.'
 
 
 # Release 31, agent run detail (EAIT27149, EAIT27150).
@@ -11579,13 +11588,13 @@
   name: Burn-up Chart
   component:
     name-code: EIC1040
-    kind: line
+    kind: columns
     source: EAIV27607.eamvt28495.burnup
     x-field: sprint
-    series-fields: scope_cumulative,done_cumulative
-    series-names: Scope,Done
-    dashed-series: Scope
-    title: Burn-up, by sprint
+    y-field: done_cumulative
+    accent-last: 2
+    height: 140
+    title: Burn-up
     x-header: Sprint
 
 - name-code: EAIC28522
@@ -11624,14 +11633,14 @@
     x-header: Flow time
 
 - name-code: EAIC28525
-  name: Flow Distribution Chart
+  name: Flow Distribution
   component:
     name-code: EIC1040
-    kind: bar
+    kind: shares
     source: EAIV27607.eamvt28495.distribution
     x-field: type
     y-field: stories
-    title: Flow distribution, by work type
+    title: Flow distribution
     x-header: Work type
 
 - name-code: EAIC28526
@@ -13081,13 +13090,16 @@
     color: "negative"
 
 # Design parity (11 Dec): Reports product filter. The button reloads Load Reports, which sends the product.
-- name-code: "EAIC28953"
-  name: "Reports Product Field"
+- name-code: EAIC28953
+  name: Reports Product Choice
   component:
-    name-code: "EIC1009"
-    label: "Product"
-    hint-text: "All products"
-    text-bind: "EAIV28881"
+    name-code: EIC1013
+    options-from: EAIV27607.eamvt28495.products
+    option-field: title
+    all-option: All products
+    text-bind: EAIV28881
+    on-change: EALC27631
+    width: 280
 - name-code: "EAIC28954"
   name: "Reports Product Apply"
   component:
@@ -14842,3 +14854,79 @@
     name-code: EIC1008
     label: Same as this device
     on-click: EALC73273
+
+# The Reports page (26 Dec 2026).
+- name-code: EAIC73342
+  name: Flow Time
+  component:
+    name-code: EIC1031
+    value: EAIV27607.eamvt28495.flow_time_days
+    label: Flow time
+    caption: from start to done
+    surface: card
+    unit: d
+
+- name-code: EAIC73343
+  name: Report Figures Row
+  component:
+    name-code: EIC1012
+    cell-min: 200
+    children-components:
+    - EAIC28260
+    - EAIC73342
+    - EAIC28261
+    - EAIC28262
+
+- name-code: EAIC73344
+  name: DORA Heading
+  component:
+    name-code: EIC1004
+    label: DORA
+
+- name-code: EAIC73345
+  name: DORA Figures Row
+  component:
+    name-code: EIC1012
+    cell-min: 160
+    children-components:
+    - EAIC73346
+    - EAIC73347
+    - EAIC73348
+    - EAIC73349
+
+- name-code: EAIC73346
+  name: Deploys
+  component:
+    name-code: EIC1031
+    value: EAIV27607.eamvt28495.dora.per_week
+    label: Deploys
+    caption: per week
+    surface: card
+
+- name-code: EAIC73347
+  name: Lead Time
+  component:
+    name-code: EIC1031
+    value: EAIV27607.eamvt28495.dora.lead_time_days
+    label: Lead time
+    caption: from the go decision to the deploy
+    surface: card
+    unit: d
+
+- name-code: EAIC73348
+  name: Change Failure
+  component:
+    name-code: EIC1031
+    value: EAIV27607.eamvt28495.dora.change_failure
+    label: Change failure
+    caption: deploys rolled back
+    surface: card
+
+- name-code: EAIC73349
+  name: Time to Restore
+  component:
+    name-code: EIC1031
+    value: EAIV27607.eamvt28495.dora.restore_time
+    label: Time to restore
+    caption: needs incident records
+    surface: card

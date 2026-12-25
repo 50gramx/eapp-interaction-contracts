@@ -2151,32 +2151,14 @@
 
 # Release 30, reports.
 - name-code: EAIT27148
-  name: Reports
+  name: Report figures
+  about: The four figures of the sprints so far
+  surface: none
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC28258
-    - EAIC28259
-    - EAIC28260
-    - EAIC28261
-    - EAIC28262
-    - EAIC28263
+    - EAIC73343
     - EAIC28264
-    - EAIC28265
-    - EAIC28266
-    - EAIC28267
-    - EAIC28268
-    - EAIC28269
-    - EAIC28270
-    - EAIC28271
-    - EAIC28272
-    - EAIC28273
-    - EAIC28521
-    - EAIC28522
-    - EAIC28523
-    - EAIC28524
-    - EAIC28525
-    - EAIC28526
 
 # Release 31, agent run detail: the run page, and the story action that opens it.
 - name-code: EAIT27149
@@ -2929,14 +2911,14 @@
     - "EAIC28952"
 
 # Design parity (11 Dec): Reports filter tile.
-- name-code: "EAIT31206"
-  name: "Reports filter"
-  about: "The product the reports are for"
+- name-code: EAIT31206
+  name: Reports filter
+  about: The product the reports are for
+  surface: none
   composition:
-    name-code: "EIC1005"
+    name-code: EIC1005
     children-components:
-    - "EAIC28953"
-    - "EAIC28954"
+    - EAIC28953
 
 # The phone and tablet sign-in: a handoff to the Identity app (the passkey tile is for the desktop).
 - name-code: EAIT27760
@@ -3163,3 +3145,95 @@
     children-components:
     - EAIC73337
     - EAIC73338
+
+# The Reports page as the design draws it (26 Dec 2026): figures, two charts side by side, the
+# cost table, DORA, then the other charts. A tile inside another is written before it.
+- name-code: EAIT73097
+  name: Burn-up
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28521
+
+- name-code: EAIT73098
+  name: Flow distribution
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28525
+
+- name-code: EAIT73099
+  name: Burn-up and flow distribution
+  surface: none
+  composition:
+    name-code: EIC1012
+    cell-min: 340
+    children-components:
+    - EAIT73097
+    - EAIT73098
+
+- name-code: EAIT73100
+  name: Cost per epic
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28272
+    - EAIC28273
+
+- name-code: EAIT73101
+  name: DORA
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73344
+    - EAIC73345
+    - EAIC28271
+
+- name-code: EAIT73102
+  name: Velocity by sprint
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28522
+
+- name-code: EAIT73103
+  name: Stories by status
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28268
+
+- name-code: EAIT73104
+  name: Cumulative flow
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28523
+
+- name-code: EAIT73105
+  name: Flow time spread
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28524
+    - EAIC28269
+
+- name-code: EAIT73106
+  name: Predictability by increment
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28526
+
+- name-code: EAIT73107
+  name: More about the flow
+  surface: none
+  composition:
+    name-code: EIC1012
+    cell-min: 340
+    children-components:
+    - EAIT73102
+    - EAIT73103
+    - EAIT73104
+    - EAIT73105
+    - EAIT73106
