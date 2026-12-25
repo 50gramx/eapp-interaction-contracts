@@ -4935,3 +4935,20 @@
   name: Tapped Row
   type: ELVT1018
   default: []
+
+- name-code: EAIV73236
+  name: Share Choices Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV73237
+  name: Share Choices
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV73238
+  name: Chosen Item To Share Words
+  type: ELVT1007
+  default: 'Nothing chosen. Choose what to share above.'

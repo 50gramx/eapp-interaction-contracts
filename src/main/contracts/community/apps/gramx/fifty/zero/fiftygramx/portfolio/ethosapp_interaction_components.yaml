@@ -9001,7 +9001,8 @@
   name: "Document Approvers Text"
   component:
     name-code: "EIC1009"
-    label: "Approvers in order, separated by commas: me, a role (owner, admin, lpm) or a person"
+    label: Approvers, in order
+    hint-text: Tap the buttons above
     text-bind: "EAIV27572"
 - name-code: "EAIC28133"
   name: "Button Save Document"
@@ -9291,13 +9292,11 @@
     color: on-surface-subtle
 
 - name-code: EAIC28188
-  name: Share Target Field
+  name: Chosen item to share
   component:
-    name-code: EIC1009
-    label: Item to share
-    hint-text: 'The id of the roadmap, release or sprint'
-    text-bind: EAIV27503
-
+    name-code: EIC1020
+    text: EAIV73238
+    variant: heading01
 - name-code: EAIC28189
   name: Share Audience Field
   component:
@@ -13683,3 +13682,48 @@
     subtitle-field: detail
     on-item-tap: EALC73258
     empty-message: No sprint is planned next. Plan one on the backlog, then come back.
+
+- name-code: EAIC73256
+  name: Items to share list
+  component:
+    name-code: EIC1026
+    source: EAIV73237.eamvt27004
+    title-field: title
+    subtitle-field: status
+    on-item-tap: EALC73259
+    empty-message: There is none of this kind yet.
+
+- name-code: EAIC73257
+  name: Approver button Me
+  component:
+    name-code: EIC1008
+    label: Me
+    on-click: EALC73260
+
+- name-code: EAIC73258
+  name: Approver button Owner
+  component:
+    name-code: EIC1008
+    label: Owner
+    on-click: EALC73261
+
+- name-code: EAIC73259
+  name: Approver button Admin
+  component:
+    name-code: EIC1008
+    label: Admin
+    on-click: EALC73262
+
+- name-code: EAIC73260
+  name: Approver button Portfolio manager
+  component:
+    name-code: EIC1008
+    label: Portfolio manager
+    on-click: EALC73263
+
+- name-code: EAIC73261
+  name: Approver button Start again
+  component:
+    name-code: EIC1008
+    label: Start again
+    on-click: EALC73264

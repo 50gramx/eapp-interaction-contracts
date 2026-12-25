@@ -2341,6 +2341,8 @@
       capability: EAMC27034
       request: EAIV27122
       assign-to: EAIV27117
+    - command: call
+      capability: EALC27600
 
 - name-code: EALC27116
   name: Share Without Cost
@@ -12471,7 +12473,33 @@
       value: roadmap
     - command: set
       target: EAIV27578
-      value: Sharing a roadmap.
+      value: Sharing the roadmap of a theme.
+    - command: set
+      target: EAIV27503
+      value: ''
+    - command: set
+      target: EAIV73238
+      value: 'Nothing chosen. Choose what to share above.'
+    - command: set
+      target: EAIV27577
+      value: ''
+    - command: set
+      target: EAIV73236
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73236
+      key: EAMVT27001
+      value: theme
+    - command: mesh-invoke
+      error-to: EAIV27577
+      on-error:
+        - command: notify
+          text: EAIV27577
+        - command: return
+      capability: EAMC27001
+      request: EAIV73236
+      assign-to: EAIV73237
+
 - name-code: EALC27601
   name: Share Scope Release
   context:
@@ -12482,6 +12510,32 @@
     - command: set
       target: EAIV27578
       value: Sharing a release.
+    - command: set
+      target: EAIV27503
+      value: ''
+    - command: set
+      target: EAIV73238
+      value: 'Nothing chosen. Choose what to share above.'
+    - command: set
+      target: EAIV27577
+      value: ''
+    - command: set
+      target: EAIV73236
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73236
+      key: EAMVT27001
+      value: release
+    - command: mesh-invoke
+      error-to: EAIV27577
+      on-error:
+        - command: notify
+          text: EAIV27577
+        - command: return
+      capability: EAMC27001
+      request: EAIV73236
+      assign-to: EAIV73237
+
 - name-code: EALC27602
   name: Share Scope Sprint
   context:
@@ -12492,6 +12546,32 @@
     - command: set
       target: EAIV27578
       value: Sharing a sprint.
+    - command: set
+      target: EAIV27503
+      value: ''
+    - command: set
+      target: EAIV73238
+      value: 'Nothing chosen. Choose what to share above.'
+    - command: set
+      target: EAIV27577
+      value: ''
+    - command: set
+      target: EAIV73236
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73236
+      key: EAMVT27001
+      value: sprint
+    - command: mesh-invoke
+      error-to: EAIV27577
+      on-error:
+        - command: notify
+          text: EAIV27577
+        - command: return
+      capability: EAMC27001
+      request: EAIV73236
+      assign-to: EAIV73237
+
 - name-code: EALC27603
   name: Share Page Share, Cost Off
   context:
@@ -19267,3 +19347,89 @@
     expects:
     - id: ELVT1007
 
+
+- name-code: EALC73259
+  name: Pick Item To Share
+  context:
+    steps:
+    - command: list-filter
+      source: EAIV73237.eamvt27004
+      by-field: id
+      equals: id
+      assign-to: EAIV73235
+    - command: set
+      target: EAIV27503
+      value: id
+    - command: set
+      target: EAIV73238
+      value: EAIV73235[0].title
+    expects:
+    - id: ELVT1007
+
+- name-code: EALC73260
+  name: Add Approver Me
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27572, equals, '']
+      then:
+      - command: set
+        target: EAIV27572
+        value: me
+      - command: return
+    - command: string-concat
+      target: EAIV27572
+      values: [EAIV27572, ', ', me]
+
+- name-code: EALC73261
+  name: Add Approver Owner
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27572, equals, '']
+      then:
+      - command: set
+        target: EAIV27572
+        value: owner
+      - command: return
+    - command: string-concat
+      target: EAIV27572
+      values: [EAIV27572, ', ', owner]
+
+- name-code: EALC73262
+  name: Add Approver Admin
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27572, equals, '']
+      then:
+      - command: set
+        target: EAIV27572
+        value: admin
+      - command: return
+    - command: string-concat
+      target: EAIV27572
+      values: [EAIV27572, ', ', admin]
+
+- name-code: EALC73263
+  name: Add Approver Portfolio manager
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27572, equals, '']
+      then:
+      - command: set
+        target: EAIV27572
+        value: lpm
+      - command: return
+    - command: string-concat
+      target: EAIV27572
+      values: [EAIV27572, ', ', lpm]
+
+- name-code: EALC73264
+  name: Clear Approvers
+  context:
+    steps:
+    - command: set
+      target: EAIV27572
+      value: ''
