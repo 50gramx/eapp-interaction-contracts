@@ -39,6 +39,14 @@
   conditions:
   - name-code: EAIV27017
     value: story
+  - name-code: EAIV27054.eamvt27044.status
+    not: in_progress
+  - name-code: EAIV27054.eamvt27044.status
+    not: in_review
+  - name-code: EAIV27054.eamvt27044.status
+    not: done
+  - name-code: EAIV27054.eamvt27044.status
+    not: cancelled
   composition:
     name-code: EIC1005
     children-components:

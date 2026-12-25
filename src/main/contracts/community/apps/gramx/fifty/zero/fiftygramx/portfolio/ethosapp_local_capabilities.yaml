@@ -151,6 +151,14 @@
   name: Read Item Detail
   context:
     steps:
+    # Another item's details leave the page before the read; this item's stay when a read fails
+    # (they were wiped, and the page read as an empty story, 25 Dec 2026).
+    - command: if
+      condition: [EAIV27054.eamvt27044.id, not-equals, EAIV27010]
+      then:
+        - command: set
+          target: EAIV27054
+          value: {}
     - command: set
       target: EAIV27053
       value: {}
@@ -166,9 +174,8 @@
       error-to: EAIV27046
       continues: true
       on-error:
-      - command: set
-        target: EAIV27054
-        value: {}
+      - command: notify
+        text: EAIV27046
       capability: EAMC27010
       request: EAIV27053
       assign-to: EAIV27054
@@ -16358,6 +16365,10 @@
       on-error:
       - command: notify
         text: EAIV31105
+      # The page's own notice stays, with the reason and Reload: the move may still have been made.
+      - command: set
+        target: EAIV27191
+        value: EAIV31105
       - command: return
       capability: EAMC27210
       request: EAIV31100

@@ -10007,7 +10007,7 @@
 - name-code: EAIC28290
   name: Open Agent Run Button
   component:
-    name-code: EIC1006
+    name-code: EIC1008
     label: Agent run
     on-click: EALC27633
 
@@ -12049,14 +12049,14 @@
 - name-code: EAIC73225
   name: Start My Story Button
   component:
-    name-code: EIC1008
+    name-code: EIC1006
     label: "Start work"
     on-click: "EALC73236"
 
 - name-code: EAIC73226
   name: Hand In My Story Button
   component:
-    name-code: EIC1008
+    name-code: EIC1006
     label: "Send for review"
     on-click: "EALC73237"
 
@@ -12093,7 +12093,7 @@
 - name-code: EAIC28808
   name: Accept Button
   component:
-    name-code: EIC1008
+    name-code: EIC1006
     label: "Accept story"
     on-click: "EALC73238"
 
@@ -12108,7 +12108,7 @@
 - name-code: EAIC28810
   name: Send Back Button
   component:
-    name-code: EIC1006
+    name-code: EIC1008
     label: "Send back"
     on-click: "EALC28802"
 
