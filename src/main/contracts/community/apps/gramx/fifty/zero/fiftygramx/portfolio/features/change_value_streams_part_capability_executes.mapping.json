@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_change_value_streams_part_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Change Value streams Part capability executes",
+  "capability": "EALC73289",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27426",
+      "EAIV73260",
+      "EAIV27427",
+      "EAIV27428",
+      "EAIV27429"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27426 is populated; EAIV73260 is populated; EAIV27427 is populated; EAIV27428 is populated; EAIV27429 is populated",
+    "state": "EAIV27426 populated, EAIV73260 populated, EAIV27427 populated, EAIV27428 populated, EAIV27429 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73289",
+    "When capability EALC73289 (Change Value streams Part) is invoked": "EALC73289",
+    "Then EAIV27426 (Value streams Section Key) is not empty": "EAIV27426",
+    "Then EAIV73260 (Persona Section Being Changed) is not empty": "EAIV73260",
+    "Then EAIV27427 (Value streams Words) is not empty": "EAIV27427",
+    "Then EAIV27428 (Value streams Owner) is not empty": "EAIV27428",
+    "Then EAIV27429 (Value streams Label) is not empty": "EAIV27429"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73289"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27426"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73260"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27427"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27428"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27429"
+    }
+  ]
+}

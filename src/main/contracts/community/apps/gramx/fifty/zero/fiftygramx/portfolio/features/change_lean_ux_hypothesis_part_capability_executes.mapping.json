@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_change_lean_ux_hypothesis_part_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Change Lean UX hypothesis Part capability executes",
+  "capability": "EALC73284",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27373",
+      "EAIV73260",
+      "EAIV27374",
+      "EAIV27375",
+      "EAIV27376"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27373 is populated; EAIV73260 is populated; EAIV27374 is populated; EAIV27375 is populated; EAIV27376 is populated",
+    "state": "EAIV27373 populated, EAIV73260 populated, EAIV27374 populated, EAIV27375 populated, EAIV27376 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73284",
+    "When capability EALC73284 (Change Lean UX hypothesis Part) is invoked": "EALC73284",
+    "Then EAIV27373 (Lean UX hypothesis Section Key) is not empty": "EAIV27373",
+    "Then EAIV73260 (Persona Section Being Changed) is not empty": "EAIV73260",
+    "Then EAIV27374 (Lean UX hypothesis Words) is not empty": "EAIV27374",
+    "Then EAIV27375 (Lean UX hypothesis Owner) is not empty": "EAIV27375",
+    "Then EAIV27376 (Lean UX hypothesis Label) is not empty": "EAIV27376"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73284"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27373"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73260"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27374"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27375"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27376"
+    }
+  ]
+}

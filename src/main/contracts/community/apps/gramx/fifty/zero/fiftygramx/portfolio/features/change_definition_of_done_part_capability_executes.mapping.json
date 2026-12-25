@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_change_definition_of_done_part_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Change Definition of Done Part capability executes",
+  "capability": "EALC73286",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27394",
+      "EAIV73260",
+      "EAIV27395",
+      "EAIV27396",
+      "EAIV27397"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27394 is populated; EAIV73260 is populated; EAIV27395 is populated; EAIV27396 is populated; EAIV27397 is populated",
+    "state": "EAIV27394 populated, EAIV73260 populated, EAIV27395 populated, EAIV27396 populated, EAIV27397 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73286",
+    "When capability EALC73286 (Change Definition of Done Part) is invoked": "EALC73286",
+    "Then EAIV27394 (Definition of Done Section Key) is not empty": "EAIV27394",
+    "Then EAIV73260 (Persona Section Being Changed) is not empty": "EAIV73260",
+    "Then EAIV27395 (Definition of Done Words) is not empty": "EAIV27395",
+    "Then EAIV27396 (Definition of Done Owner) is not empty": "EAIV27396",
+    "Then EAIV27397 (Definition of Done Label) is not empty": "EAIV27397"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73286"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27394"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73260"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27395"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27396"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27397"
+    }
+  ]
+}

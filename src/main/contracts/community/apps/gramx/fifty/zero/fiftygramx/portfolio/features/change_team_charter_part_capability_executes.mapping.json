@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_change_team_charter_part_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Change Team charter Part capability executes",
+  "capability": "EALC73287",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27409",
+      "EAIV73260",
+      "EAIV27410",
+      "EAIV27411",
+      "EAIV27412"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27409 is populated; EAIV73260 is populated; EAIV27410 is populated; EAIV27411 is populated; EAIV27412 is populated",
+    "state": "EAIV27409 populated, EAIV73260 populated, EAIV27410 populated, EAIV27411 populated, EAIV27412 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73287",
+    "When capability EALC73287 (Change Team charter Part) is invoked": "EALC73287",
+    "Then EAIV27409 (Team charter Section Key) is not empty": "EAIV27409",
+    "Then EAIV73260 (Persona Section Being Changed) is not empty": "EAIV73260",
+    "Then EAIV27410 (Team charter Words) is not empty": "EAIV27410",
+    "Then EAIV27411 (Team charter Owner) is not empty": "EAIV27411",
+    "Then EAIV27412 (Team charter Label) is not empty": "EAIV27412"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73287"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27409"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73260"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27410"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27411"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27412"
+    }
+  ]
+}
