@@ -19648,10 +19648,16 @@
     - command: set
       target: EAIV73256
       value: EAIV73247
-    # Which company the question is about: said once, when the chat starts.
+    # The talk is kept in the company's room (design 14 B1), found as Ask Evo finds it; with no room yet the
+    # turn opens a chat. Which company the question is about is said once, when the talk starts.
     - command: if
       condition: [EAIV73248, equals, ""]
       then:
+      - command: call
+        capability: EALC31209
+      - command: set
+        target: EAIV73248
+        value: EAIV27678
       - command: if
         condition: [EAIV27669.company_id, not-equals, ""]
         then:

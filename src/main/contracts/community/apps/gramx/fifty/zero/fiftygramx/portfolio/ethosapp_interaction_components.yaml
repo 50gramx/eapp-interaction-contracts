@@ -14970,7 +14970,7 @@
   name: Evo Panel Invitation
   component:
     name-code: EIC1020
-    text: "Ask about your work, or say what you want planned. Evo answers here; nothing on your board changes until you accept it."
+    text: "Ask about your work, or say what you want planned. Evo answers here; nothing on your board changes until you accept it. The talk is kept in your company's room, where its members can read it."
     variant: body01
     color: on-surface-subtle
 
@@ -15009,7 +15009,7 @@
   name: New Evo Chat
   component:
     name-code: EIC1006
-    label: New chat
+    label: Start again
     variant: ghost
     on-click: EALC73278
 
