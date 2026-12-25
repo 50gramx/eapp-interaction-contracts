@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_item_to_share_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Item To Share capability executes",
+  "capability": "EALC73259",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27503"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27503 is populated",
+    "state": "EAIV27503 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73259",
+    "When capability EALC73259 (Pick Item To Share) is invoked": "EALC73259",
+    "Then EAIV27503 (Share Page Target) is not empty": "EAIV27503"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73259"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27503"
+    }
+  ]
+}
