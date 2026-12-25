@@ -8489,7 +8489,7 @@
   component:
     name-code: "EIC1009"
     label: "Search"
-    hint-text: "Words, or field:value such as assignee:agent"
+    hint-text: "Words from a title or a description"
     text-bind: "EAIV27513"
 - name-code: "EAIC28039"
   name: "Button Run Search"
@@ -8525,14 +8525,14 @@
   name: "Filter Assignee Agent"
   component:
     name-code: "EIC1008"
-    label: "assignee:agent"
+    label: "Agents' work"
     on-click: "EALC27591"
 
 - name-code: "EAIC28168"
   name: "Filter Status Blocked"
   component:
     name-code: "EIC1008"
-    label: "status:blocked"
+    label: "Blocked"
     on-click: "EALC27592"
 
 - name-code: "EAIC28169"
@@ -14116,3 +14116,581 @@
     name-code: EIC1020
     text: EAIV73240
     variant: heading01
+
+- name-code: EAIC73265
+  name: Create Under Theme buttons, Create a portfolio
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27071
+    - EAIC27072
+    - EAIC27073
+
+- name-code: EAIC73266
+  name: Create Under Portfolio buttons, Create a solution
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27072
+    - EAIC27073
+
+- name-code: EAIC73267
+  name: New Item Result buttons, Open the item
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73220
+    - EAIC73221
+    - EAIC27065
+
+- name-code: EAIC73268
+  name: Setup Steps buttons, Run a gram on my machine
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27099
+    - EAIC27100
+    - EAIC27101
+
+- name-code: EAIC73269
+  name: Owner buttons, Give it to me
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27129
+    - EAIC73230
+
+- name-code: EAIC73270
+  name: My Work buttons, Assigned
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73210
+    - EAIC73211
+    - EAIC73212
+    - EAIC73213
+
+- name-code: EAIC73271
+  name: Decision Form buttons, Go
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27168
+    - EAIC27169
+
+- name-code: EAIC73272
+  name: Case Actions buttons, Save
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27184
+    - EAIC27185
+
+- name-code: EAIC73273
+  name: Release Decision buttons, Go
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27202
+    - EAIC27203
+    - EAIC27204
+
+- name-code: EAIC73274
+  name: Share This Item buttons, Share, cost off
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27226
+    - EAIC27227
+
+- name-code: EAIC73275
+  name: Settings buttons, Roles and permissions
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28088
+    - EAIC28113
+    - EAIC28114
+
+- name-code: EAIC73276
+  name: Product Vision buttons, Save positioning
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27542
+    - EAIC27543
+
+- name-code: EAIC73277
+  name: Personas buttons, Save profile
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27579
+    - EAIC27580
+
+- name-code: EAIC73278
+  name: Research log buttons, Save study design
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27699
+    - EAIC27700
+
+- name-code: EAIC73279
+  name: Business figures buttons, Save period
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27740
+    - EAIC27741
+
+- name-code: EAIC73280
+  name: Suppliers and contracts buttons, Save contract
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27774
+    - EAIC27775
+
+- name-code: EAIC73281
+  name: Lean UX hypothesis buttons, Save verdict
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27817
+    - EAIC27818
+
+- name-code: EAIC73282
+  name: Definition of Done buttons, Save change to the definition of done
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27848
+    - EAIC27849
+
+- name-code: EAIC73283
+  name: Team charter buttons, Save members
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27882
+    - EAIC27883
+
+- name-code: EAIC73284
+  name: Value streams buttons, Save the value stream map
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27916
+    - EAIC27917
+
+- name-code: EAIC73285
+  name: Budgets and guardrails buttons, Save guardrails
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27956
+    - EAIC27957
+
+- name-code: EAIC73286
+  name: Portfolio metrics buttons, Save targets
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC27986
+    - EAIC27987
+
+- name-code: EAIC73287
+  name: TOWS strategies buttons, Save reduce weaknesses and avoid threats
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28031
+    - EAIC28032
+
+- name-code: EAIC73288
+  name: Backlog buttons, Commit the selected sprint
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28063
+    - EAIC28170
+
+- name-code: EAIC73289
+  name: Search buttons, Search
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28039
+    - EAIC28167
+    - EAIC28168
+
+- name-code: EAIC73290
+  name: Gramx Card Decision buttons, Approve
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73031
+    - EAIC73032
+
+- name-code: EAIC73291
+  name: Epic Decision buttons, Go (epic)
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28055
+    - EAIC28056
+
+- name-code: EAIC73292
+  name: Release Decision buttons, Go (release)
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28057
+    - EAIC28058
+
+- name-code: EAIC73293
+  name: Document Decision buttons, Approve this document
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73243
+    - EAIC73244
+
+- name-code: EAIC73294
+  name: Edit roles buttons, Add Owner
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73080
+    - EAIC73081
+    - EAIC73082
+    - EAIC73083
+    - EAIC73084
+    - EAIC73085
+    - EAIC73086
+    - EAIC73087
+    - EAIC73088
+
+- name-code: EAIC73295
+  name: Edit roles buttons, Clear roles
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73089
+    - EAIC28086
+
+- name-code: EAIC73296
+  name: Levels buttons, Epics
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73090
+    - EAIC73091
+    - EAIC73092
+    - EAIC73093
+    - EAIC73094
+    - EAIC73095
+
+- name-code: EAIC73297
+  name: Levels buttons, Clear levels
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73096
+    - EAIC73097
+    - EAIC73098
+    - EAIC28124
+
+- name-code: EAIC73298
+  name: Document approval rules buttons, Portfolio vision
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73245
+    - EAIC73246
+    - EAIC73247
+    - EAIC73248
+
+- name-code: EAIC73299
+  name: Document approval rules buttons, No approval
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73075
+    - EAIC73076
+    - EAIC73077
+    - EAIC73078
+    - EAIC73079
+
+- name-code: EAIC73300
+  name: Document approval rules buttons, Me
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73257
+    - EAIC73258
+    - EAIC73259
+    - EAIC73260
+    - EAIC73261
+
+- name-code: EAIC73301
+  name: Discussions buttons, All
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28153
+    - EAIC28154
+    - EAIC28155
+
+- name-code: EAIC73302
+  name: Item not found buttons, Search
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28180
+    - EAIC28181
+
+- name-code: EAIC73303
+  name: Share Page buttons, Roadmap
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28158
+    - EAIC28159
+    - EAIC28186
+
+- name-code: EAIC73304
+  name: Share Page buttons, Share, cost off
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28191
+    - EAIC28192
+
+- name-code: EAIC73305
+  name: PI Objectives buttons, Add, committed
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28211
+    - EAIC28212
+
+- name-code: EAIC73306
+  name: PI Objectives buttons, 1
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28219
+    - EAIC28220
+    - EAIC28221
+    - EAIC28222
+    - EAIC28223
+    - EAIC28224
+
+- name-code: EAIC73307
+  name: Decision Record buttons, Accept
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28246
+    - EAIC28247
+
+- name-code: EAIC73308
+  name: Runway Actions buttons, Mark as enabler
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28250
+    - EAIC28251
+
+- name-code: EAIC73309
+  name: Runway Actions buttons, Add need
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28253
+    - EAIC28254
+
+- name-code: EAIC73310
+  name: Ceremonies buttons, Sprint planning
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73070
+    - EAIC73071
+    - EAIC73072
+    - EAIC73073
+    - EAIC73074
+
+- name-code: EAIC73311
+  name: Ceremony buttons, Publish
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28328
+    - EAIC73227
+    - EAIC28329
+
+- name-code: EAIC73312
+  name: Strategy Overview buttons, Inputs
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28404
+    - EAIC28405
+    - EAIC28406
+    - EAIC28430
+    - EAIC28431
+    - EAIC28432
+    - EAIC28433
+    - EAIC28434
+    - EAIC28435
+    - EAIC28436
+    - EAIC28437
+    - EAIC28438
+    - EAIC28439
+    - EAIC28440
+    - EAIC28441
+    - EAIC28442
+
+- name-code: EAIC73313
+  name: Evo Capture buttons, Accept into the sprint
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28414
+    - EAIC28415
+    - EAIC28416
+
+- name-code: EAIC73314
+  name: Product Hub buttons, Product vision
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28443
+    - EAIC28444
+    - EAIC28445
+    - EAIC28446
+    - EAIC28447
+    - EAIC28448
+    - EAIC28449
+    - EAIC28450
+    - EAIC28451
+
+- name-code: EAIC73315
+  name: Research Hub buttons, Research log
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28452
+    - EAIC28453
+    - EAIC28454
+
+- name-code: EAIC73316
+  name: Move Story buttons, To do
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28503
+    - EAIC28504
+    - EAIC28505
+    - EAIC28506
+    - EAIC28507
+
+- name-code: EAIC73317
+  name: Evo Draft buttons, Draft my board
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28707
+    - EAIC28709
+
+- name-code: EAIC73318
+  name: Draft To Review buttons, Leave this one out
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC31312
+    - EAIC31313
+
+- name-code: EAIC73319
+  name: Agent Is Working buttons, Check again
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73232
+    - EAIC73233
+
+- name-code: EAIC73320
+  name: Living Artifact buttons, Follow changes
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28902
+    - EAIC28903
+
+- name-code: EAIC73321
+  name: Item Serves buttons, Serve this artifact
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28911
+    - EAIC28912

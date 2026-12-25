@@ -12218,6 +12218,8 @@
       - command: set
         target: EAIV27513
         value: "assignee:agent"
+      - command: call
+        capability: EALC27532
 
 - name-code: "EALC27592"
   name: "Filter status blocked"
@@ -12226,6 +12228,8 @@
       - command: set
         target: EAIV27513
         value: "status:blocked"
+      - command: call
+        capability: EALC27532
 
 - name-code: "EALC27593"
   name: "Filter epic"
