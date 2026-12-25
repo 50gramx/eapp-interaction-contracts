@@ -2248,7 +2248,8 @@
       value: ''
     - command: set
       target: EAIV27124
-      value: '1'
+      # empty is the first page; a digit here becomes a number, and the request wants text
+      value: ''
     - command: call
       capability: EALC27110
 
@@ -2469,9 +2470,9 @@
   name: Show Older Comments
   context:
     steps:
-    - command: set
+    - command: string-concat
       target: EAIV27124
-      value: EAIV27110.eamvt27158.next
+      values: ["", EAIV27110.eamvt27158.next]
     - command: call
       capability: EALC27110
 
