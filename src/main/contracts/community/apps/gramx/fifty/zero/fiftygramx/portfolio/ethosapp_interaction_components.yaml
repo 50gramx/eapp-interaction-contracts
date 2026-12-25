@@ -14609,7 +14609,6 @@
     children-components:
     - EAIC28414
     - EAIC28415
-    - EAIC28416
 
 - name-code: EAIC73314
   name: Product Hub buttons, Product vision
@@ -14734,7 +14733,7 @@
   name: Ceremony Actions Kept Note
   component:
     name-code: EIC1020
-    text: Each action is now one of your drafts. Accept a draft to put it on the backlog.
+    text: Each action is now one of your drafts. Accept a draft to add it to a sprint.
     variant: body01
 
 - name-code: EAIC73331
@@ -14742,3 +14741,27 @@
   component:
     name-code: EIC1004
     label: Captions
+
+- name-code: EAIC73332
+  name: Capture buttons
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28410
+    - EAIC28416
+
+- name-code: EAIC73333
+  name: Chosen Draft
+  component:
+    name-code: EIC1020
+    text: EAIV73242
+    variant: body01
+
+- name-code: EAIC73334
+  name: Draft Outcome
+  component:
+    name-code: EIC1020
+    text: EAIV73244
+    variant: body01
+    color: on-surface-subtle

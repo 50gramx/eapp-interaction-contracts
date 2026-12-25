@@ -4981,3 +4981,19 @@
   type: ELVT1007
   default:
     value: 'Tap a person above.'
+
+- name-code: EAIV73242
+  name: Chosen draft, by its words
+  type: ELVT1007
+  default:
+    value: 'Tap a draft above to choose it.'
+
+- name-code: EAIV73243
+  name: Chosen draft
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73244
+  name: What happened to the draft
+  type: ELVT1007
+  default: ''
