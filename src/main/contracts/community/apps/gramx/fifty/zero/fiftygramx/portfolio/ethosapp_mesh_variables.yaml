@@ -5822,6 +5822,9 @@
     - name-code: "EAMVT28261"
       name: "roles_detail"
       type: "ELVT1007"
+    - name-code: "EAMVT72082"
+      name: "id"
+      type: "ELVT1007"
 - name-code: "EAMV27332"
   name: "Roles List Answer"
   type: "ELVT1021"
@@ -6602,6 +6605,9 @@
       type: ELVT1007
     - name-code: EAMVT28424
       name: currency
+      type: ELVT1007
+    - name-code: EAMVT72083
+      name: id
       type: ELVT1007
 
 # EAMV27367 - Team Answer (release 26, Area D first batch).

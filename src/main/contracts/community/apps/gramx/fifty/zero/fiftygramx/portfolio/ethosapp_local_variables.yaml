@@ -4975,3 +4975,9 @@
   type: ELVT1007
   default:
     value: 'Tap the agent this is for.'
+
+- name-code: EAIV73240
+  name: Person whose roles are set, by name
+  type: ELVT1007
+  default:
+    value: 'Tap a person above.'

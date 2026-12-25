@@ -8973,7 +8973,7 @@
   name: "Roles Guide"
   component:
     name-code: "EIC1020"
-    text: "Only an owner or an admin sets roles. Type them as shown: owner, admin, rte (release train engineer), lpm (lean portfolio manager), pm (product manager), architect, ba (business analyst), member, guest, exec, finance, cto, marketing, sales, cs (customer success), research (research and design) and bo (business owner)."
+    text: "Only an owner or an admin sets roles. Tap a person, add or clear their roles below, then save."
     variant: "body01"
 
 - name-code: "EAIC28091"
@@ -14109,3 +14109,10 @@
     name-code: EIC1008
     label: Share
     on-click: EALC73266
+
+- name-code: EAIC73264
+  name: Person whose roles are set
+  component:
+    name-code: EIC1020
+    text: EAIV73240
+    variant: heading01

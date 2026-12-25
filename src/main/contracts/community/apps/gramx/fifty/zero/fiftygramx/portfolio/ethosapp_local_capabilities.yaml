@@ -11507,6 +11507,14 @@
     expects:
     - id: ELVT1007
     steps:
+    - command: list-filter
+      source: EAIV27531.eamvt28262
+      by-field: id
+      equals: id
+      assign-to: EAIV73235
+    - command: set
+      target: EAIV73240
+      value: EAIV73235[0].person
     - command: set
       target: EAIV27536
       value: id
