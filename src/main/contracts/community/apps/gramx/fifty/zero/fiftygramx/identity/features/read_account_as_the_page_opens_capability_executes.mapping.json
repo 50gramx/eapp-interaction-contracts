@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_read_account_as_the_page_opens_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Read Account As The Page Opens capability executes",
+  "capability": "EALC31322",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31025"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31025 is populated",
+    "state": "EAIV31025 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31322",
+    "When capability EALC31322 (Read Account As The Page Opens) is invoked": "EALC31322",
+    "Then EAIV31025 (Account Record Answer) is not empty": "EAIV31025"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31322"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31025"
+    }
+  ]
+}
