@@ -107,6 +107,8 @@
       "scope": "non-empty array; a subset of the request scope",
       "exp": "RFC 3339 UTC; at most max_lifetime_seconds after the answer is verified for a sign-in, other_actions_max_lifetime_seconds for any other action",
       "holder_public_key": "echoes the request's, when it named one",
+      "gram_did": "the Identity app's gram, when an approved answer names a holder_public_key",
+      "gram_signature": "base64url, unpadded: that gram's own signature over four lines: epn.handoff.vouch.v1, person_did, nonce, holder_public_key. Each gram holds its own key for the person, so another of the person's grams knows them by a gram of its own account vouching",
       "issued_at": "RFC 3339 UTC, when the person approved"
     },
     "max_lifetime_seconds": 604800,
