@@ -458,6 +458,7 @@
     - EAIC27127
     - EAIC27128
     - EAIC27129
+    - EAIC73230
     - EAIC27130
     - EAIC27131
     - EAIC27132
@@ -2210,10 +2211,7 @@
     - EAIC28282
     - EAIC28283
     - EAIC28420
-    - EAIC28284
-    - EAIC28285
-    - EAIC28286
-    - EAIC28287
+    - EAIC73237
     - EAIC28288
     - EAIC28289
     - EAIC28850
@@ -2689,6 +2687,55 @@
     children-components:
     - EAIC73226
 
+- name-code: EAIT73077
+  name: Agent Is Working
+  about: "An agent has the story: check, or ask again"
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  - name-code: EAIV27054.eamvt27044.status
+    value: in_progress
+  - name-code: EAIV27054.eamvt27044.owner_kind
+    value: operator
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73231
+    - EAIC73232
+    - EAIC73233
+
+- name-code: EAIT73078
+  name: Handed In
+  about: "The work, for a person to check"
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  - name-code: EAIV27054.eamvt27044.result
+    not: ""
+  - name-code: EAIV27054.eamvt27044.result
+    not: null
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73235
+    - EAIC73236
+
+- name-code: EAIT73079
+  name: Run Receipts
+  about: "Where it ran and what it used; only once something ran"
+  conditions:
+  - name-code: EAIV27610.eamvt28500.receipt_count
+    not: "0"
+  - name-code: EAIV27610.eamvt28500.receipt_count
+    not: null
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28284
+    - EAIC28285
+    - EAIC28286
+    - EAIC28287
+
 - name-code: EAIT73072
   name: Run Failed
   about: "The agent run failed"
@@ -2700,6 +2747,7 @@
   composition:
     name-code: EIC1005
     children-components:
+    - EAIC73234
     - EAIC28804
 
 - name-code: EAIT73073

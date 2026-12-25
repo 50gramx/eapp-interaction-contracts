@@ -12053,8 +12053,8 @@
 - name-code: EAIC28803
   name: Start Button
   component:
-    name-code: EIC1008
-    label: "Start"
+    name-code: EIC1006
+    label: "Start the agent"
     on-click: "EALC28800"
 
 - name-code: EAIC73225
@@ -12070,6 +12070,63 @@
     name-code: EIC1006
     label: "Send for review"
     on-click: "EALC73237"
+
+- name-code: EAIC73230
+  name: Give To Evo Button
+  component:
+    name-code: EIC1008
+    label: "Give it to Evo"
+    on-click: "EALC73246"
+
+- name-code: EAIC73231
+  name: Evo Working Banner
+  component:
+    name-code: EIC1041
+    title: "Evo has this story"
+    text: "EAIV27054.eamvt27044.next_step.text"
+    tone: "agent"
+
+- name-code: EAIC73232
+  name: Check Evo Work Button
+  component:
+    name-code: EIC1006
+    label: "Check again"
+    on-click: "EALC27011"
+
+- name-code: EAIC73233
+  name: Ask Evo Again Button
+  component:
+    name-code: EIC1008
+    label: "Ask Evo again"
+    on-click: "EALC28801"
+
+- name-code: EAIC73234
+  name: Run Failed Banner
+  component:
+    name-code: EIC1041
+    title: "This could not be done"
+    text: "EAIV27054.eamvt27044.reason"
+    tone: "warn"
+
+- name-code: EAIC73235
+  name: Handed In Heading
+  component:
+    name-code: EIC1004
+    label: What was handed in
+
+- name-code: EAIC73236
+  name: Handed In Text
+  component:
+    name-code: EIC1020
+    text: "EAIV27054.eamvt27044.result"
+    variant: "body01"
+
+- name-code: EAIC73237
+  name: Run Result Text
+  component:
+    name-code: EIC1020
+    text: "EAIV27610.eamvt28500.result"
+    variant: "body01"
 
 - name-code: EAIC28804
   name: Retry Button

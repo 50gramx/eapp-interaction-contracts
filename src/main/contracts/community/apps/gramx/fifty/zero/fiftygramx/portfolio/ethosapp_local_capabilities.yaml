@@ -14345,6 +14345,13 @@
   context:
     steps:
       - command: set
+        target: EAIV27691
+        value: ""
+      - command: if
+        condition: [EAIV27610.eamvt28500.run_id, equals, ""]
+        then:
+          - command: return
+      - command: set
         target: EAIV27686
         value: {}
       - command: mesh-invoke
@@ -14363,7 +14370,7 @@
         value: EAIV27610.eamvt28500.run_id
       - command: set
         target: EAIV27691
-        value: "Evo's record of this run is not in this gram's chat activity. Its steps, files and model are kept in Evo's run record, and no door serves that record yet."
+        value: ""
       - command: if
         condition: [EAIV27694, not-equals, ""]
         then:
@@ -16167,6 +16174,8 @@
     - command: notify
       text: EAIV28802
     - command: call
+      capability: EALC73244
+    - command: call
       capability: EALC27011
 
 - name-code: EALC28801
@@ -16199,6 +16208,8 @@
       assign-to: EAIV28802
     - command: notify
       text: EAIV28802
+    - command: call
+      capability: EALC73244
     - command: call
       capability: EALC27011
 
@@ -16237,6 +16248,8 @@
     - command: notify
       text: EAIV28802
     - command: call
+      capability: EALC73244
+    - command: call
       capability: EALC27011
 
 - name-code: EALC28803
@@ -16273,6 +16286,8 @@
       assign-to: EAIV28802
     - command: notify
       text: EAIV28802
+    - command: call
+      capability: EALC73244
     - command: call
       capability: EALC27011
 
@@ -16312,6 +16327,95 @@
       text: EAIV28802
     - command: call
       capability: EALC27011
+
+# F4, an agent does a story (25 Dec 2026). The operator's answer to start, retry, send back and answer carries
+# Evo's prompt when the story is Evo's; it goes to Evo as a turn in the company's room, watched in the
+# background as Draft my board is. Evo records its work itself (portfolio.story.evo), then the page reads it.
+- name-code: EALC73244
+  name: Ask Evo To Do The Story
+  context:
+    steps:
+    - command: set
+      target: EAIV73209
+      value: ""
+    - command: set
+      target: EAIV73209
+      value: EAIV28801.eamvt28650.prompt
+    - command: if
+      condition: [EAIV73209, equals, ""]
+      then:
+      - command: return
+    - command: set
+      target: EAIV73210
+      value: EAIV27010
+    - command: call
+      capability: EALC31209
+    - command: set
+      target: EAIV73211
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73211
+      key: EAMVT6001
+      value: ""
+    - command: set-map-value
+      target-map: EAIV73211
+      key: EAMVT6002
+      value: EAIV27678
+    - command: set-map-value
+      target-map: EAIV73211
+      key: EAMVT6003
+      value: EAIV73209
+    - command: mesh-subscribe
+      app: epn/epn_agent_chat
+      capability: EAMC6003
+      request: EAIV73211
+      background: true
+      label: "Evo's work on a story"
+      handle: EAIV73212
+      assign-to: EAIV73213
+      on-done:
+      - command: call
+        capability: EALC73245
+      # A closed link does not stop Evo: the turn goes on in the company room and records its work.
+      on-error:
+      - command: call
+        capability: EALC73245
+      - command: return
+
+# The story is read again only while its page is the one open: a late answer never replaces another item.
+- name-code: EALC73245
+  name: Evo Answered A Story
+  context:
+    steps:
+    - command: if
+      condition: [EAIV73210, equals, EAIV27010]
+      then:
+      - command: call
+        capability: EALC27011
+      - command: if
+        condition: [EAIV27054.eamvt27044.status, equals, "in_progress"]
+        then:
+        - command: notify
+          text: "Evo has not handed in its work yet. Check again in a few minutes, or ask Evo again."
+        - command: return
+    - command: notify
+      text: "Evo answered on the story you gave it. Open the story to check its work."
+
+- name-code: EALC73246
+  name: Give To Evo
+  context:
+    steps:
+    - command: set
+      target: EAIV27070
+      value: epn.concierge.v1
+    - command: if
+      condition: [EAIV27071, equals, ""]
+      then:
+      - command: set
+        target: EAIV27071
+        value: "Evo can do this one"
+    - command: call
+      capability: EALC27084
 
 - name-code: EALC73236
   name: Start My Story
@@ -16520,6 +16624,17 @@
   name: Load Run Steps
   context:
     steps:
+    # A story no gram has a run record for has no steps to read: asking showed a failure (25 Dec 2026).
+    - command: set
+      target: EAIV28850
+      value: []
+    - command: set
+      target: EAIV28851
+      value: ""
+    - command: if
+      condition: [EAIV27610.eamvt28500.run_id, equals, ""]
+      then:
+      - command: return
     - command: set
       target: EAIV28852
       value: {}

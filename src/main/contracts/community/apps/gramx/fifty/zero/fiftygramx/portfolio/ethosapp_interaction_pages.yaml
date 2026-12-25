@@ -36,7 +36,9 @@
     - EAIT28800
     - EAIT73070
     - EAIT73071
+    - EAIT73077
     - EAIT73072
+    - EAIT73078
     - EAIT73073
     - EAIT73074
     - EAIT73075
@@ -936,6 +938,7 @@
     name-code: EIC1005
     children-components:
     - EAIT27149
+    - EAIT73079
 
 # Release 32, ceremonies: the list and booking (EAIP27060), and one ceremony with its summary (EAIP27061).
 - name-code: EAIP27060
