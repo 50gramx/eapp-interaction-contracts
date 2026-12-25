@@ -7952,8 +7952,7 @@
   component:
     name-code: EIC1013
     label: "Kind"
-    hint-text: "Operational: how a customer gets value. Development: who builds it."
-    options: ["operational", "development"]
+    options: ["Operational", "Development"]
     text-bind: "EAIV27432"
 - name-code: "EAIC27910"
   name: "Button Add Value streams"

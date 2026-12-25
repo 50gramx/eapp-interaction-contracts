@@ -10267,6 +10267,9 @@
       - command: set
         target: EAIV27431
         value: ''
+      - command: set
+        target: EAIV27432
+        value: Operational
       - command: open-page
         page: EAIP27100
         title: Add a value stream
