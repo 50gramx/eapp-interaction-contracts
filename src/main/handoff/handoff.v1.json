@@ -39,6 +39,7 @@
       "issued_at": "RFC 3339 UTC",
       "expires_at": "RFC 3339 UTC, at most 300 seconds after issued_at",
       "return_to": "object: universal_link (iOS) or app_link (Android) on 50gramx.com, plus the app's own scheme as a second choice",
+      "holder_public_key": "optional: base64 of the raw 32-byte Ed25519 public key the app signs its calls with. Also in the signed payload. The approval then serves that key alone",
       "signature": "requester gram key over payload_b64 (base64url, unpadded, Ed25519)",
       "payload_b64": "the signed bytes; a reader verifies these, never a rebuilt copy (BIBLE invariant 2)"
     }
@@ -79,11 +80,14 @@
     "A requester may only ask for scopes its capability manifest declares (rights check, increment R1).",
     "Keys never travel in a request or an answer; only signatures and claims do.",
     "A web fallback answer is signed by the same Identity gram key as the app answer.",
-    "An identity-less gram holds no person key: it keeps a delegation in memory only and asks again when it expires.",
-    "An approved answer whose payload names another issuer, another nonce, or a lifetime over max_lifetime_seconds is refused."
+    "An identity-less gram holds no person key: it keeps the signed answer of an approved sign-in on the device until it ends, verifies it again each time it is read, and asks again when it ends. Every other delegation is kept in memory only.",
+    "An approved answer whose payload names another issuer, another nonce, or a lifetime over the action's own limit is refused.",
+    "A gram of the person's company accepts an approved sign-in as proof of the person only when it is signed by the person's own key, its scope has companies, and its holder_public_key is the key asking. It then signs that key for the person's companies, never beyond the approval's exp.",
+    "An answer that names a holder_public_key goes back only on the app's universal link or app link, which the system opens in that app alone; never on a custom scheme, which another app could claim.",
+    "The person can end an app's sign-in from Identity; an ended sign-in earns no further key."
   ],
   "delegation": {
-    "purpose": "The answer an identity-less app gram keeps. A sign-in, consent or sign answer that is approved becomes a delegation: a scoped, expiring grant the app may use for the person until exp. Held in memory only; the app asks again when it expires (APP_GRAM_IDENTITY_HANDOFF_2026-12-12.md, R4).",
+    "purpose": "The answer an identity-less app gram keeps. A sign-in, consent or sign answer that is approved becomes a delegation: a scoped, expiring grant the app may use for the person until exp. A sign-in lasts up to 7 days on the person's device (founder decision, 26 Dec 2026); the app asks again when it ends (APP_GRAM_IDENTITY_HANDOFF_2026-12-12.md, R4).",
     "issuer": "https://50gramx.com",
     "payload_fields": [
       "iss",
@@ -101,9 +105,17 @@
       "aud": "the requester's bundle_id (com.fiftygramx.fifty.zero.<brand>); a delegation is for one app only",
       "sub": "person_did or gramx, as in the request",
       "scope": "non-empty array; a subset of the request scope",
-      "exp": "RFC 3339 UTC; at most max_lifetime_seconds after the answer is verified"
+      "exp": "RFC 3339 UTC; at most max_lifetime_seconds after the answer is verified for a sign-in, other_actions_max_lifetime_seconds for any other action",
+      "holder_public_key": "echoes the request's, when it named one",
+      "issued_at": "RFC 3339 UTC, when the person approved"
     },
-    "max_lifetime_seconds": 3600,
+    "max_lifetime_seconds": 604800,
+    "other_actions_max_lifetime_seconds": 3600,
+    "scopes": {
+      "sign-in.basic": "know who you are",
+      "companies": "see your companies and work in them"
+    },
+    "proof_form": "epnapp1.<payload_b64>.<signature>: how an app shows an approved sign-in to a gram of the person's company, where a browser sends its sign-in token",
     "outer_fields_must_match_payload": [
       "nonce",
       "action",

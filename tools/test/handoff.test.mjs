@@ -105,7 +105,8 @@ test('the web fallback path is the same as the app link path', () => {
 // The delegation an identity-less app gram keeps (docs/dev/APP_GRAM_IDENTITY_HANDOFF_2026-12-12.md, R4).
 test('the delegation block names the issuer, the payload fields and a one-hour cap', () => {
     assert.equal(contract.delegation.issuer, 'https://50gramx.com');
-    assert.equal(contract.delegation.max_lifetime_seconds, 3600);
+    assert.equal(contract.delegation.max_lifetime_seconds, 7 * 24 * 3600);
+    assert.equal(contract.delegation.other_actions_max_lifetime_seconds, 3600);
     for (const f of ['iss', 'aud', 'sub', 'scope', 'exp', 'nonce', 'action', 'decision']) {
         assert.ok(contract.delegation.payload_fields.includes(f), `payload field ${f}`);
     }
