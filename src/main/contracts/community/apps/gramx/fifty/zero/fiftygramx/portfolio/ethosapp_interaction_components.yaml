@@ -5913,8 +5913,10 @@
 - name-code: "EAIC27694"
   name: "Field Research log Method (interview, survey, usability test, experiment or other)"
   component:
-    name-code: "EIC1009"
-    label: "Method (interview, survey, usability test, experiment or other)"
+    name-code: EIC1013
+    label: "Method"
+    hint-text: "How the study is done"
+    options: ["interview", "survey", "usability test", "experiment", "other"]
     text-bind: "EAIV27320"
 - name-code: "EAIC27695"
   name: "Field Research log People (a count)"
@@ -5925,14 +5927,18 @@
 - name-code: "EAIC27696"
   name: "Field Research log Status (planned, in field, synthesising, done or consent missing)"
   component:
-    name-code: "EIC1009"
-    label: "Status (planned, in field, synthesising, done or consent missing)"
+    name-code: EIC1013
+    label: "Status"
+    hint-text: "Where the study is"
+    options: ["planned", "in-field", "synthesising", "done", "consent-missing"]
     text-bind: "EAIV27322"
 - name-code: "EAIC27697"
   name: "Field Research log Outside study (yes or no)"
   component:
-    name-code: "EIC1009"
-    label: "Outside study (yes or no)"
+    name-code: EIC1013
+    label: "Done by an outside company"
+    hint-text: "Yes when someone outside the company runs it"
+    options: ["yes", "no"]
     text-bind: "EAIV27323"
 - name-code: "EAIC27698"
   name: "Field Research log Study design owner"
@@ -6139,9 +6145,10 @@
 - name-code: "EAIC27727"
   name: "Field Business figures new product"
   component:
-    name-code: "EIC1009"
-    label: "Kind (month, quarter or year)"
+    name-code: EIC1013
+    label: "Period"
     hint-text: "Whether the statement is by month, quarter or year"
+    options: ["month", "quarter", "year"]
     text-bind: "EAIV27338"
 - name-code: "EAIC27728"
   name: "Button Add Business figures"
@@ -6157,26 +6164,34 @@
 - name-code: "EAIC27730"
   name: "Field Business figures Revenue: measured, entered or worked out"
   component:
-    name-code: "EIC1009"
-    label: "Revenue: measured, entered or worked out"
+    name-code: EIC1013
+    label: "Revenue figure is"
+    hint-text: "How the figure is known"
+    options: ["measured", "entered", "worked out"]
     text-bind: "EAIV27339"
 - name-code: "EAIC27731"
   name: "Field Business figures Cost of work: measured (from receipts)"
   component:
-    name-code: "EIC1009"
-    label: "Cost of work: measured (from receipts)"
+    name-code: EIC1013
+    label: "Cost of work figure is"
+    hint-text: "Cost of work comes from receipts"
+    options: ["measured"]
     text-bind: "EAIV27340"
 - name-code: "EAIC27732"
   name: "Field Business figures Other cost: measured, entered or worked out"
   component:
-    name-code: "EIC1009"
-    label: "Other cost: measured, entered or worked out"
+    name-code: EIC1013
+    label: "Other cost figure is"
+    hint-text: "How the figure is known"
+    options: ["measured", "entered", "worked out"]
     text-bind: "EAIV27341"
 - name-code: "EAIC27733"
   name: "Field Business figures People: measured, entered or worked out"
   component:
-    name-code: "EIC1009"
-    label: "People: measured, entered or worked out"
+    name-code: EIC1013
+    label: "People figure is"
+    hint-text: "How the figure is known"
+    options: ["measured", "entered", "worked out"]
     text-bind: "EAIV27342"
 - name-code: "EAIC27734"
   name: "Field Business figures How each figure is known owner"
@@ -6198,8 +6213,10 @@
 - name-code: "EAIC27737"
   name: "Field Business figures State (open or closed)"
   component:
-    name-code: "EIC1009"
-    label: "State (open or closed)"
+    name-code: EIC1013
+    label: "State"
+    hint-text: "A closed period keeps its figures"
+    options: ["open", "closed"]
     text-bind: "EAIV27344"
 - name-code: "EAIC27738"
   name: "Field Business figures Reason for a change to a closed period"
@@ -6398,9 +6415,10 @@
 - name-code: "EAIC27766"
   name: "Field Suppliers and contracts new product"
   component:
-    name-code: "EIC1009"
-    label: "Contract type (fixed, time and materials, agile contract or pay as used)"
+    name-code: EIC1013
+    label: "Contract type"
     hint-text: "How the work is paid for"
+    options: ["fixed", "time and materials", "agile contract", "pay as used"]
     text-bind: "EAIV27360"
 - name-code: "EAIC27767"
   name: "Button Add Suppliers and contracts"
@@ -6434,8 +6452,10 @@
 - name-code: "EAIC27772"
   name: "Field Suppliers and contracts Renewal decision (renew, change or end)"
   component:
-    name-code: "EIC1009"
-    label: "Renewal decision (renew, change or end)"
+    name-code: EIC1013
+    label: "Renewal decision"
+    hint-text: "What happens when it ends"
+    options: ["renew", "change", "end"]
     text-bind: "EAIV27364"
 - name-code: "EAIC27773"
   name: "Field Suppliers and contracts Contract owner"
@@ -6716,14 +6736,18 @@
 - name-code: "EAIC27814"
   name: "Field Lean UX hypothesis State (testing, proved or disproved)"
   component:
-    name-code: "EIC1009"
-    label: "State (testing, proved or disproved)"
+    name-code: EIC1013
+    label: "State"
+    hint-text: "What the test says so far"
+    options: ["testing", "proved", "disproved"]
     text-bind: "EAIV27384"
 - name-code: "EAIC27815"
   name: "Field Lean UX hypothesis Decision (keep going or change course)"
   component:
-    name-code: "EIC1009"
-    label: "Decision (keep going or change course)"
+    name-code: EIC1013
+    label: "Decision"
+    hint-text: "What the team does next"
+    options: ["keep going", "change course"]
     text-bind: "EAIV27385"
 - name-code: "EAIC27816"
   name: "Field Lean UX hypothesis Verdict owner"
@@ -7367,9 +7391,10 @@
 - name-code: "EAIC27909"
   name: "Field Value streams new product"
   component:
-    name-code: "EIC1009"
-    label: "Kind (operational or development)"
+    name-code: EIC1013
+    label: "Kind"
     hint-text: "Operational: how a customer gets value. Development: who builds it."
+    options: ["operational", "development"]
     text-bind: "EAIV27432"
 - name-code: "EAIC27910"
   name: "Button Add Value streams"
@@ -8891,9 +8916,10 @@
 - name-code: "EAIC28109"
   name: "Field Invite Kind"
   component:
-    name-code: "EIC1009"
+    name-code: EIC1013
     label: "Teammate or guest"
-    hint-text: "teammate or guest"
+    hint-text: "A guest sees only what is shared with them"
+    options: ["teammate", "guest"]
     text-bind: "EAIV27551"
 - name-code: "EAIC28110"
   name: "Button Send Invitation"
@@ -9029,14 +9055,18 @@
 - name-code: "EAIC28136"
   name: "Agent Permission Text"
   component:
-    name-code: "EIC1009"
-    label: "Permission: estimate, propose, move, plan, run"
+    name-code: EIC1013
+    label: "Permission"
+    hint-text: "What the agent may do"
+    options: ["estimate", "propose", "move", "plan", "run"]
     text-bind: "EAIV27574"
 - name-code: "EAIC28137"
   name: "Agent Level Text"
   component:
-    name-code: "EIC1009"
-    label: "Level: off, suggest or act"
+    name-code: EIC1013
+    label: "Level"
+    hint-text: "Off, suggest for a person to decide, or act by itself"
+    options: ["off", "suggest", "act"]
     text-bind: "EAIV27575"
 - name-code: "EAIC28138"
   name: "Button Save Agent"
@@ -10460,9 +10490,10 @@
 - name-code: EAIC28367
   name: Market Section Field
   component:
-    name-code: EIC1009
-    label: Section
-    hint-text: 'total, serviceable or winnable'
+    name-code: EIC1013
+    label: "Section"
+    hint-text: "Which part of the market"
+    options: ["total", "serviceable", "winnable"]
     text-bind: EAIV27638
 
 - name-code: EAIC28368
@@ -10492,9 +10523,10 @@
 - name-code: EAIC28371
   name: Market State Field
   component:
-    name-code: EIC1009
-    label: State
-    hint-text: 'estimate or disputed'
+    name-code: EIC1013
+    label: "State"
+    hint-text: "How sure the figure is"
+    options: ["estimate", "disputed"]
     text-bind: EAIV27642
 
 - name-code: EAIC28372
@@ -10569,9 +10601,10 @@
 - name-code: EAIC28381
   name: Segment Label Field
   component:
-    name-code: EIC1009
-    label: Label
-    hint-text: 'candidate or validated'
+    name-code: EIC1013
+    label: "Label"
+    hint-text: "Whether customers confirmed it"
+    options: ["candidate", "validated"]
     text-bind: EAIV27648
 
 - name-code: EAIC28382
@@ -10646,9 +10679,10 @@
 - name-code: EAIC28391
   name: Cause Category Field
   component:
-    name-code: EIC1009
-    label: Category
-    hint-text: 'people, process, tools, agents, environment or measurement'
+    name-code: EIC1013
+    label: "Category"
+    hint-text: "Where the cause sits"
+    options: ["people", "process", "tools", "agents", "environment", "measurement"]
     text-bind: EAIV27650
 
 - name-code: EAIC28392
