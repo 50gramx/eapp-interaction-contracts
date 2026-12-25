@@ -1437,7 +1437,7 @@
   name: Show Comments Button
   component:
     name-code: EIC1008
-    label: Show comments
+    label: Refresh comments
     on-click: EALC27110
 
 - name-code: EAIC27215
