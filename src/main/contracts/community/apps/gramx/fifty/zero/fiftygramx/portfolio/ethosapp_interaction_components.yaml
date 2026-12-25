@@ -48,9 +48,15 @@
       started_empty: "Started empty"
       failed: "Failed"
     source: EAIV27002.eamvt27004
+    # The design's map: a card per theme, its epics beneath, and how many of their stories are done.
+    item-type: tree
+    parent-field: parent_id
+    level-field: level
+    branch-level: epic
+    leaf-level: story
+    empty-branch: No epics under this theme yet.
     title-field: title
     subtitle-field: status
-    trailing-text-field: level
     on-item-tap: EALC27010
     empty-message: 'No themes yet. Start with one: what is the company trying to achieve?'
 
@@ -8616,7 +8622,15 @@
     source: "EAIV27625.eamvt15037"
     title-field: "eamvt15033"
     subtitle-field: "eamvt15034"
-    on-item-tap: "EALC73010"
+    item-type: card
+    item-actions:
+    - label: Approve
+      kind: primary
+      on-click: EALC73269
+      when: {eamvt15036: true}
+    - label: Decline
+      on-click: EALC73270
+      when: {eamvt15036: true}
     hide-empty: true
 - name-code: "EAIC73030"
   name: "Gramx Card Selected Title"
@@ -8662,7 +8676,16 @@
     source: "EAIV27512.eamvt28218"
     title-field: "title"
     subtitle-field: "detail"
-    on-item-tap: "EALC27542"
+    item-type: card
+    eyebrow-until: " · "
+    item-actions:
+    - label: Approve
+      kind: primary
+      on-click: EALC73268
+      when: {can_decide: true}
+    - label: Reject
+      on-click: EALC27542
+      when: {can_decide: true, kind: [epic_decision, release_decision, document_approval]}
     hide-empty: true
 - name-code: "EAIC28050"
   name: "Approvals Error"
@@ -14774,3 +14797,11 @@
   component:
     name-code: EIC1004
     label: Details
+
+- name-code: EAIC73336
+  name: Approvals Lead
+  component:
+    name-code: EIC1020
+    text: Decisions only a person can make. Each is recorded with the name of who decided.
+    variant: body01
+    color: on-surface-subtle

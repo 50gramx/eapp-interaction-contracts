@@ -19544,3 +19544,82 @@
     - command: open-page
       page: EAIP27053
       title: Share
+
+- name-code: "EALC73268"
+  name: "Approve from its own card"
+  context:
+    expects:
+    - id: ELVT1007
+    - kind: ELVT1007
+    - title: ELVT1007
+    steps:
+      - command: "set"
+        target: EAIV73225
+        value: title
+      - command: "set"
+        target: "EAIV27518"
+        value: ""
+      - command: "set"
+        target: "EAIV27516"
+        value: id
+      - command: "set"
+        target: "EAIV27517"
+        value: kind
+      - command: "if"
+        condition: ["EAIV27517", "equals", "sprint_commit"]
+        then:
+          - command: "call"
+            capability: "EALC27541"
+          - command: "return"
+      - command: "if"
+        condition: ["EAIV27517", "equals", "epic_decision"]
+        then:
+          - command: "call"
+            capability: "EALC27543"
+          - command: "return"
+      - command: "if"
+        condition: ["EAIV27517", "equals", "release_decision"]
+        then:
+          - command: "call"
+            capability: "EALC27545"
+          - command: "return"
+      - command: "if"
+        condition: ["EAIV27517", "equals", "document_approval"]
+        then:
+          - command: "call"
+            capability: "EALC73250"
+          - command: "return"
+
+- name-code: "EALC73269"
+  name: "Approve a gramx card from its own card"
+  context:
+    expects:
+    - eamvt15032: ELVT1007
+    - eamvt15033: ELVT1007
+    steps:
+      - command: "set"
+        target: "EAIV72022"
+        value: eamvt15032
+      - command: "set"
+        target: "EAIV72023"
+        value: eamvt15033
+      # It asks before it decides.
+      - command: "call"
+        capability: "EALC73011"
+
+- name-code: "EALC73270"
+  name: "Decline a gramx card from its own card"
+  context:
+    expects:
+    - eamvt15032: ELVT1007
+    - eamvt15033: ELVT1007
+    steps:
+      - command: "set"
+        target: "EAIV72022"
+        value: eamvt15032
+      - command: "set"
+        target: "EAIV72023"
+        value: eamvt15033
+      # It asks before it decides.
+      - command: "call"
+        capability: "EALC73012"

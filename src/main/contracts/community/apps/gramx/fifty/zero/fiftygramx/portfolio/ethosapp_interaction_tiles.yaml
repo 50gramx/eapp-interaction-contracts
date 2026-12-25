@@ -2,10 +2,10 @@
 - name-code: EAIT27001
   name: Themes
   about: The company’s strategic themes
+  surface: none
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC27001
     - EAIC27002
     - EAIC27003
     - EAIC27004
@@ -1681,10 +1681,11 @@
 - name-code: "EAIT27122"
   name: "Approvals"
   about: "What is waiting on a person's decision"
+  surface: none
   composition:
     name-code: "EIC1005"
     children-components:
-    - "EAIC28048"
+    - EAIC73336
     - "EAIC73022"
     - "EAIC28049"
     - "EAIC28050"
