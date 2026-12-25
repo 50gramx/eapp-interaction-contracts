@@ -999,6 +999,10 @@
       name: page
       type: ELVT1007
       default: ""
+    - name-code: EAMVT72084
+      name: by
+      type: ELVT1007
+      default: ""
 
 # EAMV27049 - Comment Answer: comment (the one added), comments (newest first), meta (count, total, page, more); error when refused (R3, 8 Dec 2026)
 - name-code: EAMV27049
