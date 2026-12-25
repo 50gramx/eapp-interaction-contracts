@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_open_devices_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Devices capability executes",
+  "capability": "EALC31323",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31323"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31323 is populated",
+    "state": "EAIV31323 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31323",
+    "When capability EALC31323 (Open Devices) is invoked": "EALC31323",
+    "Then EAIV31323 (My Grams Answer) is not empty": "EAIV31323"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31323"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31323"
+    }
+  ]
+}
