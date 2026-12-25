@@ -8350,6 +8350,7 @@
     title-field: "eamvt15033"
     subtitle-field: "eamvt15034"
     on-item-tap: "EALC73010"
+    hide-empty: true
 - name-code: "EAIC73030"
   name: "Gramx Card Selected Title"
   component:
@@ -8395,6 +8396,7 @@
     title-field: "title"
     subtitle-field: "detail"
     on-item-tap: "EALC27542"
+    hide-empty: true
 - name-code: "EAIC28050"
   name: "Approvals Error"
   component:
