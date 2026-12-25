@@ -4890,3 +4890,13 @@
   name: Document Approvals Error
   type: ELVT1007
   default: ''
+
+- name-code: EAIV73227
+  name: Chosen Direction Words
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73228
+  name: Chosen Quarter Action Words
+  type: ELVT1007
+  default: ''

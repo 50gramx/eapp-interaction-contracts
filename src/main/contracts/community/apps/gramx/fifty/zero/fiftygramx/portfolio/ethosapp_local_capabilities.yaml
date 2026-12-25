@@ -3731,119 +3731,124 @@
     - *id001
 
 - name-code: EALC27162
-
   name: Pick theme
-
   context:
-
-    steps:
-
-    - command: set
-
-      target: EAIV27152
-
-      value: id
-
-    - command: call
-
-      capability: EALC27159
-    - command: "set"
-      target: "EAIV27904"
-      value: "EAIV27152"
-    - command: "call"
-      capability: "EALC27900"
-
     expects:
-
     - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27152
+      value: id
+    - command: call
+      capability: EALC73256
+    - command: call
+      capability: EALC27159
+    - command: set
+      target: EAIV27904
+      value: EAIV27152
+    - command: call
+      capability: EALC27900
 
 - name-code: EALC27163
-
   name: Pick key result
-
   context:
-
-    steps:
-
-    - command: set
-
-      target: EAIV27154
-
-      value: id
-
     expects:
-
     - id: ELVT1007
+    - name: ELVT1007
+    - target: ELVT1007
+    - actual: ELVT1007
+    - unit: ELVT1007
+    - source: ELVT1007
+    - direction: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27154
+      value: id
+    - command: set
+      target: EAIV27155
+      value: name
+    - command: set
+      target: EAIV27156
+      value: target
+    - command: set
+      target: EAIV27157
+      value: actual
+    - command: set
+      target: EAIV27158
+      value: unit
+    - command: set
+      target: EAIV27159
+      value: source
+    - command: set
+      target: EAIV27160
+      value: direction
+    - command: set
+      target: EAIV73227
+      value: Higher is better.
+    - command: if
+      condition:
+      - EAIV27160
+      - equals
+      - down
+      then:
+      - command: set
+        target: EAIV73227
+        value: Lower is better.
 
 - name-code: EALC27164
-
   name: Pick direction up
-
   context:
-
     steps:
-
     - command: set
-
       target: EAIV27160
-
       value: up
+    - command: set
+      target: EAIV73227
+      value: Higher is better.
 
 - name-code: EALC27165
-
   name: Pick direction down
-
   context:
-
     steps:
-
     - command: set
-
       target: EAIV27160
-
       value: down
+    - command: set
+      target: EAIV73227
+      value: Lower is better.
 
 - name-code: EALC27166
-
   name: Pick action carry
-
   context:
-
     steps:
-
     - command: set
-
       target: EAIV27162
-
       value: carry
+    - command: set
+      target: EAIV73228
+      value: Carry it into the next quarter.
 
 - name-code: EALC27167
-
   name: Pick action retire
-
   context:
-
     steps:
-
     - command: set
-
       target: EAIV27162
-
       value: retire
+    - command: set
+      target: EAIV73228
+      value: Retire it.
 
 - name-code: EALC27168
-
   name: Pick action raise
-
   context:
-
     steps:
-
     - command: set
-
       target: EAIV27162
-
       value: raise
+    - command: set
+      target: EAIV73228
+      value: Raise its target.
 
 - name-code: EALC27169
 
@@ -19132,3 +19137,44 @@
     - command: set
       target: EAIV27570
       value: "SWOT"
+
+- name-code: EALC73256
+  name: New Key Result
+  context:
+    steps:
+    - command: set
+      target: EAIV27154
+      value: ''
+    - command: set
+      target: EAIV27155
+      value: ''
+    - command: set
+      target: EAIV27156
+      value: ''
+    - command: set
+      target: EAIV27157
+      value: ''
+    - command: set
+      target: EAIV27158
+      value: ''
+    - command: set
+      target: EAIV27159
+      value: ''
+    - command: set
+      target: EAIV27160
+      value: ''
+    - command: set
+      target: EAIV27161
+      value: ''
+    - command: set
+      target: EAIV27162
+      value: ''
+    - command: set
+      target: EAIV27163
+      value: ''
+    - command: set
+      target: EAIV73227
+      value: ''
+    - command: set
+      target: EAIV73228
+      value: ''

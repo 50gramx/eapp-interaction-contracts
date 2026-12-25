@@ -2425,13 +2425,13 @@
 
 - name-code: EAIC27303
 
-  name: Heading Save a key result
+  name: Heading Key result
 
   component:
 
     name-code: EIC1004
 
-    label: Save a key result
+    label: Key result
 
 - name-code: EAIC27304
 
@@ -13624,3 +13624,39 @@
     on-click: EALC73255
     selected-source: EAIV27570
     selected-value: "SWOT"
+
+- name-code: EAIC73249
+  name: Chosen Theme Title
+  component:
+    name-code: EIC1020
+    text: EAIV27150.eamvt27313.eamvt27264
+    variant: heading02
+
+- name-code: EAIC73250
+  name: Chosen Theme State
+  component:
+    name-code: EIC1020
+    text: EAIV27150.eamvt27313.eamvt27265
+    variant: body01
+
+- name-code: EAIC73251
+  name: Button New key result
+  component:
+    name-code: EIC1008
+    label: New key result
+    on-click: EALC73256
+
+- name-code: EAIC73252
+  name: Chosen Direction Text
+  component:
+    name-code: EIC1020
+    text: EAIV73227
+    variant: body01
+
+- name-code: EAIC73253
+  name: Chosen Quarter Action Text
+  component:
+    name-code: EIC1020
+    text: EAIV73228
+    variant: body01
+
