@@ -13238,6 +13238,19 @@
       capability: EAMC27184
       request: EAIV27612
       assign-to: EAIV27613
+    # A refusal is an answer: without this it read as done (25 Dec 2026).
+    - command: set
+      target: EAIV27615
+      value: EAIV27613.eamvt28515
+    - command: if
+      condition: [EAIV27615, not-equals, ""]
+      then:
+      - command: notify
+        kind: failure
+        text: EAIV27615
+      - command: require
+        condition: [EAIV27615, equals, ""]
+        message: "This was not saved."
     - command: notify
       text: "Ceremony booked."
     - command: set
@@ -13368,6 +13381,19 @@
       capability: EAMC27187
       request: EAIV27612
       assign-to: EAIV27613
+    # A refusal is an answer: without this it read as done (25 Dec 2026).
+    - command: set
+      target: EAIV27615
+      value: EAIV27613.eamvt28515
+    - command: if
+      condition: [EAIV27615, not-equals, ""]
+      then:
+      - command: notify
+        kind: failure
+        text: EAIV27615
+      - command: require
+        condition: [EAIV27615, equals, ""]
+        message: "This was not saved."
     - command: call
       capability: EALC27636
 
@@ -13395,6 +13421,19 @@
       capability: EAMC27188
       request: EAIV27612
       assign-to: EAIV27613
+    # A refusal is an answer: without this it read as done (25 Dec 2026).
+    - command: set
+      target: EAIV27615
+      value: EAIV27613.eamvt28515
+    - command: if
+      condition: [EAIV27615, not-equals, ""]
+      then:
+      - command: notify
+        kind: failure
+        text: EAIV27615
+      - command: require
+        condition: [EAIV27615, equals, ""]
+        message: "This was not saved."
     - command: call
       capability: EALC27636
 
@@ -17832,6 +17871,25 @@
       capability: EAMC27229
       request: EAIV28624
       assign-to: EAIV27613
+    # A refusal is an answer: without this it read as done (25 Dec 2026).
+    - command: set
+      target: EAIV27615
+      value: EAIV27613.eamvt28515
+    - command: if
+      condition: [EAIV27615, not-equals, ""]
+      then:
+      - command: set
+        target: EAIV28635
+        value: "Not saved. Your note is still in the box."
+    - command: if
+      condition: [EAIV27615, not-equals, ""]
+      then:
+      - command: notify
+        kind: failure
+        text: EAIV27615
+      - command: require
+        condition: [EAIV27615, equals, ""]
+        message: "This was not saved."
     - command: set
       target: EAIV28623
       value: ""
