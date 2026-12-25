@@ -1,7 +1,7 @@
 name-code: portfolio
 name: Portfolio
 org: fiftygramx
-version: 1.0.102
+version: 1.0.103
 about: Plan software from strategy to story, give each story an owner, and start work only from a committed sprint.
 icon: work
 platform: core
@@ -22,14 +22,22 @@ keywords:
 # opens Evo (EALC27590); counters: the waiting-on-you count (Home's needs_count)
 # and the inbox count; the avatar is the signed-in person. load: the capabilities
 # that fill the counters, run when the app opens.
+# The company at the top of the menu (design, the frame): its name, and a tap opens Company spaces.
+navigation:
+  company:
+    variable: EAIV27050
+    field: working_in_name
+    empty: Company spaces
+    page: EAIP27045
 top-bar:
   search:
     placeholder: Search or ask Evo
     shortcut: ctrl+k
   actions:
     - id: evo
-      icon: agent
+      icon: mic
       label: Evo
+      kind: ink
       capability: EALC27590
     - id: new
       icon: plus
@@ -40,13 +48,15 @@ top-bar:
       capability: EALC31318
   counters:
     - id: waiting
-      icon: flag
+      icon: gate
       label: Waiting on you
+      page: EAIP27042
       variable: EAIV27529
       field: needs_count
     - id: inbox
       icon: bell
-      label: Inbox
+      label: Notifications
+      page: EAIP27014
       variable: EAIV27113
       field: meta.count
   avatar:
