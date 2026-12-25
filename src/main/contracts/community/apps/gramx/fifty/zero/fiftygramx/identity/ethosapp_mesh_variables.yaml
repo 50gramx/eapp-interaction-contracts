@@ -587,6 +587,18 @@
       name: expires_at
       type: ELVT1007
       default: ''
+    - name-code: EAMVT31167
+      name: caller_name
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31168
+      name: asks
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31169
+      name: allows
+      type: ELVT1007
+      default: ''
 
 # EAMV31029 - Archive Company Request. gramx is the company, reason is why. Only an owner of the company may archive it.
 - name-code: EAMV31029

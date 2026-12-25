@@ -278,21 +278,21 @@
   name: Request Heading
   component:
     name-code: EIC1020
-    text: EAIV31070.eamvt31083
+    text: EAIV31070.eamvt31167
     variant: title01
 
 - name-code: EAIC31037
   name: Request Action
   component:
     name-code: EIC1020
-    text: EAIV31070.eamvt31084
+    text: EAIV31070.eamvt31168
     variant: body01
 
 - name-code: EAIC31038
   name: Request Scope
   component:
     name-code: EIC1020
-    text: EAIV31070.eamvt31085
+    text: EAIV31070.eamvt31169
     variant: body01
     color: on-surface-subtle
 
