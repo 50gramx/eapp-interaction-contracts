@@ -6235,6 +6235,8 @@
         then:
           - command: notify
             text: Saved.
+          - command: close-page
+            as: panel
       - command: "call"
         capability: "EALC27264"
 - name-code: "EALC27279"
@@ -6301,6 +6303,8 @@
         then:
           - command: notify
             text: Saved.
+          - command: close-page
+            as: panel
       - command: "call"
         capability: "EALC27264"
 
