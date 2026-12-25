@@ -19623,3 +19623,30 @@
       # It asks before it decides.
       - command: "call"
         capability: "EALC73012"
+
+- name-code: EALC73271
+  name: Show the app in light
+  context:
+    steps:
+    - command: platform-invoke
+      handler: surface.appearance.set
+      params:
+        mode: light
+
+- name-code: EALC73272
+  name: Show the app in dark
+  context:
+    steps:
+    - command: platform-invoke
+      handler: surface.appearance.set
+      params:
+        mode: dark
+
+- name-code: EALC73273
+  name: Show the app as this device is set
+  context:
+    steps:
+    - command: platform-invoke
+      handler: surface.appearance.set
+      params:
+        mode: device

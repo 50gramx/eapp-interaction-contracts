@@ -590,6 +590,10 @@
       "class": "read",
       "owner": "browser.privacy"
     },
+    "surface.appearance.set": {
+      "class": "control",
+      "owner": "engine.surface"
+    },
     "surface.device": {
       "class": "read",
       "owner": "engine.surface"

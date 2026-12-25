@@ -1,7 +1,7 @@
 name-code: portfolio
 name: Portfolio
 org: fiftygramx
-version: 1.0.105
+version: 1.0.106
 about: Plan software from strategy to story, give each story an owner, and start work only from a committed sprint.
 icon: work
 platform: core
@@ -9,7 +9,7 @@ platform: core
 # FiftyGramxTokens). Design: epn-operators-private/operators/portfolio/v1/design.
 design-language: 50gramx
 color-scheme: two-tone
-# The design is warm paper (tokens.json). Light is the default whatever the device mode is.
+# The design is warm paper (tokens.json). Light until the person chooses otherwise in Settings.
 theme: light
 keywords:
   - portfolio
@@ -98,6 +98,7 @@ rights:
     - epn.gramx.create
     - epn.gramx.work_in
     - identity.handoff.start
+    - surface.appearance.set
 
 # The gramx that publishes each operator this app needs (23 Dec 2026, D130). The app's in-app
 # gram asks that gramx for the device copy and trusts no other owner. Taken from the operator's

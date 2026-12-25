@@ -14805,3 +14805,40 @@
     text: Decisions only a person can make. Each is recorded with the name of who decided.
     variant: body01
     color: on-surface-subtle
+
+- name-code: EAIC73337
+  name: Appearance Heading
+  component:
+    name-code: EIC1004
+    label: Appearance
+
+- name-code: EAIC73338
+  name: Appearance buttons
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73339
+    - EAIC73340
+    - EAIC73341
+
+- name-code: EAIC73339
+  name: Button Appearance Light
+  component:
+    name-code: EIC1008
+    label: Light
+    on-click: EALC73271
+
+- name-code: EAIC73340
+  name: Button Appearance Dark
+  component:
+    name-code: EIC1008
+    label: Dark
+    on-click: EALC73272
+
+- name-code: EAIC73341
+  name: Button Appearance Same as this device
+  component:
+    name-code: EIC1008
+    label: Same as this device
+    on-click: EALC73273

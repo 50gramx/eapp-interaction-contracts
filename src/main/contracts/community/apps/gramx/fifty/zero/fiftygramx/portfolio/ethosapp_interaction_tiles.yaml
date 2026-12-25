@@ -3153,3 +3153,13 @@
     children-components:
     - EAIC73241
     - EAIC73242
+
+# Light, dark, or as the device (26 Dec 2026): the design has both; the choice stays on this device.
+- name-code: EAIT73096
+  name: Appearance
+  about: Choose light or dark on this device
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73337
+    - EAIC73338
