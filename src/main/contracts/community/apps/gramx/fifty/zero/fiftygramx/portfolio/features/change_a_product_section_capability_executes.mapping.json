@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_change_a_product_section_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Change A Product Section capability executes",
+  "capability": "EALC73279",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27240",
+      "EAIV73257",
+      "EAIV27241",
+      "EAIV27242",
+      "EAIV27243"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27240 is populated; EAIV73257 is populated; EAIV27241 is populated; EAIV27242 is populated; EAIV27243 is populated",
+    "state": "EAIV27240 populated, EAIV73257 populated, EAIV27241 populated, EAIV27242 populated, EAIV27243 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73279",
+    "When capability EALC73279 (Change A Product Section) is invoked": "EALC73279",
+    "Then EAIV27240 (Product Vision Section Key) is not empty": "EAIV27240",
+    "Then EAIV73257 (Section Being Changed) is not empty": "EAIV73257",
+    "Then EAIV27241 (Product Vision Words) is not empty": "EAIV27241",
+    "Then EAIV27242 (Product Vision Owner) is not empty": "EAIV27242",
+    "Then EAIV27243 (Product Vision Label) is not empty": "EAIV27243"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73279"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27240"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73257"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27241"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27242"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27243"
+    }
+  ]
+}
