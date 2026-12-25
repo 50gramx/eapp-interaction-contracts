@@ -2741,6 +2741,11 @@
       target: EAIV27142
 
       value: EAIV27136.eamvt27309.eamvt27236
+    - command: set
+      target: EAIV73216
+      value: "vision"
+    - command: call
+      capability: EALC73247
 
 - name-code: EALC27126
 
@@ -3235,6 +3240,11 @@
     - command: call
 
       capability: EALC27124
+    - command: set
+      target: EAIV73216
+      value: "canvas"
+    - command: call
+      capability: EALC73247
 
 - name-code: EALC27144
 
@@ -3886,6 +3896,11 @@
       target: EAIV27166
 
       value: EAIV27164.eamvt27322
+    - command: set
+      target: EAIV73216
+      value: "swot"
+    - command: call
+      capability: EALC73247
 
 - name-code: EALC27170
 
@@ -10575,6 +10590,13 @@
       - command: "set"
         target: "EAIV27046"
         value: ""
+      # What was decided is no longer selected.
+      - command: "set"
+        target: "EAIV27516"
+        value: ""
+      - command: "set"
+        target: "EAIV27517"
+        value: ""
       - command: "set"
         target: "EAIV27511"
         value: {}
@@ -10726,6 +10748,13 @@
   name: "Commit the selected sprint"
   context:
     steps:
+      # In Approvals the same sprint is a row of its own kind.
+      - command: "if"
+        condition: ["EAIV27517", "equals", "sprint_commit"]
+        then:
+          - command: "set"
+            target: "EAIV27517"
+            value: "sprint"
       # The selection is shared with stories and approvals, so anything else would commit the wrong thing.
       - command: "if"
         condition: ["EAIV27517", "not-equals", "sprint"]
@@ -10774,7 +10803,14 @@
     expects:
     - id: ELVT1007
     - kind: ELVT1007
+    - title: ELVT1007
     steps:
+      - command: "set"
+        target: EAIV73225
+        value: title
+      - command: "set"
+        target: "EAIV27518"
+        value: ""
       - command: "set"
         target: "EAIV27516"
         value: id
@@ -14460,6 +14496,11 @@
             value: EAIV31011.eamvt27406
           - command: call
             capability: EALC27159
+      - command: set
+        target: EAIV73216
+        value: "theme"
+      - command: call
+        capability: EALC73247
 
 - name-code: EALC31002
   name: Open Solution Intent
@@ -18879,3 +18920,215 @@
       capability: EAMC27158
       request: EAIV27562
       assign-to: EAIV27552
+
+# Approval of the strategy documents (F17).
+- name-code: EALC73247
+  name: Load Document Approvals
+  context:
+    steps:
+    - command: set
+      target: EAIV73217
+      value: ''
+    - command: set
+      target: EAIV73218
+      value: ''
+    - command: set
+      target: EAIV73219
+      value: ''
+    - command: set
+      target: EAIV73226
+      value: ''
+    - command: set
+      target: EAIV73214
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73214
+      key: eamvt72064
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV73214
+      key: eamvt72065
+      value: EAIV73216
+    - command: mesh-invoke
+      error-to: EAIV73226
+      on-error:
+      - command: return
+      capability: EAMC27428
+      request: EAIV73214
+      assign-to: EAIV73215
+    - command: set
+      target: EAIV73222
+      value: EAIV73215.eamvt72071
+    - command: list-length
+      source: EAIV73222
+      assign-to: EAIV73223
+    # One document on the page: it is the one to ask for.
+    - command: if
+      condition: [EAIV73223, equals, 1]
+      then:
+        - command: list-get
+          source: EAIV73222
+          index: 0
+          assign-to: EAIV73224
+        - command: set
+          target: EAIV73217
+          value: EAIV73224.eamvt72066
+        - command: set
+          target: EAIV73218
+          value: EAIV73224.eamvt72067
+        - command: set
+          target: EAIV73219
+          value: EAIV73224.eamvt72070
+
+- name-code: EALC73248
+  name: Select Document To Approve
+  context:
+    expects:
+    - id: ELVT1007
+    - title: ELVT1007
+    - can_ask: ELVT1007
+    steps:
+    - command: set
+      target: EAIV73217
+      value: id
+    - command: set
+      target: EAIV73218
+      value: title
+    - command: set
+      target: EAIV73219
+      value: can_ask
+
+- name-code: EALC73249
+  name: Ask For Approval Of The Selected Document
+  context:
+    steps:
+    - command: set
+      target: EAIV73220
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73220
+      key: eamvt72073
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV73220
+      key: eamvt72074
+      value: EAIV73217
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27429
+      request: EAIV73220
+      assign-to: EAIV73221
+    - command: notify
+      text: EAIV73221.eamvt72076
+    - command: call
+      capability: EALC73247
+
+- name-code: EALC73250
+  name: Approve The Selected Document
+  context:
+    steps:
+    - command: set
+      target: EAIV73220
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73220
+      key: eamvt72078
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV73220
+      key: eamvt72079
+      value: EAIV27516
+    - command: set-map-value
+      target-map: EAIV73220
+      key: eamvt72080
+      value: "approve"
+    - command: set-map-value
+      target-map: EAIV73220
+      key: eamvt72081
+      value: EAIV27518
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27430
+      request: EAIV73220
+      assign-to: EAIV73221
+    - command: notify
+      text: EAIV73221.eamvt72076
+    - command: call
+      capability: EALC27537
+
+- name-code: EALC73251
+  name: Send The Selected Document Back
+  context:
+    steps:
+    - command: set
+      target: EAIV73220
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73220
+      key: eamvt72078
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV73220
+      key: eamvt72079
+      value: EAIV27516
+    - command: set-map-value
+      target-map: EAIV73220
+      key: eamvt72080
+      value: "send_back"
+    - command: set-map-value
+      target-map: EAIV73220
+      key: eamvt72081
+      value: EAIV27518
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27430
+      request: EAIV73220
+      assign-to: EAIV73221
+    - command: notify
+      text: EAIV73221.eamvt72076
+    - command: call
+      capability: EALC27537
+
+- name-code: EALC73252
+  name: "Choose document Portfolio vision"
+  context:
+    steps:
+    - command: set
+      target: EAIV27570
+      value: "Portfolio vision"
+
+- name-code: EALC73253
+  name: "Choose document Portfolio canvas"
+  context:
+    steps:
+    - command: set
+      target: EAIV27570
+      value: "Portfolio canvas"
+
+- name-code: EALC73254
+  name: "Choose document Strategic themes"
+  context:
+    steps:
+    - command: set
+      target: EAIV27570
+      value: "Strategic themes"
+
+- name-code: EALC73255
+  name: "Choose document SWOT"
+  context:
+    steps:
+    - command: set
+      target: EAIV27570
+      value: "SWOT"

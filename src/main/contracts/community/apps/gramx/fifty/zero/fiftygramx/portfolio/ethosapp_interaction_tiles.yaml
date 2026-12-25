@@ -1731,22 +1731,56 @@
     children-components:
     - "EAIC73030"
     - "EAIC73036"
-- name-code: "EAIT27190"
-  name: "Approval Decision"
-  about: "The decision for the selected item, with who is recorded as deciding. Shown only when an item is selected."
+- name-code: EAIT27190
+  name: "Sprint Commit Decision"
+  about: "Commit the sprint that is selected in Approvals"
   conditions:
-  - name-code: EAIV27516
-    not: ''
+  - name-code: EAIV27517
+    value: sprint_commit
   composition:
-    name-code: "EIC1005"
+    name-code: EIC1005
     children-components:
-    - "EAIC28052"
-    - "EAIC28053"
-    - "EAIC28054"
-    - "EAIC28055"
-    - "EAIC28056"
-    - "EAIC28057"
-    - "EAIC28058"
+    - EAIC28052
+    - EAIC28054
+- name-code: EAIT73082
+  name: "Epic Decision"
+  about: "Go or no-go on the epic that is selected in Approvals"
+  conditions:
+  - name-code: EAIV27517
+    value: epic_decision
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28052
+    - EAIC28053
+    - EAIC28055
+    - EAIC28056
+- name-code: EAIT73083
+  name: "Release Decision"
+  about: "Go or no-go on the release that is selected in Approvals"
+  conditions:
+  - name-code: EAIV27517
+    value: release_decision
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28052
+    - EAIC28053
+    - EAIC28057
+    - EAIC28058
+- name-code: EAIT73084
+  name: "Document Decision"
+  about: "Approve the document that is selected in Approvals, or send it back with a reason"
+  conditions:
+  - name-code: EAIV27517
+    value: document_approval
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28052
+    - EAIC28053
+    - EAIC73243
+    - EAIC73244
 - name-code: "EAIT27123"
   name: "Needs you"
   about: "What needs this person first"
@@ -1951,7 +1985,10 @@
     - "EAIC28129"
     - EAIC73223
     - EAIC73222
-    - "EAIC28130"
+    - EAIC73245
+    - EAIC73246
+    - EAIC73247
+    - EAIC73248
     - "EAIC73075"
     - "EAIC73076"
     - "EAIC73077"
@@ -3111,3 +3148,25 @@
     children-components:
     - EAIC29117
     - EAIC29118
+
+# Approval of a strategy document, on its own page (F17).
+- name-code: EAIT73080
+  name: Document Approval
+  about: Where the approval of this document stands, under the company's rule
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73238
+    - EAIC73239
+    - EAIC73240
+- name-code: EAIT73081
+  name: Ask For Document Approval
+  about: Ask the approvers named in the company's rule. Shown when the selected document can be asked for.
+  conditions:
+  - name-code: EAIV73219
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73241
+    - EAIC73242

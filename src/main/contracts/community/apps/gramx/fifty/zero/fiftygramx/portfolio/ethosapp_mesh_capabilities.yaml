@@ -2288,3 +2288,37 @@
     method: EAMC27427
     expects: EAMV27442
     returns: EAMV27443
+
+# Approval of the strategy documents under the company's own rule (F17, LP-29; operator 101).
+- name-code: EAMC27428
+  name: Document Approvals
+  operator: portfolio.document.approval.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27428
+    expects: EAMV27445
+    returns: EAMV27447
+
+- name-code: EAMC27429
+  name: Ask For Document Approval
+  operator: portfolio.document.approval.ask
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27429
+    expects: EAMV27448
+    returns: EAMV27449
+
+- name-code: EAMC27430
+  name: Decide Document Approval
+  operator: portfolio.document.approval.decide
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27430
+    expects: EAMV27450
+    returns: EAMV27449

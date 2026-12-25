@@ -8800,3 +8800,112 @@
       name: says
       type: ELVT1007
       default: ""
+
+# Approval of the strategy documents (F17; operator 101).
+- name-code: EAMV27445
+  name: Document Approvals Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72064
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72065
+      name: kind
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV27446
+  name: Document Approval
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72066
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72067
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72068
+      name: says
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72069
+      name: state
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72070
+      name: can_ask
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV27447
+  name: Document Approvals Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72071
+      name: documents
+      type: EAMV27446
+      repeated: true
+    - name-code: EAMVT72072
+      name: error
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV27448
+  name: Ask For Document Approval Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72073
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72074
+      name: document
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV27449
+  name: Document Approval Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72075
+      name: document
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72076
+      name: summary
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72077
+      name: error
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV27450
+  name: Decide Document Approval Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72078
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72079
+      name: document
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72080
+      name: decision
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72081
+      name: note
+      type: ELVT1007
+      default: ""

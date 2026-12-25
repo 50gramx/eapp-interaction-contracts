@@ -4836,3 +4836,57 @@
   name: First Upcoming Sprint
   type: ELVT1021
   default: {}
+
+# Approval of the strategy documents (F17).
+- name-code: EAIV73214
+  name: Document Approvals Request
+  type: ELVT1021
+  default: {}
+- name-code: EAIV73215
+  name: Document Approvals Answer
+  type: ELVT1021
+  default: {}
+- name-code: EAIV73216
+  name: Document Approvals Kind
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73217
+  name: Selected Document
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73218
+  name: Selected Document Title
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73219
+  name: Selected Document Can Be Asked
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73220
+  name: Document Approval Change Request
+  type: ELVT1021
+  default: {}
+- name-code: EAIV73221
+  name: Document Approval Change Answer
+  type: ELVT1021
+  default: {}
+- name-code: EAIV73222
+  name: Document Approval Rows
+  type: ELVT1018
+  default: []
+- name-code: EAIV73223
+  name: Document Approval Row Count
+  type: ELVT1006
+  default: 0
+- name-code: EAIV73224
+  name: First Document Approval Row
+  type: ELVT1021
+  default: {}
+- name-code: EAIV73225
+  name: Selected Approval Title
+  type: ELVT1007
+  default: ''
+- name-code: EAIV73226
+  name: Document Approvals Error
+  type: ELVT1007
+  default: ''

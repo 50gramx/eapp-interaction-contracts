@@ -8413,7 +8413,7 @@
   name: "Approval Selected"
   component:
     name-code: "EIC1020"
-    text: "Selected"
+    text: "EAIV73225"
     variant: "body01"
 - name-code: "EAIC28053"
   name: "Decision Reason Field"
@@ -9001,17 +9001,11 @@
   component:
     name-code: "EIC1004"
     label: "Document approval rules"
-- name-code: "EAIC28130"
-  name: "Document Kind Text"
-  component:
-    name-code: "EIC1009"
-    label: "Document kind"
-    text-bind: "EAIV27570"
 - name-code: "EAIC28132"
   name: "Document Approvers Text"
   component:
     name-code: "EIC1009"
-    label: "Approvers, comma-separated"
+    label: "Approvers in order, separated by commas: me, a role (owner, admin, lpm) or a person"
     text-bind: "EAIV27572"
 - name-code: "EAIC28133"
   name: "Button Save Document"
@@ -13539,7 +13533,7 @@
   name: Saved Document Rules Note
   component:
     name-code: EIC1020
-    text: "Rules are kept here. Documents do not ask for approval yet."
+    text: "Choose a document and a rule, and name who approves it. The approvers find it in Approvals once someone asks."
     variant: body01
     color: on-surface-subtle
 
@@ -13551,3 +13545,82 @@
     title-field: title
     subtitle-field: says
     empty-message: "No permission saved yet."
+
+# Approval of the strategy documents (F17).
+- name-code: EAIC73238
+  name: Document Approval Heading
+  component:
+    name-code: EIC1004
+    label: "Approval"
+- name-code: EAIC73239
+  name: Document Approvals List
+  component:
+    name-code: EIC1026
+    source: EAIV73215.eamvt72071
+    title-field: title
+    subtitle-field: says
+    on-item-tap: EALC73248
+    empty-message: "Nothing to approve yet. Write the document first."
+- name-code: EAIC73240
+  name: Document Approvals Error
+  component:
+    name-code: EIC1020
+    text: EAIV73226
+    variant: body01
+    color: negative
+- name-code: EAIC73241
+  name: Selected Document Title
+  component:
+    name-code: EIC1020
+    text: EAIV73218
+    variant: body01
+- name-code: EAIC73242
+  name: Button Ask For Approval
+  component:
+    name-code: EIC1006
+    label: "Ask for approval"
+    on-click: EALC73249
+- name-code: EAIC73243
+  name: Button Approve Document
+  component:
+    name-code: EIC1006
+    label: "Approve this document"
+    on-click: EALC73250
+- name-code: EAIC73244
+  name: Button Send Document Back
+  component:
+    name-code: EIC1008
+    label: "Send back with the reason"
+    on-click: EALC73251
+- name-code: EAIC73245
+  name: "Document Kind Portfolio vision"
+  component:
+    name-code: EIC1008
+    label: "Portfolio vision"
+    on-click: EALC73252
+    selected-source: EAIV27570
+    selected-value: "Portfolio vision"
+- name-code: EAIC73246
+  name: "Document Kind Portfolio canvas"
+  component:
+    name-code: EIC1008
+    label: "Portfolio canvas"
+    on-click: EALC73253
+    selected-source: EAIV27570
+    selected-value: "Portfolio canvas"
+- name-code: EAIC73247
+  name: "Document Kind Strategic themes"
+  component:
+    name-code: EIC1008
+    label: "Strategic themes"
+    on-click: EALC73254
+    selected-source: EAIV27570
+    selected-value: "Strategic themes"
+- name-code: EAIC73248
+  name: "Document Kind SWOT"
+  component:
+    name-code: EIC1008
+    label: "SWOT"
+    on-click: EALC73255
+    selected-source: EAIV27570
+    selected-value: "SWOT"

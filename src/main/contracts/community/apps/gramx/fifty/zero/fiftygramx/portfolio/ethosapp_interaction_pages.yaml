@@ -278,6 +278,8 @@
     children-components:
 
     - EAIT27095
+    - EAIT73080
+    - EAIT73081
 
 - name-code: EAIP27018
 
@@ -301,6 +303,8 @@
     children-components:
 
     - EAIT27096
+    - EAIT73080
+    - EAIT73081
 
 - name-code: EAIP27019
 
@@ -325,6 +329,8 @@
     children-components:
 
     - EAIT27097
+    - EAIT73080
+    - EAIT73081
     - "EAIT27900"
 
 - name-code: EAIP27020
@@ -349,6 +355,8 @@
     children-components:
 
     - EAIT27098
+    - EAIT73080
+    - EAIT73081
     - "EAIT27900"
 
 - name-code: EAIP27021
@@ -712,7 +720,10 @@
     name-code: "EIC1005"
     children-components:
     - "EAIT27122"
-    - "EAIT27190"
+    - EAIT27190
+    - EAIT73082
+    - EAIT73083
+    - EAIT73084
     - "EAIT73040"
     - "EAIT73041"
 
