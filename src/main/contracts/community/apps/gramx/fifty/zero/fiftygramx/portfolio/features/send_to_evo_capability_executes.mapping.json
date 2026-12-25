@@ -1,0 +1,74 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_send_to_evo_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Send To Evo capability executes",
+  "capability": "EALC73274",
+  "inputs": {
+    "EAIV73247": "test-value",
+    "EAIV73248": "test-value",
+    "EAIV73256": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV73245",
+      "EAIV73254",
+      "EAIV73255"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73245 list grows by at least 1 item",
+    "state": "EAIV73254 populated, EAIV73255 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV73247 (Evo Ask Words) is set to \"test-value\"": "EAIV73247",
+    "And EAIV73248 (Evo Chat Id) is set to \"test-value\"": "EAIV73248",
+    "And EAIV73256 (Evo Ask Prompt) is set to \"test-value\"": "EAIV73256",
+    "When capability EALC73274 (Send To Evo) is invoked": "EALC73274",
+    "Then EAIV73245 (Evo Conversation) has at least 1 item": "EAIV73245",
+    "Then EAIV73254 (Evo Ask State) is not empty": "EAIV73254",
+    "Then EAIV73255 (Evo Ask Busy) is not empty": "EAIV73255"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV73247",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV73248",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV73256",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC73274"
+    },
+    {
+      "type": "then",
+      "assert": "list-length-gte",
+      "variable": "EAIV73245",
+      "expected": 1
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73254"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73255"
+    }
+  ]
+}
