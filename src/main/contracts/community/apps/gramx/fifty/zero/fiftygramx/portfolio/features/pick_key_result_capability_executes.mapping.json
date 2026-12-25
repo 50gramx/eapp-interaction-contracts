@@ -9,12 +9,18 @@
   "inputs": {},
   "expected": {
     "outputs": [
-      "EAIV27154"
+      "EAIV27154",
+      "EAIV27155",
+      "EAIV27156",
+      "EAIV27157",
+      "EAIV27158",
+      "EAIV27159",
+      "EAIV27160"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27154 is populated",
-    "state": "EAIV27154 populated",
+    "behavioral": "EAIV27154 is populated; EAIV27155 is populated; EAIV27156 is populated; EAIV27157 is populated; EAIV27158 is populated; EAIV27159 is populated; EAIV27160 is populated",
+    "state": "EAIV27154 populated, EAIV27155 populated, EAIV27156 populated, EAIV27157 populated, EAIV27158 populated, EAIV27159 populated, EAIV27160 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -22,7 +28,13 @@
   "textToCodeMapping": {
     "Given the Portfolio eApp is open": "EALC27163",
     "When capability EALC27163 (Pick key result) is invoked": "EALC27163",
-    "Then EAIV27154 (Key Result Id) is not empty": "EAIV27154"
+    "Then EAIV27154 (Key Result Id) is not empty": "EAIV27154",
+    "Then EAIV27155 (Key Result Name) is not empty": "EAIV27155",
+    "Then EAIV27156 (Key Result Target) is not empty": "EAIV27156",
+    "Then EAIV27157 (Key Result Actual) is not empty": "EAIV27157",
+    "Then EAIV27158 (Key Result Unit) is not empty": "EAIV27158",
+    "Then EAIV27159 (Key Result Source) is not empty": "EAIV27159",
+    "Then EAIV27160 (Key Result Direction) is not empty": "EAIV27160"
   },
   "steps": [
     {
@@ -33,6 +45,36 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27154"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27155"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27156"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27157"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27158"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27159"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27160"
     }
   ]
 }
