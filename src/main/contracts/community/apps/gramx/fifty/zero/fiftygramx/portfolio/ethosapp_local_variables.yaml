@@ -3074,7 +3074,8 @@
 - name-code: EAIV27578
   name: Share Page Scope Note
   type: ELVT1007
-  default: 'Sharing a roadmap.'
+  default:
+    value: 'Sharing a roadmap.'
 
 - name-code: EAIV27579
   name: Share Page Request
@@ -3823,7 +3824,8 @@
 - name-code: EAMVT62085
   name: Company Verification Status
   type: ELVT1007
-  default: 'Not verified'
+  default:
+    value: 'Not verified'
 
 # Release 36, day one: what the Scope and pilot pages hold.
 - name-code: EAIV31201
@@ -4031,7 +4033,8 @@
 - name-code: EAIV28809
   name: GitHub State Label
   type: ELVT1007
-  default: "Not linked"
+  default:
+    value: "Not linked"
 
 - name-code: EAIV28810
   name: GitHub Message
@@ -4047,7 +4050,8 @@
 - name-code: EAIV28812
   name: Gate Label
   type: ELVT1007
-  default: "Gate not checked yet"
+  default:
+    value: "Gate not checked yet"
 
 - name-code: EAIV28813
   name: Owner Label
@@ -4057,7 +4061,8 @@
 - name-code: EAIV28814
   name: Cost Label
   type: ELVT1007
-  default: "No data yet"
+  default:
+    value: "No data yet"
 
 - name-code: EAIV28815
   name: Question Text
@@ -4067,7 +4072,8 @@
 - name-code: EAIV28816
   name: Run Steps Text
   type: ELVT1007
-  default: "No steps yet"
+  default:
+    value: "No steps yet"
 
 - name-code: EAIV28817
   name: Story Status Text
@@ -4819,7 +4825,8 @@
 - name-code: EAIV28635
   name: Ceremony Note Save State
   type: ELVT1007
-  default: 'Not saved yet.'
+  default:
+    value: 'Not saved yet.'
 
 - name-code: EAIV28636
   name: Ceremony Evo Watch
@@ -4904,17 +4911,20 @@
 - name-code: EAIV73229
   name: Chosen Epic Words
   type: ELVT1007
-  default: 'No epic chosen. Tap one above, or leave it.'
+  default:
+    value: 'No epic chosen. Tap one above, or leave it.'
 
 - name-code: EAIV73230
   name: Chosen SWOT Entry Words
   type: ELVT1007
-  default: 'Tap an entry above to vote for it.'
+  default:
+    value: 'Tap an entry above to vote for it.'
 
 - name-code: EAIV73231
   name: Chosen Competitor Words
   type: ELVT1007
-  default: 'Tap a competitor above first.'
+  default:
+    value: 'Tap a competitor above first.'
 
 - name-code: EAIV73232
   name: Chosen Competitor Proposals
@@ -4924,12 +4934,14 @@
 - name-code: EAIV73233
   name: Chosen Proposal Words
   type: ELVT1007
-  default: 'Tap a proposed change above to decide it.'
+  default:
+    value: 'Tap a proposed change above to decide it.'
 
 - name-code: EAIV73234
   name: Chosen Sprint Words
   type: ELVT1007
-  default: 'No sprint chosen. Tap one above.'
+  default:
+    value: 'No sprint chosen. Tap one above.'
 
 - name-code: EAIV73235
   name: Tapped Row
@@ -4951,4 +4963,5 @@
 - name-code: EAIV73238
   name: Chosen Item To Share Words
   type: ELVT1007
-  default: 'Nothing chosen. Choose what to share above.'
+  default:
+    value: 'Nothing chosen. Choose what to share above.'

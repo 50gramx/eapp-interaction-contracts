@@ -12473,7 +12473,7 @@
       value: roadmap
     - command: set
       target: EAIV27578
-      value: Sharing the roadmap of a theme.
+      value: Sharing the roadmap of a product.
     - command: set
       target: EAIV27503
       value: ''
@@ -12489,7 +12489,7 @@
     - command: set-map-value
       target-map: EAIV73236
       key: EAMVT27001
-      value: theme
+      value: product
     - command: mesh-invoke
       error-to: EAIV27577
       on-error:
