@@ -380,6 +380,11 @@
       name: acceptance
       type: ELVT1018
       default: []
+    # One criterion per line, as the Item page edits them; empty keeps what is there.
+    - name-code: EAMVT72053
+      name: acceptance_text
+      type: ELVT1007
+      default: ""
 
 # EAMV27023 - Move Item Request: to: the new parent or sprint (R7).
 - name-code: EAMV27023

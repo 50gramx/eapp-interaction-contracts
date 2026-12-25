@@ -515,6 +515,16 @@
     name-code: EIC1009
     label: Description
     text-bind: EAIV27057
+    max-lines: 3
+
+- name-code: EAIC73229
+  name: Edit Criteria Field
+  component:
+    name-code: EIC1009
+    label: Acceptance criteria, one per line
+    hint-text: A statement a person can check
+    text-bind: EAIV73208
+    max-lines: 4
 
 - name-code: EAIC27115
   name: Edit Estimate Field
@@ -11782,6 +11792,7 @@
     label: Acceptance statements, one per line (empty keeps Evo's)
     hint-text: A checkable statement per line
     text-bind: EAIV31313
+    max-lines: 4
 
 - name-code: EAIC31303
   name: Save Edit Button
