@@ -624,7 +624,7 @@
     columns: [Operator, Stories, Total (INR), Paid]
     column-types: [text, number, money, text]
     fields: [title, stories, total, paid]
-    empty-message: No operator has run a story here yet.
+    empty-message: No operator has sent a receipt for work here yet.
 
 - name-code: EAIC27126
   name: Receipts Table
@@ -634,7 +634,7 @@
     columns: [Story, Where, Seconds, Amount]
     column-types: [text, text, number, money]
     fields: [story_id, where, seconds, amount]
-    empty-message: Nothing has run for it yet, so it has cost nothing.
+    empty-message: "No receipt has come in for it yet. Evo's own work is not counted here yet."
 
 - name-code: EAIC27127
   name: Owner Header
@@ -652,7 +652,7 @@
 - name-code: EAIC27129
   name: Give To Me Button
   component:
-    name-code: EIC1006
+    name-code: EIC1008
     label: Give it to me
     on-click: EALC27083
 
@@ -682,7 +682,7 @@
 - name-code: EAIC28173
   name: Give To Person Button
   component:
-    name-code: EIC1006
+    name-code: EIC1008
     label: Give it to this person
     on-click: EALC27594
 
@@ -12120,6 +12120,7 @@
     name-code: EIC1020
     text: "EAIV27054.eamvt27044.result"
     variant: "body01"
+    format: "markdown"
 
 - name-code: EAIC73237
   name: Run Result Text
@@ -12127,6 +12128,7 @@
     name-code: EIC1020
     text: "EAIV27610.eamvt28500.result"
     variant: "body01"
+    format: "markdown"
 
 - name-code: EAIC28804
   name: Retry Button
