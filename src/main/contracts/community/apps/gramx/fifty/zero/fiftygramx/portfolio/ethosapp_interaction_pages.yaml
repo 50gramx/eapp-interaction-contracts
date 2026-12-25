@@ -971,6 +971,13 @@
     name-code: EIC1005
     children-components:
     - EAIT27152
+    - EAIT73086
+    - EAIT73087
+    - EAIT73088
+    - EAIT73089
+    - EAIT73090
+    - EAIT73091
+    - EAIT73092
 
 # Release 33, the strategy group: inputs (EAIP27062), market (EAIP27063), problem solving (EAIP27064), overview (EAIP27065).
 - name-code: EAIP27062

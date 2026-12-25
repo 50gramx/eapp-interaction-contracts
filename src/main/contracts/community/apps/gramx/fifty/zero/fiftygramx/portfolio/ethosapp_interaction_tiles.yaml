@@ -2208,42 +2208,107 @@
     - EAIC28304
     - EAIC28305
     - EAIC28306
-    - EAIC28418
-    - EAIC28419
     - EAIC28307
     - EAIC28308
+    - EAIC28418
+    - EAIC28419
     - EAIC28309
 
 - name-code: EAIT27152
   name: Ceremony
+  about: What this ceremony is and where it stands
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC28310
     - EAIC28311
     - EAIC28312
     - EAIC28313
     - EAIC28314
     - EAIC28315
+
+- name-code: EAIT73086
+  name: Ceremony To Come
+  about: Join it or put it in the calendar. Only while it is booked.
+  conditions:
+  - name-code: EAIV27613.eamvt28512.status
+    value: 'scheduled'
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC28316
     - EAIC28317
+    - EAIC73325
+    - EAIC28621
+
+- name-code: EAIT73087
+  name: Ceremony Notes
+  about: What was said, as people wrote it
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC28670
     - EAIC28671
+
+- name-code: EAIT73088
+  name: Write A Ceremony Note
+  about: A note, or Evo's summary of them. Not once the summary is published.
+  conditions:
+  - name-code: EAIV27613.eamvt28512.status
+    not: ''
+  - name-code: EAIV27613.eamvt28512.status
+    not: 'published'
+  - name-code: EAIV27613.eamvt28512.status
+    not: 'cancelled'
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC28672
     - EAIC28673
     - EAIC28681
-    - EAIC28674
-    - EAIC28675
+    - EAIC73326
     - EAIC28676
     - EAIC28677
     - EAIC28678
-    - EAIC28679
-    - EAIC28318
+
+- name-code: EAIT73089
+  name: Ceremony Summary
+  about: Decisions, risks and actions, each under its own heading
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73327
     - EAIC28319
+    - EAIC73328
     - EAIC28320
+    - EAIC73329
     - EAIC28321
-    - EAIC28620
-    - EAIC28621
+    - EAIC28330
+
+- name-code: EAIT73090
+  name: Ceremony Actions Kept
+  about: Where the actions went once the summary is published
+  conditions:
+  - name-code: EAIV27613.eamvt28512.status
+    value: 'published'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73330
+    - EAIC73227
+
+- name-code: EAIT73091
+  name: Write The Summary
+  about: The host writes, saves and publishes the summary
+  conditions:
+  - name-code: EAIV27613.eamvt28512.status
+    not: ''
+  - name-code: EAIV27613.eamvt28512.status
+    not: 'published'
+  - name-code: EAIV27613.eamvt28512.status
+    not: 'cancelled'
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC28322
     - EAIC28680
     - EAIC28682
@@ -2251,12 +2316,17 @@
     - EAIC28324
     - EAIC28325
     - EAIC28326
-    - EAIC28327
     - EAIC73228
     - EAIC73311
-    - EAIC28330
-    - EAIC28457
 
+- name-code: EAIT73092
+  name: Ceremony Captions
+  about: Captions, kept only when every attendee accepts recording
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73331
+    - EAIC28457
 
 # Release 33, the strategy group.
 - name-code: EAIT27153

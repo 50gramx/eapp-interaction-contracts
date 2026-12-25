@@ -10337,7 +10337,7 @@
     name-code: EIC1026
     source: EAIV27614.eamvt28513
     title-field: title
-    subtitle-field: when
+    subtitle-field: when_name
     on-item-tap: EALC27637
     empty-message: 'No ceremonies booked. Evo can book planning, stand-up, review and retro on your sprint cadence.'
 
@@ -10405,7 +10405,7 @@
   component:
     name-code: EIC1020
     text: EAIV27613.eamvt28512.title
-    variant: label01
+    variant: heading01
 
 - name-code: EAIC28312
   name: Ceremony Kind
@@ -10418,7 +10418,7 @@
   name: Ceremony When
   component:
     name-code: EIC1020
-    text: EAIV27613.eamvt28512.when
+    text: EAIV27613.eamvt28512.when_name
     variant: body01
 
 - name-code: EAIC28314
@@ -10432,7 +10432,7 @@
   name: Ceremony Status
   component:
     name-code: EIC1020
-    text: EAIV27613.eamvt28512.status
+    text: EAIV27613.eamvt28512.status_name
     variant: body01
 
 - name-code: EAIC28316
@@ -10537,7 +10537,7 @@
 - name-code: EAIC28329
   name: Join Ceremony Button
   component:
-    name-code: EIC1008
+    name-code: EIC1006
     label: Join
     on-click: EALC27640
 
@@ -11205,7 +11205,7 @@
 - name-code: EAIC28418
   name: Book With Evo Button
   component:
-    name-code: EIC1006
+    name-code: EIC1008
     label: Book with Evo
     on-click: EALC27678
 
@@ -11649,7 +11649,7 @@
 - name-code: EAIC28620
   name: Book In Calendar Button
   component:
-    name-code: EIC1006
+    name-code: EIC1008
     label: Book in calendar
     on-click: EALC28620
 
@@ -13535,7 +13535,7 @@
 - name-code: EAIC28679
   name: Check Evo Summary Button
   component:
-    name-code: EIC1006
+    name-code: EIC1008
     label: Check Evo's summary
     on-click: EALC28623
 
@@ -14575,9 +14575,8 @@
     name-code: EIC1012
     cross-align: start
     children-components:
+    - EAIC28327
     - EAIC28328
-    - EAIC73227
-    - EAIC28329
 
 - name-code: EAIC73312
   name: Strategy Overview buttons, Inputs
@@ -14694,3 +14693,52 @@
     children-components:
     - EAIC28911
     - EAIC28912
+
+- name-code: EAIC73325
+  name: Ceremony buttons, Join
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28329
+    - EAIC28620
+
+- name-code: EAIC73326
+  name: Ceremony buttons, Evo summary
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC28675
+    - EAIC28679
+
+- name-code: EAIC73327
+  name: Ceremony Decisions Heading
+  component:
+    name-code: EIC1004
+    label: Decisions
+
+- name-code: EAIC73328
+  name: Ceremony Risks Heading
+  component:
+    name-code: EIC1004
+    label: Risks
+
+- name-code: EAIC73329
+  name: Ceremony Actions Heading
+  component:
+    name-code: EIC1004
+    label: Actions
+
+- name-code: EAIC73330
+  name: Ceremony Actions Kept Note
+  component:
+    name-code: EIC1020
+    text: Each action is now one of your drafts. Accept a draft to put it on the backlog.
+    variant: body01
+
+- name-code: EAIC73331
+  name: Ceremony Captions Heading
+  component:
+    name-code: EIC1004
+    label: Captions
