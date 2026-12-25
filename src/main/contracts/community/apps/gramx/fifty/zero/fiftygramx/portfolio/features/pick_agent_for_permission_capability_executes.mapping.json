@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_agent_for_permission_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Agent For Permission capability executes",
+  "capability": "EALC73265",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27573"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27573 is populated",
+    "state": "EAIV27573 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73265",
+    "When capability EALC73265 (Pick Agent For Permission) is invoked": "EALC73265",
+    "Then EAIV27573 (Settings Agent) is not empty": "EAIV27573"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73265"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27573"
+    }
+  ]
+}
