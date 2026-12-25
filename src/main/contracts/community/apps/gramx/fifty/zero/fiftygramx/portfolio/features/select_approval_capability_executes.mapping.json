@@ -9,13 +9,14 @@
   "inputs": {},
   "expected": {
     "outputs": [
+      "EAIV73225",
       "EAIV27516",
       "EAIV27517"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27516 is populated; EAIV27517 is populated",
-    "state": "EAIV27516 populated, EAIV27517 populated",
+    "behavioral": "EAIV73225 is populated; EAIV27516 is populated; EAIV27517 is populated",
+    "state": "EAIV73225 populated, EAIV27516 populated, EAIV27517 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -23,6 +24,7 @@
   "textToCodeMapping": {
     "Given the Portfolio eApp is open": "EALC27542",
     "When capability EALC27542 (Select approval) is invoked": "EALC27542",
+    "Then EAIV73225 (Selected Approval Title) is not empty": "EAIV73225",
     "Then EAIV27516 (Selected item id) is not empty": "EAIV27516",
     "Then EAIV27517 (Selected item kind) is not empty": "EAIV27517"
   },
@@ -30,6 +32,11 @@
     {
       "type": "when",
       "capability": "EALC27542"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73225"
     },
     {
       "type": "then",

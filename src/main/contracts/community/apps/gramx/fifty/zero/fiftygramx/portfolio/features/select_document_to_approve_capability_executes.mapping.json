@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_select_document_to_approve_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Select Document To Approve capability executes",
+  "capability": "EALC73248",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV73217",
+      "EAIV73218",
+      "EAIV73219"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73217 is populated; EAIV73218 is populated; EAIV73219 is populated",
+    "state": "EAIV73217 populated, EAIV73218 populated, EAIV73219 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73248",
+    "When capability EALC73248 (Select Document To Approve) is invoked": "EALC73248",
+    "Then EAIV73217 (Selected Document) is not empty": "EAIV73217",
+    "Then EAIV73218 (Selected Document Title) is not empty": "EAIV73218",
+    "Then EAIV73219 (Selected Document Can Be Asked) is not empty": "EAIV73219"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73248"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73217"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73218"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73219"
+    }
+  ]
+}

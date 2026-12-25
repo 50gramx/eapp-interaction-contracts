@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_choose_document_swot_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Choose document SWOT capability executes",
+  "capability": "EALC73255",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27570"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27570 is populated",
+    "state": "EAIV27570 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73255",
+    "When capability EALC73255 (Choose document SWOT) is invoked": "EALC73255",
+    "Then EAIV27570 (Settings Document Kind) is not empty": "EAIV27570"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73255"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27570"
+    }
+  ]
+}

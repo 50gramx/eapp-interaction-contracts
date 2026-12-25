@@ -9,12 +9,13 @@
   "inputs": {},
   "expected": {
     "outputs": [
-      "EAIV27136"
+      "EAIV27136",
+      "EAIV73216"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27136 is populated",
-    "state": "EAIV27136 populated",
+    "behavioral": "EAIV27136 is populated; EAIV73216 is populated",
+    "state": "EAIV27136 populated, EAIV73216 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -22,7 +23,8 @@
   "textToCodeMapping": {
     "Given the Portfolio eApp is open": "EALC27125",
     "When capability EALC27125 (Load Vision) is invoked": "EALC27125",
-    "Then EAIV27136 (Vision Answer) is not empty": "EAIV27136"
+    "Then EAIV27136 (Vision Answer) is not empty": "EAIV27136",
+    "Then EAIV73216 (Document Approvals Kind) is not empty": "EAIV73216"
   },
   "steps": [
     {
@@ -33,6 +35,11 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27136"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73216"
     }
   ]
 }

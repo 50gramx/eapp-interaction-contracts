@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_canvas_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Canvas capability executes",
+  "capability": "EALC27143",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV73216"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73216 is populated",
+    "state": "EAIV73216 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27143",
+    "When capability EALC27143 (Open Canvas) is invoked": "EALC27143",
+    "Then EAIV73216 (Document Approvals Kind) is not empty": "EAIV73216"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27143"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73216"
+    }
+  ]
+}
