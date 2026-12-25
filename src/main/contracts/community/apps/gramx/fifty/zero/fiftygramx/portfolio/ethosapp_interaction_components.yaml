@@ -9015,12 +9015,13 @@
   component:
     name-code: "EIC1004"
     label: "Agent permissions"
-- name-code: "EAIC28135"
-  name: "Agent Text"
+- name-code: EAIC28135
+  name: Chosen agent
   component:
-    name-code: "EIC1009"
-    label: "Agent operator, for example fiftygramx.coder"
-    text-bind: "EAIV27573"
+    name-code: EIC1020
+    text: EAIV73239
+    variant: heading01
+
 - name-code: "EAIC28136"
   name: "Agent Permission Text"
   component:
@@ -13727,3 +13728,20 @@
     name-code: EIC1008
     label: Start again
     on-click: EALC73264
+
+- name-code: EAIC73262
+  name: Agents to choose
+  component:
+    name-code: EIC1026
+    source: EAIV31005.eamvt28430
+    title-field: agent
+    subtitle-field: work_open
+    on-item-tap: EALC73265
+    empty-message: No agents yet.
+
+- name-code: EAIC73263
+  name: Share button
+  component:
+    name-code: EIC1008
+    label: Share
+    on-click: EALC73266

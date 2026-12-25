@@ -4965,3 +4965,9 @@
   type: ELVT1007
   default:
     value: 'Nothing chosen. Choose what to share above.'
+
+- name-code: EAIV73239
+  name: Chosen Agent Words
+  type: ELVT1007
+  default:
+    value: 'Tap the agent this is for.'

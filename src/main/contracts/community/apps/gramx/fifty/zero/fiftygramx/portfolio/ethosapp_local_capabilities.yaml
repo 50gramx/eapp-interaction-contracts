@@ -11981,6 +11981,8 @@
         value: "yes"
       - command: call
         capability: EALC73126
+      - command: call
+        capability: EALC27574
 - name-code: "EALC27567"
   name: "Save general settings"
   context:
@@ -19433,3 +19435,29 @@
     - command: set
       target: EAIV27572
       value: ''
+
+- name-code: EALC73265
+  name: Pick Agent For Permission
+  context:
+    steps:
+    - command: list-filter
+      source: EAIV31005.eamvt28430
+      by-field: id
+      equals: id
+      assign-to: EAIV73235
+    - command: set
+      target: EAIV27573
+      value: id
+    - command: set
+      target: EAIV73239
+      value: EAIV73235[0].agent
+    expects:
+    - id: ELVT1007
+
+- name-code: EALC73266
+  name: Open Share
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27053
+      title: Share

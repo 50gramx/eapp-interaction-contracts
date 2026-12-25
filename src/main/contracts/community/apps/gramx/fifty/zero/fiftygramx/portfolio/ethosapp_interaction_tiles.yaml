@@ -508,6 +508,7 @@
     - EAIC29122
     - EAIC27134
     - EAIC28998
+    - EAIC73263
 
 - name-code: EAIT27050
   name: Board
@@ -1302,6 +1303,7 @@
     children-components:
       - "EAIC27637"
       - "EAIC27638"
+      - EAIC73263
       - "EAIC27639"
       - "EAIC27640"
       - "EAIC27641"
@@ -2012,6 +2014,7 @@
     children-components:
     - "EAIC28134"
     - EAIC73224
+    - EAIC73262
     - "EAIC28135"
     - "EAIC28136"
     - "EAIC28137"
