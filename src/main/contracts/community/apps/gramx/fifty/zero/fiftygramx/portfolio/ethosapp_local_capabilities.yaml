@@ -20924,3 +20924,71 @@
       value: company
     - command: call
       capability: EALC73299
+
+- name-code: EALC73307
+  name: Open Hand Over
+  context:
+    steps:
+    - command: set
+      target: EAIV73273
+      value: id
+    - command: set
+      target: EAIV73274
+      value: person
+    - command: set
+      target: EAIV73275
+      value: ''
+    - command: set
+      target: EAIV73276
+      value: ''
+    - command: open-page
+      page: EAIP27105
+      title: Hand over their work
+      as: panel
+
+- name-code: EALC73308
+  name: Hand Over
+  context:
+    steps:
+    - command: set
+      target: EAIV73276
+      value: ''
+    - command: if
+      condition: [EAIV73275, equals, '']
+      then:
+        - command: set
+          target: EAIV73276
+          value: 'Choose who gets it first.'
+        - command: return
+    - command: confirm
+      title: Hand over their work?
+      message: 'Everything they have open moves to the person you chose.'
+      confirm-label: Hand over
+    - command: set
+      target: EAIV73277
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73277
+      key: EAMVT72097
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV73277
+      key: EAMVT72098
+      value: EAIV73273
+    - command: set-map-value
+      target-map: EAIV73277
+      key: EAMVT72099
+      value: EAIV73275
+    - command: mesh-invoke
+      error-to: EAIV73276
+      on-error:
+        - command: return
+      capability: EAMC27431
+      request: EAIV73277
+      assign-to: EAIV73278
+    - command: notify
+      text: EAIV73278.eamvt72101
+    - command: call
+      capability: EALC27574
+    - command: close-page
+      as: panel

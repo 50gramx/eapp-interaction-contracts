@@ -6618,6 +6618,9 @@
     - name-code: EAMVT28417
       name: load
       type: ELVT1007
+    - name-code: EAMVT72096
+      name: id
+      type: ELVT1007
 
 # EAMV27365 - Team Permission (release 26, Area D first batch).
 - name-code: EAMV27365
@@ -8969,5 +8972,42 @@
       default: ""
     - name-code: EAMVT72081
       name: note
+      type: ELVT1007
+      default: ""
+
+# Hand a person's open work to another person of the company.
+- name-code: EAMV27451
+  name: Hand Over Work Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72097
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72098
+      name: person
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72099
+      name: to
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV27452
+  name: Hand Over Work Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT72100
+      name: moved
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72101
+      name: summary
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT72102
+      name: error
       type: ELVT1007
       default: ""

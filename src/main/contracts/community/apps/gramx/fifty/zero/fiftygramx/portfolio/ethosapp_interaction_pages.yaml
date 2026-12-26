@@ -1352,3 +1352,10 @@
   shell:
     footer: EAIC73359
     pin-footer: true
+
+- name-code: EAIP27105
+  name: Hand Over Work
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT73149

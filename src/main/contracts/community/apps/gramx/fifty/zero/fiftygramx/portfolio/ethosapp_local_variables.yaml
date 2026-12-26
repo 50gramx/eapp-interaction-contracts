@@ -5138,3 +5138,33 @@
   type: ELVT1007
   default:
     value: general
+
+- name-code: EAIV73273
+  name: Leaver
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73274
+  name: Leaver Name
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73275
+  name: Work Goes To
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73276
+  name: Hand Over Refused
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73277
+  name: Hand Over Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV73278
+  name: Hand Over Answer
+  type: ELVT1021
+  default: {}

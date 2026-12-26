@@ -9739,6 +9739,7 @@
     title-field: person
     subtitle-field: roles_detail
     trailing-text-field: load
+    on-item-tap: EALC73307
     empty-message: "No people yet."
 
 - name-code: EAIC28149
@@ -15570,3 +15571,42 @@
     - EAIC73419
     - EAIC73420
     - EAIC73421
+
+- name-code: EAIC73423
+  name: Hand Over Heading
+  component:
+    name-code: EIC1004
+    label: EAIV73274
+
+- name-code: EAIC73424
+  name: Hand Over Words
+  component:
+    name-code: EIC1020
+    text: 'Gives everything they have open to someone else, work already begun too. What is finished stays theirs. Do this before they leave the company.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC73425
+  name: Hand Over To
+  component:
+    name-code: EIC1013
+    label: Give their items to
+    hint-text: Someone in this company
+    options-from: EAIV31005.eamvt28426
+    option-field: person
+    text-bind: EAIV73275
+
+- name-code: EAIC73426
+  name: Hand Over Button
+  component:
+    name-code: EIC1006
+    label: Hand over
+    on-click: EALC73308
+
+- name-code: EAIC73427
+  name: Hand Over Refusal
+  component:
+    name-code: EIC1020
+    text: EAIV73276
+    variant: body01
+    color: negative

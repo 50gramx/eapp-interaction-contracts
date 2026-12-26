@@ -2322,3 +2322,14 @@
     method: EAMC27430
     expects: EAMV27450
     returns: EAMV27449
+
+- name-code: EAMC27431
+  name: Hand Over Work
+  operator: portfolio.team.handover
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC27431
+    expects: EAMV27451
+    returns: EAMV27452

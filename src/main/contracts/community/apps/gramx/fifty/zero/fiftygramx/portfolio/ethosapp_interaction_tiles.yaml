@@ -3620,3 +3620,15 @@
     name-code: EIC1005
     children-components:
     - EAIC73422
+
+- name-code: EAIT73149
+  name: Hand Over Their Work
+  about: "Team: who gets everything this person has open"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73423
+    - EAIC73424
+    - EAIC73425
+    - EAIC73426
+    - EAIC73427
