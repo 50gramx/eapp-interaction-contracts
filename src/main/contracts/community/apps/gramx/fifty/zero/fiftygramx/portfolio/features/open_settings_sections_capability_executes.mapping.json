@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_settings_sections_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open settings sections capability executes",
+  "capability": "EALC27572",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV73272"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73272 is populated",
+    "state": "EAIV73272 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27572",
+    "When capability EALC27572 (Open settings sections) is invoked": "EALC27572",
+    "Then EAIV73272 (Settings section shown) is not empty": "EAIV73272"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27572"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73272"
+    }
+  ]
+}

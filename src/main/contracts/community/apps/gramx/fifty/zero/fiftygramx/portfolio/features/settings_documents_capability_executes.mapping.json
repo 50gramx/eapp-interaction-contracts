@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_settings_documents_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Settings, Documents capability executes",
+  "capability": "EALC73304",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV73272"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73272 is populated",
+    "state": "EAIV73272 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73304",
+    "When capability EALC73304 (Settings, Documents) is invoked": "EALC73304",
+    "Then EAIV73272 (Settings section shown) is not empty": "EAIV73272"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73304"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73272"
+    }
+  ]
+}

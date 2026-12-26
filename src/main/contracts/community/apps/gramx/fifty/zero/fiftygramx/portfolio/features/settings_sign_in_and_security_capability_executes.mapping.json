@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_settings_sign_in_and_security_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Settings, Sign-in and security capability executes",
+  "capability": "EALC73303",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV73272"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73272 is populated",
+    "state": "EAIV73272 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73303",
+    "When capability EALC73303 (Settings, Sign-in and security) is invoked": "EALC73303",
+    "Then EAIV73272 (Settings section shown) is not empty": "EAIV73272"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73303"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73272"
+    }
+  ]
+}
