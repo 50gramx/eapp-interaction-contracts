@@ -230,6 +230,10 @@
       "class": "control",
       "owner": "epn.identity"
     },
+    "epn.identity.claim_code_issue": {
+      "class": "control",
+      "owner": "epn.identity"
+    },
     "epn.identity.claim_state": {
       "class": "read",
       "owner": "epn.identity"

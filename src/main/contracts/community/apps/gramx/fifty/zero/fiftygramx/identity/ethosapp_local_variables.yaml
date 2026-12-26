@@ -357,3 +357,9 @@
   name: Connect Code
   type: ELVT1007
   default: ''
+
+# {code, says, error}: the last code made here for another device.
+- name-code: EAIV31329
+  name: Device Code
+  type: ELVT1021
+  default: {code: '', says: '', error: ''}

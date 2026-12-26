@@ -274,3 +274,32 @@
     - EAIC31331
     - EAIC31332
     - EAIC31333
+
+- name-code: EAIT31326
+  name: Connect Another Device
+  about: "In a browser, where the person is signed in with their account: a code that joins a phone, tablet or server to it"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  - name-code: EAIV31326
+    value: none
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31334
+    - EAIC31335
+    - EAIC31336
+
+- name-code: EAIT31327
+  name: Device Code
+  about: "The code, once one was made"
+  conditions:
+  - name-code: EAIV31326
+    value: none
+  - name-code: EAIV31329.code
+    not: ''
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31337
+    - EAIC31338

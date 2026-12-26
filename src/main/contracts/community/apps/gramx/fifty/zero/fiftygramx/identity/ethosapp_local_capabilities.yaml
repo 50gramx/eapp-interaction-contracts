@@ -782,6 +782,8 @@
   context:
     steps:
     - command: call
+      capability: EALC31325
+    - command: call
       capability: EALC31324
     - command: set
       target: EAIV31325
@@ -1081,3 +1083,17 @@
       capability: EALC31325
     - command: notify
       text: 'Connected. Your companies appear here in about a minute.'
+
+# A code for another device, made by the account the person is signed in with here.
+- name-code: EALC31328
+  name: Make Device Code
+  context:
+    steps:
+    - command: platform-invoke
+      handler: epn.identity.claim_code_issue
+      assign-to: EAIV31329
+    - command: if
+      condition: [EAIV31329.error, not-equals, '']
+      then:
+        - command: notify
+          text: EAIV31329.error

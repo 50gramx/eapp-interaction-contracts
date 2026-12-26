@@ -426,3 +426,38 @@
     name-code: EIC1006
     label: Connect this device
     on-click: EALC31326
+
+- name-code: EAIC31334
+  name: Another Device Heading
+  component:
+    name-code: EIC1004
+    label: Connect another device
+
+- name-code: EAIC31335
+  name: Another Device Words
+  component:
+    name-code: EIC1020
+    text: 'Open Identity on the iPhone, iPad or computer, find Already use 50GRAMx, and type a code from here. It then works as you, with your companies.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC31336
+  name: Make Code
+  component:
+    name-code: EIC1006
+    label: Get a code
+    on-click: EALC31328
+
+- name-code: EAIC31337
+  name: Device Code
+  component:
+    name-code: EIC1004
+    label: EAIV31329.code
+
+- name-code: EAIC31338
+  name: Device Code Until
+  component:
+    name-code: EIC1020
+    text: EAIV31329.says
+    variant: body01
+    color: on-surface-subtle

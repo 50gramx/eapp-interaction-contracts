@@ -117,6 +117,8 @@
     - EAIT31006
     - EAIT31026
     - EAIT31027
+    - EAIT31326
+    - EAIT31327
     - EAIT31323
 
 # Approve request: opened by an inbound handoff request link. It shows the waiting request and lets the
