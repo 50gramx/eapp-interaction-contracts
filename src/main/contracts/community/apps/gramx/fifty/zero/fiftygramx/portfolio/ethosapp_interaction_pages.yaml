@@ -273,14 +273,24 @@
     icon: settings
     order: 330
     pinned: true
-  on-appear: EALC27121
+  on-appear: EALC73299
   composition:
     name-code: EIC1005
     children-components:
+    - EAIT73148
     - EAIT27094
-    - EAIT73096
     - EAIT73050
+    - EAIT73096
+    - EAIT27135
+    - EAIT73060
+    - EAIT27126
+    - EAIT27127
+    - EAIT27128
+    - EAIT27136
     - EAIT27167
+    - EAIT27137
+    - EAIT27138
+    - EAIT73085
 
 
 # Release 5 (strategy documents): generated screens and pickers.
@@ -935,18 +945,6 @@
     - "EAIT31204"
     - "EAIT31205"
 
-# Release 23, roles: opened from Settings; loads the company's people and my roles.
-- name-code: "EAIP27044"
-  name: "Roles and permissions"
-  on-appear: "EALC27554"
-  composition:
-    name-code: "EIC1005"
-    children-components:
-    - "EAIT73060"
-    - "EAIT27126"
-    - "EAIT27127"
-    - "EAIT27128"
-
 # Release 24, getting in: company spaces, first run and invitations on one page.
 - name-code: "EAIP27045"
   name: "Company spaces"
@@ -963,19 +961,6 @@
     - "EAIT27131"
     - "EAIT27132"
     - "EAIT27133"
-
-# Release 25, settings sections (opened from Settings, button EAIC28114).
-- name-code: "EAIP27046"
-  name: "Settings sections"
-  on-appear: "EALC27566"
-  composition:
-    name-code: "EIC1005"
-    children-components:
-    - "EAIT27135"
-    - "EAIT27136"
-    - "EAIT27137"
-    - "EAIT27138"
-    - "EAIT73085"
 
 # Release 26, Area D first batch: cost of work, team and discussions.
 - name-code: "EAIP27047"

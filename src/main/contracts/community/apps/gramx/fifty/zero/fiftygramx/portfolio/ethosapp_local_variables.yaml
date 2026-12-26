@@ -5132,3 +5132,9 @@
   name: Ceremony Cancel Answer
   type: ELVT1021
   default: {}
+
+- name-code: EAIV73272
+  name: Settings section shown
+  type: ELVT1007
+  default:
+    value: general

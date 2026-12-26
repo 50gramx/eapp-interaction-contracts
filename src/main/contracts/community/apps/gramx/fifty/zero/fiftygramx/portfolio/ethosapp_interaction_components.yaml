@@ -1626,7 +1626,7 @@
   name: Settings Heading
   component:
     name-code: EIC1004
-    label: Settings
+    label: Company
 
 - name-code: EAIC27237
   name: Company Name Field
@@ -9317,7 +9317,7 @@
   name: "Roles Guide"
   component:
     name-code: "EIC1020"
-    text: "Only an owner or an admin sets roles. Tap a person, add or clear their roles below, then save."
+    text: "Only an owner or an admin sets roles. Tap a person to change theirs."
     variant: "body01"
 
 - name-code: "EAIC28091"
@@ -14133,83 +14133,92 @@
 - name-code: "EAIC73080"
   name: "Role Owner"
   component:
-    name-code: EIC1008
-    label: "Add Owner"
-    on-click: EALC73080
-    selected-source: EAIV73100
-    selected-value: "yes"
+    name-code: EIC1022
+    type: switch
+    value: EAIV73100
+    label: "Owner"
+    helper-text: "Can do everything, and is the only one who can make another owner."
+    on-change: EALC73080
 
 - name-code: "EAIC73081"
   name: "Role Admin"
   component:
-    name-code: EIC1008
-    label: "Add Admin"
-    on-click: EALC73081
-    selected-source: EAIV73101
-    selected-value: "yes"
+    name-code: EIC1022
+    type: switch
+    value: EAIV73101
+    label: "Admin"
+    helper-text: "Sets roles and company settings; decides epics and releases; commits sprints."
+    on-change: EALC73081
 
 - name-code: "EAIC73082"
   name: "Role Release train engineer"
   component:
-    name-code: EIC1008
-    label: "Add Release train engineer"
-    on-click: EALC73082
-    selected-source: EAIV73102
-    selected-value: "yes"
+    name-code: EIC1022
+    type: switch
+    value: EAIV73102
+    label: "Release train engineer"
+    helper-text: "Commits sprints, decides releases and sees costs."
+    on-change: EALC73082
 
 - name-code: "EAIC73083"
   name: "Role Lean portfolio manager"
   component:
-    name-code: EIC1008
-    label: "Add Lean portfolio manager"
-    on-click: EALC73083
-    selected-source: EAIV73103
-    selected-value: "yes"
+    name-code: EIC1022
+    type: switch
+    value: EAIV73103
+    label: "Portfolio manager"
+    helper-text: "Decides epics and releases, commits sprints and sees costs."
+    on-change: EALC73083
 
 - name-code: "EAIC73084"
   name: "Role Product manager"
   component:
-    name-code: EIC1008
-    label: "Add Product manager"
-    on-click: EALC73084
-    selected-source: EAIV73104
-    selected-value: "yes"
+    name-code: EIC1022
+    type: switch
+    value: EAIV73104
+    label: "Product manager"
+    helper-text: "Works on planning intervals and sees costs."
+    on-change: EALC73084
 
 - name-code: "EAIC73085"
   name: "Role Architect"
   component:
-    name-code: EIC1008
-    label: "Add Architect"
-    on-click: EALC73085
-    selected-source: EAIV73105
-    selected-value: "yes"
+    name-code: EIC1022
+    type: switch
+    value: EAIV73105
+    label: "Architect"
+    helper-text: "Home starts with what an architect looks after."
+    on-change: EALC73085
 
 - name-code: "EAIC73086"
   name: "Role Business analyst"
   component:
-    name-code: EIC1008
-    label: "Add Business analyst"
-    on-click: EALC73086
-    selected-source: EAIV73106
-    selected-value: "yes"
+    name-code: EIC1022
+    type: switch
+    value: EAIV73106
+    label: "Business analyst"
+    helper-text: "Home starts with what an analyst looks after."
+    on-change: EALC73086
 
 - name-code: "EAIC73087"
   name: "Role Member"
   component:
-    name-code: EIC1008
-    label: "Add Member"
-    on-click: EALC73087
-    selected-source: EAIV73107
-    selected-value: "yes"
+    name-code: EIC1022
+    type: switch
+    value: EAIV73107
+    label: "Team member"
+    helper-text: "Works on stories and tasks."
+    on-change: EALC73087
 
 - name-code: "EAIC73088"
   name: "Role Guest"
   component:
-    name-code: EIC1008
-    label: "Add Guest"
-    on-click: EALC73088
-    selected-source: EAIV73108
-    selected-value: "yes"
+    name-code: EIC1022
+    type: switch
+    value: EAIV73108
+    label: "Guest"
+    helper-text: "Someone from outside the company."
+    on-change: EALC73088
 
 - name-code: "EAIC73089"
   name: "Clear Roles Button"
@@ -14699,9 +14708,7 @@
     name-code: EIC1012
     cross-align: start
     children-components:
-    - EAIC28088
     - EAIC28113
-    - EAIC28114
 
 - name-code: EAIC73276
   name: Product Vision buttons, Save positioning
@@ -15488,3 +15495,74 @@
     text: "The ladder: theme, portfolio, solution, product, epic, planning interval (PI), sprint, story. Portfolio and solution can be skipped."
     variant: body01
     color: on-surface-subtle
+
+# Settings, one page with a tab per section (design settings-general to settings-agents, 26 Dec 2026).
+- name-code: EAIC73415
+  name: Settings tab, General
+  component:
+    name-code: EIC1008
+    label: General
+    on-click: EALC73300
+    selected-source: EAIV73272
+    selected-value: general
+- name-code: EAIC73416
+  name: Settings tab, Levels
+  component:
+    name-code: EIC1008
+    label: Levels
+    on-click: EALC73301
+    selected-source: EAIV73272
+    selected-value: levels
+- name-code: EAIC73417
+  name: Settings tab, Roles
+  component:
+    name-code: EIC1008
+    label: Roles
+    on-click: EALC73302
+    selected-source: EAIV73272
+    selected-value: roles
+- name-code: EAIC73418
+  name: Settings tab, Sign-in and security
+  component:
+    name-code: EIC1008
+    label: Sign-in and security
+    on-click: EALC73303
+    selected-source: EAIV73272
+    selected-value: security
+- name-code: EAIC73419
+  name: Settings tab, Documents
+  component:
+    name-code: EIC1008
+    label: Documents
+    on-click: EALC73304
+    selected-source: EAIV73272
+    selected-value: documents
+- name-code: EAIC73420
+  name: Settings tab, Agents
+  component:
+    name-code: EIC1008
+    label: Agents
+    on-click: EALC73305
+    selected-source: EAIV73272
+    selected-value: agents
+- name-code: EAIC73421
+  name: Settings tab, Verified company
+  component:
+    name-code: EIC1008
+    label: Verified company
+    on-click: EALC73306
+    selected-source: EAIV73272
+    selected-value: company
+- name-code: EAIC73422
+  name: Settings tabs
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC73415
+    - EAIC73416
+    - EAIC73417
+    - EAIC73418
+    - EAIC73419
+    - EAIC73420
+    - EAIC73421

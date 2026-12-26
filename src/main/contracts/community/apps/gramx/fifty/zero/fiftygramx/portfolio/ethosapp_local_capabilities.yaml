@@ -12492,9 +12492,12 @@
   name: "Open roles and permissions"
   context:
     steps:
+      - command: set
+        target: EAIV73272
+        value: roles
       - command: "open-page"
-        page: "EAIP27044"
-        title: "Roles and permissions"
+        page: EAIP27016
+        title: Settings
 
 # Release 24, getting in.
 - name-code: "EALC27559"
@@ -13142,7 +13145,7 @@
   name: "Open settings sections"
   context:
     steps:
-      # The page loads itself when it opens (EALC27566) and fills these from the saved values.
+      # Settings loads itself when it opens (EALC73299) and fills these from the saved values.
       - command: set
         target: EAIV27563
         value: ""
@@ -13152,9 +13155,12 @@
       - command: set
         target: EAIV27565
         value: ""
+      - command: set
+        target: EAIV73272
+        value: levels
       - command: "open-page"
-        page: "EAIP27046"
-        title: "Settings sections"
+        page: EAIP27016
+        title: Settings
 
 # Release 35, Ask Evo (search): Evo's chat opens with this search as the goal. The text
 # and the company context travel with the open (epn.nav.open); Evo's chat puts the goal
@@ -20833,3 +20839,86 @@
     - command: set
       target: EAIV73254
       value: ""
+
+# Settings opens on the section the person left it on.
+- name-code: EALC73299
+  name: Open Settings
+  context:
+    steps:
+    - command: if
+      condition: [EAIV73272, equals, general]
+      then:
+      - command: call
+        capability: EALC27121
+      else:
+      - command: if
+        condition: [EAIV73272, equals, roles]
+        then:
+        - command: call
+          capability: EALC27554
+        else:
+        - command: call
+          capability: EALC27566
+- name-code: EALC73300
+  name: Settings, General
+  context:
+    steps:
+    - command: set
+      target: EAIV73272
+      value: general
+    - command: call
+      capability: EALC73299
+- name-code: EALC73301
+  name: Settings, Levels
+  context:
+    steps:
+    - command: set
+      target: EAIV73272
+      value: levels
+    - command: call
+      capability: EALC73299
+- name-code: EALC73302
+  name: Settings, Roles
+  context:
+    steps:
+    - command: set
+      target: EAIV73272
+      value: roles
+    - command: call
+      capability: EALC73299
+- name-code: EALC73303
+  name: Settings, Sign-in and security
+  context:
+    steps:
+    - command: set
+      target: EAIV73272
+      value: security
+    - command: call
+      capability: EALC73299
+- name-code: EALC73304
+  name: Settings, Documents
+  context:
+    steps:
+    - command: set
+      target: EAIV73272
+      value: documents
+    - command: call
+      capability: EALC73299
+- name-code: EALC73305
+  name: Settings, Agents
+  context:
+    steps:
+    - command: set
+      target: EAIV73272
+      value: agents
+    - command: call
+      capability: EALC73299
+- name-code: EALC73306
+  name: Settings, Verified company
+  context:
+    steps:
+    - command: set
+      target: EAIV73272
+      value: company
+    - command: call
+      capability: EALC73299
