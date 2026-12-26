@@ -22,7 +22,7 @@
   "textToCodeMapping": {
     "Given the Sign-in eApp is open": "EALC31328",
     "When capability EALC31328 (Make Device Code) is invoked": "EALC31328",
-    "Then EAIV31329 (Device Code) is not empty": "EAIV31329"
+    "Then EAIV31329 (Device Code Answer) is not empty": "EAIV31329"
   },
   "steps": [
     {

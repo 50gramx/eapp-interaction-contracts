@@ -6,4 +6,4 @@ Feature: Sign-in
   Scenario: Make Device Code capability executes
     Given the Sign-in eApp is open
     When capability EALC31328 (Make Device Code) is invoked
-    Then EAIV31329 (Device Code) is not empty
+    Then EAIV31329 (Device Code Answer) is not empty
