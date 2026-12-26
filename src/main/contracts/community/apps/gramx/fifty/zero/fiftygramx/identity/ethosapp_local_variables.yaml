@@ -360,6 +360,16 @@
 
 # {code, says, error}: the last code made here for another device.
 - name-code: EAIV31329
-  name: Device Code
+  name: Device Code Answer
   type: ELVT1021
-  default: {code: '', says: '', error: ''}
+  default: {}
+
+- name-code: EAIV31330
+  name: Device Code
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31331
+  name: Device Code Until
+  type: ELVT1007
+  default: ''

@@ -15575,8 +15575,9 @@
 - name-code: EAIC73423
   name: Hand Over Heading
   component:
-    name-code: EIC1004
-    label: EAIV73274
+    name-code: EIC1020
+    text: EAIV73274
+    variant: heading03
 
 - name-code: EAIC73424
   name: Hand Over Words

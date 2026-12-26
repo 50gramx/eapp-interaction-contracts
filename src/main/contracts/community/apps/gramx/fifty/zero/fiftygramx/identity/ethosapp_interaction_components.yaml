@@ -451,13 +451,14 @@
 - name-code: EAIC31337
   name: Device Code
   component:
-    name-code: EIC1004
-    label: EAIV31329.code
+    name-code: EIC1020
+    text: EAIV31330
+    variant: heading03
 
 - name-code: EAIC31338
   name: Device Code Until
   component:
     name-code: EIC1020
-    text: EAIV31329.says
+    text: EAIV31331
     variant: body01
     color: on-surface-subtle
