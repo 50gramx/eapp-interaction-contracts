@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_make_device_code_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Make Device Code capability executes",
+  "capability": "EALC31328",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31329"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31329 is populated",
+    "state": "EAIV31329 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31328",
+    "When capability EALC31328 (Make Device Code) is invoked": "EALC31328",
+    "Then EAIV31329 (Device Code) is not empty": "EAIV31329"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31328"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31329"
+    }
+  ]
+}
