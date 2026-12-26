@@ -868,6 +868,8 @@
     name-code: "EIC1005"
     children-components:
     - "EAIT27119"
+    - EAIT73146
+    - EAIT73147
     - "EAIT29104"
 
 - name-code: "EAIP27041"
@@ -1149,6 +1151,16 @@
     name-code: EIC1005
     children-components:
     - EAIT27151
+    - EAIT73143
+
+# Booking a ceremony, opened beside the list (open-page as: panel). No menu entry.
+- name-code: EAIP27104
+  name: Book Ceremony
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT73144
+    - EAIT73145
 
 - name-code: EAIP27061
   name: Ceremony

@@ -1836,21 +1836,39 @@
       - "EAIC28030"
       - EAIC73287
 
-- name-code: "EAIT27119"
-  name: "Backlog"
-  about: "The planned stories no sprint has committed yet, and the upcoming sprints"
+- name-code: EAIT27119
+  name: Backlog
+  about: The planned stories no sprint has committed yet, and the upcoming sprints
   composition:
-    name-code: "EIC1005"
+    name-code: EIC1005
     children-components:
-    - "EAIC28033"
-    - "EAIC28034"
-    - "EAIC28035"
-    - "EAIC28036"
-    - "EAIC31318"
-    - "EAIC28061"
-    - EAIC73288
-    - "EAIC28171"
-    - "EAIC73227"
+    - EAIC28033
+    - EAIC28034
+    - EAIC28035
+    - EAIC28036
+    - EAIC31318
+
+- name-code: EAIT73146
+  name: Commit A Sprint
+  about: Only when a sprint is planned: select it, then commit it
+  conditions:
+  - name-code: EAIV73266
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28061
+    - EAIC28063
+
+- name-code: EAIT73147
+  name: Backlog Drafts And Evo
+  about: Plan with Evo, and the drafts it left
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28170
+    - EAIC28171
+    - EAIC73227
 
 - name-code: "EAIT27120"
   name: "Search"
@@ -2396,21 +2414,47 @@
 # Release 32, ceremonies.
 - name-code: EAIT27151
   name: Ceremonies
+  about: The ones to come, soonest first
   composition:
     name-code: EIC1005
     children-components:
     - EAIC28300
     - EAIC28301
-    - EAIC28302
+    - EAIC28308
+    - EAIC73411
+
+- name-code: EAIT73143
+  name: Past Ceremonies
+  about: The ones that are over, and whether each left a summary
+  conditions:
+  - name-code: EAIV73265
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73409
+    - EAIC73410
+
+- name-code: EAIT73144
+  name: Book A Ceremony
+  about: Its kind, name, time and who comes
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC73310
     - EAIC28304
     - EAIC28305
     - EAIC28306
     - EAIC28307
-    - EAIC28308
+
+- name-code: EAIT73145
+  name: Book With Evo
+  about: Evo helps plan it in its chat
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC28418
     - EAIC28419
-    - EAIC28309
 
 - name-code: EAIT27152
   name: Ceremony

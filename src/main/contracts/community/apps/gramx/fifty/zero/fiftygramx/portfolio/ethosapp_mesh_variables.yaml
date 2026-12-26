@@ -7145,6 +7145,14 @@
       name: error
       type: ELVT1007
       default: ""
+    - name-code: EAMVT72094
+      name: upcoming
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT72095
+      name: past
+      type: ELVT1018
+      default: []
 
 # EAMV27390 - Ceremony Room Answer: release 32, the ceremony room (release32_room.go)
 - name-code: EAMV27390

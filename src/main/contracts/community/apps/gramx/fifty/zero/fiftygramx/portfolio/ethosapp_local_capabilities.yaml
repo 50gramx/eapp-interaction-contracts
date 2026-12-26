@@ -11435,6 +11435,21 @@
         capability: "EAMC27140"
         request: "EAIV27500"
         assign-to: "EAIV27501"
+      - command: set
+        target: EAIV73266
+        value: ''
+      - command: set
+        target: EAIV73267
+        value: EAIV27501.eamvt28185
+      - command: list-length
+        source: EAIV73267
+        assign-to: EAIV73268
+      - command: if
+        condition: [EAIV73268, greater-than, 0]
+        then:
+          - command: set
+            target: EAIV73266
+            value: 'yes'
 - name-code: "EALC27532"
   name: "Run search"
   context:
@@ -14332,6 +14347,33 @@
       capability: EAMC27185
       request: EAIV27612
       assign-to: EAIV27614
+    - command: set
+      target: EAIV73265
+      value: ''
+    - command: set
+      target: EAIV73267
+      value: EAIV27614.eamvt72095
+    - command: list-length
+      source: EAIV73267
+      assign-to: EAIV73268
+    - command: if
+      condition: [EAIV73268, greater-than, 0]
+      then:
+        - command: set
+          target: EAIV73265
+          value: 'yes'
+
+- name-code: EALC73297
+  name: Open Booking
+  context:
+    steps:
+    - command: set
+      target: EAIV27616
+      value: planning
+    - command: open-page
+      page: EAIP27104
+      title: Book a ceremony
+      as: panel
 
 - name-code: EALC27635
   name: Book Ceremony
@@ -14385,6 +14427,8 @@
       value: ""
     - command: call
       capability: EALC27634
+    - command: close-page
+      as: panel
 
 - name-code: EALC27636
   name: Load Ceremony

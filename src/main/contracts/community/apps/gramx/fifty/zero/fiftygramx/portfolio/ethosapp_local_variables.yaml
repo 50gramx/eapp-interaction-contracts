@@ -5092,3 +5092,27 @@
   about: The words sent, with the company the person works in
   type: ELVT1007
   default: ''
+
+- name-code: EAIV73265
+  name: Past Ceremonies Shown
+  about: yes when a ceremony is over
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73266
+  name: Sprints To Commit Shown
+  about: yes when a sprint is planned next
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73267
+  name: Rows To Count
+  about: The rows whose number decides whether a part shows
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV73268
+  name: Rows Counted
+  about: How many rows there are
+  type: ELVT1006
+  default: 0

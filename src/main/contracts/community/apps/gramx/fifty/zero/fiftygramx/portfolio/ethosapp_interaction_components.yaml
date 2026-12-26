@@ -9090,7 +9090,7 @@
   name: "Backlog Hint"
   component:
     name-code: "EIC1020"
-    text: "Tap a story to open it. Tap a sprint to select it, then commit it."
+    text: "Tap a sprint above to select it, then commit it."
     variant: "body01"
 - name-code: "EAIC31321"
   name: "Button Story To Top"
@@ -10688,11 +10688,34 @@
   name: Ceremonies List
   component:
     name-code: EIC1026
-    source: EAIV27614.eamvt28513
+    source: EAIV27614.eamvt72094
     title-field: title
-    subtitle-field: when_name
+    subtitle-field: line
     on-item-tap: EALC27637
-    empty-message: 'No ceremonies booked. Evo can book planning, stand-up, review and retro on your sprint cadence.'
+    empty-message: 'No ceremony is booked. Most teams hold planning, a stand-up, a review and a retro in every sprint.'
+
+- name-code: EAIC73409
+  name: Past Ceremonies Heading
+  component:
+    name-code: EIC1004
+    label: Past ceremonies
+
+- name-code: EAIC73410
+  name: Past Ceremonies List
+  component:
+    name-code: EIC1026
+    source: EAIV27614.eamvt72095
+    title-field: title
+    subtitle-field: line
+    on-item-tap: EALC27637
+    hide-empty: true
+
+- name-code: EAIC73411
+  name: Open Booking Button
+  component:
+    name-code: EIC1006
+    label: Book a ceremony
+    on-click: EALC73297
 
 - name-code: EAIC28302
   name: Book Heading
@@ -11538,7 +11561,7 @@
   name: Book With Evo Note
   component:
     name-code: EIC1020
-    text: 'Evo plans the booking in its chat. Nothing is booked by this button: the calendar is not connected yet.'
+    text: 'Evo suggests an agenda and who should come, in its chat. You book it here.'
     variant: body01
 
 - name-code: EAIC28420
@@ -15177,7 +15200,7 @@
   name: Ceremony Actions Kept Note
   component:
     name-code: EIC1020
-    text: Each action is now one of your drafts. Accept a draft to add it to a sprint.
+    text: EAIV27613.eamvt28512.actions_note
     variant: body01
 
 - name-code: EAIC73331
