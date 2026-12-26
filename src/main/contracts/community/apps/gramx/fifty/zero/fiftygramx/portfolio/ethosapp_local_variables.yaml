@@ -5116,3 +5116,19 @@
   about: How many rows there are
   type: ELVT1006
   default: 0
+
+- name-code: EAIV73269
+  name: Ceremony Refused
+  about: Why a booking or a cancelling was refused
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV73270
+  name: Ceremony Cancel Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV73271
+  name: Ceremony Cancel Answer
+  type: ELVT1021
+  default: {}

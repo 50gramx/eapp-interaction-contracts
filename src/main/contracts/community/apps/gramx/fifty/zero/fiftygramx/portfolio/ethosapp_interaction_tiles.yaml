@@ -2481,6 +2481,7 @@
     - EAIC28317
     - EAIC73325
     - EAIC28621
+    - EAIC73412
 
 - name-code: EAIT73087
   name: Ceremony Notes
@@ -2515,6 +2516,9 @@
 - name-code: EAIT73089
   name: Ceremony Summary
   about: Decisions, risks and actions, each under its own heading
+  conditions:
+  - name-code: EAIV27613.eamvt28512.began
+    value: 'yes'
   composition:
     name-code: EIC1005
     children-components:
@@ -2542,6 +2546,8 @@
   name: Write The Summary
   about: The host writes, saves and publishes the summary
   conditions:
+  - name-code: EAIV27613.eamvt28512.began
+    value: 'yes'
   - name-code: EAIV27613.eamvt28512.status
     not: ''
   - name-code: EAIV27613.eamvt28512.status

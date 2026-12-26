@@ -14380,6 +14380,17 @@
   context:
     steps:
     - command: set
+      target: EAIV73269
+      value: ""
+    - command: require
+      condition: [EAIV27617, not-equals, ""]
+      message: "Give the ceremony a title."
+      target: EAIV27617
+    - command: require
+      condition: [EAIV27618, not-equals, ""]
+      message: "Say when it is, like 2027-01-04 10:00."
+      target: EAIV27618
+    - command: set
       target: EAIV27612
       value: {}
     - command: set-map-value
@@ -14403,10 +14414,10 @@
       key: EAMVT28507
       value: EAIV27619
     - command: mesh-invoke
-      error-to: EAIV27615
+      error-to: EAIV73269
       on-error:
         - command: notify
-          text: EAIV27615
+          text: EAIV73269
         - command: return
       capability: EAMC27184
       request: EAIV27612
@@ -14429,6 +14440,39 @@
       capability: EALC27634
     - command: close-page
       as: panel
+
+- name-code: EALC73298
+  name: Cancel Ceremony
+  context:
+    steps:
+    - command: confirm
+      title: Cancel this ceremony?
+      message: It moves to Past ceremonies, marked as cancelled. Its notes are kept.
+      confirm-label: Cancel it
+    - command: set
+      target: EAIV73270
+      value: {}
+    - command: set-map-value
+      target-map: EAIV73270
+      key: EAMVT72022
+      value: EAIV27010
+    - command: set-map-value
+      target-map: EAIV73270
+      key: EAMVT72023
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV73269
+      on-error:
+        - command: notify
+          text: EAIV73269
+        - command: return
+      capability: EAMC27424
+      request: EAIV73270
+      assign-to: EAIV73271
+    - command: notify
+      text: Ceremony cancelled.
+    - command: call
+      capability: EALC27636
 
 - name-code: EALC27636
   name: Load Ceremony

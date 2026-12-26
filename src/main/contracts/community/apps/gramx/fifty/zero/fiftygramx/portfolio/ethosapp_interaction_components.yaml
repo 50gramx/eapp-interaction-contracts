@@ -10717,6 +10717,13 @@
     label: Book a ceremony
     on-click: EALC73297
 
+- name-code: EAIC73412
+  name: Cancel Ceremony Button
+  component:
+    name-code: EIC1008
+    label: Cancel this ceremony
+    on-click: EALC73298
+
 - name-code: EAIC28302
   name: Book Heading
   component:
