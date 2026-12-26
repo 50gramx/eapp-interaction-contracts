@@ -1046,6 +1046,9 @@
     - command: set
       target: EAIV31326
       value: EAIV31327.state
+    - command: set
+      target: EAIV31332
+      value: EAIV31327.says
 
 - name-code: EALC31327
   name: Get A Code

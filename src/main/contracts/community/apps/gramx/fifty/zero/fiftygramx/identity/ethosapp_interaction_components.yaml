@@ -2,13 +2,13 @@
   name: Sign-in Heading
   component:
     name-code: EIC1004
-    label: Sign in
+    label: Sign in once
 
 - name-code: EAIC31002
   name: Sign-in Why
   component:
     name-code: EIC1020
-    text: Sign in to work in your company's spaces. Sign-in tells the app only that it is you.
+    text: Then Portfolio and every other 50GRAMx app know you on this device.
     variant: body01
     color: on-surface-subtle
 
@@ -100,7 +100,7 @@
 - name-code: EAIC31011
   name: Sign In With Passkey
   component:
-    name-code: EIC1006
+    name-code: EIC1008
     label: Sign in with a passkey
     on-click: EALC31004
 
@@ -108,7 +108,7 @@
   name: Sign In From Another Device
   component:
     name-code: EIC1008
-    label: Sign in from another device
+    label: Use a device I am signed in on
     on-click: EALC31006
 
 - name-code: EAIC31013
@@ -426,6 +426,20 @@
     name-code: EIC1006
     label: Connect this device
     on-click: EALC31326
+
+- name-code: EAIC31339
+  name: Joining Heading
+  component:
+    name-code: EIC1004
+    label: Joining your account
+
+- name-code: EAIC31340
+  name: Joining Words
+  component:
+    name-code: EIC1020
+    text: EAIV31332
+    variant: body01
+    color: on-surface-subtle
 
 - name-code: EAIC31334
   name: Another Device Heading

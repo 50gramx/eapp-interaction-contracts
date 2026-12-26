@@ -275,6 +275,20 @@
     - EAIC31332
     - EAIC31333
 
+- name-code: EAIT31328
+  name: Joining This Device
+  about: "The person signed in with their account here; the app joins this device to it by itself and says how it goes"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  - name-code: EAIV31326
+    value: joining
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31339
+    - EAIC31340
+
 - name-code: EAIT31326
   name: Connect Another Device
   about: "In a browser, where the person is signed in with their account: a code that joins a phone, tablet or server to it"

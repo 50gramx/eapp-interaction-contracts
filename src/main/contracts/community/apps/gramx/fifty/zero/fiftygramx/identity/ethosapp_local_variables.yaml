@@ -348,6 +348,11 @@
   type: ELVT1007
   default: ''
 
+- name-code: EAIV31332
+  name: Device Account Says
+  type: ELVT1007
+  default: ''
+
 - name-code: EAIV31327
   name: Device Account Answer
   type: ELVT1021
