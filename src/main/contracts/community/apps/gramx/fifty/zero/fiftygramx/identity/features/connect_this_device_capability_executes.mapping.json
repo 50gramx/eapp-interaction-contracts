@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_connect_this_device_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Connect This Device capability executes",
+  "capability": "EALC31326",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31327"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31327 is populated",
+    "state": "EAIV31327 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31326",
+    "When capability EALC31326 (Connect This Device) is invoked": "EALC31326",
+    "Then EAIV31327 (Device Account Answer) is not empty": "EAIV31327"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31326"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31327"
+    }
+  ]
+}
