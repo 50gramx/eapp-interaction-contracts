@@ -1850,7 +1850,7 @@
 
 - name-code: EAIT73146
   name: Commit A Sprint
-  about: Only when a sprint is planned: select it, then commit it
+  about: Shown when a sprint is planned. Select it, then commit it.
   conditions:
   - name-code: EAIV73266
     value: 'yes'
