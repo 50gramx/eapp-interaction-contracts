@@ -2064,8 +2064,6 @@
     - "EAIC28991"
     - "EAIC28992"
     - "EAIC73021"
-    - "EAIC28993"
-    - "EAIC28994"
     - "EAIC28092"
     - "EAIC28093"
     - "EAIC28094"
@@ -3343,6 +3341,7 @@
     name-code: EIC1005
     children-components:
     - EAIC73335
+    - EAIC29111
     - EAIC29123
     - EAIC29127
     - EAIC29112

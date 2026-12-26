@@ -963,7 +963,7 @@
     name-code: EIC1026
     source: EAIV27068.eamvt27004
     title-field: title
-    subtitle-field: state_label
+    subtitle-field: key_state
     trailing-text-field: sprint_title
     on-item-tap: EALC27010
     empty-message: Nothing assigned to you. Pick something from the sprint, or ask your release train engineer.
@@ -13930,6 +13930,12 @@
     color: on-surface-subtle
 - name-code: EAIC29111
   name: Item Key
+  component:
+    name-code: EIC1020
+    text: EAIV27054.eamvt27044.item_key
+    label: Key
+    variant: body01
+
 - name-code: EAIC29123
   name: Item State
   component:
