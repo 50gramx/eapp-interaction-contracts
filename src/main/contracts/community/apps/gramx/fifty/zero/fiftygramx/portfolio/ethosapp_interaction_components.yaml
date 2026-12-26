@@ -13714,33 +13714,37 @@
 - name-code: EAIC73052
   name: General Time Zone Field
   component:
-    name-code: EIC1009
+    name-code: EIC1013
     label: Time zone
-    hint-text: 'For example Asia/Kolkata'
+    hint-text: Where the company works; ceremonies begin by this clock
+    options: ["Asia/Kolkata", "Asia/Dubai", "Asia/Karachi", "Asia/Kathmandu", "Asia/Colombo", "Asia/Dhaka", "Asia/Bangkok", "Asia/Jakarta", "Asia/Singapore", "Asia/Manila", "Asia/Hong_Kong", "Asia/Shanghai", "Asia/Seoul", "Asia/Tokyo", "Australia/Perth", "Australia/Brisbane", "Australia/Sydney", "Pacific/Auckland", "Asia/Riyadh", "Asia/Jerusalem", "Europe/Istanbul", "Africa/Nairobi", "Africa/Johannesburg", "Africa/Cairo", "Africa/Lagos", "Europe/Athens", "Europe/Berlin", "Europe/Paris", "Europe/London", "Europe/Lisbon", "UTC", "America/Sao_Paulo", "America/Argentina/Buenos_Aires", "America/Halifax", "America/New_York", "America/Bogota", "America/Chicago", "America/Mexico_City", "America/Denver", "America/Los_Angeles", "America/Anchorage", "Pacific/Honolulu"]
     text-bind: EAIV72042
 
 - name-code: EAIC73053
   name: General Working Days Field
   component:
-    name-code: EIC1009
+    name-code: EIC1013
     label: Working days
-    hint-text: 'For example Mon to Fri'
+    hint-text: The days the company works
+    options: ["Mon to Fri", "Mon to Sat", "Sun to Thu", "Every day"]
     text-bind: EAIV72043
 
 - name-code: EAIC73054
   name: General Estimate Unit Field
   component:
-    name-code: EIC1009
+    name-code: EIC1013
     label: Estimate unit
-    hint-text: 'For example points'
+    hint-text: What a story is estimated in
+    options: ["Points", "Hours", "Days"]
     text-bind: EAIV72044
 
 - name-code: EAIC73055
   name: General Sprint Length Field
   component:
-    name-code: EIC1009
+    name-code: EIC1013
     label: Sprint length
-    hint-text: 'For example 2 weeks'
+    hint-text: How long a sprint runs
+    options: ["1 week", "2 weeks", "3 weeks", "4 weeks"]
     text-bind: EAIV72045
 
 - name-code: EAIC73056

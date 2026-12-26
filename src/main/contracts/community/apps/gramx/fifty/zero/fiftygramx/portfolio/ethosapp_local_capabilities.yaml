@@ -12283,6 +12283,8 @@
       - command: "notify"
         text: "Roles saved."
       - command: "call"
+        capability: "EALC27552"
+      - command: "call"
         capability: "EALC27551"
 - name-code: "EALC27554"
   name: "Refresh roles page"
