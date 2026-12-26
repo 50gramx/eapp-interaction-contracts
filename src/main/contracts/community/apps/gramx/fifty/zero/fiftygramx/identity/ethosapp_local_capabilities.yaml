@@ -959,6 +959,8 @@
   name: Open Consent When Asked
   context:
     steps:
+    - command: call
+      capability: EALC31325
     - command: platform-subscribe
       handler: identity.handoff.requests
       assign-to: EAIV31072
@@ -1030,3 +1032,52 @@
     - command: platform-invoke
       handler: identity.handoff.pending
       assign-to: EAIV31070
+
+# Is this device's gram on the person's account? The card that connects it shows only while it is not.
+- name-code: EALC31325
+  name: Read Device Account
+  context:
+    steps:
+    - command: platform-invoke
+      handler: epn.identity.claim_state
+      assign-to: EAIV31327
+    - command: set
+      target: EAIV31326
+      value: EAIV31327.state
+
+- name-code: EALC31327
+  name: Get A Code
+  context:
+    steps:
+    - command: platform-invoke
+      handler: epn.identity.open_claim_link
+
+# The gram signs the code, the account takes the gram in, and the gram reads its companies.
+- name-code: EALC31326
+  name: Connect This Device
+  context:
+    steps:
+    - command: if
+      condition: [EAIV31328, equals, '']
+      then:
+        - command: notify
+          text: 'Type the code first. Get a code shows you one.'
+        - command: return
+    - command: platform-invoke
+      handler: epn.identity.claim_code
+      params:
+        code: EAIV31328
+      assign-to: EAIV31327
+    - command: if
+      condition: [EAIV31327.error, not-equals, '']
+      then:
+        - command: notify
+          text: EAIV31327.error
+        - command: return
+    - command: set
+      target: EAIV31328
+      value: ''
+    - command: call
+      capability: EALC31325
+    - command: notify
+      text: 'Connected. Your companies appear here in about a minute.'

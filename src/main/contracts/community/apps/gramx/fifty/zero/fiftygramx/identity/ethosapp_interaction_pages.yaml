@@ -24,6 +24,7 @@
     children-components:
     - EAIT31005
     - EAIT31001
+    - EAIT31325
     - EAIT31004
     - EAIT31002
 
@@ -70,11 +71,13 @@
     icon: team
     order: 50
     bar: 5
+  on-appear: EALC31325
   composition:
     name-code: EIC1005
     children-components:
     - EAIT31005
     - EAIT31001
+    - EAIT31325
     - EAIT31003
 
 # Authorize app: an app asked to sign the person in (OpenID Connect). Opened by the home page (EAIP31001)

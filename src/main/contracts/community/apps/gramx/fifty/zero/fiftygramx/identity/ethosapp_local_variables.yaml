@@ -341,3 +341,19 @@
     LinkStartedElsewhere: 'This link was started somewhere else. Start again here.'
     AccountNotConfirmed: 'We could not confirm that account. Try again.'
     AccountAlreadyLinked: 'That account is already linked to your 50GRAMx account.'
+
+# Whether this device's gram is on an account the person already has: claimed | unclaimed | none (a browser).
+- name-code: EAIV31326
+  name: Device Account State
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31327
+  name: Device Account Answer
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV31328
+  name: Connect Code
+  type: ELVT1007
+  default: ''

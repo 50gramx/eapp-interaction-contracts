@@ -151,7 +151,6 @@
     - EAIC31022
     - EAIC31043
     - EAIC31023
-    - EAIC31024
 
 
 - name-code: EAIT31008
@@ -258,3 +257,20 @@
     children-components:
     - EAIC31045
     - EAIC31013
+
+- name-code: EAIT31325
+  name: Connect This Device
+  about: "Connect this device's gram to the account the person already has; gone once it is"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  - name-code: EAIV31326
+    value: unclaimed
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31329
+    - EAIC31330
+    - EAIC31331
+    - EAIC31332
+    - EAIC31333

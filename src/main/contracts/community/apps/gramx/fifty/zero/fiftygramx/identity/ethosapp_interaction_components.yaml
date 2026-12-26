@@ -388,3 +388,41 @@
     name-code: EIC1020
     text: To approve from here, this device needs a passkey first. Add one, then approve again.
     variant: body01
+
+# A phone's or tablet's own gram begins as a new account. These connect it to the one the person has.
+- name-code: EAIC31329
+  name: Connect Heading
+  component:
+    name-code: EIC1004
+    label: Already use 50GRAMx?
+
+- name-code: EAIC31330
+  name: Connect Words
+  component:
+    name-code: EIC1020
+    text: This device is on a new account of its own, so your companies and passkeys are not here yet. Get a code while signed in with the account you already have, on this device or any other, then type it here.
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC31331
+  name: Get A Code
+  component:
+    name-code: EIC1008
+    label: Get a code
+    on-click: EALC31327
+
+- name-code: EAIC31332
+  name: Connect Code
+  component:
+    name-code: EIC1009
+    label: Code
+    hint-text: 'Eight letters and numbers'
+    text-bind: EAIV31328
+    on-submit: EALC31326
+
+- name-code: EAIC31333
+  name: Connect Button
+  component:
+    name-code: EIC1006
+    label: Connect this device
+    on-click: EALC31326
