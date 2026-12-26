@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_hand_over_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Hand Over capability executes",
+  "capability": "EALC73307",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV73273",
+      "EAIV73274"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73273 is populated; EAIV73274 is populated",
+    "state": "EAIV73273 populated, EAIV73274 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC73307",
+    "When capability EALC73307 (Open Hand Over) is invoked": "EALC73307",
+    "Then EAIV73273 (Leaver) is not empty": "EAIV73273",
+    "Then EAIV73274 (Leaver Name) is not empty": "EAIV73274"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC73307"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73273"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73274"
+    }
+  ]
+}

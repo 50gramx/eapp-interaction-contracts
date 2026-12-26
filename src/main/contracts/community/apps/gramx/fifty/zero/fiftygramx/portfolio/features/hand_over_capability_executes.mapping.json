@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_hand_over_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Hand Over capability executes",
+  "capability": "EALC73308",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV73273": "test-value",
+    "EAIV73275": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV73278"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV73278 is populated",
+    "state": "EAIV73278 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV73273 (Leaver) is set to \"test-value\"": "EAIV73273",
+    "And EAIV73275 (Work Goes To) is set to \"test-value\"": "EAIV73275",
+    "When capability EALC73308 (Hand Over) is invoked": "EALC73308",
+    "Then EAIV73278 (Hand Over Answer) is not empty": "EAIV73278"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV73273",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV73275",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC73308"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73278"
+    }
+  ]
+}
