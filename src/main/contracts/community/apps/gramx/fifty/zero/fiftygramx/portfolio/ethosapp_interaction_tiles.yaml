@@ -2143,10 +2143,16 @@
     name-code: "EIC1005"
     children-components:
     - "EAIC28121"
+    - EAIC73090
+    - EAIC73091
+    - EAIC73092
+    - EAIC73093
+    - EAIC73094
+    - EAIC73095
     - "EAIC73130"
-    - EAIC73296
-    - EAIC73297
-    - EAIC28120
+    - EAIC73413
+    - "EAIC28124"
+    - EAIC73414
 - name-code: "EAIT27136"
   name: "Sign-in and security"
   about: "Methods, session length; the audit log stays on"

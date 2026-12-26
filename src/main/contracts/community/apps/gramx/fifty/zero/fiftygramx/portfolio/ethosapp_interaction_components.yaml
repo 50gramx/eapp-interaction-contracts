@@ -14221,56 +14221,62 @@
 - name-code: "EAIC73090"
   name: "Level Epics"
   component:
-    name-code: EIC1008
+    name-code: EIC1022
+    type: switch
+    value: EAIV73120
     label: "Epics"
-    on-click: EALC73090
-    selected-source: EAIV73120
-    selected-value: "yes"
+    helper-text: "Group stories into larger pieces of work."
+    on-change: EALC73090
 
 - name-code: "EAIC73091"
   name: "Level PIs"
   component:
-    name-code: EIC1008
-    label: "PIs"
-    on-click: EALC73091
-    selected-source: EAIV73121
-    selected-value: "yes"
+    name-code: EIC1022
+    type: switch
+    value: EAIV73121
+    label: "Planning intervals (PIs)"
+    helper-text: "For several teams planning together every quarter."
+    on-change: EALC73091
 
 - name-code: "EAIC73092"
   name: "Level Themes"
   component:
-    name-code: EIC1008
+    name-code: EIC1022
+    type: switch
+    value: EAIV73122
     label: "Themes"
-    on-click: EALC73092
-    selected-source: EAIV73122
-    selected-value: "yes"
+    helper-text: "Company goals with budgets, over many projects."
+    on-change: EALC73092
 
 - name-code: "EAIC73093"
   name: "Level Portfolios"
   component:
-    name-code: EIC1008
+    name-code: EIC1022
+    type: switch
+    value: EAIV73123
     label: "Portfolios"
-    on-click: EALC73093
-    selected-source: EAIV73123
-    selected-value: "yes"
+    helper-text: "Products and solutions that share one budget. Can be skipped."
+    on-change: EALC73093
 
 - name-code: "EAIC73094"
   name: "Level Capabilities"
   component:
-    name-code: EIC1008
+    name-code: EIC1022
+    type: switch
+    value: EAIV73124
     label: "Capabilities"
-    on-click: EALC73094
-    selected-source: EAIV73124
-    selected-value: "yes"
+    helper-text: "Solutions built from several products. Can be skipped."
+    on-change: EALC73094
 
 - name-code: "EAIC73095"
   name: "Level Features"
   component:
-    name-code: EIC1008
+    name-code: EIC1022
+    type: switch
+    value: EAIV73125
     label: "Features"
-    on-click: EALC73095
-    selected-source: EAIV73125
-    selected-value: "yes"
+    helper-text: "The products and what they do."
+    on-change: EALC73095
 
 - name-code: "EAIC73096"
   name: "Clear Levels Button"
@@ -15464,3 +15470,21 @@
     children-components:
     - EAIC73355
     - EAIC73358
+
+# What happens to the items of a level that is turned off. Only the levels that can be skipped
+# (portfolios, capabilities) can hand what is under them up; the service says so for the others.
+- name-code: EAIC73413
+  name: Levels, items of a level turned off
+  component:
+    name-code: EIC1013
+    label: If a level you turn off has items
+    hint-text: Keep them, or move what is under them up
+    options: ["Keep them", "Move what is under them up"]
+    text-bind: EAIV27567
+- name-code: EAIC73414
+  name: Levels, the ladder
+  component:
+    name-code: EIC1020
+    text: "The ladder: theme, portfolio, solution, product, epic, planning interval (PI), sprint, story. Portfolio and solution can be skipped."
+    variant: body01
+    color: on-surface-subtle
