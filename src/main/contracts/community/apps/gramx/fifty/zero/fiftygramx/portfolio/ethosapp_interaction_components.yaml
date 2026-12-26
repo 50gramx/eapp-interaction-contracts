@@ -814,6 +814,7 @@
     - {value: done, label: Done}
     - {value: cancelled, label: Cancelled}
     key-field: id
+    code-field: key
     title-field: title
     person-field: owner_name
     estimate-field: estimate
@@ -1005,6 +1006,7 @@
     - {value: implementing, label: Implementing}
     - {value: done, label: Done}
     key-field: id
+    code-field: key
     title-field: title
     tap-action: EALC28932
     tap-target: EAIV29132

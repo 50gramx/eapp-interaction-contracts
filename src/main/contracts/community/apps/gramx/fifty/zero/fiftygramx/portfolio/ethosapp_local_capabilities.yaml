@@ -1620,12 +1620,7 @@
       capability: EAMC27210
       request: EAIV31100
       assign-to: EAIV31101
-    - command: get-map-value
-      target-map: EAIV31101
-      key: eamvt28586
-      assign-to: EAIV31105
-    - command: notify
-      text: EAIV31105
+    # The board itself says where the card went, with Undo.
     - command: call
       capability: EALC28910
 
