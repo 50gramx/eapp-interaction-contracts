@@ -120,7 +120,7 @@ export function judge(analysis, exceptions) {
   return { failures, otherFailures, stale, grandfathered };
 }
 
-function readAll(appsRoot) {
+export function readAll(appsRoot, unreadable = []) {
   const out = [];
   const walk = (dir) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -130,8 +130,11 @@ function readAll(appsRoot) {
         let doc;
         try {
           doc = YAML.parse(fs.readFileSync(full, 'utf8'));
-        } catch {
-          continue; // a file that does not parse is the validator's failure, not this check's
+        } catch (e) {
+          // Its codes cannot be checked, and the app would drop the file whole. The Ruby validator says so
+          // too, but only after the push; on 26 Dec 2026 a file went out that way and blanked every page.
+          unreadable.push({ file: full, why: String(e.message).split('\n')[0] });
+          continue;
         }
         out.push({ app: path.relative(appsRoot, path.dirname(full)).split(path.sep).join('/'), file: full, doc });
       }
@@ -150,7 +153,8 @@ function main() {
     console.error(`::error::${appsRoot} not found: wrong contracts root`);
     process.exit(2);
   }
-  const analysis = analyse(readAll(appsRoot));
+  const unreadable = [];
+  const analysis = analyse(readAll(appsRoot, unreadable));
   if (list) {
     for (const d of analysis.crossApp) console.log(`${d.code} ${d.apps.join(',')}`);
     process.exit(0);
@@ -161,6 +165,10 @@ function main() {
     console.log(`::error::name-code ${d.code} is defined in ${d.apps.length} apps: ${d.apps.join(', ')}. Give each app its own code (or list the exact apps in tools/duplicate-codes-exceptions.txt if that is intended).`);
   }
   for (const t of j.otherFailures) console.log(`::error::${t}. Fix it, or list the exact key in tools/duplicate-codes-exceptions.txt.`);
+  const known = fs.readFileSync(path.join(here, 'known-invalid-contracts.txt'), 'utf8').split(/\r?\n/)
+    .map((l) => l.split(/\s+#/)[0].trim()).filter((l) => l && !l.startsWith('#'));
+  const broken = unreadable.filter((u) => !known.some((k) => u.file.split(path.sep).join('/').endsWith(k.replace(/^src\/main\/contracts\//, ''))));
+  for (const u of broken) console.log(`::error::${u.file} does not read as YAML: ${u.why}`);
   for (const s of j.stale) console.log(`::warning::exceptions line no longer occurs: ${s}. Remove it.`);
   const byFamily = {};
   for (const d of analysis.crossApp) {
@@ -168,7 +176,7 @@ function main() {
     byFamily[f] = (byFamily[f] || 0) + 1;
   }
   const summary = Object.entries(byFamily).map(([f, n]) => `${f} ${n}`).join(', ');
-  const failed = j.failures.length + j.otherFailures.length;
+  const failed = j.failures.length + j.otherFailures.length + broken.length;
   console.log(`${analysis.crossApp.length} code(s) defined in more than one app (${summary || 'none'}); ${j.grandfathered} grandfathered, ${failed} not allowed.`);
   if (failed) process.exit(1);
 }

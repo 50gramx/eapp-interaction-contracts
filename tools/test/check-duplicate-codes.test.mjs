@@ -52,3 +52,15 @@ test('exception lines with CRLF endings and reasons parse to their apps and keys
   assert.deepEqual([...p.cross.get('EAIC1')], ['a', 'b']);
   assert.ok(p.other.has('field-clash EAMVT9'));
 });
+
+test('a file that does not read is reported, not skipped in silence', async () => {
+  const { mkdtempSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { readAll } = await import('../check-duplicate-codes.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'codes-'));
+  writeFileSync(join(dir, 'tiles.yaml'), '- name-code: EAIT1\n  about: Only when one is planned: select it\n');
+  const unreadable = [];
+  readAll(dir, unreadable);
+  assert.equal(unreadable.length, 1);
+});
