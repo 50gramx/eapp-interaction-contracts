@@ -3,6 +3,9 @@
   name: Themes
   about: The company’s strategic themes
   surface: none
+  conditions:
+  - name-code: EAIV27002.eamvt28559
+    not: 'no'
   composition:
     name-code: EIC1005
     children-components:
