@@ -21117,3 +21117,60 @@
       capability: EALC27010
       with:
         id: id
+
+- name-code: EALC76002
+  name: Commit The Sprint On Its Card
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27516
+      value: id
+    - command: set
+      target: EAIV27517
+      value: sprint
+    - command: call
+      capability: EALC27541
+
+- name-code: EALC76003
+  name: Add A Story To The Sprint On Its Card
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27516
+      value: id
+    - command: set
+      target: EAIV27517
+      value: sprint
+    - command: call
+      capability: EALC31319
+
+- name-code: EALC76004
+  name: Move The Backlog Row To The Top
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27525
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27525
+      key: eamvt28187
+      value: id
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27141
+      request: EAIV27525
+      assign-to: EAIV27526
+    - command: notify
+      text: "This story is now first in the backlog."
+    - command: call
+      capability: EALC27530

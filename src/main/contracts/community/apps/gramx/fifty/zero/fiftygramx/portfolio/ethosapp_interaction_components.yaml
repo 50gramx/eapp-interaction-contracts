@@ -8792,6 +8792,8 @@
     caption-field: "detail"
     trailing-text-field: "priority_label"
     on-item-tap: "EALC27538"
+    trailing-action-label: Move to top
+    on-trailing-tap: EALC76004
     empty-message: "No story is waiting for a sprint. Stories already in one are on the Sprint board. Add a story, or let Evo draft some from a goal."
 - name-code: "EAIC28036"
   name: "Backlog Error"
@@ -15691,3 +15693,20 @@
       cancelled: "Cancelled"
     on-item-tap: EALC76009
     empty-message: No stories in this sprint yet.
+
+- name-code: EAIC76001
+  name: Backlog Sprint Cards
+  component:
+    name-code: EIC1026
+    source: EAIV27501.eamvt28185
+    title-field: title
+    subtitle-field: detail
+    item-type: card
+    item-actions:
+    - label: Commit sprint
+      kind: primary
+      on-click: EALC76002
+      when: {committable: true}
+    - label: Add a story
+      on-click: EALC76003
+    empty-message: "No sprint is planned next. A running sprint is on the Sprint board."

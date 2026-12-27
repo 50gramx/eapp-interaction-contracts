@@ -1950,7 +1950,7 @@
     name-code: EIC1005
     children-components:
     - EAIC28033
-    - EAIC28034
+    - EAIC76001
     - EAIC28035
     - EAIC28036
     - EAIC31318
