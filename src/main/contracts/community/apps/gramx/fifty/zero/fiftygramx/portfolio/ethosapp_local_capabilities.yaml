@@ -8346,7 +8346,7 @@
       value: ''
     - command: set
       target: EAIV76157
-      value: Not written yet · Edit to say it in a few sentences.
+      value: Nothing measured yet.
     - command: if
       condition:
       - EAIV76154
