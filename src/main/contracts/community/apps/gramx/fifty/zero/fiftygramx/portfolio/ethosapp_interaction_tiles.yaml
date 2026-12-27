@@ -2603,18 +2603,15 @@
 
 - name-code: EAIT73086
   name: Ceremony To Come
-  about: Join it or put it in the calendar. Only while it is booked.
+  about: Where to meet and whether it is on the calendar. Only while it is booked.
   conditions:
   - name-code: EAIV27613.eamvt28512.status
     value: 'scheduled'
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC28316
+    - EAIC76313
     - EAIC28317
-    - EAIC73325
-    - EAIC28621
-    - EAIC73412
 
 - name-code: EAIT73087
   name: Ceremony Notes
@@ -3728,3 +3725,40 @@
     - EAIC73425
     - EAIC73426
     - EAIC73427
+
+# A ceremony booked and not yet on the calendar: one button, and the calendar's refusal if it gives one.
+- name-code: EAIT76306
+  name: Ceremony Calendar
+  about: Add this ceremony to the company calendar
+  conditions:
+  - name-code: EAIV27613.eamvt28512.status
+    value: 'scheduled'
+  - name-code: EAIV27613.eamvt28512.calendar_event
+    value: ''
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28620
+    - EAIC28621
+
+- name-code: EAIT76311
+  name: Ceremony Cancel
+  about: Cancel it. Only while it is booked.
+  conditions:
+  - name-code: EAIV27613.eamvt28512.status
+    value: 'scheduled'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73412
+
+# Team: inviting a person is done on the company's page on the web, which sends the link.
+- name-code: EAIT76320
+  name: Invite Someone
+  about: Bring another person into the company
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76321
+    - EAIC76322
+    - EAIC76323

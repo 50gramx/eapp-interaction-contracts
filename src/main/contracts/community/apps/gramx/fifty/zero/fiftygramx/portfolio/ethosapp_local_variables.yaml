@@ -5235,3 +5235,26 @@
   name: Hand Over Answer
   type: ELVT1021
   default: {}
+
+- name-code: EAIV76307
+  name: Ceremony Calendar Event
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76308
+  name: Ceremony Booked Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV76309
+  name: Calendar Cancel Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV76310
+  name: Calendar Cancel Answer
+  type: ELVT1021
+  default: {}
+  modelled: true

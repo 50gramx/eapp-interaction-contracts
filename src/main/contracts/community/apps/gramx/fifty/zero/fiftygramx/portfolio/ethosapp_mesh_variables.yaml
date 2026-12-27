@@ -9026,3 +9026,26 @@
       name: error
       type: ELVT1007
       default: ""
+
+# EAMV76301 - Ceremony Booked request: the operator's own argument names. Answers as EAMV27385.
+- name-code: EAMV76301
+  name: Ceremony Booked Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT76302
+      name: item
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76303
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76304
+      name: event_id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76305
+      name: starts
+      type: ELVT1007
+      default: ""

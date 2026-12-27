@@ -1006,6 +1006,7 @@
     children-components:
     - "EAIT31005"
     - "EAIT31091"
+    - "EAIT76320"
 
 - name-code: "EAIP27049"
   name: "Discussions"
@@ -1170,6 +1171,8 @@
     children-components:
     - EAIT27152
     - EAIT73086
+    - EAIT76306
+    - EAIT76311
     - EAIT73087
     - EAIT73088
     - EAIT73089

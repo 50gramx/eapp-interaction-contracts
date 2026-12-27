@@ -14528,6 +14528,29 @@
       assign-to: EAIV73271
     - command: notify
       text: Ceremony cancelled.
+    # Its calendar entry goes too. A refusal is said plainly; the ceremony stays cancelled.
+    - command: set
+      target: EAIV76307
+      value: EAIV27613.eamvt28512.calendar_event
+    - command: if
+      condition: [EAIV76307, not-equals, ""]
+      then:
+        - command: set
+          target: EAIV76309
+          value: {}
+        - command: set-map-value
+          target-map: EAIV76309
+          key: EAMVT62033
+          value: EAIV76307
+        - command: mesh-invoke
+          on-error:
+            - command: notify
+              text: "The ceremony is cancelled, but it is still on the calendar. Remove it in Calendar."
+          continues: true
+          app: fiftygramx/calendar
+          capability: EAMC62003
+          request: EAIV76309
+          assign-to: EAIV76310
     - command: call
       capability: EALC27636
 
@@ -14610,6 +14633,9 @@
       value: {}
     - command: set
       target: EAIV27615
+      value: ""
+    - command: set
+      target: EAIV28622
       value: ""
     - command: set
       target: EAIV28628
@@ -15629,7 +15655,7 @@
         target: EAIV27617
       - command: string-concat
         target: EAIV73247
-        values: ["Plan a ", EAIV27616, " ceremony called ", EAIV27617, " at ", EAIV27618, " with ", EAIV27619, ". Calendar booking is not connected yet: plan it and say what to confirm."]
+        values: ["Plan a ", EAIV27616, " ceremony called ", EAIV27617, " at ", EAIV27618, " with ", EAIV27619, ". Plan it and say what to confirm. A person books it on the Ceremonies page and adds it to the calendar from the ceremony page."]
       - command: call
         capability: EALC73275
 
@@ -16310,6 +16336,14 @@
     - command: set
       target: EAIV28620
       value: {}
+    - command: set
+      target: EAIV28622
+      value: ""
+    # The event takes the ceremony's own id: booking it twice changes one entry, never makes two.
+    - command: set-map-value
+      target-map: EAIV28620
+      key: EAMVT62014
+      value: EAIV27613.eamvt28512.id
     - command: set-map-value
       target-map: EAIV28620
       key: EAMVT62015
@@ -16340,9 +16374,42 @@
         - command: notify
           text: EAIV28622
         - command: return
+      app: fiftygramx/calendar
       capability: EAMC62002
       request: EAIV28620
       assign-to: EAIV28621
+    - command: set
+      target: EAIV76308
+      value: {}
+    - command: set-map-value
+      target-map: EAIV76308
+      key: EAMVT76302
+      value: EAIV27613.eamvt28512.id
+    - command: set-map-value
+      target-map: EAIV76308
+      key: EAMVT76303
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV76308
+      key: EAMVT76304
+      value: EAIV27613.eamvt28512.id
+    - command: set-map-value
+      target-map: EAIV76308
+      key: EAMVT76305
+      value: EAIV27613.eamvt28512.when
+    - command: mesh-invoke
+      error-to: EAIV28622
+      on-error:
+        - command: notify
+          text: EAIV28622
+        - command: return
+      capability: EAMC76300
+      request: EAIV76308
+      assign-to: EAIV73205
+    - command: notify
+      text: Added to the company calendar.
+    - command: call
+      capability: EALC27636
 
 # Works with: Open actions (epn.nav.open to each linked app; EP&N apps use org epn).
 - name-code: EALC27715
