@@ -13969,7 +13969,7 @@
   name: "Works With Calendar Status"
   component:
     name-code: EIC1020
-    text: "Status: Available. Ceremony booking with Evo. Not connected to Portfolio yet."
+    text: "Status: In use. Add a booked ceremony to the company calendar from its page."
     variant: body01
     color: on-surface-subtle
 
@@ -13991,7 +13991,7 @@
   name: "Works With Mail Status"
   component:
     name-code: EIC1020
-    text: "Status: Available. Email invitations. Not connected to Portfolio yet."
+    text: "Status: Coming. Email invitations. The Mail app is not built yet."
     variant: body01
     color: on-surface-subtle
 
@@ -17617,3 +17617,32 @@
     text: EAIV76019
     variant: caption01
     color: on-surface-subtle
+# What a ceremony has today: no shared audio. Said here in place of a Join button that opened
+# a page with no call (28 Dec 2026). Words PROPOSED.
+- name-code: EAIC76313
+  name: Ceremony Meet Note
+  component:
+    name-code: EIC1020
+    text: 'There is no shared call here yet. Meet in your usual call, and write the notes and decisions on this page.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC76321
+  name: Invite Someone Heading
+  component:
+    name-code: EIC1004
+    label: Invite someone
+
+- name-code: EAIC76322
+  name: Invite Someone Words
+  component:
+    name-code: EIC1020
+    text: 'Send the invitation from your company page on 50gramx.com. After they join and open Portfolio, they appear here. Then set their roles in Settings.'
+    variant: body01
+
+- name-code: EAIC76323
+  name: Invite On The Web Button
+  component:
+    name-code: EIC1008
+    label: Open company page
+    on-click: EALC27071

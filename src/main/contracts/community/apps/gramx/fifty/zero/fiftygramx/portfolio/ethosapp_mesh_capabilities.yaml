@@ -2335,3 +2335,15 @@
     method: EAMC27431
     expects: EAMV27451
     returns: EAMV27452
+
+# EAMC76300 - Ceremony Booked: keep on the ceremony the calendar event that holds it (release42.go).
+- name-code: EAMC76300
+  name: Ceremony Booked
+  operator: portfolio.ceremony.booked
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC76300
+    expects: EAMV76301
+    returns: EAMV27385
