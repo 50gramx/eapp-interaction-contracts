@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_roadmap_solution_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick Roadmap Solution capability executes",
+  "capability": "EALC27338",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27300"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27300 is populated",
+    "state": "EAIV27300 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC27338",
+    "When capability EALC27338 (Pick Roadmap Solution) is invoked": "EALC27338",
+    "Then EAIV27300 (Roadmap Id) is not empty": "EAIV27300"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC27338"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27300"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_roadmap_views_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Roadmap Views capability executes",
+  "capability": "EALC74001",
+  "inputs": {
+    "EAIV27126.eamvt27182.gramx": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV74002",
+      "EAIV74003"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV74002 is populated; EAIV74003 is populated",
+    "state": "EAIV74002 populated, EAIV74003 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27126.eamvt27182.gramx (EAIV27126.eamvt27182.gramx) is set to \"test-value\"": "EAIV27126.eamvt27182.gramx",
+    "When capability EALC74001 (Load Roadmap Views) is invoked": "EALC74001",
+    "Then EAIV74002 (Roadmap Epics) is not empty": "EAIV74002",
+    "Then EAIV74003 (Roadmap Map Items) is not empty": "EAIV74003"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27126.eamvt27182.gramx",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC74001"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV74002"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV74003"
+    }
+  ]
+}

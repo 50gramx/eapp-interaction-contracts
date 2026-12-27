@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_change_a_roadmap_section_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Change A Roadmap Section capability executes",
+  "capability": "EALC74005",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27301",
+      "EAIV74009",
+      "EAIV27302",
+      "EAIV27303",
+      "EAIV27304"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27301 is populated; EAIV74009 is populated; EAIV27302 is populated; EAIV27303 is populated; EAIV27304 is populated",
+    "state": "EAIV27301 populated, EAIV74009 populated, EAIV27302 populated, EAIV27303 populated, EAIV27304 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC74005",
+    "When capability EALC74005 (Change A Roadmap Section) is invoked": "EALC74005",
+    "Then EAIV27301 (Roadmap Section Key) is not empty": "EAIV27301",
+    "Then EAIV74009 (Roadmap Section Title) is not empty": "EAIV74009",
+    "Then EAIV27302 (Roadmap Words) is not empty": "EAIV27302",
+    "Then EAIV27303 (Roadmap Owner) is not empty": "EAIV27303",
+    "Then EAIV27304 (Roadmap Label) is not empty": "EAIV27304"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC74005"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27301"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV74009"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27302"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27303"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27304"
+    }
+  ]
+}

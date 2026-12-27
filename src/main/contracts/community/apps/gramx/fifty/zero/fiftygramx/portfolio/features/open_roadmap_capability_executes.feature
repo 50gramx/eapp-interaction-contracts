@@ -2,8 +2,8 @@
 Feature: Portfolio
   # As a user, I want Open Roadmap to work so I can use Portfolio.
 
-  @EALC27336 @EAIV27050.uid @EAIV27295
+  @EALC27336 @EAIV27295
   Scenario: Open Roadmap capability executes
-    Given EAIV27050.uid (EAIV27050.uid) is set to "test-value"
+    Given the Portfolio eApp is open
     When capability EALC27336 (Open Roadmap) is invoked
-    Then EAIV27295 (Product List) is not empty
+    Then EAIV27295 (Roadmap Solution List) is not empty

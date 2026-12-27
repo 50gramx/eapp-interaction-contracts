@@ -6,9 +6,7 @@
   "community": 50,
   "scenario": "Open Roadmap capability executes",
   "capability": "EALC27336",
-  "inputs": {
-    "EAIV27050.uid": "test-value"
-  },
+  "inputs": {},
   "expected": {
     "outputs": [
       "EAIV27295"
@@ -22,16 +20,11 @@
     "experience": "n/a"
   },
   "textToCodeMapping": {
-    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "Given the Portfolio eApp is open": "EALC27336",
     "When capability EALC27336 (Open Roadmap) is invoked": "EALC27336",
-    "Then EAIV27295 (Product List) is not empty": "EAIV27295"
+    "Then EAIV27295 (Roadmap Solution List) is not empty": "EAIV27295"
   },
   "steps": [
-    {
-      "type": "given",
-      "variable": "EAIV27050.uid",
-      "value": "test-value"
-    },
     {
       "type": "when",
       "capability": "EALC27336"
