@@ -13837,7 +13837,7 @@
         value: EAIV27050.name
     - command: open-page
       page: EAIP76116
-      title: Use strengths to seize opportunities
+      title: Use strengths for opportunities
       as: panel
 - name-code: EALC76126
   name: Open the TOWS wo form
@@ -13870,7 +13870,7 @@
         value: EAIV27050.name
     - command: open-page
       page: EAIP76116
-      title: Fix weaknesses by using opportunities
+      title: Fix weaknesses with opportunities
       as: panel
 - name-code: EALC76127
   name: Open the TOWS st form
@@ -13903,7 +13903,7 @@
         value: EAIV27050.name
     - command: open-page
       page: EAIP76116
-      title: Use strengths to avoid threats
+      title: Use strengths against threats
       as: panel
 - name-code: EALC76128
   name: Open the TOWS wt form
@@ -13936,7 +13936,7 @@
         value: EAIV27050.name
     - command: open-page
       page: EAIP76116
-      title: Reduce weaknesses and avoid threats
+      title: Reduce weaknesses and threats
       as: panel
 
 - name-code: "EALC27530"

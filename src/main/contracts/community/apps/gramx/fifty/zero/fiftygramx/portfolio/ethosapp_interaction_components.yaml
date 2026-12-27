@@ -514,7 +514,7 @@
   name: Step Gram
   component:
     name-code: EIC1020
-    text: '3. A gram that runs it: your own machine (free to you), or a rented one paid from credits, priced from what it uses.'
+    text: '3. A gram that runs it: your own machine, where use is metered and credited back, or a rented one paid from credits, priced from what it uses.'
     variant: body01
 
 - name-code: EAIC27099
@@ -6810,7 +6810,7 @@
   name: Change the study design button
   component:
     name-code: EIC1008
-    label: Change the plan
+    label: Change the study design
     on-click: EALC76121
 - name-code: EAIC76265
   name: All studies heading
@@ -6833,7 +6833,7 @@
   name: Study plan heading
   component:
     name-code: EIC1004
-    label: Plan
+    label: Study design
 - name-code: EAIC76269
   name: Figure Method
   component:
@@ -6876,7 +6876,7 @@
   name: "Text Business figures intro"
   component:
     name-code: "EIC1020"
-    text: "The statement of one period: revenue, cost of work, other cost and people, each with how it is known. Cost of work is measured from receipts and cannot be typed in. A closed period is locked."
+    text: "The statement of one period: revenue, cost of work, other cost and people, each with how it is known. Cost of work cannot be typed in; Pay receipts are not connected yet. A closed period is locked."
     variant: "body01"
 - name-code: "EAIC27703"
   name: "Pick Period"
@@ -7181,7 +7181,7 @@
   name: Cost of work is measured
   component:
     name-code: EIC1020
-    text: Cost of work is measured from receipts and cannot be typed in.
+    text: Cost of work cannot be typed in. It will come from Pay receipts, which are not connected yet.
     variant: body01
     color: on-surface-subtle
 - name-code: EAIC76182
@@ -7326,7 +7326,7 @@
   component:
     name-code: EIC1041
     title: This period is closed
-    text: Figures are locked. A change needs a reason.
+    text: Figures are locked. To change them, reopen the period with a reason.
     tone: info
 - name-code: EAIC76201
   name: Statement heading
@@ -7345,7 +7345,7 @@
   name: "Text Suppliers and contracts intro"
   component:
     name-code: "EIC1020"
-    text: "Each supplier with its contract type, term, measured spend and the work they own. Spend is measured from receipts and cannot be typed in."
+    text: "Each supplier with its contract type, term, spend and the work they own. Spend cannot be typed in; Pay receipts are not connected yet."
     variant: "body01"
 - name-code: "EAIC27744"
   name: "Pick Supplier"
@@ -7399,10 +7399,10 @@
     title: "Work they own"
     on-tap: "EALC27395"
 - name-code: "EAIC27750"
-  name: "Choice Suppliers and contracts section Spend, this quarter (measured from Pay receipts)"
+  name: "Choice Suppliers and contracts section Spend, this quarter"
   component:
     name-code: "EIC1024"
-    title: "Spend, this quarter (measured from Pay receipts)"
+    title: "Spend, this quarter"
     on-tap: "EALC27396"
 - name-code: "EAIC27751"
   name: "Choices Suppliers and contracts sections"
@@ -7603,7 +7603,7 @@
   name: Spend is measured
   component:
     name-code: EIC1020
-    text: Spend is measured from receipts and cannot be typed in.
+    text: Spend cannot be typed in. It will come from Pay receipts, which are not connected yet.
     variant: body01
     color: on-surface-subtle
 - name-code: EAIC76222
@@ -8322,19 +8322,19 @@
   name: The story gate checks these lists
   component:
     name-code: EIC1020
-    text: The story gate checks these lists.
+    text: Check these lists before you accept a story. The story gate does not read them yet.
     variant: body01
     color: on-surface-subtle
 - name-code: EAIC27819
   name: Heading Definition of Done
   component:
     name-code: EIC1004
-    label: Nonfunctional requirements and Definition of Done
+    label: Non-functional requirements and Definition of Done
 - name-code: "EAIC27820"
   name: "Text Definition of Done intro"
   component:
     name-code: "EIC1020"
-    text: What one product must meet, and when its work counts as done. The story gate checks these lists.
+    text: What one product must meet, and when its work counts as done. The story gate does not read these lists yet.
     variant: "body01"
 - name-code: "EAIC27821"
   name: "Pick Product"
@@ -10338,10 +10338,10 @@
     variant: "body01"
     color: "on-surface-subtle"
 - name-code: "EAIC28012"
-  name: "Heading TOWS strategies Use strengths to seize opportunities"
+  name: "Heading TOWS strategies Use strengths for opportunities"
   component:
     name-code: "EIC1004"
-    label: "Use strengths to seize opportunities"
+    label: "Use strengths for opportunities"
 - name-code: "EAIC28013"
   name: "Field TOWS strategies Epic (the epic that carries it)"
   component:
@@ -10355,22 +10355,22 @@
     label: "Epic name (worked out)"
     text-bind: "EAIV27489"
 - name-code: "EAIC28015"
-  name: "Field TOWS strategies Use strengths to seize opportunities owner"
+  name: "Field TOWS strategies Use strengths for opportunities owner"
   component:
     name-code: "EIC1009"
     label: "Owner"
     text-bind: "EAIV27490"
 - name-code: "EAIC28016"
-  name: "Button Save TOWS strategies Use strengths to seize opportunities"
+  name: "Button Save TOWS strategies Use strengths for opportunities"
   component:
     name-code: "EIC1006"
-    label: "Save use strengths to seize opportunities"
+    label: "Save"
     on-click: "EALC27526"
 - name-code: "EAIC28017"
-  name: "Heading TOWS strategies Fix weaknesses by using opportunities"
+  name: "Heading TOWS strategies Fix weaknesses with opportunities"
   component:
     name-code: "EIC1004"
-    label: "Fix weaknesses by using opportunities"
+    label: "Fix weaknesses with opportunities"
 - name-code: "EAIC28018"
   name: "Field TOWS strategies Epic (the epic that carries it)"
   component:
@@ -10384,22 +10384,22 @@
     label: "Epic name (worked out)"
     text-bind: "EAIV27492"
 - name-code: "EAIC28020"
-  name: "Field TOWS strategies Fix weaknesses by using opportunities owner"
+  name: "Field TOWS strategies Fix weaknesses with opportunities owner"
   component:
     name-code: "EIC1009"
     label: "Owner"
     text-bind: "EAIV27493"
 - name-code: "EAIC28021"
-  name: "Button Save TOWS strategies Fix weaknesses by using opportunities"
+  name: "Button Save TOWS strategies Fix weaknesses with opportunities"
   component:
     name-code: "EIC1006"
-    label: "Save fix weaknesses by using opportunities"
+    label: "Save"
     on-click: "EALC27527"
 - name-code: "EAIC28022"
-  name: "Heading TOWS strategies Use strengths to avoid threats"
+  name: "Heading TOWS strategies Use strengths against threats"
   component:
     name-code: "EIC1004"
-    label: "Use strengths to avoid threats"
+    label: "Use strengths against threats"
 - name-code: "EAIC28023"
   name: "Field TOWS strategies Epic (the epic that carries it)"
   component:
@@ -10413,22 +10413,22 @@
     label: "Epic name (worked out)"
     text-bind: "EAIV27495"
 - name-code: "EAIC28025"
-  name: "Field TOWS strategies Use strengths to avoid threats owner"
+  name: "Field TOWS strategies Use strengths against threats owner"
   component:
     name-code: "EIC1009"
     label: "Owner"
     text-bind: "EAIV27496"
 - name-code: "EAIC28026"
-  name: "Button Save TOWS strategies Use strengths to avoid threats"
+  name: "Button Save TOWS strategies Use strengths against threats"
   component:
     name-code: "EIC1006"
-    label: "Save use strengths to avoid threats"
+    label: "Save"
     on-click: "EALC27528"
 - name-code: "EAIC28027"
-  name: "Heading TOWS strategies Reduce weaknesses and avoid threats"
+  name: "Heading TOWS strategies Reduce weaknesses and threats"
   component:
     name-code: "EIC1004"
-    label: "Reduce weaknesses and avoid threats"
+    label: "Reduce weaknesses and threats"
 - name-code: "EAIC28028"
   name: "Field TOWS strategies Epic (the epic that carries it)"
   component:
@@ -10442,16 +10442,16 @@
     label: "Epic name (worked out)"
     text-bind: "EAIV27498"
 - name-code: "EAIC28030"
-  name: "Field TOWS strategies Reduce weaknesses and avoid threats owner"
+  name: "Field TOWS strategies Reduce weaknesses and threats owner"
   component:
     name-code: "EIC1009"
     label: "Owner"
     text-bind: "EAIV27499"
 - name-code: "EAIC28031"
-  name: "Button Save TOWS strategies Reduce weaknesses and avoid threats"
+  name: "Button Save TOWS strategies Reduce weaknesses and threats"
   component:
     name-code: "EIC1006"
-    label: "Save reduce weaknesses and avoid threats"
+    label: "Save"
     on-click: "EALC27529"
 - name-code: "EAIC28032"
   name: "Button Reload TOWS strategies"
@@ -10517,7 +10517,7 @@
   name: TOWS so card
   component:
     name-code: EIC1042
-    title: Use strengths to seize opportunities
+    title: Use strengths for opportunities
     subtitle: EAIV76267
     pill: EAIV76268
     pill-tone: neutral
@@ -10533,7 +10533,7 @@
   name: TOWS wo card
   component:
     name-code: EIC1042
-    title: Fix weaknesses by using opportunities
+    title: Fix weaknesses with opportunities
     subtitle: EAIV76269
     pill: EAIV76270
     pill-tone: neutral
@@ -10549,7 +10549,7 @@
   name: TOWS st card
   component:
     name-code: EIC1042
-    title: Use strengths to avoid threats
+    title: Use strengths against threats
     subtitle: EAIV76271
     pill: EAIV76272
     pill-tone: neutral
@@ -10565,7 +10565,7 @@
   name: TOWS wt card
   component:
     name-code: EIC1042
-    title: Reduce weaknesses and avoid threats
+    title: Reduce weaknesses and threats
     subtitle: EAIV76273
     pill: EAIV76274
     pill-tone: neutral
@@ -11509,7 +11509,7 @@
     title-field: title
     subtitle-field: total
     trailing-text-field: paid
-    empty-message: "Nothing spent yet. Work done on your own machines is free. Paid work shows here with its receipts."
+    empty-message: "Nothing spent yet. Work on your own machines is metered and credited back. Paid work shows here with its receipts."
 
 - name-code: EAIC28144
   name: Cost Receipts
@@ -13991,7 +13991,7 @@
   name: "Works With Mail Status"
   component:
     name-code: EIC1020
-    text: "Status: Coming. Email invitations. The Mail app is not built yet."
+    text: "Status: Coming. Invitations sent from Portfolio through Mail. The Mail app is not built yet; invite from 50gramx.com for now."
     variant: body01
     color: on-surface-subtle
 
@@ -14035,7 +14035,7 @@
   name: "Works With Pay Status"
   component:
     name-code: EIC1020
-    text: "Status: Available. Budget and supplier spend from payment receipts. Typed until Pay is connected; no real money moves."
+    text: "Status: Available. You type budget spend for now. Supplier spend stays empty until Pay is connected. No real money moves."
     variant: body01
     color: on-surface-subtle
 
@@ -17571,7 +17571,7 @@
     name-code: EIC1031
     value: EAIV27607.eamvt28495.flow_efficiency
     label: Flow efficiency
-    caption: flow time spent in progress
+    caption: share of flow time spent in progress
     surface: card
 
 - name-code: EAIC76015
@@ -17637,12 +17637,12 @@
   name: Invite Someone Words
   component:
     name-code: EIC1020
-    text: 'Send the invitation from your company page on 50gramx.com. After they join and open Portfolio, they appear here. Then set their roles in Settings.'
+    text: 'An admin or manager opens your company on 50gramx.com and sends an email invitation. The link works for 72 hours. After they join and open Portfolio, they appear here. Then set their roles in Settings.'
     variant: body01
 
 - name-code: EAIC76323
   name: Invite On The Web Button
   component:
     name-code: EIC1008
-    label: Open company page
+    label: Open 50gramx.com
     on-click: EALC27071
