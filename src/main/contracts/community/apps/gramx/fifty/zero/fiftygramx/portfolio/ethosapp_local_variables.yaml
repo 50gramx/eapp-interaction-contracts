@@ -5254,7 +5254,8 @@
 - name-code: EAIV76004
   name: Board View
   type: ELVT1007
-  default: board
+  default:
+    value: board
 
 - name-code: EAIV76000
   name: Needs You Row Goes To
@@ -5300,7 +5301,8 @@
 - name-code: EAIV76017
   name: Reports Increment Words
   type: ELVT1007
-  default: All
+  default:
+    value: All
 
 - name-code: EAIV76018
   name: Reports Has Increments
