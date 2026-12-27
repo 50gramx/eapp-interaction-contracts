@@ -1408,6 +1408,10 @@
   name: "Product Vision Error"
   type: "ELVT1007"
   default: ""
+- name-code: EAIV76245
+  name: Product Vision Statement
+  type: ELVT1007
+  default: ''
 
 # Product Vision, written by hand (design 12 4.3).
 - name-code: EAIV76100

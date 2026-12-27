@@ -6223,6 +6223,31 @@
       values:
       - EAIV27235.eamvt27560.eamvt28099
       - ' personas'
+    - command: string-concat
+      target: EAIV76245
+      values:
+      - 'For '
+      - EAIV27235.eamvt27560.eamvt27540.eamvt27527
+      - '
+
+        who '
+      - EAIV27235.eamvt27560.eamvt27540.eamvt27528
+      - '
+
+        our product is '
+      - EAIV27235.eamvt27560.eamvt27540.eamvt27529
+      - '
+
+        that '
+      - EAIV27235.eamvt27560.eamvt27540.eamvt27530
+      - '
+
+        unlike '
+      - EAIV27235.eamvt27560.eamvt27540.eamvt27531
+      - '
+
+        we '
+      - EAIV27235.eamvt27560.eamvt27540.eamvt27532
 - name-code: "EALC27265"
   name: "Pick Product"
   context:
