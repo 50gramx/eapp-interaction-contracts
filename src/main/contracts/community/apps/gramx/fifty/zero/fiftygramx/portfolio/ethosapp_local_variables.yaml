@@ -5235,3 +5235,23 @@
   name: Hand Over Answer
   type: ELVT1021
   default: {}
+
+- name-code: EAIV76001
+  name: Board State
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76002
+  name: Board Count List
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV76003
+  name: Board Count
+  type: ELVT1006
+  default: 0
+
+- name-code: EAIV76004
+  name: Board View
+  type: ELVT1007
+  default: board

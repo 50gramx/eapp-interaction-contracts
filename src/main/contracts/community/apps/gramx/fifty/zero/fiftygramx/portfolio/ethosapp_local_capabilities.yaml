@@ -1458,6 +1458,9 @@
     - command: set
       target: EAIV27063
       value: {}
+    - command: set
+      target: EAIV76001
+      value: ""
     # The board's own sprint (EAIV31318): the sprint page last opened, else the one the board shows.
     # Empty, the operator answers with the company's current sprint. The item last opened is not sent:
     # after a story was opened the board asked for that story as a sprint and was refused.
@@ -1488,6 +1491,34 @@
       capability: EAMC27017
       request: EAIV27063
       assign-to: EAIV27064
+    # A board with no columns is a company with no sprint yet; columns with no rows, a sprint with no stories.
+    - command: if
+      condition: [EAIV27046, equals, ""]
+      then:
+      - command: set
+        target: EAIV76002
+        value: EAIV27064.eamvt27078
+      - command: list-length
+        source: EAIV76002
+        assign-to: EAIV76003
+      - command: if
+        condition: [EAIV76003, equals, 0]
+        then:
+        - command: set
+          target: EAIV76001
+          value: empty
+      - command: set
+        target: EAIV76002
+        value: EAIV27064.eamvt27077
+      - command: list-length
+        source: EAIV76002
+        assign-to: EAIV76003
+      - command: if
+        condition: [EAIV76003, equals, 0]
+        then:
+        - command: set
+          target: EAIV76001
+          value: no_sprint
     - command: if
       condition: [EAIV27064.eamvt27076, not-equals, ""]
       then:
@@ -21036,3 +21067,53 @@
       capability: EALC27574
     - command: close-page
       as: panel
+
+- name-code: EALC76005
+  name: Commit The Sprint On The Board
+  context:
+    steps:
+    - command: set
+      target: EAIV27516
+      value: EAIV27064.eamvt27076
+    - command: set
+      target: EAIV27517
+      value: sprint
+    - command: call
+      capability: EALC27541
+    - command: call
+      capability: EALC28910
+
+- name-code: EALC76006
+  name: Open Backlog To Plan A Sprint
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27040
+      title: Backlog
+
+- name-code: EALC76007
+  name: See The Board
+  context:
+    steps:
+    - command: set
+      target: EAIV76004
+      value: board
+
+- name-code: EALC76008
+  name: See The List
+  context:
+    steps:
+    - command: set
+      target: EAIV76004
+      value: list
+
+- name-code: EALC76009
+  name: Open A Story From The Sprint List
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: call
+      capability: EALC27010
+      with:
+        id: id

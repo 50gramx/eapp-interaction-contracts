@@ -15605,3 +15605,89 @@
     text: EAIV73276
     variant: body01
     color: negative
+
+- name-code: EAIC76002
+  name: Board Not Committed Notice
+  component:
+    name-code: EIC1033
+    kind: warning
+    title: This sprint is not committed yet.
+    body: No work starts until the sprint is committed.
+
+- name-code: EAIC76003
+  name: Board Commit Button
+  component:
+    name-code: EIC1006
+    label: Commit sprint
+    on-click: EALC76005
+
+- name-code: EAIC76004
+  name: Board No Sprint Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: No sprint yet
+    body: Plan the first sprint from the backlog.
+
+- name-code: EAIC76005
+  name: Board Plan A Sprint Button
+  component:
+    name-code: EIC1006
+    label: Plan a sprint
+    on-click: EALC76006
+
+- name-code: EAIC76006
+  name: Board No Stories Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: No stories yet
+    body: Write the first one, or tell Evo what the sprint is for and it will draft them.
+
+- name-code: EAIC76007
+  name: Board View Button
+  component:
+    name-code: EIC1008
+    label: Board
+    on-click: EALC76007
+    selected-source: EAIV76004
+    selected-value: board
+
+- name-code: EAIC76008
+  name: Board List View Button
+  component:
+    name-code: EIC1008
+    label: List
+    on-click: EALC76008
+    selected-source: EAIV76004
+    selected-value: list
+
+- name-code: EAIC76009
+  name: Board View Switch
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC76007
+    - EAIC76008
+
+- name-code: EAIC76010
+  name: Board Story List
+  component:
+    name-code: EIC1026
+    source: EAIV27064.eamvt27078
+    title-field: title
+    subtitle-field: status
+    caption-field: key
+    trailing-text-field: owner_name
+    value-labels:
+      planned: "Planned"
+      committed: "Committed"
+      in_progress: "In progress"
+      in_review: "In review"
+      blocked: "Blocked"
+      failed: "Failed"
+      done: "Done"
+      cancelled: "Cancelled"
+    on-item-tap: EALC76009
+    empty-message: No stories in this sprint yet.

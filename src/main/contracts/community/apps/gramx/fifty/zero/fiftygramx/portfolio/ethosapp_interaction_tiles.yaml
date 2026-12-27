@@ -494,6 +494,9 @@
 - name-code: EAIT29101
   name: New Story On Board
   about: Write a story into this sprint
+  conditions:
+  - name-code: EAIV76001
+    not: no_sprint
   composition:
     name-code: EIC1005
     children-components:
@@ -514,6 +517,9 @@
 - name-code: EAIT27050
   name: Board
   about: The sprint's stories by status
+  conditions:
+  - name-code: EAIV76004
+    not: list
   composition:
     name-code: EIC1005
     children-components:
@@ -530,7 +536,6 @@
     - EAIC28999
     - EAIC27137
     - EAIC27138
-    - EAIC27065
 
 - name-code: EAIT27032
   name: Proposals
@@ -3728,3 +3733,59 @@
     - EAIC73425
     - EAIC73426
     - EAIC73427
+
+- name-code: EAIT76005
+  name: Sprint Not Committed
+  about: "The sprint on the board is not committed: no work starts yet"
+  conditions:
+  - name-code: EAIV27064.eamvt31144
+    value: planned
+  - name-code: EAIV76001
+    value: ""
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76002
+    - EAIC76003
+
+- name-code: EAIT76006
+  name: No Sprint Yet
+  about: "The company has no sprint: plan one from the backlog"
+  conditions:
+  - name-code: EAIV76001
+    value: no_sprint
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76004
+    - EAIC76005
+
+- name-code: EAIT76007
+  name: Sprint Without Stories
+  about: "The sprint has no stories yet"
+  conditions:
+  - name-code: EAIV76001
+    value: empty
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76006
+
+- name-code: EAIT76008
+  name: Board Or List
+  about: "See the sprint as columns or as a list"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76009
+
+- name-code: EAIT76009
+  name: Sprint List
+  about: "The sprint's stories as a list"
+  conditions:
+  - name-code: EAIV76004
+    value: list
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76010
