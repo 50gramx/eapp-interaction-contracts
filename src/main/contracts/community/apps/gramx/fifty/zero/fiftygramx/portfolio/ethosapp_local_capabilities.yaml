@@ -11679,6 +11679,15 @@
       - command: "set"
         target: "EAIV27046"
         value: ""
+      - command: set
+        target: EAIV76019
+        value: ""
+      - command: if
+        condition: ["EAIV27050.name", "not-equals", ""]
+        then:
+          - command: string-concat
+            target: EAIV76019
+            values: ["Will be recorded as ", EAIV27050.name]
       # What was decided is no longer selected.
       - command: "set"
         target: "EAIV27516"
@@ -21349,3 +21358,11 @@
       value: title
     - command: call
       capability: EALC27631
+
+- name-code: EALC76014
+  name: Open Approvals From Notifications
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27042
+      title: Approvals

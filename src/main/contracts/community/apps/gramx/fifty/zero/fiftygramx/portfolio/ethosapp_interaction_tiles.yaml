@@ -2012,6 +2012,7 @@
     name-code: "EIC1005"
     children-components:
     - EAIC73336
+    - EAIC76020
     - "EAIC73022"
     - "EAIC28049"
     - "EAIC28050"
