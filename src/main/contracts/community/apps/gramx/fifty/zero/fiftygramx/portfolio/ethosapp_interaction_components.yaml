@@ -15710,3 +15710,14 @@
     - label: Add a story
       on-click: EALC76003
     empty-message: "No sprint is planned next. A running sprint is on the Sprint board."
+
+- name-code: EAIC76011
+  name: My Work Other Tab List
+  component:
+    name-code: EIC1026
+    source: EAIV27068.eamvt27004
+    title-field: title
+    subtitle-field: key_state
+    trailing-text-field: sprint_title
+    on-item-tap: EALC27010
+    empty-message: Nothing here yet

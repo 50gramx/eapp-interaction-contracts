@@ -558,12 +558,10 @@
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC29108
     - EAIC27150
     - EAIC73270
     - EAIC73215
     - EAIC27152
-    - EAIC27151
 
 # Release 2 screens: tiles.
 
@@ -3789,3 +3787,34 @@
     name-code: EIC1005
     children-components:
     - EAIC76010
+
+- name-code: EAIT76010
+  name: My Work Assigned
+  about: "What you own, open first"
+  conditions:
+  - name-code: EAIV27050.signed_in
+    value: true
+  - name-code: EAIV73200
+    not: reviewing
+  - name-code: EAIV73200
+    not: mentioned
+  - name-code: EAIV73200
+    not: created
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27151
+    - EAIC29108
+
+- name-code: EAIT76011
+  name: My Work Other Tabs
+  about: "What you review, were mentioned in or created"
+  conditions:
+  - name-code: EAIV27050.signed_in
+    value: true
+  - name-code: EAIV73200
+    not: assigned
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76011
