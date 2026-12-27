@@ -1701,6 +1701,40 @@
   type: "ELVT1021"
   modelled: true
   default: {}
+
+# Journey map lanes, arranged by hand (design 12 4.3).
+- name-code: EAIV76227
+  name: Journey Heading
+  type: ELVT1007
+  default: ''
+- name-code: EAIV76228
+  name: Journey Lane Cards
+  type: ELVT1018
+  default: []
+- name-code: EAIV76229
+  name: Journey Lane Card Actions
+  type: ELVT1018
+  default: []
+- name-code: EAIV76230
+  name: Journey Lane Card Where
+  type: ELVT1018
+  default: []
+- name-code: EAIV76231
+  name: Journey Lane Card Thoughts
+  type: ELVT1018
+  default: []
+- name-code: EAIV76232
+  name: Journey Lane Card Feelings
+  type: ELVT1018
+  default: []
+- name-code: EAIV76233
+  name: Journey Lane Card Pains
+  type: ELVT1018
+  default: []
+- name-code: EAIV76234
+  name: Journey Lane Card Opportunities
+  type: ELVT1018
+  default: []
 - name-code: "EAIV27285"
   name: "Journey map Error"
   type: "ELVT1007"

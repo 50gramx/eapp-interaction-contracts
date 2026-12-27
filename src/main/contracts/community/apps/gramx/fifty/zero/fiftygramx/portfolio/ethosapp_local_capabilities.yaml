@@ -7319,36 +7319,74 @@
         then:
           - command: call
             capability: EALC27319
-- name-code: "EALC27319"
-  name: "Load Journey map"
+- name-code: EALC27319
+  name: Load Journey map
   context:
     steps:
-      - command: "set"
-        target: "EAIV27282"
-        value: {}
-      - command: "set-map-value"
-        target-map: "EAIV27282"
-        key: "eamvt27645"
-        value: "EAIV27288"
-      - command: "set-map-value"
-        target-map: "EAIV27282"
-        key: "eamvt27646"
-        value: "EAIV27050.uid"
-      - command: "mesh-invoke"
-        error-to: "EAIV27285"
-        on-error:
-          - command: "notify"
-            text: "EAIV27285"
-          - command: "return"
-        capability: "EAMC27081"
-        request: "EAIV27282"
-        assign-to: "EAIV27284"
-      - command: "set"
-        target: "EAIV27285"
-        value: "EAIV27284.eamvt27655"
-      - command: "set"
-        target: "EAIV27293"
-        value: "EAIV27284.eamvt27654.eamvt27643"
+    - command: set
+      target: EAIV27282
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27282
+      key: eamvt27645
+      value: EAIV27288
+    - command: set-map-value
+      target-map: EAIV27282
+      key: eamvt27646
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV27285
+      on-error:
+      - command: notify
+        text: EAIV27285
+      - command: return
+      capability: EAMC27081
+      request: EAIV27282
+      assign-to: EAIV27284
+    - command: set
+      target: EAIV27285
+      value: EAIV27284.eamvt27655
+    - command: set
+      target: EAIV27293
+      value: EAIV27284.eamvt27654.eamvt27643
+    - command: string-concat
+      target: EAIV76227
+      values:
+      - 'Journey of '
+      - EAIV27284.eamvt27654.eamvt27642
+    - command: set
+      target: EAIV76228
+      value: EAIV27284.eamvt27654.eamvt72089
+    - command: list-filter
+      source: EAIV76228
+      by-field: id
+      equals: actions
+      assign-to: EAIV76229
+    - command: list-filter
+      source: EAIV76228
+      by-field: id
+      equals: touchpoints
+      assign-to: EAIV76230
+    - command: list-filter
+      source: EAIV76228
+      by-field: id
+      equals: thoughts
+      assign-to: EAIV76231
+    - command: list-filter
+      source: EAIV76228
+      by-field: id
+      equals: feelings
+      assign-to: EAIV76232
+    - command: list-filter
+      source: EAIV76228
+      by-field: id
+      equals: pains
+      assign-to: EAIV76233
+    - command: list-filter
+      source: EAIV76228
+      by-field: id
+      equals: opportunities
+      assign-to: EAIV76234
 - name-code: "EALC27320"
   name: "Pick Persona"
   context:

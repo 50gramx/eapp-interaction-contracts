@@ -5995,6 +5995,104 @@
   component:
     name-code: EIC1004
     label: Personas
+
+# Journey map lanes, arranged by hand (design 12 4.3).
+- name-code: EAIC76273
+  name: Journey Lane card Actions
+  component:
+    name-code: EIC1026
+    source: EAIV76229
+    title-field: title
+    subtitle-field: said
+    item-type: card
+    eyebrow-until: ' · '
+    hide-empty: true
+    item-actions:
+    - label: Edit
+      on-click: EALC73283
+- name-code: EAIC76274
+  name: Journey Lane card Where
+  component:
+    name-code: EIC1026
+    source: EAIV76230
+    title-field: title
+    subtitle-field: said
+    item-type: card
+    eyebrow-until: ' · '
+    hide-empty: true
+    item-actions:
+    - label: Edit
+      on-click: EALC73283
+- name-code: EAIC76275
+  name: Journey Lane card Thoughts
+  component:
+    name-code: EIC1026
+    source: EAIV76231
+    title-field: title
+    subtitle-field: said
+    item-type: card
+    eyebrow-until: ' · '
+    hide-empty: true
+    item-actions:
+    - label: Edit
+      on-click: EALC73283
+- name-code: EAIC76276
+  name: Journey Lane card Feelings
+  component:
+    name-code: EIC1026
+    source: EAIV76232
+    title-field: title
+    subtitle-field: said
+    item-type: card
+    eyebrow-until: ' · '
+    hide-empty: true
+    item-actions:
+    - label: Edit
+      on-click: EALC73283
+- name-code: EAIC76277
+  name: Journey Lane card Pains
+  component:
+    name-code: EIC1026
+    source: EAIV76233
+    title-field: title
+    subtitle-field: said
+    item-type: card
+    eyebrow-until: ' · '
+    hide-empty: true
+    item-actions:
+    - label: Edit
+      on-click: EALC73283
+- name-code: EAIC76278
+  name: Journey Lane card Opportunities
+  component:
+    name-code: EIC1026
+    source: EAIV76234
+    title-field: title
+    subtitle-field: said
+    item-type: card
+    eyebrow-until: ' · '
+    hide-empty: true
+    item-actions:
+    - label: Edit
+      on-click: EALC73283
+- name-code: EAIC76279
+  name: Journey Lane grid
+  component:
+    name-code: EIC1012
+    cell-min: 900
+    children-components:
+    - EAIC76273
+    - EAIC76274
+    - EAIC76275
+    - EAIC76276
+    - EAIC76277
+    - EAIC76278
+- name-code: EAIC76280
+  name: Journey heading of one persona
+  component:
+    name-code: EIC1020
+    text: EAIV76227
+    variant: heading03
 - name-code: EAIC73380
   name: Evidence behind the journey map part
   component:
