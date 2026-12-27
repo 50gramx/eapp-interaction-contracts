@@ -13749,16 +13749,52 @@
     - command: "set"
       target: "EAIV27046"
       value: ""
+    - command: call
+      capability: EALC76010
+    # With one increment it is shown; with more, the person picks. None is guessed.
+    - command: if
+      condition: [EAIV76013, equals, ""]
+      then:
+      - command: set
+        target: EAIV76012
+        value: EAIV76011.eamvt27004
+      - command: list-length
+        source: EAIV76012
+        assign-to: EAIV76015
+      - command: if
+        condition: [EAIV76015, equals, 1]
+        then:
+        - command: list-get
+          source: EAIV76012
+          index: 0
+          assign-to: EAIV76014
+        - command: set
+          target: EAIV76013
+          value: EAIV76014.id
+    - command: set
+      target: EAIV27582
+      value: {}
+    - command: if
+      condition: [EAIV76013, equals, ""]
+      then:
+      - command: return
+    # Objectives and the vote read the increment from here.
+    - command: set
+      target: EAIV27010
+      value: EAIV76013
     - command: set
       target: EAIV27581
       value: {}
     - command: set-map-value
       target-map: EAIV27581
       key: EAMVT28447
-      value: EAIV27010
+      value: EAIV76013
     - command: mesh-invoke
       error-to: EAIV27583
       on-error:
+        - command: set
+          target: EAIV76013
+          value: ""
         - command: notify
           text: EAIV27583
         - command: return
@@ -13988,6 +14024,9 @@
   name: Open PI Board
   context:
     steps:
+    - command: set
+      target: EAIV76013
+      value: EAIV27010
     - command: open-page
       page: EAIP27054
       title: PI board
@@ -21226,3 +21265,37 @@
       capability: EALC27010
       with:
         id: id
+
+- name-code: EALC76010
+  name: Load The Increments
+  context:
+    steps:
+    - command: set
+      target: EAIV76010
+      value: {}
+    - command: set-map-value
+      target-map: EAIV76010
+      key: EAMVT27001
+      value: pi
+    - command: mesh-invoke
+      error-to: EAIV27046
+      continues: true
+      on-error:
+      - command: set
+        target: EAIV76011
+        value: {}
+      capability: EAMC27001
+      request: EAIV76010
+      assign-to: EAIV76011
+
+- name-code: EALC76011
+  name: Show The Picked Increment
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV76013
+      value: id
+    - command: call
+      capability: EALC27606

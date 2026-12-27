@@ -1080,6 +1080,7 @@
   composition:
     name-code: EIC1005
     children-components:
+    - EAIT76012
     - EAIT27142
 
 - name-code: EAIP27055

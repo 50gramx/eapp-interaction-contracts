@@ -15728,3 +15728,24 @@
     name-code: EIC1008
     label: Open the sprint
     on-click: EALC76000
+
+- name-code: EAIC76012
+  name: PI Increment Choice
+  component:
+    name-code: EIC1026
+    source: EAIV76011.eamvt27004
+    title-field: title
+    on-item-tap: EALC76011
+    empty-message: No increment yet.
+
+- name-code: EAIC76013
+  name: PI Teams Table
+  component:
+    name-code: EIC1032
+    source: EAIV27582.eamvt28460
+    columns: [Team, Stories, Points]
+    fields: [team, stories, points]
+    column-types: [text, number, number]
+    value-labels:
+      unowned: Nobody owns this yet
+    empty-message: No stories in this increment yet.

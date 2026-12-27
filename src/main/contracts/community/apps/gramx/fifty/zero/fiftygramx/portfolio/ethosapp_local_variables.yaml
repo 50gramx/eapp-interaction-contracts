@@ -5260,3 +5260,34 @@
   name: Needs You Row Goes To
   type: ELVT1007
   default: ''
+
+- name-code: EAIV76010
+  name: PI List Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV76011
+  name: PI List Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV76012
+  name: PI List Rows
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV76013
+  name: Increment Shown
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76014
+  name: First Increment
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV76015
+  name: PI Count
+  type: ELVT1006
+  default: 0

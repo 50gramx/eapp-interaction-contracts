@@ -2415,6 +2415,9 @@
 # Release 28, PI planning: tiles for the PI board, the objectives and vote, and the PI actions.
 - name-code: EAIT27142
   name: PI Board
+  conditions:
+  - name-code: EAIV76013
+    not: ""
   composition:
     name-code: EIC1005
     children-components:
@@ -2424,7 +2427,7 @@
     - EAIC28201
     - EAIC28202
     - EAIC28203
-    - EAIC28204
+    - EAIC76013
     - EAIC28205
     - EAIC28206
 
@@ -3888,3 +3891,11 @@
     name-code: EIC1005
     children-components:
     - EAIC76000
+
+- name-code: EAIT76012
+  name: Increment Choice
+  about: "Which increment the board shows"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76012
