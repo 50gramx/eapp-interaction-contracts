@@ -139,7 +139,12 @@
     - EAIT27760
     - EAIT27761
     - EAIT29120
+    - EAIT76006
+    - EAIT76005
+    - EAIT76007
+    - EAIT76008
     - EAIT27050
+    - EAIT76009
     - EAIT29101
     - EAIT27051
     - EAIT31100
@@ -161,6 +166,8 @@
     - EAIT27170
     - EAIT27060
     - EAIT27052
+    - EAIT76010
+    - EAIT76011
     - EAIT29103
 
 # Release 2 screens: pages.
@@ -893,7 +900,6 @@
     name-code: "EIC1005"
     children-components:
     - "EAIT27119"
-    - EAIT73146
     - EAIT73147
     - "EAIT29104"
 
@@ -952,13 +958,17 @@
     # role sections, the sprint and the rest (22-23 Dec).
     - "EAIT27166"
     - "EAIT27123"
+    - EAIT76004
     - "EAIT27160"
     - "EAIT27200"
     - "EAIT27124"
     - "EAIT27125"
-    - "EAIT27129"
     - "EAIT31204"
-    - "EAIT31205"
+    # One tile per role: a role sees its own lists, not nine empty headings.
+    - EAIT76000
+    - EAIT76001
+    - EAIT76002
+    - EAIT76003
 
 # Release 24, getting in: company spaces, first run and invitations on one page.
 - name-code: "EAIP27045"
@@ -1070,6 +1080,7 @@
   composition:
     name-code: EIC1005
     children-components:
+    - EAIT76012
     - EAIT27142
 
 - name-code: EAIP27055
@@ -1121,6 +1132,7 @@
     name-code: EIC1005
     children-components:
     - EAIT31206
+    - EAIT76013
     - EAIT27148
     - EAIT73099
     - EAIT73100

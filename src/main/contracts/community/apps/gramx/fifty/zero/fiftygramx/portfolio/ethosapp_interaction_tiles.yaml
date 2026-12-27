@@ -494,6 +494,9 @@
 - name-code: EAIT29101
   name: New Story On Board
   about: Write a story into this sprint
+  conditions:
+  - name-code: EAIV76001
+    not: no_sprint
   composition:
     name-code: EIC1005
     children-components:
@@ -514,6 +517,9 @@
 - name-code: EAIT27050
   name: Board
   about: The sprint's stories by status
+  conditions:
+  - name-code: EAIV76004
+    not: list
   composition:
     name-code: EIC1005
     children-components:
@@ -530,7 +536,6 @@
     - EAIC28999
     - EAIC27137
     - EAIC27138
-    - EAIC27065
 
 - name-code: EAIT27032
   name: Proposals
@@ -553,12 +558,10 @@
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC29108
     - EAIC27150
     - EAIC73270
     - EAIC73215
     - EAIC27152
-    - EAIC27151
 
 # Release 2 screens: tiles.
 
@@ -1945,7 +1948,7 @@
     name-code: EIC1005
     children-components:
     - EAIC28033
-    - EAIC28034
+    - EAIC76001
     - EAIC28035
     - EAIC28036
     - EAIC31318
@@ -2009,6 +2012,7 @@
     name-code: "EIC1005"
     children-components:
     - EAIC73336
+    - EAIC76020
     - "EAIC73022"
     - "EAIC28049"
     - "EAIC28050"
@@ -2412,6 +2416,9 @@
 # Release 28, PI planning: tiles for the PI board, the objectives and vote, and the PI actions.
 - name-code: EAIT27142
   name: PI Board
+  conditions:
+  - name-code: EAIV76013
+    not: ""
   composition:
     name-code: EIC1005
     children-components:
@@ -2421,7 +2428,7 @@
     - EAIC28201
     - EAIC28202
     - EAIC28203
-    - EAIC28204
+    - EAIC76013
     - EAIC28205
     - EAIC28206
 
@@ -3728,3 +3735,182 @@
     - EAIC73425
     - EAIC73426
     - EAIC73427
+
+- name-code: EAIT76005
+  name: Sprint Not Committed
+  about: "The sprint on the board is not committed: no work starts yet"
+  conditions:
+  - name-code: EAIV27064.eamvt31144
+    value: planned
+  - name-code: EAIV76001
+    value: ""
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76002
+    - EAIC76003
+
+- name-code: EAIT76006
+  name: No Sprint Yet
+  about: "The company has no sprint: plan one from the backlog"
+  conditions:
+  - name-code: EAIV76001
+    value: no_sprint
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76004
+    - EAIC76005
+
+- name-code: EAIT76007
+  name: Sprint Without Stories
+  about: "The sprint has no stories yet"
+  conditions:
+  - name-code: EAIV76001
+    value: empty
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76006
+
+- name-code: EAIT76008
+  name: Board Or List
+  about: "See the sprint as columns or as a list"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76009
+
+- name-code: EAIT76009
+  name: Sprint List
+  about: "The sprint's stories as a list"
+  conditions:
+  - name-code: EAIV76004
+    value: list
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76010
+
+- name-code: EAIT76010
+  name: My Work Assigned
+  about: "What you own, open first"
+  conditions:
+  - name-code: EAIV27050.signed_in
+    value: true
+  - name-code: EAIV73200
+    not: reviewing
+  - name-code: EAIV73200
+    not: mentioned
+  - name-code: EAIV73200
+    not: created
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC27151
+    - EAIC29108
+
+- name-code: EAIT76011
+  name: My Work Other Tabs
+  about: "What you review, were mentioned in or created"
+  conditions:
+  - name-code: EAIV27050.signed_in
+    value: true
+  - name-code: EAIV73200
+    not: assigned
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76011
+
+- name-code: EAIT76000
+  name: Home For Release Train Engineer
+  about: "Agents working now, for the release train engineer"
+  conditions:
+  - name-code: EAIV27529.eamvt28250
+    value: rte
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28926
+    - EAIC28927
+
+- name-code: EAIT76001
+  name: Home For Product Manager
+  about: "Roadmap changes, acceptance and feedback, for a product manager"
+  conditions:
+  - name-code: EAIV27529.eamvt28250
+    value: pm
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28929
+    - EAIC28930
+    - EAIC28938
+    - EAIC28939
+    - EAIC28947
+    - EAIC28948
+
+- name-code: EAIT76002
+  name: Home For Portfolio Manager
+  about: "Epics for go or no-go, spend and themes off track, for the portfolio manager"
+  conditions:
+  - name-code: EAIV27529.eamvt28250
+    value: lpm
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28935
+    - EAIC28936
+    - EAIC28950
+    - EAIC28951
+    - EAIC28952
+    - EAIC28932
+    - EAIC28933
+
+- name-code: EAIT76003
+  name: Home For Architect
+  about: "Decisions proposed and runway behind features, for an architect"
+  conditions:
+  - name-code: EAIV27529.eamvt28250
+    value: architect
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28941
+    - EAIC28942
+    - EAIC28944
+    - EAIC28945
+
+- name-code: EAIT76004
+  name: Home All Clear
+  about: "Nothing needs you: go on to the sprint"
+  conditions:
+  - name-code: EAIV27529.eamvt28238
+    value: "0"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76000
+
+- name-code: EAIT76012
+  name: Increment Choice
+  about: "Which increment the board shows"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76012
+
+- name-code: EAIT76013
+  name: Reports Increment Filter
+  about: "The increment the reports are for"
+  conditions:
+  - name-code: EAIV76018
+    value: "yes"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76015
+    - EAIC76016
+    - EAIC76017
+    - EAIC76018

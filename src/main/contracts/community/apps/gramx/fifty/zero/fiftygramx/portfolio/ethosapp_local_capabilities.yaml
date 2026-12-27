@@ -1458,6 +1458,9 @@
     - command: set
       target: EAIV27063
       value: {}
+    - command: set
+      target: EAIV76001
+      value: ""
     # The board's own sprint (EAIV31318): the sprint page last opened, else the one the board shows.
     # Empty, the operator answers with the company's current sprint. The item last opened is not sent:
     # after a story was opened the board asked for that story as a sprint and was refused.
@@ -1488,6 +1491,34 @@
       capability: EAMC27017
       request: EAIV27063
       assign-to: EAIV27064
+    # A board with no columns is a company with no sprint yet; columns with no rows, a sprint with no stories.
+    - command: if
+      condition: [EAIV27046, equals, ""]
+      then:
+      - command: set
+        target: EAIV76002
+        value: EAIV27064.eamvt27078
+      - command: list-length
+        source: EAIV76002
+        assign-to: EAIV76003
+      - command: if
+        condition: [EAIV76003, equals, 0]
+        then:
+        - command: set
+          target: EAIV76001
+          value: empty
+      - command: set
+        target: EAIV76002
+        value: EAIV27064.eamvt27077
+      - command: list-length
+        source: EAIV76002
+        assign-to: EAIV76003
+      - command: if
+        condition: [EAIV76003, equals, 0]
+        then:
+        - command: set
+          target: EAIV76001
+          value: no_sprint
     - command: if
       condition: [EAIV27064.eamvt27076, not-equals, ""]
       then:
@@ -11648,6 +11679,15 @@
       - command: "set"
         target: "EAIV27046"
         value: ""
+      - command: set
+        target: EAIV76019
+        value: ""
+      - command: if
+        condition: ["EAIV27050.name", "not-equals", ""]
+        then:
+          - command: string-concat
+            target: EAIV76019
+            values: ["Will be recorded as ", EAIV27050.name]
       # What was decided is no longer selected.
       - command: "set"
         target: "EAIV27516"
@@ -13718,16 +13758,52 @@
     - command: "set"
       target: "EAIV27046"
       value: ""
+    - command: call
+      capability: EALC76010
+    # With one increment it is shown; with more, the person picks. None is guessed.
+    - command: if
+      condition: [EAIV76013, equals, ""]
+      then:
+      - command: set
+        target: EAIV76012
+        value: EAIV76011.eamvt27004
+      - command: list-length
+        source: EAIV76012
+        assign-to: EAIV76015
+      - command: if
+        condition: [EAIV76015, equals, 1]
+        then:
+        - command: list-get
+          source: EAIV76012
+          index: 0
+          assign-to: EAIV76014
+        - command: set
+          target: EAIV76013
+          value: EAIV76014.id
+    - command: set
+      target: EAIV27582
+      value: {}
+    - command: if
+      condition: [EAIV76013, equals, ""]
+      then:
+      - command: return
+    # Objectives and the vote read the increment from here.
+    - command: set
+      target: EAIV27010
+      value: EAIV76013
     - command: set
       target: EAIV27581
       value: {}
     - command: set-map-value
       target-map: EAIV27581
       key: EAMVT28447
-      value: EAIV27010
+      value: EAIV76013
     - command: mesh-invoke
       error-to: EAIV27583
       on-error:
+        - command: set
+          target: EAIV76013
+          value: ""
         - command: notify
           text: EAIV27583
         - command: return
@@ -13957,6 +14033,9 @@
   name: Open PI Board
   context:
     steps:
+    - command: set
+      target: EAIV76013
+      value: EAIV27010
     - command: open-page
       page: EAIP27054
       title: PI board
@@ -14317,6 +14396,27 @@
       target-map: EAIV27606
       key: EAMVT28746
       value: EAIV28881
+    - command: set-map-value
+      target-map: EAIV27606
+      key: EAMVT28493
+      value: EAIV76016
+    - command: call
+      capability: EALC76010
+    - command: set
+      target: EAIV76012
+      value: EAIV76011.eamvt27004
+    - command: list-length
+      source: EAIV76012
+      assign-to: EAIV76015
+    - command: set
+      target: EAIV76018
+      value: ""
+    - command: if
+      condition: [EAIV76015, greater-than, 0]
+      then:
+      - command: set
+        target: EAIV76018
+        value: "yes"
     - command: mesh-invoke
       error-to: EAIV27608
       on-error:
@@ -21036,3 +21136,233 @@
       capability: EALC27574
     - command: close-page
       as: panel
+
+- name-code: EALC76005
+  name: Commit The Sprint On The Board
+  context:
+    steps:
+    - command: set
+      target: EAIV27516
+      value: EAIV27064.eamvt27076
+    - command: set
+      target: EAIV27517
+      value: sprint
+    - command: call
+      capability: EALC27541
+    - command: call
+      capability: EALC28910
+
+- name-code: EALC76006
+  name: Open Backlog To Plan A Sprint
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27040
+      title: Backlog
+
+- name-code: EALC76007
+  name: See The Board
+  context:
+    steps:
+    - command: set
+      target: EAIV76004
+      value: board
+
+- name-code: EALC76008
+  name: See The List
+  context:
+    steps:
+    - command: set
+      target: EAIV76004
+      value: list
+
+- name-code: EALC76009
+  name: Open A Story From The Sprint List
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: call
+      capability: EALC27010
+      with:
+        id: id
+
+- name-code: EALC76002
+  name: Commit The Sprint On Its Card
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27516
+      value: id
+    - command: set
+      target: EAIV27517
+      value: sprint
+    - command: call
+      capability: EALC27541
+
+- name-code: EALC76003
+  name: Add A Story To The Sprint On Its Card
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27516
+      value: id
+    - command: set
+      target: EAIV27517
+      value: sprint
+    - command: call
+      capability: EALC31319
+
+- name-code: EALC76004
+  name: Move The Backlog Row To The Top
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV27525
+      value: {}
+    - command: set-map-value
+      target-map: EAIV27525
+      key: eamvt28187
+      value: id
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        text: EAIV27046
+      - command: return
+      capability: EAMC27141
+      request: EAIV27525
+      assign-to: EAIV27526
+    - command: notify
+      text: "This story is now first in the backlog."
+    - command: call
+      capability: EALC27530
+
+- name-code: EALC76000
+  name: Open Sprint Board From Home
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27006
+      title: Sprint board
+
+# A row of Needs you: a gate opens Approvals, where it is decided; anything else opens the item.
+- name-code: EALC76001
+  name: Open Needs You Row
+  context:
+    expects:
+    - id: ELVT1007
+    - kind: ELVT1007
+    steps:
+    - command: set
+      target: EAIV76000
+      value: kind
+    - command: if
+      condition: [EAIV76000, equals, sprint_commit]
+      then:
+      - command: open-page
+        page: EAIP27042
+        title: Approvals
+      - command: return
+    - command: if
+      condition: [EAIV76000, equals, epic_decision]
+      then:
+      - command: open-page
+        page: EAIP27042
+        title: Approvals
+      - command: return
+    - command: if
+      condition: [EAIV76000, equals, release_decision]
+      then:
+      - command: open-page
+        page: EAIP27042
+        title: Approvals
+      - command: return
+    - command: if
+      condition: [EAIV76000, equals, document_approval]
+      then:
+      - command: open-page
+        page: EAIP27042
+        title: Approvals
+      - command: return
+    - command: call
+      capability: EALC27010
+      with:
+        id: id
+
+- name-code: EALC76010
+  name: Load The Increments
+  context:
+    steps:
+    - command: set
+      target: EAIV76010
+      value: {}
+    - command: set-map-value
+      target-map: EAIV76010
+      key: EAMVT27001
+      value: pi
+    - command: mesh-invoke
+      error-to: EAIV27046
+      continues: true
+      on-error:
+      - command: set
+        target: EAIV76011
+        value: {}
+      capability: EAMC27001
+      request: EAIV76010
+      assign-to: EAIV76011
+
+- name-code: EALC76011
+  name: Show The Picked Increment
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV76013
+      value: id
+    - command: call
+      capability: EALC27606
+
+- name-code: EALC76012
+  name: Reports For All Increments
+  context:
+    steps:
+    - command: set
+      target: EAIV76016
+      value: ""
+    - command: set
+      target: EAIV76017
+      value: All
+    - command: call
+      capability: EALC27631
+
+- name-code: EALC76013
+  name: Reports For One Increment
+  context:
+    expects:
+    - id: ELVT1007
+    - title: ELVT1007
+    steps:
+    - command: set
+      target: EAIV76016
+      value: id
+    - command: set
+      target: EAIV76017
+      value: title
+    - command: call
+      capability: EALC27631
+
+- name-code: EALC76014
+  name: Open Approvals From Notifications
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27042
+      title: Approvals

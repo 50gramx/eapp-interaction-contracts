@@ -1511,6 +1511,7 @@
     children-components:
     - EAIC27220
     - EAIC27221
+    - EAIC76019
 
 - name-code: EAIC27222
   name: Inbox List
@@ -1519,6 +1520,18 @@
     source: EAIV27113.eamvt27162
     title-field: title
     subtitle-field: level
+    value-labels:
+      theme: "Theme"
+      portfolio: "Portfolio"
+      solution: "Solution"
+      product: "Product"
+      epic: "Epic"
+      pi: "Increment"
+      sprint: "Sprint"
+      story: "Story"
+      release: "Release"
+      ceremony: "Ceremony"
+      decision: "Decision"
     on-item-tap: EALC73099
     empty-message: 'You are all caught up. New mentions, agent results and approvals show here.'
 
@@ -8792,6 +8805,8 @@
     caption-field: "detail"
     trailing-text-field: "priority_label"
     on-item-tap: "EALC27538"
+    trailing-action-label: Move to top
+    on-trailing-tap: EALC76004
     empty-message: "No story is waiting for a sprint. Stories already in one are on the Sprint board. Add a story, or let Evo draft some from a goal."
 - name-code: "EAIC28036"
   name: "Backlog Error"
@@ -9136,7 +9151,7 @@
     source: "EAIV27529.eamvt28237"
     title-field: "title"
     subtitle-field: "detail"
-    on-item-tap: "EALC27010"
+    on-item-tap: "EALC76001"
     empty-message: "All clear: nothing needs you."
 - name-code: "EAIC28071"
   name: "Home Error"
@@ -15322,6 +15337,7 @@
     children-components:
     - EAIC28260
     - EAIC73342
+    - EAIC76014
     - EAIC28261
     - EAIC28262
 
@@ -15605,3 +15621,198 @@
     text: EAIV73276
     variant: body01
     color: negative
+
+- name-code: EAIC76002
+  name: Board Not Committed Notice
+  component:
+    name-code: EIC1033
+    kind: warning
+    title: This sprint is not committed yet.
+    body: No work starts until the sprint is committed.
+
+- name-code: EAIC76003
+  name: Board Commit Button
+  component:
+    name-code: EIC1006
+    label: Commit sprint
+    on-click: EALC76005
+
+- name-code: EAIC76004
+  name: Board No Sprint Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: No sprint yet
+    body: Plan the first sprint from the backlog.
+
+- name-code: EAIC76005
+  name: Board Plan A Sprint Button
+  component:
+    name-code: EIC1006
+    label: Plan a sprint
+    on-click: EALC76006
+
+- name-code: EAIC76006
+  name: Board No Stories Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: No stories yet
+    body: Write the first one, or tell Evo what the sprint is for and it will draft them.
+
+- name-code: EAIC76007
+  name: Board View Button
+  component:
+    name-code: EIC1008
+    label: Board
+    on-click: EALC76007
+    selected-source: EAIV76004
+    selected-value: board
+
+- name-code: EAIC76008
+  name: Board List View Button
+  component:
+    name-code: EIC1008
+    label: List
+    on-click: EALC76008
+    selected-source: EAIV76004
+    selected-value: list
+
+- name-code: EAIC76009
+  name: Board View Switch
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC76007
+    - EAIC76008
+
+- name-code: EAIC76010
+  name: Board Story List
+  component:
+    name-code: EIC1026
+    source: EAIV27064.eamvt27078
+    title-field: title
+    subtitle-field: status
+    caption-field: key
+    trailing-text-field: owner_name
+    value-labels:
+      planned: "Planned"
+      committed: "Committed"
+      in_progress: "In progress"
+      in_review: "In review"
+      blocked: "Blocked"
+      failed: "Failed"
+      done: "Done"
+      cancelled: "Cancelled"
+    on-item-tap: EALC76009
+    empty-message: No stories in this sprint yet.
+
+- name-code: EAIC76001
+  name: Backlog Sprint Cards
+  component:
+    name-code: EIC1026
+    source: EAIV27501.eamvt28185
+    title-field: title
+    subtitle-field: detail
+    item-type: card
+    item-actions:
+    - label: Commit sprint
+      kind: primary
+      on-click: EALC76002
+      when: {committable: true}
+    - label: Add a story
+      on-click: EALC76003
+    empty-message: "No sprint is planned next. A running sprint is on the Sprint board."
+
+- name-code: EAIC76011
+  name: My Work Other Tab List
+  component:
+    name-code: EIC1026
+    source: EAIV27068.eamvt27004
+    title-field: title
+    subtitle-field: key_state
+    trailing-text-field: sprint_title
+    on-item-tap: EALC27010
+    empty-message: Nothing here yet
+
+- name-code: EAIC76000
+  name: Home Open Sprint Button
+  component:
+    name-code: EIC1008
+    label: Open the sprint
+    on-click: EALC76000
+
+- name-code: EAIC76012
+  name: PI Increment Choice
+  component:
+    name-code: EIC1026
+    source: EAIV76011.eamvt27004
+    title-field: title
+    on-item-tap: EALC76011
+    empty-message: No increment yet.
+
+- name-code: EAIC76013
+  name: PI Teams Table
+  component:
+    name-code: EIC1032
+    source: EAIV27582.eamvt28460
+    columns: [Team, Stories, Points]
+    fields: [team, stories, points]
+    column-types: [text, number, number]
+    value-labels:
+      unowned: Nobody owns this yet
+    empty-message: No stories in this increment yet.
+
+- name-code: EAIC76014
+  name: Flow Efficiency
+  component:
+    name-code: EIC1031
+    value: EAIV27607.eamvt28495.flow_efficiency
+    label: Flow efficiency
+    caption: flow time spent in progress
+    surface: card
+
+- name-code: EAIC76015
+  name: Reports Increment Heading
+  component:
+    name-code: EIC1004
+    label: Increment
+
+- name-code: EAIC76016
+  name: Reports Increment Shown
+  component:
+    name-code: EIC1020
+    text: EAIV76017
+    variant: body01
+
+- name-code: EAIC76017
+  name: Reports All Increments
+  component:
+    name-code: EIC1008
+    label: All
+    on-click: EALC76012
+
+- name-code: EAIC76018
+  name: Reports Increment List
+  component:
+    name-code: EIC1026
+    source: EAIV76011.eamvt27004
+    title-field: title
+    on-item-tap: EALC76013
+    hide-empty: true
+
+- name-code: EAIC76019
+  name: Inbox Approvals Button
+  component:
+    name-code: EIC1008
+    label: Approvals
+    on-click: EALC76014
+
+- name-code: EAIC76020
+  name: Approvals Recorded As
+  component:
+    name-code: EIC1020
+    text: EAIV76019
+    variant: caption01
+    color: on-surface-subtle

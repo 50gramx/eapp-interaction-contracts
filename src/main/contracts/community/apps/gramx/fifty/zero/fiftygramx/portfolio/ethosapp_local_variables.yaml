@@ -5235,3 +5235,81 @@
   name: Hand Over Answer
   type: ELVT1021
   default: {}
+
+- name-code: EAIV76001
+  name: Board State
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76002
+  name: Board Count List
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV76003
+  name: Board Count
+  type: ELVT1006
+  default: 0
+
+- name-code: EAIV76004
+  name: Board View
+  type: ELVT1007
+  default:
+    value: board
+
+- name-code: EAIV76000
+  name: Needs You Row Goes To
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76010
+  name: PI List Request
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV76011
+  name: PI List Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV76012
+  name: PI List Rows
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV76013
+  name: Increment Shown
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76014
+  name: First Increment
+  type: ELVT1021
+  default: {}
+
+- name-code: EAIV76015
+  name: PI Count
+  type: ELVT1006
+  default: 0
+
+- name-code: EAIV76016
+  name: Reports Increment
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76017
+  name: Reports Increment Words
+  type: ELVT1007
+  default:
+    value: All
+
+- name-code: EAIV76018
+  name: Reports Has Increments
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76019
+  name: Approvals Recorded As Words
+  type: ELVT1007
+  default: ''
