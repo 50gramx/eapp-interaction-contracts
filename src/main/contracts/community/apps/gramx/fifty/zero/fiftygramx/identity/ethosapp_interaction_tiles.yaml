@@ -235,7 +235,7 @@
   name: Approve Needs A Passkey Here
   about: "Approval needs a passkey, and this device cannot hold one: say so, plainly"
   conditions:
-  - name-code: EAIV31071.eamvt31078
+  - name-code: EAIV31071.reason
     value: no_passkey
   - name-code: EAIV31080.can_hold_passkey
     value: false
@@ -248,7 +248,7 @@
   name: Add Passkey To Approve
   about: "This device has no passkey yet: add one here, then approve"
   conditions:
-  - name-code: EAIV31071.eamvt31078
+  - name-code: EAIV31071.reason
     value: no_passkey
   - name-code: EAIV31080.can_hold_passkey
     value: true

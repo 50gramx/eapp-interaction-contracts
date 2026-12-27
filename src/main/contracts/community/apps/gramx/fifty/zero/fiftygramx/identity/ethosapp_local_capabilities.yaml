@@ -991,19 +991,23 @@
       assign-to: EAIV31071
     # No passkey on this device: the page shows the step and "Add a passkey to this device" (EAIT31011).
     - command: if
-      condition: [EAIV31071.eamvt31078, equals, no_passkey]
+      condition: [EAIV31071.reason, equals, no_passkey]
       then:
         - command: return
     - command: if
-      condition: [EAIV31071.eamvt31079, not-equals, '']
+      condition: [EAIV31071.error, not-equals, '']
       then:
         - command: notify
-          text: EAIV31071.eamvt31079
+          text: EAIV31071.error
         - command: return
-    - command: platform-invoke
-      handler: browser.navigate
-      params:
-        url: EAIV31071.eamvt31080
+    # Empty when the asking app was opened already: there is nothing left to open.
+    - command: if
+      condition: [EAIV31071.return_to, not-equals, '']
+      then:
+        - command: platform-invoke
+          handler: browser.navigate
+          params:
+            url: EAIV31071.return_to
 
 # Decline request: the caller gets a signed refusal, and no presence proof is asked for.
 - name-code: EALC31020
@@ -1016,15 +1020,19 @@
         decision: denied
       assign-to: EAIV31071
     - command: if
-      condition: [EAIV31071.eamvt31079, not-equals, '']
+      condition: [EAIV31071.error, not-equals, '']
       then:
         - command: notify
-          text: EAIV31071.eamvt31079
+          text: EAIV31071.error
         - command: return
-    - command: platform-invoke
-      handler: browser.navigate
-      params:
-        url: EAIV31071.eamvt31080
+    # Empty when the asking app was opened already: there is nothing left to open.
+    - command: if
+      condition: [EAIV31071.return_to, not-equals, '']
+      then:
+        - command: platform-invoke
+          handler: browser.navigate
+          params:
+            url: EAIV31071.return_to
 
 # Opening the Approve request page: read the waiting request.
 - name-code: EALC31021
