@@ -21174,3 +21174,55 @@
       text: "This story is now first in the backlog."
     - command: call
       capability: EALC27530
+
+- name-code: EALC76000
+  name: Open Sprint Board From Home
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27006
+      title: Sprint board
+
+# A row of Needs you: a gate opens Approvals, where it is decided; anything else opens the item.
+- name-code: EALC76001
+  name: Open Needs You Row
+  context:
+    expects:
+    - id: ELVT1007
+    - kind: ELVT1007
+    steps:
+    - command: set
+      target: EAIV76000
+      value: kind
+    - command: if
+      condition: [EAIV76000, equals, sprint_commit]
+      then:
+      - command: open-page
+        page: EAIP27042
+        title: Approvals
+      - command: return
+    - command: if
+      condition: [EAIV76000, equals, epic_decision]
+      then:
+      - command: open-page
+        page: EAIP27042
+        title: Approvals
+      - command: return
+    - command: if
+      condition: [EAIV76000, equals, release_decision]
+      then:
+      - command: open-page
+        page: EAIP27042
+        title: Approvals
+      - command: return
+    - command: if
+      condition: [EAIV76000, equals, document_approval]
+      then:
+      - command: open-page
+        page: EAIP27042
+        title: Approvals
+      - command: return
+    - command: call
+      capability: EALC27010
+      with:
+        id: id

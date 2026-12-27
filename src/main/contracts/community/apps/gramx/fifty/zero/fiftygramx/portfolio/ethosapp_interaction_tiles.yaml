@@ -3818,3 +3818,73 @@
     name-code: EIC1005
     children-components:
     - EAIC76011
+
+- name-code: EAIT76000
+  name: Home For Release Train Engineer
+  about: "Agents working now, for the release train engineer"
+  conditions:
+  - name-code: EAIV27529.eamvt28250
+    value: rte
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28926
+    - EAIC28927
+
+- name-code: EAIT76001
+  name: Home For Product Manager
+  about: "Roadmap changes, acceptance and feedback, for a product manager"
+  conditions:
+  - name-code: EAIV27529.eamvt28250
+    value: pm
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28929
+    - EAIC28930
+    - EAIC28938
+    - EAIC28939
+    - EAIC28947
+    - EAIC28948
+
+- name-code: EAIT76002
+  name: Home For Portfolio Manager
+  about: "Epics for go or no-go, spend and themes off track, for the portfolio manager"
+  conditions:
+  - name-code: EAIV27529.eamvt28250
+    value: lpm
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28935
+    - EAIC28936
+    - EAIC28950
+    - EAIC28951
+    - EAIC28952
+    - EAIC28932
+    - EAIC28933
+
+- name-code: EAIT76003
+  name: Home For Architect
+  about: "Decisions proposed and runway behind features, for an architect"
+  conditions:
+  - name-code: EAIV27529.eamvt28250
+    value: architect
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28941
+    - EAIC28942
+    - EAIC28944
+    - EAIC28945
+
+- name-code: EAIT76004
+  name: Home All Clear
+  about: "Nothing needs you: go on to the sprint"
+  conditions:
+  - name-code: EAIV27529.eamvt28238
+    value: "0"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76000

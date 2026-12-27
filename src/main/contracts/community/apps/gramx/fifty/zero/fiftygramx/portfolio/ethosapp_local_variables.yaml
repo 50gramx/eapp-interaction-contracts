@@ -5255,3 +5255,8 @@
   name: Board View
   type: ELVT1007
   default: board
+
+- name-code: EAIV76000
+  name: Needs You Row Goes To
+  type: ELVT1007
+  default: ''

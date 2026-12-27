@@ -9138,7 +9138,7 @@
     source: "EAIV27529.eamvt28237"
     title-field: "title"
     subtitle-field: "detail"
-    on-item-tap: "EALC27010"
+    on-item-tap: "EALC76001"
     empty-message: "All clear: nothing needs you."
 - name-code: "EAIC28071"
   name: "Home Error"
@@ -15721,3 +15721,10 @@
     trailing-text-field: sprint_title
     on-item-tap: EALC27010
     empty-message: Nothing here yet
+
+- name-code: EAIC76000
+  name: Home Open Sprint Button
+  component:
+    name-code: EIC1008
+    label: Open the sprint
+    on-click: EALC76000
