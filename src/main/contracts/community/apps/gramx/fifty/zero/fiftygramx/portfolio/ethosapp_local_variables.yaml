@@ -5291,3 +5291,18 @@
   name: PI Count
   type: ELVT1006
   default: 0
+
+- name-code: EAIV76016
+  name: Reports Increment
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76017
+  name: Reports Increment Words
+  type: ELVT1007
+  default: All
+
+- name-code: EAIV76018
+  name: Reports Has Increments
+  type: ELVT1007
+  default: ''

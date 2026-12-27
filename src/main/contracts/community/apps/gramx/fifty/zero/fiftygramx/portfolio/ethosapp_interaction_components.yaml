@@ -15324,6 +15324,7 @@
     children-components:
     - EAIC28260
     - EAIC73342
+    - EAIC76014
     - EAIC28261
     - EAIC28262
 
@@ -15749,3 +15750,41 @@
     value-labels:
       unowned: Nobody owns this yet
     empty-message: No stories in this increment yet.
+
+- name-code: EAIC76014
+  name: Flow Efficiency
+  component:
+    name-code: EIC1031
+    value: EAIV27607.eamvt28495.flow_efficiency
+    label: Flow efficiency
+    caption: flow time spent in progress
+    surface: card
+
+- name-code: EAIC76015
+  name: Reports Increment Heading
+  component:
+    name-code: EIC1004
+    label: Increment
+
+- name-code: EAIC76016
+  name: Reports Increment Shown
+  component:
+    name-code: EIC1020
+    text: EAIV76017
+    variant: body01
+
+- name-code: EAIC76017
+  name: Reports All Increments
+  component:
+    name-code: EIC1008
+    label: All
+    on-click: EALC76012
+
+- name-code: EAIC76018
+  name: Reports Increment List
+  component:
+    name-code: EIC1026
+    source: EAIV76011.eamvt27004
+    title-field: title
+    on-item-tap: EALC76013
+    hide-empty: true

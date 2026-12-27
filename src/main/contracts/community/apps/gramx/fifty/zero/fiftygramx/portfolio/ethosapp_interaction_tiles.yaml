@@ -3899,3 +3899,17 @@
     name-code: EIC1005
     children-components:
     - EAIC76012
+
+- name-code: EAIT76013
+  name: Reports Increment Filter
+  about: "The increment the reports are for"
+  conditions:
+  - name-code: EAIV76018
+    value: "yes"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76015
+    - EAIC76016
+    - EAIC76017
+    - EAIC76018

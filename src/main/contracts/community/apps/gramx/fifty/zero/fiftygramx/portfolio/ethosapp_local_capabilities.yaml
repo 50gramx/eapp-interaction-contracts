@@ -14387,6 +14387,27 @@
       target-map: EAIV27606
       key: EAMVT28746
       value: EAIV28881
+    - command: set-map-value
+      target-map: EAIV27606
+      key: EAMVT28493
+      value: EAIV76016
+    - command: call
+      capability: EALC76010
+    - command: set
+      target: EAIV76012
+      value: EAIV76011.eamvt27004
+    - command: list-length
+      source: EAIV76012
+      assign-to: EAIV76015
+    - command: set
+      target: EAIV76018
+      value: ""
+    - command: if
+      condition: [EAIV76015, greater-than, 0]
+      then:
+      - command: set
+        target: EAIV76018
+        value: "yes"
     - command: mesh-invoke
       error-to: EAIV27608
       on-error:
@@ -21299,3 +21320,32 @@
       value: id
     - command: call
       capability: EALC27606
+
+- name-code: EALC76012
+  name: Reports For All Increments
+  context:
+    steps:
+    - command: set
+      target: EAIV76016
+      value: ""
+    - command: set
+      target: EAIV76017
+      value: All
+    - command: call
+      capability: EALC27631
+
+- name-code: EALC76013
+  name: Reports For One Increment
+  context:
+    expects:
+    - id: ELVT1007
+    - title: ELVT1007
+    steps:
+    - command: set
+      target: EAIV76016
+      value: id
+    - command: set
+      target: EAIV76017
+      value: title
+    - command: call
+      capability: EALC27631
