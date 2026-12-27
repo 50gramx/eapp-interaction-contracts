@@ -131,6 +131,10 @@
   composition:
     name-code: EIC1005
     children-components:
+    # Nobody signed in: the sign-in cards come first; the request shows as soon as the person is in.
+    # Without them this page was empty (28 Dec 2026).
+    - EAIT31001
+    - EAIT31005
     - EAIT31010
     - EAIT31011
     - EAIT31028
