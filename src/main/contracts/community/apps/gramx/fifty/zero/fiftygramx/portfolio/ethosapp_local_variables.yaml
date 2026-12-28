@@ -6065,3 +6065,9 @@
   type: ELVT1021
   default: {}
   modelled: true
+
+# The company in use when a switch starts: choosing the company already in use clears nothing.
+- name-code: EAIV76330
+  name: Company Before Switch
+  type: ELVT1007
+  default: ''

@@ -1054,6 +1054,9 @@
     expects:
     - id: ELVT1007
     steps:
+    - command: set
+      target: EAIV76330
+      value: EAIV27050.working_in
     - command: platform-invoke
       handler: person.work-in
       params:
@@ -1072,6 +1075,11 @@
         - command: set
           target: EAIV27050
           value: EAIV27062
+        - command: if
+          condition: [EAIV76330, not-equals, EAIV27050.working_in]
+          then:
+            - command: call
+              capability: EALC76330
         - command: set
           target: EAIV27046
           value: ''
@@ -15178,6 +15186,8 @@
           - command: notify
             text: EAIV27046
           - command: return
+      - command: call
+        capability: EALC76330
       # Portfolio's terms come first (EAIP27080): the company accepts them there, then installs
       # Portfolio from that page (EALC27740). Nothing is installed before the terms are seen.
       - command: "open-page"
@@ -21366,6 +21376,9 @@
     expects:
     - id: ELVT1007
     steps:
+    - command: set
+      target: EAIV76330
+      value: EAIV27050.working_in
     - command: platform-invoke
       handler: person.work-in
       params:
@@ -21402,6 +21415,11 @@
             - command: set
               target: EAIV27050
               value: EAIV28920
+            - command: if
+              condition: [EAIV76330, not-equals, EAIV27050.working_in]
+              then:
+                - command: call
+                  capability: EALC76330
             - command: set
               target: EAIV27046
               value: ''
@@ -23899,3 +23917,147 @@
     - command: open-page
       page: EAIP27042
       title: Approvals
+
+# The person moved to another company (Work In Company, Company spaces, a new company): what this app
+# still holds of the company they left goes, so nothing of it is sent for the new one (29 Dec 2026).
+# The gram refuses such a call: Kanban, Roadmap and TOWS stopped working after Settings had been opened.
+# Every capability that switches company calls this when the switch has happened. The person's own typed
+# words stay. A page reads its company's records again when it loads.
+- name-code: EALC76330
+  name: Forget The Company Left
+  context:
+    steps:
+    # Settings: the answer names its company, and Save waits until the new company's are read.
+    - command: set
+      target: EAIV27126
+      value: {}
+    - command: set
+      target: EAIV27128
+      value: ''
+    - command: set
+      target: EAIV27129
+      value: ''
+    - command: set
+      target: EAIV27130
+      value: ''
+    - command: set
+      target: EAIV72052
+      value: ''
+    # Draft my board: the session, its draft and the picks belong to the company it was made in.
+    - command: set
+      target: EAIV31201
+      value: {}
+    - command: set
+      target: EAIV31202
+      value: {}
+    - command: set
+      target: EAIV31205
+      value: {}
+    - command: set
+      target: EAIV31213
+      value: {}
+    - command: set
+      target: EAIV31214
+      value: {}
+    - command: set
+      target: EAIV31215
+      value: {}
+    - command: set
+      target: EAIV31206
+      value: ''
+    - command: set
+      target: EAIV31211
+      value: ''
+    - command: set
+      target: EAIV31300
+      value: ''
+    - command: set
+      target: EAIV31310
+      value: ''
+    - command: set
+      target: EAIV31317
+      value: ''
+    # The board's sprint, and the item last opened (a sprint opened there becomes the board's).
+    - command: set
+      target: EAIV31318
+      value: ''
+    - command: set
+      target: EAIV27011
+      value: {}
+    - command: set
+      target: EAIV27064
+      value: {}
+    # The talk with Evo: the next question opens in the new company's room and says which company it is.
+    - command: set
+      target: EAIV73248
+      value: ''
+    # The document, item, view and increment last chosen on each page.
+    - command: set
+      target: EAIV27239
+      value: ''
+    - command: set
+      target: EAIV27258
+      value: ''
+    - command: set
+      target: EAIV27276
+      value: ''
+    - command: set
+      target: EAIV27288
+      value: ''
+    - command: set
+      target: EAIV27300
+      value: ''
+    - command: set
+      target: EAIV27312
+      value: ''
+    - command: set
+      target: EAIV27331
+      value: ''
+    - command: set
+      target: EAIV27353
+      value: ''
+    - command: set
+      target: EAIV27372
+      value: ''
+    - command: set
+      target: EAIV27393
+      value: ''
+    - command: set
+      target: EAIV27408
+      value: ''
+    - command: set
+      target: EAIV27425
+      value: ''
+    - command: set
+      target: EAIV27443
+      value: ''
+    - command: set
+      target: EAIV27467
+      value: ''
+    - command: set
+      target: EAIV27482
+      value: ''
+    - command: set
+      target: EAIV27198
+      value: ''
+    - command: set
+      target: EAIV73243
+      value: ''
+    - command: set
+      target: EAIV27515
+      value: ''
+    - command: set
+      target: EAIV27010
+      value: ''
+    - command: set
+      target: EAIV27024
+      value: ''
+    - command: set
+      target: EAIV76013
+      value: ''
+    - command: set
+      target: EAIV76016
+      value: ''
+    - command: set
+      target: EAIV76017
+      value: All
