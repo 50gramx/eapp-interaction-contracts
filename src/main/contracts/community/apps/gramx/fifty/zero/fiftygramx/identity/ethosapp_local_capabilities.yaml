@@ -1010,6 +1010,8 @@
           handler: browser.navigate
           params:
             url: EAIV31071.return_to
+    # Answered: the page closes. Beside the asking app on an iPad it stayed, still asking (28 Dec 2026).
+    - command: close-page
 
 # Decline request: the caller gets a signed refusal, and no presence proof is asked for.
 - name-code: EALC31020
@@ -1035,6 +1037,8 @@
           handler: browser.navigate
           params:
             url: EAIV31071.return_to
+    # Answered: the page closes. Beside the asking app on an iPad it stayed, still asking (28 Dec 2026).
+    - command: close-page
 
 # Opening the Approve request page: read the waiting request.
 - name-code: EALC31021
