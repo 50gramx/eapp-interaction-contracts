@@ -782,8 +782,6 @@
   context:
     steps:
     - command: call
-      capability: EALC31329
-    - command: call
       capability: EALC31325
     - command: call
       capability: EALC31324
@@ -807,6 +805,8 @@
         - command: set
           target: EAIV31324
           value: EAIV31323.eamvt17003
+    - command: call
+      capability: EALC31329
 
 - name-code: EALC31003
   name: Work In
@@ -1118,40 +1118,37 @@
       target: EAIV31331
       value: EAIV31329.says
 
-# Approved apps: read the person's live approvals as Devices opens. A new person (signed out) has none
-# to show, so that answer raises no notice (as Read Account As The Page Opens does).
+# Approved apps: read the person's live approvals as Devices opens, after the rest of the page. A gram
+# that cannot answer it (none yet, or signed out) leaves the section away and raises no notice.
 - name-code: EALC31329
   name: Read Approved Apps
   context:
     steps:
+    - command: set
+      target: EAIV31338
+      value: ''
     - command: mesh-invoke
-      error-to: EAIV31002
+      continues: true
+      error-to: EAIV31338
       on-error:
-        - command: notify
-          text: EAIV31002
-        - command: return
+        - command: set
+          target: EAIV31337
+          value: ''
       capability: EAMC31020
       request: EAIV31333
       assign-to: EAIV31334
-    - command: get-map-value
-      target-map: EAIV31334
-      key: eamvt31172
-      assign-to: EAIV31218
-    - command: set
-      target: EAIV31002
-      value: EAIV31334.eamvt31171
     - command: if
-      condition: [EAIV31218, equals, SignInFirst]
+      condition: [EAIV31338, equals, '']
       then:
         - command: set
-          target: EAIV31002
-          value: ''
-    - command: if
-      condition: [EAIV31002, not-equals, '']
-      then:
-        - command: notify
-          text: EAIV31002
-        - command: return
+          target: EAIV31338
+          value: EAIV31334.eamvt31171
+        - command: if
+          condition: [EAIV31338, equals, '']
+          then:
+            - command: set
+              target: EAIV31337
+              value: 'yes'
 
 # Approved apps: the person ends one of their own approvals (the row's Remove access). An ended
 # approval earns no further key; the list is read again after it.

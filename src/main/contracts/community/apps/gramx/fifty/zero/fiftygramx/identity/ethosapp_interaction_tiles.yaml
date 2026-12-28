@@ -324,8 +324,11 @@
   conditions:
   - name-code: EAIV31001.signed_in
     value: true
+  - name-code: EAIV31337
+    value: yes
   composition:
     name-code: EIC1005
     children-components:
     - EAIC31341
+    - EAIC31343
     - EAIC31342
