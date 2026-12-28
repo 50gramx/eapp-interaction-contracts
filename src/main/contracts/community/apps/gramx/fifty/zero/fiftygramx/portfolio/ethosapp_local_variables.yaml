@@ -6071,3 +6071,50 @@
   name: Company Before Switch
   type: ELVT1007
   default: ''
+
+# Evo's question on a draft, the person's answer, and what the next hand-off tells Evo (EALC76331).
+- name-code: EAIV76331
+  name: Scope Questions
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV76332
+  name: Scope Answers
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV76333
+  name: One Question
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76334
+  name: Evo's Question Words
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76335
+  name: Your Answer
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76336
+  name: Scope Answer Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV76337
+  name: Words For Evo
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76338
+  name: Questions And Answers For Evo
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76339
+  name: One Answer
+  type: ELVT1007
+  default: ''
