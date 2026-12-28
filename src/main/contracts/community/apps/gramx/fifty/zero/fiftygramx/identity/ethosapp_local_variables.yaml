@@ -341,7 +341,6 @@
     LinkStartedElsewhere: 'This link was started somewhere else. Start again here.'
     AccountNotConfirmed: 'We could not confirm that account. Try again.'
     AccountAlreadyLinked: 'That account is already linked to your 50GRAMx account.'
-    ApprovalEnded: 'This app''s sign-in was ended. Sign in again to use it.'
     ApprovalNotOnRecord: 'That app''s approval is not on this record. Refresh the list.'
 
 # Whether this device's gram is on an account the person already has: claimed | unclaimed | none (a browser).
