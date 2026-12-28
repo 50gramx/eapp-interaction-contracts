@@ -320,7 +320,7 @@
   name: Consent Why
   component:
     name-code: EIC1020
-    text: Sign-in tells the app only that it is you, and your company if the app asks for that. You can remove an app's access any time in Devices and passkeys.
+    text: Sign-in tells the app only that it is you, and your company if the app asks for that. Access ends within 7 days, and you can remove it sooner in Devices and passkeys.
     variant: body01
     color: on-surface-subtle
 
@@ -478,3 +478,32 @@
     text: EAIV31331
     variant: body01
     color: on-surface-subtle
+
+- name-code: EAIC31341
+  name: Approved Apps Heading
+  component:
+    name-code: EIC1004
+    label: Apps you approved
+
+- name-code: EAIC31343
+  name: Approved Apps Why
+  component:
+    name-code: EIC1020
+    text: Remove access for any app you do not know or trust. It can take time to reach every device, but access ends no later than the date shown.
+    variant: body01
+    color: on-surface-subtle
+
+# The person's live approved apps. Each row says the app, the device, when it was approved and when it
+# ends, and Remove access ends it (the same row action as Devices).
+- name-code: EAIC31342
+  name: Approved Apps List
+  component:
+    name-code: EIC1026
+    source: EAIV31334.eamvt31170
+    empty-message: No apps to show. An app you approved before this list was added is not shown, but its access ends within 7 days of your approval.
+    title-field: name
+    subtitle-field: detail
+    item-type: card
+    item-actions:
+    - label: Remove access
+      on-click: EALC31330

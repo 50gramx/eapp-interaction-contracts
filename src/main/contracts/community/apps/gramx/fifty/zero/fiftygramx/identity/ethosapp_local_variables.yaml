@@ -341,6 +341,7 @@
     LinkStartedElsewhere: 'This link was started somewhere else. Start again here.'
     AccountNotConfirmed: 'We could not confirm that account. Try again.'
     AccountAlreadyLinked: 'That account is already linked to your 50GRAMx account.'
+    ApprovalNotOnRecord: 'This approval is no longer in your list. It may have ended or been removed already. Open the Devices page again to see the current list.'
 
 # Whether this device's gram is on an account the person already has: claimed | unclaimed | none (a browser).
 - name-code: EAIV31326
@@ -376,5 +377,42 @@
 
 - name-code: EAIV31331
   name: Device Code Until
+  type: ELVT1007
+  default: ''
+
+# Approved apps: the list request and answer, and the end request and answer (EAMC31020, EAMC31021).
+- name-code: EAIV31333
+  name: Approvals List Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31334
+  name: Approvals List Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31335
+  name: Approval End Request
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV31336
+  name: Approval End Answer
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+# yes once this gram answered the list: until then the section is not shown (a gram that has no such
+# door yet says nothing about it).
+- name-code: EAIV31337
+  name: Approved Apps Known
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV31338
+  name: Approved Apps Error
   type: ELVT1007
   default: ''
