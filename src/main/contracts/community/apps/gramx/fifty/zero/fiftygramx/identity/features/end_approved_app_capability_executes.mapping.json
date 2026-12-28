@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "identity_end_approved_app_capability_executes",
+  "app": "identity",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "End Approved App capability executes",
+  "capability": "EALC31330",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV31336"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV31336 is populated",
+    "state": "EAIV31336 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Sign-in eApp is open": "EALC31330",
+    "When capability EALC31330 (End Approved App) is invoked": "EALC31330",
+    "Then EAIV31336 (Approval End Answer) is not empty": "EAIV31336"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC31330"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV31336"
+    }
+  ]
+}
