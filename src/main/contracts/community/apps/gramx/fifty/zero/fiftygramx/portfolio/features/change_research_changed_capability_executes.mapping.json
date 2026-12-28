@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_change_research_changed_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Change Research changed capability executes",
+  "capability": "EALC76119",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27313",
+      "EAIV76217"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27313 is populated; EAIV76217 is populated",
+    "state": "EAIV27313 populated, EAIV76217 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76119",
+    "When capability EALC76119 (Change Research changed) is invoked": "EALC76119",
+    "Then EAIV27313 (Research log Section Key) is not empty": "EAIV27313",
+    "Then EAIV76217 (Research Section Title) is not empty": "EAIV76217"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76119"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27313"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76217"
+    }
+  ]
+}

@@ -12,12 +12,13 @@
   },
   "expected": {
     "outputs": [
-      "EAIV27463"
+      "EAIV27463",
+      "EAIV76197"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27463 is populated",
-    "state": "EAIV27463 populated",
+    "behavioral": "EAIV27463 is populated; EAIV76197 is populated",
+    "state": "EAIV27463 populated, EAIV76197 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -26,7 +27,8 @@
     "Given EAIV27467 (Portfolio metrics Id) is set to \"test-value\"": "EAIV27467",
     "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "When capability EALC27498 (Load Portfolio metrics) is invoked": "EALC27498",
-    "Then EAIV27463 (Portfolio metrics Vision) is not empty": "EAIV27463"
+    "Then EAIV27463 (Portfolio metrics Vision) is not empty": "EAIV27463",
+    "Then EAIV76197 (Metrics Has Increment) is not empty": "EAIV76197"
   },
   "steps": [
     {
@@ -47,6 +49,11 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27463"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76197"
     }
   ]
 }

@@ -12,12 +12,13 @@
   },
   "expected": {
     "outputs": [
-      "EAIV27421"
+      "EAIV27421",
+      "EAIV76134"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27421 is populated",
-    "state": "EAIV27421 populated",
+    "behavioral": "EAIV27421 is populated; EAIV76134 is populated",
+    "state": "EAIV27421 populated, EAIV76134 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -26,7 +27,8 @@
     "Given EAIV27425 (Value streams Id) is set to \"test-value\"": "EAIV27425",
     "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "When capability EALC27465 (Load Value streams) is invoked": "EALC27465",
-    "Then EAIV27421 (Value streams Vision) is not empty": "EAIV27421"
+    "Then EAIV27421 (Value streams Vision) is not empty": "EAIV27421",
+    "Then EAIV76134 (Value Stream Is Open) is not empty": "EAIV76134"
   },
   "steps": [
     {
@@ -47,6 +49,11 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27421"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76134"
     }
   ]
 }

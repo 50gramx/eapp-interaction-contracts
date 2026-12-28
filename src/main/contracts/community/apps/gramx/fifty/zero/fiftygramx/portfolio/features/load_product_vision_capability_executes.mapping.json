@@ -12,12 +12,13 @@
   },
   "expected": {
     "outputs": [
-      "EAIV27235"
+      "EAIV27235",
+      "EAIV76100"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27235 is populated",
-    "state": "EAIV27235 populated",
+    "behavioral": "EAIV27235 is populated; EAIV76100 is populated",
+    "state": "EAIV27235 populated, EAIV76100 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -26,7 +27,8 @@
     "Given EAIV27239 (Product Vision Id) is set to \"test-value\"": "EAIV27239",
     "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "When capability EALC27264 (Load Product Vision) is invoked": "EALC27264",
-    "Then EAIV27235 (Product Vision Vision) is not empty": "EAIV27235"
+    "Then EAIV27235 (Product Vision Vision) is not empty": "EAIV27235",
+    "Then EAIV76100 (Product Vision Has Positioning) is not empty": "EAIV76100"
   },
   "steps": [
     {
@@ -47,6 +49,11 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27235"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76100"
     }
   ]
 }

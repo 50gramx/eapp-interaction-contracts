@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_the_tows_st_form_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open the TOWS st form capability executes",
+  "capability": "EALC76127",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV76261"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV76261 is populated",
+    "state": "EAIV76261 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76127",
+    "When capability EALC76127 (Open the TOWS st form) is invoked": "EALC76127",
+    "Then EAIV76261 (TOWS Strategy Being Changed) is not empty": "EAIV76261"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76127"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76261"
+    }
+  ]
+}

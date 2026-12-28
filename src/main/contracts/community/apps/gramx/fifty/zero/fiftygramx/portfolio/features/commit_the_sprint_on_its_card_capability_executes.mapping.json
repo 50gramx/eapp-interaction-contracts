@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_commit_the_sprint_on_its_card_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Commit The Sprint On Its Card capability executes",
+  "capability": "EALC76002",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27516",
+      "EAIV27517"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27516 is populated; EAIV27517 is populated",
+    "state": "EAIV27516 populated, EAIV27517 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76002",
+    "When capability EALC76002 (Commit The Sprint On Its Card) is invoked": "EALC76002",
+    "Then EAIV27516 (Selected item id) is not empty": "EAIV27516",
+    "Then EAIV27517 (Selected item kind) is not empty": "EAIV27517"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76002"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27516"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27517"
+    }
+  ]
+}

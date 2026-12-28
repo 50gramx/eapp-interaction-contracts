@@ -12,12 +12,13 @@
   },
   "expected": {
     "outputs": [
-      "EAIV27349"
+      "EAIV27349",
+      "EAIV76184"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27349 is populated",
-    "state": "EAIV27349 populated",
+    "behavioral": "EAIV27349 is populated; EAIV76184 is populated",
+    "state": "EAIV27349 populated, EAIV76184 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -26,7 +27,8 @@
     "Given EAIV27353 (Suppliers and contracts Id) is set to \"test-value\"": "EAIV27353",
     "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "When capability EALC27392 (Load Suppliers and contracts) is invoked": "EALC27392",
-    "Then EAIV27349 (Suppliers and contracts Vision) is not empty": "EAIV27349"
+    "Then EAIV27349 (Suppliers and contracts Vision) is not empty": "EAIV27349",
+    "Then EAIV76184 (Supplier Is Open) is not empty": "EAIV76184"
   },
   "steps": [
     {
@@ -47,6 +49,11 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27349"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76184"
     }
   ]
 }

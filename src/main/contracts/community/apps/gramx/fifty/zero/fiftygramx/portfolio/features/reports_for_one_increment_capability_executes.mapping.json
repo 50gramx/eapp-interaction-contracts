@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_reports_for_one_increment_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Reports For One Increment capability executes",
+  "capability": "EALC76013",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV76016",
+      "EAIV76017"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV76016 is populated; EAIV76017 is populated",
+    "state": "EAIV76016 populated, EAIV76017 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76013",
+    "When capability EALC76013 (Reports For One Increment) is invoked": "EALC76013",
+    "Then EAIV76016 (Reports Increment) is not empty": "EAIV76016",
+    "Then EAIV76017 (Reports Increment Words) is not empty": "EAIV76017"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76013"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76016"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76017"
+    }
+  ]
+}

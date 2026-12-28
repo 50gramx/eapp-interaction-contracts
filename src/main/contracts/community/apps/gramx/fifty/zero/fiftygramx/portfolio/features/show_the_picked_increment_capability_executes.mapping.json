@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_show_the_picked_increment_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Show The Picked Increment capability executes",
+  "capability": "EALC76011",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV76013"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV76013 is populated",
+    "state": "EAIV76013 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76011",
+    "When capability EALC76011 (Show The Picked Increment) is invoked": "EALC76011",
+    "Then EAIV76013 (Increment Shown) is not empty": "EAIV76013"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76011"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76013"
+    }
+  ]
+}

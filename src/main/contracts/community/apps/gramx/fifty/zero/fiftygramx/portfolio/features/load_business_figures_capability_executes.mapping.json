@@ -12,12 +12,13 @@
   },
   "expected": {
     "outputs": [
-      "EAIV27327"
+      "EAIV27327",
+      "EAIV76139"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27327 is populated",
-    "state": "EAIV27327 populated",
+    "behavioral": "EAIV27327 is populated; EAIV76139 is populated",
+    "state": "EAIV27327 populated, EAIV76139 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -26,7 +27,8 @@
     "Given EAIV27331 (Business figures Id) is set to \"test-value\"": "EAIV27331",
     "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "When capability EALC27373 (Load Business figures) is invoked": "EALC27373",
-    "Then EAIV27327 (Business figures Vision) is not empty": "EAIV27327"
+    "Then EAIV27327 (Business figures Vision) is not empty": "EAIV27327",
+    "Then EAIV76139 (Figures Has Period) is not empty": "EAIV76139"
   },
   "steps": [
     {
@@ -47,6 +49,11 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27327"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76139"
     }
   ]
 }

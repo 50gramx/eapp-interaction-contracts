@@ -7,34 +7,43 @@
   "scenario": "Book Ceremony In Calendar capability executes",
   "capability": "EALC28620",
   "inputs": {
+    "EAIV27613.eamvt28512.id": "test-value",
     "EAIV27613.eamvt28512.title": "test-value",
     "EAIV27613.eamvt28512.kind": "test-value",
     "EAIV27613.eamvt28512.when": "test-value",
     "EAIV27613.eamvt28512.host": "test-value",
-    "EAIV27613.eamvt28512.id": "test-value"
+    "EAIV27050.uid": "test-value"
   },
   "expected": {
     "outputs": [
-      "EAIV28621"
+      "EAIV28621",
+      "EAIV73205"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV28621 is populated",
-    "state": "EAIV28621 populated",
+    "behavioral": "EAIV28621 is populated; EAIV73205 is populated",
+    "state": "EAIV28621 populated, EAIV73205 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
   },
   "textToCodeMapping": {
-    "Given EAIV27613.eamvt28512.title (EAIV27613.eamvt28512.title) is set to \"test-value\"": "EAIV27613.eamvt28512.title",
+    "Given EAIV27613.eamvt28512.id (EAIV27613.eamvt28512.id) is set to \"test-value\"": "EAIV27613.eamvt28512.id",
+    "And EAIV27613.eamvt28512.title (EAIV27613.eamvt28512.title) is set to \"test-value\"": "EAIV27613",
     "And EAIV27613.eamvt28512.kind (EAIV27613.eamvt28512.kind) is set to \"test-value\"": "EAIV27613",
     "And EAIV27613.eamvt28512.when (EAIV27613.eamvt28512.when) is set to \"test-value\"": "EAIV27613",
     "And EAIV27613.eamvt28512.host (EAIV27613.eamvt28512.host) is set to \"test-value\"": "EAIV27613",
-    "And EAIV27613.eamvt28512.id (EAIV27613.eamvt28512.id) is set to \"test-value\"": "EAIV27613",
+    "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "When capability EALC28620 (Book Ceremony In Calendar) is invoked": "EALC28620",
-    "Then EAIV28621 (Calendar Booking Answer) is not empty": "EAIV28621"
+    "Then EAIV28621 (Calendar Booking Answer) is not empty": "EAIV28621",
+    "Then EAIV73205 (Ceremony Write Answer) is not empty": "EAIV73205"
   },
   "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27613.eamvt28512.id",
+      "value": "test-value"
+    },
     {
       "type": "given",
       "variable": "EAIV27613.eamvt28512.title",
@@ -57,7 +66,7 @@
     },
     {
       "type": "given",
-      "variable": "EAIV27613.eamvt28512.id",
+      "variable": "EAIV27050.uid",
       "value": "test-value"
     },
     {
@@ -68,6 +77,11 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV28621"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV73205"
     }
   ]
 }

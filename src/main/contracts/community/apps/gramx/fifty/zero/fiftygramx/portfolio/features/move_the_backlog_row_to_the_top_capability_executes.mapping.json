@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_move_the_backlog_row_to_the_top_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Move The Backlog Row To The Top capability executes",
+  "capability": "EALC76004",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27526"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27526 is populated",
+    "state": "EAIV27526 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76004",
+    "When capability EALC76004 (Move The Backlog Row To The Top) is invoked": "EALC76004",
+    "Then EAIV27526 (Rank answer) is not empty": "EAIV27526"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76004"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27526"
+    }
+  ]
+}

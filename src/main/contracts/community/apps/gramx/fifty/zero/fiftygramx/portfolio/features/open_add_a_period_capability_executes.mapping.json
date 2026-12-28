@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_add_a_period_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Add a period capability executes",
+  "capability": "EALC76111",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27338"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27338 is populated",
+    "state": "EAIV27338 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76111",
+    "When capability EALC76111 (Open Add a period) is invoked": "EALC76111",
+    "Then EAIV27338 (Business figures New Product) is not empty": "EAIV27338"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76111"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27338"
+    }
+  ]
+}

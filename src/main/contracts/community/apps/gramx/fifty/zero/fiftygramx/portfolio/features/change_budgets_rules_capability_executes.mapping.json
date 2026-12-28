@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_change_budgets_rules_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Change Budgets rules capability executes",
+  "capability": "EALC76102",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27444",
+      "EAIV76121"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27444 is populated; EAIV76121 is populated",
+    "state": "EAIV27444 populated, EAIV76121 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76102",
+    "When capability EALC76102 (Change Budgets rules) is invoked": "EALC76102",
+    "Then EAIV27444 (Budgets and guardrails Section Key) is not empty": "EAIV27444",
+    "Then EAIV76121 (Budgets Section Title) is not empty": "EAIV76121"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76102"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27444"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76121"
+    }
+  ]
+}

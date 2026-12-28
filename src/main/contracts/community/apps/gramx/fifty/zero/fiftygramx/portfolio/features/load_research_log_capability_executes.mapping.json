@@ -12,12 +12,13 @@
   },
   "expected": {
     "outputs": [
-      "EAIV27308"
+      "EAIV27308",
+      "EAIV76214"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27308 is populated",
-    "state": "EAIV27308 populated",
+    "behavioral": "EAIV27308 is populated; EAIV76214 is populated",
+    "state": "EAIV27308 populated, EAIV76214 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -26,7 +27,8 @@
     "Given EAIV27312 (Research log Id) is set to \"test-value\"": "EAIV27312",
     "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "When capability EALC27357 (Load Research log) is invoked": "EALC27357",
-    "Then EAIV27308 (Research log Vision) is not empty": "EAIV27308"
+    "Then EAIV27308 (Research log Vision) is not empty": "EAIV27308",
+    "Then EAIV76214 (Research Has Study) is not empty": "EAIV76214"
   },
   "steps": [
     {
@@ -47,6 +49,11 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27308"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76214"
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_add_a_supplier_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Add a supplier capability executes",
+  "capability": "EALC76113",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27360"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27360 is populated",
+    "state": "EAIV27360 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76113",
+    "When capability EALC76113 (Open Add a supplier) is invoked": "EALC76113",
+    "Then EAIV27360 (Suppliers and contracts New Product) is not empty": "EAIV27360"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76113"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27360"
+    }
+  ]
+}

@@ -12,12 +12,13 @@
   },
   "expected": {
     "outputs": [
-      "EAIV27478"
+      "EAIV27478",
+      "EAIV76256"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27478 is populated",
-    "state": "EAIV27478 populated",
+    "behavioral": "EAIV27478 is populated; EAIV76256 is populated",
+    "state": "EAIV27478 populated, EAIV76256 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -26,7 +27,8 @@
     "Given EAIV27482 (TOWS strategies Id) is set to \"test-value\"": "EAIV27482",
     "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "When capability EALC27514 (Load TOWS strategies) is invoked": "EALC27514",
-    "Then EAIV27478 (TOWS strategies Vision) is not empty": "EAIV27478"
+    "Then EAIV27478 (TOWS strategies Vision) is not empty": "EAIV27478",
+    "Then EAIV76256 (TOWS Has Portfolio) is not empty": "EAIV76256"
   },
   "steps": [
     {
@@ -47,6 +49,11 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27478"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76256"
     }
   ]
 }

@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_change_figures_other_cost_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Change Figures other_cost capability executes",
+  "capability": "EALC76107",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV27332",
+      "EAIV76147"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV27332 is populated; EAIV76147 is populated",
+    "state": "EAIV27332 populated, EAIV76147 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76107",
+    "When capability EALC76107 (Change Figures other_cost) is invoked": "EALC76107",
+    "Then EAIV27332 (Business figures Section Key) is not empty": "EAIV27332",
+    "Then EAIV76147 (Figures Section Title) is not empty": "EAIV76147"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76107"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV27332"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76147"
+    }
+  ]
+}

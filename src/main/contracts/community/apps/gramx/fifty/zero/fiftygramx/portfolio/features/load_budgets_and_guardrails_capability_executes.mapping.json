@@ -12,12 +12,16 @@
   },
   "expected": {
     "outputs": [
-      "EAIV27439"
+      "EAIV27439",
+      "EAIV76114",
+      "EAIV76115",
+      "EAIV76116",
+      "EAIV76117"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27439 is populated",
-    "state": "EAIV27439 populated",
+    "behavioral": "EAIV27439 is populated; EAIV76114 is populated; EAIV76115 is populated; EAIV76116 is populated; EAIV76117 is populated",
+    "state": "EAIV27439 populated, EAIV76114 populated, EAIV76115 populated, EAIV76116 populated, EAIV76117 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -26,7 +30,11 @@
     "Given EAIV27443 (Budgets and guardrails Id) is set to \"test-value\"": "EAIV27443",
     "And EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050",
     "When capability EALC27482 (Load Budgets and guardrails) is invoked": "EALC27482",
-    "Then EAIV27439 (Budgets and guardrails Vision) is not empty": "EAIV27439"
+    "Then EAIV27439 (Budgets and guardrails Vision) is not empty": "EAIV27439",
+    "Then EAIV76114 (Budgets Has Stream) is not empty": "EAIV76114",
+    "Then EAIV76115 (Budgets Has Allocation) is not empty": "EAIV76115",
+    "Then EAIV76116 (Budgets Has Spent) is not empty": "EAIV76116",
+    "Then EAIV76117 (Budgets Has Committed) is not empty": "EAIV76117"
   },
   "steps": [
     {
@@ -47,6 +55,26 @@
       "type": "then",
       "assert": "not-empty",
       "variable": "EAIV27439"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76114"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76115"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76116"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76117"
     }
   ]
 }

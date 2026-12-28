@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_needs_you_row_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Needs You Row capability executes",
+  "capability": "EALC76001",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV76000"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV76000 is populated",
+    "state": "EAIV76000 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76001",
+    "When capability EALC76001 (Open Needs You Row) is invoked": "EALC76001",
+    "Then EAIV76000 (Needs You Row Goes To) is not empty": "EAIV76000"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76001"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76000"
+    }
+  ]
+}
