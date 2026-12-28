@@ -16524,6 +16524,14 @@
     cross-align: start
     children-components:
     - EAIC28113
+    - EAIC73428
+
+- name-code: EAIC73428
+  name: Button Terms And Install
+  component:
+    name-code: EIC1008
+    label: Terms and install
+    on-click: EALC73309
 
 - name-code: EAIC73276
   name: Product Vision buttons, Save positioning

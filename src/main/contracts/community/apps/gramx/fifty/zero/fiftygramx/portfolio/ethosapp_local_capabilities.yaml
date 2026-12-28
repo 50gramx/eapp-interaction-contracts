@@ -23531,6 +23531,13 @@
         else:
         - command: call
           capability: EALC27566
+- name-code: EALC73309
+  name: Open Terms And Install
+  context:
+    steps:
+    - command: open-page
+      page: EAIP27080
+      title: Terms and install
 - name-code: EALC73300
   name: Settings, General
   context:

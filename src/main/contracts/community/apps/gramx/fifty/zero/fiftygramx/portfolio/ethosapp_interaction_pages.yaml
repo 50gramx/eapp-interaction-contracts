@@ -1068,7 +1068,7 @@
   navigation:
     section: ""
     label: Approvals
-    icon: approve
+    icon: gate
     order: 310
     bar: 3
     pinned: true
@@ -1479,15 +1479,11 @@
 
 - name-code: "EAIP27080"
   name: "Portfolio Terms Page"
-  # Reachable any time, not only right after a company is created: after a reload the
-  # create flow is gone, and the terms and Install had no way in (founder, 12 Dec).
+  # Reachable any time, not only right after a company is created (founder, 12 Dec): under
+  # Settings, General (EALC73309), not in the menu or the bar (founder, 22 Dec; design 01 1.4).
   navigation:
-    section: ""
+    visible: false
     label: Terms and install
-    icon: deploy
-    order: 305
-    bar: 4
-    pinned: true
   on-appear: "EALC28900"
   composition:
     name-code: "EIC1005"

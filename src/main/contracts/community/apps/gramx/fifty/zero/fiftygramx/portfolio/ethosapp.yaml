@@ -1,7 +1,7 @@
 name-code: portfolio
 name: Portfolio
 org: fiftygramx
-version: 1.0.130
+version: 1.0.131
 about: Plan software from strategy to story, give each story an owner, and start work only from a committed sprint.
 icon: work
 platform: core
@@ -29,6 +29,13 @@ navigation:
     field: working_in_name
     empty: Company spaces
     page: EAIP27045
+  # The phone's bottom bar (design 01 1.4): Evo raised in the middle, unlabelled; it opens Ask Evo,
+  # as the top bar's button does. On a tablet the menu is a rail of icons.
+  centre-action:
+    icon: mic
+    label: Evo
+    capability: EALC27590
+  tablet: rail
 top-bar:
   search:
     placeholder: Search or ask Evo
