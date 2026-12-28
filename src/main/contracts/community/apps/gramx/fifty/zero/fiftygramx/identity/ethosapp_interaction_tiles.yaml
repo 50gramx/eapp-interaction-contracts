@@ -317,3 +317,15 @@
     children-components:
     - EAIC31337
     - EAIC31338
+
+- name-code: EAIT31329
+  name: Approved Apps
+  about: "The apps the person approved to sign in, and when each one ends"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31341
+    - EAIC31342

@@ -478,3 +478,24 @@
     text: EAIV31331
     variant: body01
     color: on-surface-subtle
+
+- name-code: EAIC31341
+  name: Approved Apps Heading
+  component:
+    name-code: EIC1004
+    label: Apps you approved
+
+# The person's live approved apps. Each row says the app, the device, when it was approved and when it
+# ends, and Remove access ends it (the same row action as Devices).
+- name-code: EAIC31342
+  name: Approved Apps List
+  component:
+    name-code: EIC1026
+    source: EAIV31334.eamvt31170
+    hide-empty: true
+    title-field: name
+    subtitle-field: detail
+    item-type: card
+    item-actions:
+    - label: Remove access
+      on-click: EALC31330

@@ -753,3 +753,55 @@
       name: code
       type: ELVT1007
       default: ''
+
+# EAMV31040 - Approvals List Request: no fields; the gram reads the signed-in person.
+- name-code: EAMV31040
+  name: Approvals List Request
+  type: ELVT1021
+  modelled: true
+  properties: []
+
+# EAMV31041 - Approvals List Answer: the live approved apps, or the reason none can be shown.
+- name-code: EAMV31041
+  name: Approvals List Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31170
+      name: approvals
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT31171
+      name: error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31172
+      name: code
+      type: ELVT1007
+      default: ''
+
+# EAMV31042 - Approval End Request: the approval's id, from the list.
+- name-code: EAMV31042
+  name: Approval End Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31173
+      name: id
+      type: ELVT1007
+      default: ''
+
+# EAMV31043 - Approval End Answer.
+- name-code: EAMV31043
+  name: Approval End Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT31174
+      name: error
+      type: ELVT1007
+      default: ''
+    - name-code: EAMVT31175
+      name: code
+      type: ELVT1007
+      default: ''

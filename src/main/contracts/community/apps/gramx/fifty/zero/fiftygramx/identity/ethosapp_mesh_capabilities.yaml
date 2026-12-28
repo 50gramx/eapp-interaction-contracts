@@ -177,3 +177,27 @@
     method: EAMC31016
     expects: EAMV31031
     returns: EAMV31032
+
+# Approved apps (contract epn.handoff.v1, the person can end a sign-in from Identity). Listed and ended
+# for the signed-in person only; the operator reads their own record.
+- name-code: EAMC31020
+  name: Approvals List
+  operator: identity.handoff.approvals.list
+  mode: read_only
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31020
+    expects: EAMV31040
+    returns: EAMV31041
+
+- name-code: EAMC31021
+  name: Approval End
+  operator: identity.handoff.approval.end
+  mode: action
+  scope: device
+  mesh:
+    context: discover
+    method: EAMC31021
+    expects: EAMV31042
+    returns: EAMV31043
