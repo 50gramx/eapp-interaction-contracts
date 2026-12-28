@@ -11321,7 +11321,7 @@
   name: "Button Send Invitation"
   component:
     name-code: "EIC1006"
-    label: "Send invitation"
+    label: "Save invitation"
     on-click: "EALC27561"
 - name-code: "EAIC28111"
   name: "Invite Summary"
@@ -17654,3 +17654,18 @@
     name-code: EIC1008
     label: Open 50gramx.com
     on-click: EALC27071
+
+# Check Evo's draft: the answer to Evo's question (design 09_COPY.md in.answer, in.answerBtn).
+- name-code: EAIC76330
+  name: Answer To Evo Field
+  component:
+    name-code: EIC1009
+    label: Your answer
+    text-bind: EAIV76335
+
+- name-code: EAIC76331
+  name: Answer Evo Button
+  component:
+    name-code: EIC1006
+    label: Answer
+    on-click: EALC76331

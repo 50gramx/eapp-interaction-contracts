@@ -2681,6 +2681,9 @@
     - "EAIC28110"
     - "EAIC28111"
     - "EAIC28112"
+    # The invitation is only kept here: the email goes from 50gramx.com (the Team page's own words).
+    - EAIC76322
+    - EAIC76323
 
 # Release 25, settings sections.
 - name-code: "EAIT27134"
@@ -3418,6 +3421,20 @@
     - EAIC28708
     - EAIC31201
     - EAIC28715
+
+# Only while Evo waits for an answer (29 Dec 2026: the question had no field to answer it in). The question
+# itself is the summary above (EAIC28708).
+- name-code: EAIT76330
+  name: Evo's Question
+  about: "Evo asks one question at a time, at most three"
+  conditions:
+  - name-code: EAIV31202.eamvt28613
+    value: follow_up
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76330
+    - EAIC76331
 
 # Only when there is a draft to review (25 Dec 2026: the edit, accept and reject parts stood there with no draft).
 - name-code: EAIT73076

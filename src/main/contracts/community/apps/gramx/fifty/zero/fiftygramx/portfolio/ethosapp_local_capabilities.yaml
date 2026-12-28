@@ -18976,7 +18976,7 @@
       request: EAIV76308
       assign-to: EAIV73205
     - command: notify
-      text: Added to the company calendar.
+      text: Booked through your calendar.
     - command: call
       capability: EALC27636
 
@@ -19147,6 +19147,13 @@
     - command: open-page
       page: EAIP27072
       title: Check Evo's draft
+    # Copied with string-concat: set reads words with a sign such as / or - as a sum.
+    - command: string-concat
+      target: EAIV76337
+      values: [EAIV31203]
+    - command: set
+      target: EAIV76338
+      value: ''
     - command: call
       capability: EALC31208
       on-failure: continue
@@ -19504,6 +19511,53 @@
     - command: set
       target: EAIV31214
       value: EAIV31213.eamvt28618
+    # Evo asks: the page shows the last question alone, with a field for the answer under it.
+    - command: if
+      condition: [EAIV31213.eamvt28613, equals, "follow_up"]
+      then:
+      - command: set
+        target: EAIV76331
+        value: EAIV31214.questions
+      - command: set
+        target: EAIV76334
+        value: ''
+      - command: list-get
+        source: EAIV76331
+        index: 0
+        assign-to: EAIV76333
+      - command: if
+        condition: [EAIV76333, not-equals, ""]
+        then:
+        - command: string-concat
+          target: EAIV76334
+          values: ["Evo asks: ", EAIV76333]
+      - command: list-get
+        source: EAIV76331
+        index: 1
+        assign-to: EAIV76333
+      - command: if
+        condition: [EAIV76333, not-equals, ""]
+        then:
+        - command: string-concat
+          target: EAIV76334
+          values: ["Evo asks: ", EAIV76333]
+      - command: list-get
+        source: EAIV76331
+        index: 2
+        assign-to: EAIV76333
+      - command: if
+        condition: [EAIV76333, not-equals, ""]
+        then:
+        - command: string-concat
+          target: EAIV76334
+          values: ["Evo asks: ", EAIV76333]
+      - command: if
+        condition: [EAIV76334, not-equals, ""]
+        then:
+        - command: set-map-value
+          target-map: EAIV31213
+          key: eamvt28614
+          value: EAIV76334
     - command: set
       target: EAIV31211
       value: EAIV31214.id
@@ -19578,7 +19632,7 @@
       value: EAIV31202.eamvt28618.id
     - command: string-concat
       target: EAIV31212
-      values: ["Draft my Portfolio board in this company: scope session ", EAIV31211, " (by ", EAIV27050.uid, "). The project, in the person's words: ", EAIV31203, ". Read the session with portfolio.scope.get: its brief, questions and answers. Then record your answer with portfolio.scope.evo: evo=question (at most three, one at a time), evo=proposal (JSON as the operator describes it: project, vision, personas, themes, epics, sprint, and stories, each story with acceptance statements and an estimate that is your guess), evo=cannot with a reason, or evo=unavailable. Nothing is saved until I accept it."]
+      values: ["Draft my Portfolio board in this company: scope session ", EAIV31211, " (by ", EAIV27050.uid, "). The project, in the person's words: ", EAIV76337, ".", EAIV76338, " Read the session with portfolio.scope.get: its brief, questions and answers. Then record your answer with portfolio.scope.evo: evo=question (at most three, one at a time), evo=proposal (JSON as the operator describes it: project, vision, personas, themes, epics, sprint, and stories, each story with acceptance statements and an estimate that is your guess), evo=cannot with a reason, or evo=unavailable. Nothing is saved until I accept it."]
     - command: set
       target: EAIV27680
       value: {}
@@ -19614,9 +19668,16 @@
         - command: notify
           text: "Evo's draft is ready. Check Evo's draft shows it."
         else:
-        - command: notify
-          kind: failure
-          text: "Evo answered but left no draft. Its answer is in the company room. Try Draft my board again."
+        - command: if
+          condition: [EAIV31213.eamvt28613, equals, "follow_up"]
+          then:
+          # A question is said as a question; it is answered on Check Evo's draft (EALC76331).
+          - command: notify
+            text: EAIV31213.eamvt28614
+          else:
+          - command: notify
+            kind: failure
+            text: "Evo answered but left no draft. Its answer is in the company room. Try Draft my board again."
       # A closed link does not stop Evo: the turn goes on in the company room and keeps its draft.
       on-error:
       - command: call
@@ -19627,9 +19688,16 @@
         - command: notify
           text: "Evo's draft is ready. Check Evo's draft shows it."
         else:
-        - command: notify
-          kind: failure
-          text: "The link to Evo closed before the draft was ready. Evo goes on working. Press Check again in a few minutes."
+        - command: if
+          condition: [EAIV31213.eamvt28613, equals, "follow_up"]
+          then:
+          # A question is said as a question; it is answered on Check Evo's draft (EALC76331).
+          - command: notify
+            text: EAIV31213.eamvt28614
+          else:
+          - command: notify
+            kind: failure
+            text: "The link to Evo closed before the draft was ready. Evo goes on working. Press Check again in a few minutes."
       - command: return
 
 # The company room (EAIV27678): the chat EAMC6005 lists with the working company's gramx_id, or ""
@@ -23977,6 +24045,18 @@
     - command: set
       target: EAIV31317
       value: ''
+    - command: set
+      target: EAIV76334
+      value: ''
+    - command: set
+      target: EAIV76335
+      value: ''
+    - command: set
+      target: EAIV76337
+      value: ''
+    - command: set
+      target: EAIV76338
+      value: ''
     # The board's sprint, and the item last opened (a sprint opened there becomes the board's).
     - command: set
       target: EAIV31318
@@ -24061,3 +24141,122 @@
     - command: set
       target: EAIV76017
       value: All
+
+# The person answers Evo's question on Check Evo's draft. The answer is kept on the session, and Evo goes
+# on from the person's words with every question and answer so far: it need not read the session for them.
+# After a reload the words come from the session. Evo asks one question at a time, at most three (operator).
+- name-code: EALC76331
+  name: Answer Evo's Question
+  feedback:
+    busy: control
+    failure: inline
+  context:
+    steps:
+    - command: require
+      condition: [EAIV76335, not-equals, ""]
+      message: "Write your answer first."
+      target: EAIV76335
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28601
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT31166
+      value: EAIV27126.eamvt27182.gramx
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28602
+      value: EAIV31211
+    - command: set-map-value
+      target-map: EAIV31201
+      key: EAMVT28604
+      value: EAIV76335
+    # A refusal leaves the question and the words typed on the page.
+    - command: mesh-invoke
+      error-to: EAIV27046
+      on-error:
+      - command: notify
+        kind: failure
+        text: EAIV27046
+      - command: return
+      capability: EAMC27213
+      request: EAIV31201
+      assign-to: EAIV76336
+    - command: set
+      target: EAIV76335
+      value: ''
+    - command: set
+      target: EAIV31214
+      value: EAIV76336.eamvt28618
+    - command: string-concat
+      target: EAIV76337
+      values: [EAIV31214.text]
+    - command: set
+      target: EAIV76331
+      value: EAIV31214.questions
+    - command: set
+      target: EAIV76332
+      value: EAIV31214.answers
+    - command: set
+      target: EAIV76338
+      value: ''
+    - command: list-get
+      source: EAIV76331
+      index: 0
+      assign-to: EAIV76333
+    - command: list-get
+      source: EAIV76332
+      index: 0
+      assign-to: EAIV76339
+    - command: if
+      condition: [EAIV76333, not-equals, ""]
+      then:
+      - command: string-concat
+        target: EAIV76338
+        values: [EAIV76338, " Evo asked: ", EAIV76333, " The person answered: ", EAIV76339, "."]
+    - command: list-get
+      source: EAIV76331
+      index: 1
+      assign-to: EAIV76333
+    - command: list-get
+      source: EAIV76332
+      index: 1
+      assign-to: EAIV76339
+    - command: if
+      condition: [EAIV76333, not-equals, ""]
+      then:
+      - command: string-concat
+        target: EAIV76338
+        values: [EAIV76338, " Evo asked: ", EAIV76333, " The person answered: ", EAIV76339, "."]
+    - command: list-get
+      source: EAIV76331
+      index: 2
+      assign-to: EAIV76333
+    - command: list-get
+      source: EAIV76332
+      index: 2
+      assign-to: EAIV76339
+    - command: if
+      condition: [EAIV76333, not-equals, ""]
+      then:
+      - command: string-concat
+        target: EAIV76338
+        values: [EAIV76338, " Evo asked: ", EAIV76333, " The person answered: ", EAIV76339, "."]
+    - command: set-map-value
+      target-map: EAIV31202
+      key: eamvt28618
+      value: EAIV31214
+    - command: set-map-value
+      target-map: EAIV31202
+      key: eamvt28613
+      value: EAIV76336.eamvt28613
+    - command: set-map-value
+      target-map: EAIV31202
+      key: eamvt28614
+      value: "Evo is still drafting. Check again in a minute."
+    - command: notify
+      text: "Evo is drafting your board in the company room. It takes a few minutes: Check Evo's draft shows it when it is ready."
+    - command: call
+      capability: EALC31208
+      on-failure: continue
