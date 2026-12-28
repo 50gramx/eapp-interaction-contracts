@@ -13778,8 +13778,8 @@
     kind: stacked-area
     source: EAIV27607.eamvt28495.cfd
     x-field: day
-    series-fields: done,in_progress,blocked,failed,committed,planned
-    series-names: Done,In progress,Blocked,Failed,Committed,Planned
+    series-fields: done,in_review,in_progress,blocked,failed,committed,planned
+    series-names: Done,In review,In progress,Blocked,Failed,Committed,Planned
     title: Cumulative flow, stories by status
     x-header: Day
 
