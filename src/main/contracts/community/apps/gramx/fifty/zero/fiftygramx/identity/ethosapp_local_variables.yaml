@@ -413,8 +413,7 @@
   modelled: true
   default: {}
 
-# yes once this gram answered the list: until then the section is not shown (a gram that has no such
-# door yet says nothing about it).
+# yes once this gram answered the list, no when it could not: the section then says so. Empty until asked.
 - name-code: EAIV31337
   name: Approved Apps Known
   type: ELVT1007

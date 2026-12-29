@@ -500,6 +500,14 @@
     variant: body01
     color: on-surface-subtle
 
+- name-code: EAIC31345
+  name: Approved Apps Not Read Words
+  component:
+    name-code: EIC1020
+    text: Your apps cannot be shown here just now.
+    variant: body01
+    color: on-surface-subtle
+
 # The person's live approved apps. Each row says the app, the device, when it was approved and when it
 # ends, and Remove access ends it (the same row action as Devices).
 - name-code: EAIC31342

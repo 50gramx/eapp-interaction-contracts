@@ -345,3 +345,17 @@
     - EAIC31341
     - EAIC31343
     - EAIC31342
+
+- name-code: EAIT31331
+  name: Approved Apps Not Read
+  about: "The approved apps could not be read just now"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    value: true
+  - name-code: EAIV31337
+    value: 'no'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31341
+    - EAIC31345
