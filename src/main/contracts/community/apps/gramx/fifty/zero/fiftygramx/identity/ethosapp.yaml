@@ -1,7 +1,7 @@
 name-code: identity
 name: Sign-in
 org: fiftygramx
-version: 2.0.15
+version: 2.0.16
 about: Who you are across 50GRAMx apps. Any app can place its sign-in tile; the app only learns that it is you.
 icon: person
 platform: core
@@ -11,6 +11,10 @@ platform: core
 # change here.
 design-language: 50gramx
 color-scheme: two-tone
+# The phone bar of Identity's design: five tabs, the open one in the accent colour with a line above it,
+# and no centre button. A tablet has the side menu with its labels, which is what an app gets by itself.
+navigation:
+  phone-tabs: design
 keywords:
   - sign in
   - account
