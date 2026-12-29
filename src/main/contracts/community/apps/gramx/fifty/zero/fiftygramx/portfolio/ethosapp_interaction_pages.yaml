@@ -1308,6 +1308,135 @@
     - EAIT27151
     - EAIT73143
 
+- name-code: EAIP78001
+  name: SOP
+  on-appear: EALC78004
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT78006
+    - EAIT78007
+    - EAIT78008
+    - EAIT78009
+    - EAIT78010
+    - EAIT78011
+    - EAIT78012
+    - EAIT78013
+    - EAIT78014
+    - EAIT78015
+    - EAIT78016
+    - EAIT78017
+
+- name-code: EAIP78010
+  name: Who Looks After It
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT78018
+
+- name-code: EAIP78009
+  name: Go Back To A Version
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT78019
+
+- name-code: EAIP78004
+  name: New SOP
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT78020
+
+- name-code: EAIP78005
+  name: Suggest A Change
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT78021
+
+- name-code: EAIP78006
+  name: Start A Run
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT78022
+
+- name-code: EAIP78007
+  name: Start Now
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT78023
+
+- name-code: EAIP78002
+  name: Run Of An SOP
+  on-appear: EALC78005
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT78024
+    - EAIT78025
+    - EAIT78026
+    - EAIT78027
+    - EAIT78028
+    - EAIT78029
+    - EAIT78030
+    - EAIT78031
+    - EAIT78032
+    - EAIT78033
+    - EAIT78034
+    - EAIT78035
+    - EAIT78036
+    - EAIT78037
+    - EAIT78038
+    - EAIT78039
+
+- name-code: EAIP78008
+  name: Report A Problem
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT78040
+
+- name-code: EAIP78003
+  name: Problem
+  on-appear: EALC78006
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT78041
+    - EAIT78042
+    - EAIT78043
+    - EAIT78044
+    - EAIT78045
+    - EAIT78046
+    - EAIT78047
+    - EAIT78048
+    - EAIT78049
+    - EAIT78050
+    - EAIT78051
+    - EAIT78052
+
+# How we work (design 17, 29 Dec 2026; the founder approved the menu entry and the four SOPs that day).
+# Words PROPOSED for the narrative desk. One menu entry with a row of tabs.
+- name-code: EAIP78011
+  name: How we work
+  navigation:
+    section: ''
+    label: How we work
+    icon: checks
+    order: 65
+  on-appear: EALC78010
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT78001
+    - EAIT78002
+    - EAIT78003
+    - EAIT78004
+    - EAIT78005
+
 # Booking a ceremony, opened beside the list (open-page as: panel). No menu entry.
 - name-code: EAIP27104
   name: Book Ceremony

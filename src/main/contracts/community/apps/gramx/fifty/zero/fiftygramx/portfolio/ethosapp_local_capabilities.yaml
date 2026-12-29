@@ -23991,10 +23991,2433 @@
 # The gram refuses such a call: Kanban, Roadmap and TOWS stopped working after Settings had been opened.
 # Every capability that switches company calls this when the switch has happened. The person's own typed
 # words stay. A page reads its company's records again when it loads.
+# How we work (design 17, 29 Dec 2026). Every read says whose question it is; the operator refuses a guest.
+- name-code: EALC78001
+  name: Work Load SOPs
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+      - command: if
+        condition: [EAIV27050.signed_in, not-equals, true]
+        then:
+        - command: call
+          capability: EALC27770
+        - command: return
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78048
+      value: 'no'
+    - command: set
+      target: EAIV78049
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78049
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: set
+        target: EAIV78048
+        value: 'yes'
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78001
+      request: EAIV78049
+      assign-to: EAIV78001
+
+- name-code: EALC78002
+  name: Work Load Runs
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+      - command: if
+        condition: [EAIV27050.signed_in, not-equals, true]
+        then:
+        - command: call
+          capability: EALC27770
+        - command: return
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78048
+      value: 'no'
+    - command: set
+      target: EAIV78050
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78050
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: set
+        target: EAIV78048
+        value: 'yes'
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78010
+      request: EAIV78050
+      assign-to: EAIV78003
+
+- name-code: EALC78003
+  name: Work Load Live
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+      - command: if
+        condition: [EAIV27050.signed_in, not-equals, true]
+        then:
+        - command: call
+          capability: EALC27770
+        - command: return
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78048
+      value: 'no'
+    - command: set
+      target: EAIV78051
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78051
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: set
+        target: EAIV78048
+        value: 'yes'
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78021
+      request: EAIV78051
+      assign-to: EAIV78005
+
+- name-code: EALC78004
+  name: Work Load SOP
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+      - command: if
+        condition: [EAIV27050.signed_in, not-equals, true]
+        then:
+        - command: call
+          capability: EALC27770
+        - command: return
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78048
+      value: 'no'
+    - command: set
+      target: EAIV78052
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78052
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78052
+      key: EAMVT78002
+      value: EAIV78007
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: set
+        target: EAIV78048
+        value: 'yes'
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78002
+      request: EAIV78052
+      assign-to: EAIV78002
+
+- name-code: EALC78005
+  name: Work Load Run
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+      - command: if
+        condition: [EAIV27050.signed_in, not-equals, true]
+        then:
+        - command: call
+          capability: EALC27770
+        - command: return
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78048
+      value: 'no'
+    - command: set
+      target: EAIV78053
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78053
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78053
+      key: EAMVT78022
+      value: EAIV78008
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: set
+        target: EAIV78048
+        value: 'yes'
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78009
+      request: EAIV78053
+      assign-to: EAIV78004
+
+- name-code: EALC78006
+  name: Work Load Problem
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+      - command: if
+        condition: [EAIV27050.signed_in, not-equals, true]
+        then:
+        - command: call
+          capability: EALC27770
+        - command: return
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78048
+      value: 'no'
+    - command: set
+      target: EAIV78054
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78054
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78054
+      key: EAMVT78023
+      value: EAIV78009
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: set
+        target: EAIV78048
+        value: 'yes'
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78016
+      request: EAIV78054
+      assign-to: EAIV78006
+
+- name-code: EALC78007
+  name: Work Show Under Way
+  context:
+    steps:
+    - command: set
+      target: EAIV78011
+      value: runs
+    - command: call
+      capability: EALC78002
+
+- name-code: EALC78008
+  name: Work Show SOPs
+  context:
+    steps:
+    - command: set
+      target: EAIV78011
+      value: sops
+    - command: call
+      capability: EALC78001
+
+- name-code: EALC78009
+  name: Work Show What Is Live
+  context:
+    steps:
+    - command: set
+      target: EAIV78011
+      value: live
+    - command: call
+      capability: EALC78003
+
+- name-code: EALC78010
+  name: Work Load How We Work
+  context:
+    steps:
+    - command: if
+      condition: [EAIV78011, equals, runs]
+      then:
+      - command: call
+        capability: EALC78002
+      - command: return
+    - command: if
+      condition: [EAIV78011, equals, sops]
+      then:
+      - command: call
+        capability: EALC78001
+      - command: return
+    - command: if
+      condition: [EAIV78011, equals, live]
+      then:
+      - command: call
+        capability: EALC78003
+      - command: return
+
+- name-code: EALC78011
+  name: Work Open SOP
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78010
+      value: id
+    - command: if
+      condition: [EAIV78010, equals, '']
+      then:
+      - command: return
+    - command: set
+      target: EAIV78007
+      value: EAIV78010
+    - command: set
+      target: EAIV78002
+      value: {}
+    - command: open-page
+      page: EAIP78001
+      title: SOP
+
+# Private work shows no id, so a tap on it opens nothing.
+- name-code: EALC78012
+  name: Work Open Run
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78010
+      value: id
+    - command: if
+      condition: [EAIV78010, equals, '']
+      then:
+      - command: return
+    - command: set
+      target: EAIV78008
+      value: EAIV78010
+    - command: set
+      target: EAIV78004
+      value: {}
+    - command: set
+      target: EAIV78033
+      value: ''
+    - command: set
+      target: EAIV78034
+      value: ''
+    - command: set
+      target: EAIV78035
+      value: ''
+    - command: open-page
+      page: EAIP78002
+      title: Under way
+
+- name-code: EALC78013
+  name: Work Open Problem
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78010
+      value: id
+    - command: if
+      condition: [EAIV78010, equals, '']
+      then:
+      - command: return
+    - command: set
+      target: EAIV78009
+      value: EAIV78010
+    - command: set
+      target: EAIV78006
+      value: {}
+    - command: set
+      target: EAIV78041
+      value: ''
+    - command: set
+      target: EAIV78040
+      value: ''
+    - command: set
+      target: EAIV78042
+      value: ''
+    - command: set
+      target: EAIV78043
+      value: ''
+    - command: set
+      target: EAIV78044
+      value: ''
+    - command: set
+      target: EAIV78038
+      value: ''
+    - command: set
+      target: EAIV78039
+      value: ''
+    - command: open-page
+      page: EAIP78003
+      title: Problem
+
+- name-code: EALC78014
+  name: Work New SOP
+  context:
+    steps:
+    - command: set
+      target: EAIV78012
+      value: ''
+    - command: set
+      target: EAIV78013
+      value: ''
+    - command: set
+      target: EAIV78014
+      value: ''
+    - command: set
+      target: EAIV78015
+      value: ''
+    - command: set
+      target: EAIV78016
+      value: ''
+    - command: set
+      target: EAIV78017
+      value: ''
+    - command: set
+      target: EAIV78018
+      value: ''
+    - command: set
+      target: EAIV78019
+      value: ''
+    - command: set
+      target: EAIV78020
+      value: ''
+    - command: set
+      target: EAIV78021
+      value: ''
+    - command: set
+      target: EAIV78022
+      value: ''
+    - command: set
+      target: EAIV78023
+      value: ''
+    - command: set
+      target: EAIV78024
+      value: ''
+    - command: set
+      target: EAIV78025
+      value: ''
+    - command: set
+      target: EAIV78026
+      value: ''
+    - command: set
+      target: EAIV78027
+      value: ''
+    - command: set
+      target: EAIV78028
+      value: ''
+    - command: open-page
+      page: EAIP78004
+      title: New SOP
+      as: panel
+
+# The form begins with the version in use. Settings left as they are change nothing.
+- name-code: EALC78015
+  name: Work Suggest A Change
+  context:
+    steps:
+    - command: set
+      target: EAIV78012
+      value: ''
+    - command: set
+      target: EAIV78013
+      value: ''
+    - command: set
+      target: EAIV78014
+      value: ''
+    - command: set
+      target: EAIV78015
+      value: ''
+    - command: set
+      target: EAIV78016
+      value: ''
+    - command: set
+      target: EAIV78017
+      value: ''
+    - command: set
+      target: EAIV78018
+      value: ''
+    - command: set
+      target: EAIV78019
+      value: ''
+    - command: set
+      target: EAIV78020
+      value: ''
+    - command: set
+      target: EAIV78021
+      value: ''
+    - command: set
+      target: EAIV78022
+      value: ''
+    - command: set
+      target: EAIV78023
+      value: ''
+    - command: set
+      target: EAIV78024
+      value: ''
+    - command: set
+      target: EAIV78025
+      value: ''
+    - command: set
+      target: EAIV78026
+      value: ''
+    - command: set
+      target: EAIV78027
+      value: ''
+    - command: set
+      target: EAIV78028
+      value: ''
+    - command: set
+      target: EAIV78013
+      value: EAIV78002.eamvt78047.steps_text
+    - command: set
+      target: EAIV78017
+      value: EAIV78002.eamvt78047.starts
+    - command: set
+      target: EAIV78018
+      value: EAIV78002.eamvt78047.order
+    - command: set
+      target: EAIV78019
+      value: EAIV78002.eamvt78047.clock
+    - command: set
+      target: EAIV78020
+      value: EAIV78002.eamvt78047.decides
+    - command: set
+      target: EAIV78021
+      value: EAIV78002.eamvt78047.proof
+    - command: set
+      target: EAIV78022
+      value: EAIV78002.eamvt78047.waits
+    - command: set
+      target: EAIV78023
+      value: EAIV78002.eamvt78047.seen
+    - command: set
+      target: EAIV78024
+      value: EAIV78002.eamvt78047.after
+    - command: open-page
+      page: EAIP78005
+      title: Suggest a change
+      as: panel
+
+# From a finished run: only the steps are in the form, and an empty setting keeps what is in use.
+- name-code: EALC78016
+  name: Work Suggest From Run
+  context:
+    steps:
+    - command: set
+      target: EAIV78012
+      value: ''
+    - command: set
+      target: EAIV78013
+      value: ''
+    - command: set
+      target: EAIV78014
+      value: ''
+    - command: set
+      target: EAIV78015
+      value: ''
+    - command: set
+      target: EAIV78016
+      value: ''
+    - command: set
+      target: EAIV78017
+      value: ''
+    - command: set
+      target: EAIV78018
+      value: ''
+    - command: set
+      target: EAIV78019
+      value: ''
+    - command: set
+      target: EAIV78020
+      value: ''
+    - command: set
+      target: EAIV78021
+      value: ''
+    - command: set
+      target: EAIV78022
+      value: ''
+    - command: set
+      target: EAIV78023
+      value: ''
+    - command: set
+      target: EAIV78024
+      value: ''
+    - command: set
+      target: EAIV78025
+      value: ''
+    - command: set
+      target: EAIV78026
+      value: ''
+    - command: set
+      target: EAIV78027
+      value: ''
+    - command: set
+      target: EAIV78028
+      value: ''
+    - command: set
+      target: EAIV78007
+      value: EAIV78004.eamvt78047.sop_id
+    - command: set
+      target: EAIV78025
+      value: EAIV78008
+    - command: set
+      target: EAIV78013
+      value: EAIV78004.eamvt78047.steps_text
+    - command: open-page
+      page: EAIP78005
+      title: Suggest a change
+      as: panel
+
+- name-code: EALC78017
+  name: Work Open Start
+  context:
+    steps:
+    - command: set
+      target: EAIV78029
+      value: ''
+    - command: set
+      target: EAIV78030
+      value: ''
+    - command: set
+      target: EAIV78031
+      value: ''
+    - command: set
+      target: EAIV78032
+      value: ''
+    - command: open-page
+      page: EAIP78006
+      title: Start a run
+      as: panel
+
+- name-code: EALC78018
+  name: Work Open Start Now
+  context:
+    steps:
+    - command: set
+      target: EAIV78031
+      value: ''
+    - command: set
+      target: EAIV78032
+      value: ''
+    - command: set
+      target: EAIV78026
+      value: ''
+    - command: set
+      target: EAIV78002
+      value: {}
+    - command: set
+      target: EAIV78007
+      value: ''
+    - command: call
+      capability: EALC78001
+    - command: open-page
+      page: EAIP78007
+      title: Start now
+      as: panel
+
+- name-code: EALC78019
+  name: Work Open Start Now Here
+  context:
+    steps:
+    - command: set
+      target: EAIV78031
+      value: ''
+    - command: set
+      target: EAIV78032
+      value: ''
+    - command: set
+      target: EAIV78026
+      value: ''
+    - command: open-page
+      page: EAIP78007
+      title: Start now
+      as: panel
+
+- name-code: EALC78020
+  name: Work Open Start Now For Problem
+  context:
+    steps:
+    - command: set
+      target: EAIV78032
+      value: ''
+    - command: set
+      target: EAIV78031
+      value: EAIV78006.eamvt78047.title
+    - command: set
+      target: EAIV78026
+      value: EAIV78009
+    - command: set
+      target: EAIV78002
+      value: {}
+    - command: set
+      target: EAIV78007
+      value: ''
+    - command: call
+      capability: EALC78001
+    - command: open-page
+      page: EAIP78007
+      title: Start now
+      as: panel
+
+- name-code: EALC78021
+  name: Work Open Report A Problem
+  context:
+    steps:
+    - command: set
+      target: EAIV78036
+      value: ''
+    - command: set
+      target: EAIV78037
+      value: ''
+    - command: set
+      target: EAIV78038
+      value: ''
+    - command: set
+      target: EAIV78039
+      value: ''
+    - command: open-page
+      page: EAIP78008
+      title: Report a problem
+      as: panel
+
+- name-code: EALC78022
+  name: Work Choose Release
+  context:
+    expects:
+    - id: ELVT1007
+    - title: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78038
+      value: id
+    - command: set
+      target: EAIV78039
+      value: title
+
+- name-code: EALC78023
+  name: Work Choose Work
+  context:
+    expects:
+    - id: ELVT1007
+    - title: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78029
+      value: id
+    - command: set
+      target: EAIV78030
+      value: title
+
+- name-code: EALC78024
+  name: Work Choose Urgent SOP
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78007
+      value: id
+    - command: call
+      capability: EALC78004
+
+- name-code: EALC78025
+  name: Work Open Release From Live
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: call
+      capability: EALC27102
+      with:
+        id: id
+
+- name-code: EALC78026
+  name: Work Open Connected
+  context:
+    expects:
+    - id: ELVT1007
+    - kind: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78010
+      value: kind
+    - command: if
+      condition: [EAIV78010, equals, release]
+      then:
+      - command: call
+        capability: EALC27102
+        with:
+          id: id
+      - command: return
+    - command: if
+      condition: [EAIV78010, equals, run]
+      then:
+      - command: call
+        capability: EALC78012
+        with:
+          id: id
+      - command: return
+    - command: if
+      condition: [EAIV78010, equals, sop]
+      then:
+      - command: call
+        capability: EALC78011
+        with:
+          id: id
+      - command: return
+    - command: call
+      capability: EALC27010
+      with:
+        id: id
+
+- name-code: EALC78027
+  name: Work Open Run Work
+  context:
+    steps:
+    - command: set
+      target: EAIV78010
+      value: EAIV78004.eamvt78047.link.level
+    - command: if
+      condition: [EAIV78010, equals, release]
+      then:
+      - command: call
+        capability: EALC27102
+        with:
+          id: EAIV78004.eamvt78047.link.id
+      - command: return
+    - command: call
+      capability: EALC27010
+      with:
+        id: EAIV78004.eamvt78047.link.id
+
+- name-code: EALC78028
+  name: Work Open Run Problem
+  context:
+    steps:
+    - command: call
+      capability: EALC78013
+      with:
+        id: EAIV78004.eamvt78047.incident
+
+- name-code: EALC78029
+  name: Work Open Run SOP
+  context:
+    steps:
+    - command: call
+      capability: EALC78011
+      with:
+        id: EAIV78004.eamvt78047.sop_id
+
+- name-code: EALC78030
+  name: Work Save New SOP
+  context:
+    steps:
+    - command: require
+      condition: [EAIV78012, not-equals, '']
+      message: Say what it is called.
+    - command: require
+      condition: [EAIV78013, not-equals, '']
+      message: Write at least one step.
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78055
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78003
+      value: EAIV78012
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78004
+      value: EAIV78013
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78007
+      value: EAIV78014
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78008
+      value: EAIV78017
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78009
+      value: EAIV78018
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78010
+      value: EAIV78019
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78011
+      value: EAIV78020
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78012
+      value: EAIV78021
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78013
+      value: EAIV78022
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78014
+      value: EAIV78023
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78015
+      value: EAIV78024
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78003
+      request: EAIV78055
+      assign-to: EAIV78002
+    - command: set
+      target: EAIV78007
+      value: EAIV78002.eamvt78047.id
+    - command: notify
+      text: EAIV78002.eamvt78055
+    - command: close-page
+    - command: call
+      capability: EALC78001
+    - command: open-page
+      page: EAIP78001
+      title: SOP
+
+# A person or an agent proposes; only a person who approves this SOP brings it into use (operator).
+- name-code: EALC78031
+  name: Work Send Suggestion
+  context:
+    steps:
+    - command: require
+      condition: [EAIV78015, not-equals, '']
+      message: 'Say what changes, in one sentence.'
+    - command: require
+      condition: [EAIV78014, not-equals, '']
+      message: Say what happened that makes this better.
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78056
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78002
+      value: EAIV78007
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78020
+      value: EAIV78015
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78007
+      value: EAIV78014
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78021
+      value: EAIV78016
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78004
+      value: EAIV78013
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78022
+      value: EAIV78025
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78008
+      value: EAIV78017
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78009
+      value: EAIV78018
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78010
+      value: EAIV78019
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78011
+      value: EAIV78020
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78012
+      value: EAIV78021
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78013
+      value: EAIV78022
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78014
+      value: EAIV78023
+    - command: set-map-value
+      target-map: EAIV78056
+      key: EAMVT78015
+      value: EAIV78024
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78005
+      request: EAIV78056
+      assign-to: EAIV78002
+    - command: notify
+      text: EAIV78002.eamvt78055
+    - command: close-page
+
+- name-code: EALC78032
+  name: Work Use New Version
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78057
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78002
+      value: EAIV78007
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78025
+      value: accept
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78026
+      value: EAIV78002.eamvt78047.proposal.id
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78006
+      request: EAIV78057
+      assign-to: EAIV78002
+    - command: notify
+      text: EAIV78002.eamvt78055
+
+- name-code: EALC78033
+  name: Work Keep It As It Is
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78057
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78002
+      value: EAIV78007
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78025
+      value: keep
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78026
+      value: EAIV78002.eamvt78047.proposal.id
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78006
+      request: EAIV78057
+      assign-to: EAIV78002
+    - command: notify
+      text: EAIV78002.eamvt78055
+
+- name-code: EALC78034
+  name: Work Open Go Back
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78046
+      value: id
+    - command: set
+      target: EAIV78045
+      value: ''
+    - command: open-page
+      page: EAIP78009
+      title: Go back to an earlier version
+      as: panel
+
+- name-code: EALC78035
+  name: Work Go Back
+  context:
+    steps:
+    - command: require
+      condition: [EAIV78045, not-equals, '']
+      message: Say why. The reason is kept.
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78057
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78002
+      value: EAIV78007
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78025
+      value: back
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78027
+      value: EAIV78046
+    - command: set-map-value
+      target-map: EAIV78057
+      key: EAMVT78028
+      value: EAIV78045
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78006
+      request: EAIV78057
+      assign-to: EAIV78002
+    - command: notify
+      text: EAIV78002.eamvt78055
+    - command: close-page
+
+- name-code: EALC78036
+  name: Work Open Choose Someone
+  context:
+    steps:
+    - command: open-page
+      page: EAIP78010
+      title: Looked after by
+      as: panel
+
+- name-code: EALC78037
+  name: Work Set Who Looks After It
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78010
+      value: id
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78058
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78058
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78058
+      key: EAMVT78002
+      value: EAIV78007
+    - command: set-map-value
+      target-map: EAIV78058
+      key: EAMVT78016
+      value: EAIV78010
+    - command: set-map-value
+      target-map: EAIV78058
+      key: EAMVT78019
+      value: EAIV78002.eamvt78047.revision
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78004
+      request: EAIV78058
+      assign-to: EAIV78002
+    - command: close-page
+
+- name-code: EALC78038
+  name: Work Put SOP Away
+  context:
+    steps:
+    - command: confirm
+      title: 'Put this SOP away?'
+      message: Work under way keeps it. Nothing new starts from it. You can bring it back.
+      confirm-label: Put it away
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78058
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78058
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78058
+      key: EAMVT78002
+      value: EAIV78007
+    - command: set-map-value
+      target-map: EAIV78058
+      key: EAMVT78018
+      value: put_away
+    - command: set-map-value
+      target-map: EAIV78058
+      key: EAMVT78019
+      value: EAIV78002.eamvt78047.revision
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78004
+      request: EAIV78058
+      assign-to: EAIV78002
+    - command: close-page
+    - command: call
+      capability: EALC78001
+
+- name-code: EALC78039
+  name: Work Bring SOP Back
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78058
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78058
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78058
+      key: EAMVT78002
+      value: EAIV78007
+    - command: set-map-value
+      target-map: EAIV78058
+      key: EAMVT78018
+      value: in_use
+    - command: set-map-value
+      target-map: EAIV78058
+      key: EAMVT78019
+      value: EAIV78002.eamvt78047.revision
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78004
+      request: EAIV78058
+      assign-to: EAIV78002
+
+- name-code: EALC78040
+  name: Work Start Run
+  context:
+    steps:
+    - command: require
+      condition: [EAIV78029, not-equals, '']
+      message: Choose the work it is for.
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78059
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78059
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78059
+      key: EAMVT78002
+      value: EAIV78007
+    - command: set-map-value
+      target-map: EAIV78059
+      key: EAMVT78029
+      value: EAIV78029
+    - command: set-map-value
+      target-map: EAIV78059
+      key: EAMVT78030
+      value: EAIV78031
+    - command: set-map-value
+      target-map: EAIV78059
+      key: EAMVT78031
+      value: EAIV78032
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78007
+      request: EAIV78059
+      assign-to: EAIV78004
+    - command: set
+      target: EAIV78008
+      value: EAIV78004.eamvt78047.id
+    - command: close-page
+    - command: call
+      capability: EALC78002
+    - command: open-page
+      page: EAIP78002
+      title: Under way
+
+# The one way work starts outside a sprint: a person, on an SOP set for it. The operator checks both,
+# and opens no story.
+- name-code: EALC78041
+  name: Work Start Urgent Run
+  context:
+    steps:
+    - command: require
+      condition: [EAIV78007, not-equals, '']
+      message: Choose the SOP to follow.
+    - command: require
+      condition: [EAIV78031, not-equals, '']
+      message: Say what happened.
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78060
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78060
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78060
+      key: EAMVT78002
+      value: EAIV78007
+    - command: set-map-value
+      target-map: EAIV78060
+      key: EAMVT78030
+      value: EAIV78031
+    - command: set-map-value
+      target-map: EAIV78060
+      key: EAMVT78023
+      value: EAIV78026
+    - command: set-map-value
+      target-map: EAIV78060
+      key: EAMVT78031
+      value: EAIV78032
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78008
+      request: EAIV78060
+      assign-to: EAIV78004
+    - command: set
+      target: EAIV78008
+      value: EAIV78004.eamvt78047.id
+    - command: close-page
+    - command: call
+      capability: EALC78002
+    - command: open-page
+      page: EAIP78002
+      title: Under way
+
+- name-code: EALC78042
+  name: Work Begin Step
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78061
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78022
+      value: EAIV78008
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78034
+      value: begin
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78019
+      value: EAIV78004.eamvt78047.revision
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78035
+      value: EAIV78004.eamvt78047.now_step
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78011
+      request: EAIV78061
+      assign-to: EAIV78004
+    - command: set
+      target: EAIV78033
+      value: ''
+    - command: set
+      target: EAIV78034
+      value: ''
+    - command: set
+      target: EAIV78035
+      value: ''
+    - command: notify
+      text: EAIV78004.eamvt78055
+    - command: call
+      capability: EALC78002
+
+- name-code: EALC78043
+  name: Work Step Done
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78061
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78022
+      value: EAIV78008
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78034
+      value: done
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78019
+      value: EAIV78004.eamvt78047.revision
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78035
+      value: EAIV78004.eamvt78047.now_step
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78028
+      value: EAIV78033
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78011
+      request: EAIV78061
+      assign-to: EAIV78004
+    - command: set
+      target: EAIV78033
+      value: ''
+    - command: set
+      target: EAIV78034
+      value: ''
+    - command: set
+      target: EAIV78035
+      value: ''
+    - command: notify
+      text: EAIV78004.eamvt78055
+    - command: call
+      capability: EALC78002
+
+- name-code: EALC78044
+  name: Work Skip Step
+  context:
+    steps:
+    - command: require
+      condition: [EAIV78033, not-equals, '']
+      message: Say why this step is skipped. The reason is kept.
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78061
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78022
+      value: EAIV78008
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78034
+      value: skip
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78019
+      value: EAIV78004.eamvt78047.revision
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78035
+      value: EAIV78004.eamvt78047.now_step
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78028
+      value: EAIV78033
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78011
+      request: EAIV78061
+      assign-to: EAIV78004
+    - command: set
+      target: EAIV78033
+      value: ''
+    - command: set
+      target: EAIV78034
+      value: ''
+    - command: set
+      target: EAIV78035
+      value: ''
+    - command: notify
+      text: EAIV78004.eamvt78055
+    - command: call
+      capability: EALC78002
+
+- name-code: EALC78045
+  name: Work Step Waits
+  context:
+    steps:
+    - command: require
+      condition: [EAIV78034, not-equals, '']
+      message: Choose who it waits on.
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78061
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78022
+      value: EAIV78008
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78034
+      value: wait
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78019
+      value: EAIV78004.eamvt78047.revision
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78035
+      value: EAIV78004.eamvt78047.now_step
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78036
+      value: EAIV78034
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78037
+      value: EAIV78035
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78011
+      request: EAIV78061
+      assign-to: EAIV78004
+    - command: set
+      target: EAIV78033
+      value: ''
+    - command: set
+      target: EAIV78034
+      value: ''
+    - command: set
+      target: EAIV78035
+      value: ''
+    - command: notify
+      text: EAIV78004.eamvt78055
+    - command: call
+      capability: EALC78002
+
+- name-code: EALC78046
+  name: Work Step Waits No More
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78061
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78022
+      value: EAIV78008
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78034
+      value: resume
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78019
+      value: EAIV78004.eamvt78047.revision
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78035
+      value: EAIV78004.eamvt78047.now_step
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78011
+      request: EAIV78061
+      assign-to: EAIV78004
+    - command: set
+      target: EAIV78033
+      value: ''
+    - command: set
+      target: EAIV78034
+      value: ''
+    - command: set
+      target: EAIV78035
+      value: ''
+    - command: notify
+      text: EAIV78004.eamvt78055
+    - command: call
+      capability: EALC78002
+
+- name-code: EALC78047
+  name: Work Reopen Last Step
+  context:
+    steps:
+    - command: require
+      condition: [EAIV78033, not-equals, '']
+      message: Say why. The reason is kept.
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78061
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78022
+      value: EAIV78008
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78034
+      value: reopen
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78019
+      value: EAIV78004.eamvt78047.revision
+    - command: set-map-value
+      target-map: EAIV78061
+      key: EAMVT78028
+      value: EAIV78033
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78011
+      request: EAIV78061
+      assign-to: EAIV78004
+    - command: set
+      target: EAIV78033
+      value: ''
+    - command: set
+      target: EAIV78034
+      value: ''
+    - command: set
+      target: EAIV78035
+      value: ''
+    - command: notify
+      text: EAIV78004.eamvt78055
+    - command: call
+      capability: EALC78002
+
+- name-code: EALC78048
+  name: Work Move Run To New Version
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78062
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78062
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78062
+      key: EAMVT78022
+      value: EAIV78008
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78012
+      request: EAIV78062
+      assign-to: EAIV78004
+    - command: notify
+      text: EAIV78004.eamvt78055
+
+- name-code: EALC78049
+  name: Work Name Person On Run
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78010
+      value: id
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78063
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78063
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78063
+      key: EAMVT78022
+      value: EAIV78008
+    - command: set-map-value
+      target-map: EAIV78063
+      key: EAMVT78038
+      value: EAIV78010
+    - command: set-map-value
+      target-map: EAIV78063
+      key: EAMVT78034
+      value: add
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78013
+      request: EAIV78063
+      assign-to: EAIV78004
+
+- name-code: EALC78050
+  name: Work Take Person Off Run
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78010
+      value: id
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78063
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78063
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78063
+      key: EAMVT78022
+      value: EAIV78008
+    - command: set-map-value
+      target-map: EAIV78063
+      key: EAMVT78038
+      value: EAIV78010
+    - command: set-map-value
+      target-map: EAIV78063
+      key: EAMVT78034
+      value: remove
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78013
+      request: EAIV78063
+      assign-to: EAIV78004
+
+- name-code: EALC78051
+  name: Work Report Problem
+  context:
+    steps:
+    - command: require
+      condition: [EAIV78036, not-equals, '']
+      message: Say what is wrong.
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78064
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78064
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78064
+      key: EAMVT78030
+      value: EAIV78036
+    - command: set-map-value
+      target-map: EAIV78064
+      key: EAMVT78020
+      value: EAIV78037
+    - command: set-map-value
+      target-map: EAIV78064
+      key: EAMVT78039
+      value: EAIV78038
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78014
+      request: EAIV78064
+      assign-to: EAIV78006
+    - command: set
+      target: EAIV78009
+      value: EAIV78006.eamvt78047.id
+    - command: close-page
+    - command: call
+      capability: EALC78003
+    - command: call
+      capability: EALC78013
+      with:
+        id: EAIV78006.eamvt78047.id
+
+- name-code: EALC78052
+  name: Work Add Line
+  context:
+    steps:
+    - command: require
+      condition: [EAIV78041, not-equals, '']
+      message: Write what happened.
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78065
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78065
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78065
+      key: EAMVT78023
+      value: EAIV78009
+    - command: set-map-value
+      target-map: EAIV78065
+      key: EAMVT78028
+      value: EAIV78041
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78017
+      request: EAIV78065
+      assign-to: EAIV78006
+    - command: set
+      target: EAIV78041
+      value: ''
+    - command: call
+      capability: EALC78003
+
+- name-code: EALC78053
+  name: Work It Works Again
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78066
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78066
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78066
+      key: EAMVT78023
+      value: EAIV78009
+    - command: set-map-value
+      target-map: EAIV78066
+      key: EAMVT78019
+      value: EAIV78006.eamvt78047.revision
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78018
+      request: EAIV78066
+      assign-to: EAIV78006
+    - command: call
+      capability: EALC78003
+
+- name-code: EALC78054
+  name: Work Works Again After Minutes
+  context:
+    steps:
+    - command: require
+      condition: [EAIV78040, not-equals, '']
+      message: Say how many minutes after it was opened.
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78066
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78066
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78066
+      key: EAMVT78023
+      value: EAIV78009
+    - command: set-map-value
+      target-map: EAIV78066
+      key: EAMVT78040
+      value: EAIV78040
+    - command: set-map-value
+      target-map: EAIV78066
+      key: EAMVT78019
+      value: EAIV78006.eamvt78047.revision
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78018
+      request: EAIV78066
+      assign-to: EAIV78006
+    - command: set
+      target: EAIV78040
+      value: ''
+    - command: call
+      capability: EALC78003
+
+- name-code: EALC78055
+  name: Work Works Again Time Unknown
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78066
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78066
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78066
+      key: EAMVT78023
+      value: EAIV78009
+    - command: set-map-value
+      target-map: EAIV78066
+      key: EAMVT78040
+      value: unknown
+    - command: set-map-value
+      target-map: EAIV78066
+      key: EAMVT78019
+      value: EAIV78006.eamvt78047.revision
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78018
+      request: EAIV78066
+      assign-to: EAIV78006
+    - command: call
+      capability: EALC78003
+
+- name-code: EALC78056
+  name: Work Save Cause
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78067
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78067
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78067
+      key: EAMVT78023
+      value: EAIV78009
+    - command: set-map-value
+      target-map: EAIV78067
+      key: EAMVT78041
+      value: EAIV78042
+    - command: set-map-value
+      target-map: EAIV78067
+      key: EAMVT78042
+      value: EAIV78043
+    - command: set-map-value
+      target-map: EAIV78067
+      key: EAMVT78043
+      value: EAIV78044
+    - command: set-map-value
+      target-map: EAIV78067
+      key: EAMVT78044
+      value: EAIV78038
+    - command: set-map-value
+      target-map: EAIV78067
+      key: EAMVT78019
+      value: EAIV78006.eamvt78047.revision
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78019
+      request: EAIV78067
+      assign-to: EAIV78006
+    - command: set
+      target: EAIV78042
+      value: ''
+    - command: set
+      target: EAIV78043
+      value: ''
+    - command: set
+      target: EAIV78044
+      value: ''
+    - command: set
+      target: EAIV78038
+      value: ''
+    - command: set
+      target: EAIV78039
+      value: ''
+    - command: call
+      capability: EALC78003
+
+- name-code: EALC78057
+  name: Work Fix Becomes Story
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78010
+      value: id
+    - command: confirm
+      title: 'Add the lasting fix to this sprint?'
+      message: 'It becomes a story, and starts like all other work: from a committed sprint, with an owner.'
+      confirm-label: Add it
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78067
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78067
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78067
+      key: EAMVT78023
+      value: EAIV78009
+    - command: set-map-value
+      target-map: EAIV78067
+      key: EAMVT78024
+      value: EAIV78010
+    - command: set-map-value
+      target-map: EAIV78067
+      key: EAMVT78019
+      value: EAIV78006.eamvt78047.revision
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78019
+      request: EAIV78067
+      assign-to: EAIV78006
+    - command: notify
+      text: EAIV78006.eamvt78055
+
+- name-code: EALC78058
+  name: Work Close Problem
+  context:
+    steps:
+    - command: confirm
+      title: 'Close this problem?'
+      message: 'A person closes a problem, after the lasting fix is in a release.'
+      confirm-label: Close it
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78068
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78068
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78068
+      key: EAMVT78023
+      value: EAIV78009
+    - command: set-map-value
+      target-map: EAIV78068
+      key: EAMVT78019
+      value: EAIV78006.eamvt78047.revision
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78020
+      request: EAIV78068
+      assign-to: EAIV78006
+    - command: call
+      capability: EALC78003
+
 - name-code: EALC76330
   name: Forget The Company Left
   context:
     steps:
+    # How we work: SOPs, runs, problems and the forms of the company left.
+    - command: set
+      target: EAIV78001
+      value: {}
+    - command: set
+      target: EAIV78002
+      value: {}
+    - command: set
+      target: EAIV78003
+      value: {}
+    - command: set
+      target: EAIV78004
+      value: {}
+    - command: set
+      target: EAIV78005
+      value: {}
+    - command: set
+      target: EAIV78006
+      value: {}
+    - command: set
+      target: EAIV78007
+      value: ''
+    - command: set
+      target: EAIV78008
+      value: ''
+    - command: set
+      target: EAIV78009
+      value: ''
+    - command: set
+      target: EAIV78010
+      value: ''
+    - command: set
+      target: EAIV78012
+      value: ''
+    - command: set
+      target: EAIV78013
+      value: ''
+    - command: set
+      target: EAIV78014
+      value: ''
+    - command: set
+      target: EAIV78015
+      value: ''
+    - command: set
+      target: EAIV78016
+      value: ''
+    - command: set
+      target: EAIV78017
+      value: ''
+    - command: set
+      target: EAIV78018
+      value: ''
+    - command: set
+      target: EAIV78019
+      value: ''
+    - command: set
+      target: EAIV78020
+      value: ''
+    - command: set
+      target: EAIV78021
+      value: ''
+    - command: set
+      target: EAIV78022
+      value: ''
+    - command: set
+      target: EAIV78023
+      value: ''
+    - command: set
+      target: EAIV78024
+      value: ''
+    - command: set
+      target: EAIV78025
+      value: ''
+    - command: set
+      target: EAIV78026
+      value: ''
+    - command: set
+      target: EAIV78027
+      value: ''
+    - command: set
+      target: EAIV78028
+      value: ''
+    - command: set
+      target: EAIV78029
+      value: ''
+    - command: set
+      target: EAIV78030
+      value: ''
+    - command: set
+      target: EAIV78031
+      value: ''
+    - command: set
+      target: EAIV78032
+      value: ''
+    - command: set
+      target: EAIV78033
+      value: ''
+    - command: set
+      target: EAIV78034
+      value: ''
+    - command: set
+      target: EAIV78035
+      value: ''
+    - command: set
+      target: EAIV78036
+      value: ''
+    - command: set
+      target: EAIV78037
+      value: ''
+    - command: set
+      target: EAIV78038
+      value: ''
+    - command: set
+      target: EAIV78039
+      value: ''
+    - command: set
+      target: EAIV78040
+      value: ''
+    - command: set
+      target: EAIV78041
+      value: ''
+    - command: set
+      target: EAIV78042
+      value: ''
+    - command: set
+      target: EAIV78043
+      value: ''
+    - command: set
+      target: EAIV78044
+      value: ''
+    - command: set
+      target: EAIV78045
+      value: ''
+    - command: set
+      target: EAIV78046
+      value: ''
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78048
+      value: 'no'
+    - command: set
+      target: EAIV78049
+      value: {}
+    - command: set
+      target: EAIV78050
+      value: {}
+    - command: set
+      target: EAIV78051
+      value: {}
+    - command: set
+      target: EAIV78052
+      value: {}
+    - command: set
+      target: EAIV78053
+      value: {}
+    - command: set
+      target: EAIV78054
+      value: {}
+    - command: set
+      target: EAIV78055
+      value: {}
+    - command: set
+      target: EAIV78056
+      value: {}
+    - command: set
+      target: EAIV78057
+      value: {}
+    - command: set
+      target: EAIV78058
+      value: {}
+    - command: set
+      target: EAIV78059
+      value: {}
+    - command: set
+      target: EAIV78060
+      value: {}
+    - command: set
+      target: EAIV78061
+      value: {}
+    - command: set
+      target: EAIV78062
+      value: {}
+    - command: set
+      target: EAIV78063
+      value: {}
+    - command: set
+      target: EAIV78064
+      value: {}
+    - command: set
+      target: EAIV78065
+      value: {}
+    - command: set
+      target: EAIV78066
+      value: {}
+    - command: set
+      target: EAIV78067
+      value: {}
+    - command: set
+      target: EAIV78068
+      value: {}
     # Settings: the answer names its company, and Save waits until the new company's are read.
     - command: set
       target: EAIV27126

@@ -17201,7 +17201,7 @@
     name-code: EIC1031
     value: EAIV27607.eamvt28495.dora.restore_time
     label: Time to restore
-    caption: needs incident records
+    caption: from the problems recorded
     surface: card
 
 # Ask Evo, the panel beside any page (26 Dec 2026). The conversation is Evo's own chat part, fed by
@@ -17625,6 +17625,1417 @@
     text: EAIV76019
     variant: caption01
     color: on-surface-subtle
+- name-code: EAIC78001
+  name: Work Tab Under Way
+  component:
+    name-code: EIC1008
+    label: Under way
+    on-click: EALC78007
+    selected-source: EAIV78011
+    selected-value: runs
+
+- name-code: EAIC78002
+  name: Work Tab SOPs
+  component:
+    name-code: EIC1008
+    label: SOPs
+    on-click: EALC78008
+    selected-source: EAIV78011
+    selected-value: sops
+
+- name-code: EAIC78003
+  name: Work Tab What Is Live
+  component:
+    name-code: EIC1008
+    label: What is live
+    on-click: EALC78009
+    selected-source: EAIV78011
+    selected-value: live
+
+- name-code: EAIC78004
+  name: Work Tab Row
+  component:
+    name-code: EIC1012
+    cross-align: start
+    cell-min: 160
+    children-components:
+    - EAIC78001
+    - EAIC78002
+    - EAIC78003
+
+- name-code: EAIC78005
+  name: Work How We Work Not Read Notice
+  component:
+    name-code: EIC1033
+    kind: warning
+    title: This could not be read
+    body: 'Your company''s gram did not answer, or its Portfolio does not have this yet. Nothing is lost. Try again in a moment.'
+
+- name-code: EAIC78006
+  name: Work Under Way Heading
+  component:
+    name-code: EIC1004
+    label: Under way
+
+- name-code: EAIC78007
+  name: Work Under Way Words
+  component:
+    name-code: EIC1020
+    text: 'Every piece of work, where it is, and what it waits for.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78008
+  name: Work Start From SOP Button
+  component:
+    name-code: EIC1008
+    label: Start a run
+    on-click: EALC78008
+
+- name-code: EAIC78009
+  name: Work Something Is Wrong Button
+  component:
+    name-code: EIC1008
+    label: Something is wrong
+    on-click: EALC78018
+
+- name-code: EAIC78010
+  name: Work Under Way Buttons
+  component:
+    name-code: EIC1012
+    cross-align: start
+    cell-min: 160
+    children-components:
+    - EAIC78008
+    - EAIC78009
+
+- name-code: EAIC78011
+  name: Work Under Way List
+  component:
+    name-code: EIC1026
+    source: EAIV78003.eamvt78048
+    title-field: title
+    subtitle-field: detail
+    trailing-text-field: date
+    on-item-tap: EALC78012
+    empty-message: 'Nothing under way. Start from an SOP and it shows here, with who has it now.'
+
+- name-code: EAIC78012
+  name: Work Waiting On Heading
+  component:
+    name-code: EIC1004
+    label: Waiting on
+
+- name-code: EAIC78013
+  name: Work Waiting On List
+  component:
+    name-code: EIC1026
+    source: EAIV78003.eamvt78049
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78012
+    empty-message: Nothing is recorded as waiting.
+
+- name-code: EAIC78014
+  name: Work Finished Heading
+  component:
+    name-code: EIC1004
+    label: Finished
+
+- name-code: EAIC78015
+  name: Work Finished List
+  component:
+    name-code: EIC1026
+    source: EAIV78003.eamvt78050
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78012
+    empty-message: Nothing finished yet.
+
+- name-code: EAIC78016
+  name: Work SOPs Heading
+  component:
+    name-code: EIC1004
+    label: SOPs
+
+- name-code: EAIC78017
+  name: Work SOPs Words
+  component:
+    name-code: EIC1020
+    text: 'How we do things: the steps your company follows, who does each one, and how long it really takes.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78018
+  name: Work New SOP Button
+  component:
+    name-code: EIC1006
+    label: New SOP
+    on-click: EALC78014
+
+- name-code: EAIC78019
+  name: Work SOP List
+  component:
+    name-code: EIC1026
+    source: EAIV78001.eamvt78048
+    title-field: title
+    subtitle-field: detail
+    trailing-text-field: note
+    on-item-tap: EALC78011
+    empty-message: Nothing written down yet.
+
+- name-code: EAIC78020
+  name: Work SOPs Put Away
+  component:
+    name-code: EIC1026
+    source: EAIV78001.eamvt78051
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78011
+    hide-empty: true
+
+- name-code: EAIC78021
+  name: Work What Is Live Heading
+  component:
+    name-code: EIC1004
+    label: What is live
+
+- name-code: EAIC78022
+  name: Work Run Not Connected
+  component:
+    name-code: EIC1033
+    kind: info
+    title: Run is not connected
+    body: Portfolio cannot see whether a release is available or fast. This page shows only what people recorded.
+
+- name-code: EAIC78023
+  name: Work Live List
+  component:
+    name-code: EIC1026
+    source: EAIV78005.eamvt78048
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78025
+    empty-message: No release has gone out yet.
+
+- name-code: EAIC78024
+  name: Work Problems Heading
+  component:
+    name-code: EIC1004
+    label: Problems
+
+- name-code: EAIC78025
+  name: Work Report A Problem Button
+  component:
+    name-code: EIC1008
+    label: Report a problem
+    on-click: EALC78021
+
+- name-code: EAIC78026
+  name: Work Problem List
+  component:
+    name-code: EIC1026
+    source: EAIV78005.eamvt78053
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78013
+    empty-message: 'No problems recorded. That is what was recorded, not a promise that nothing went wrong.'
+
+- name-code: EAIC78027
+  name: Work SOP Not Read Notice
+  component:
+    name-code: EIC1033
+    kind: warning
+    title: This could not be read
+    body: 'Your company''s gram did not answer, or its Portfolio does not have this yet. Nothing is lost. Try again in a moment.'
+
+- name-code: EAIC78028
+  name: Work SOP Title
+  component:
+    name-code: EIC1020
+    text: EAIV78002.eamvt78047.title
+    variant: heading03
+
+- name-code: EAIC78029
+  name: Work SOP Detail
+  component:
+    name-code: EIC1020
+    text: EAIV78002.eamvt78047.detail
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78030
+  name: Work SOP Starts
+  component:
+    name-code: EIC1020
+    text: EAIV78002.eamvt78047.starts_says
+    variant: body01
+
+- name-code: EAIC78031
+  name: Work SOP Proposal Banner
+  component:
+    name-code: EIC1041
+    title: A better version is proposed
+    text: EAIV78002.eamvt78047.proposal.title
+    tone: neutral
+
+- name-code: EAIC78032
+  name: Work SOP Proposal From
+  component:
+    name-code: EIC1020
+    text: EAIV78002.eamvt78047.proposal.from
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78033
+  name: Work SOP Proposal Why Label
+  component:
+    name-code: EIC1020
+    text: What happened
+    variant: label01
+
+- name-code: EAIC78034
+  name: Work SOP Proposal Why
+  component:
+    name-code: EIC1020
+    text: EAIV78002.eamvt78047.proposal.why
+    variant: body01
+
+- name-code: EAIC78035
+  name: Work SOP Changes
+  component:
+    name-code: EIC1026
+    source: EAIV78002.eamvt78047.proposal.changes
+    title-field: what
+    subtitle-field: detail
+    empty-message: No step or setting changes.
+
+- name-code: EAIC78036
+  name: Work SOP Proposal Expect
+  component:
+    name-code: EIC1020
+    text: EAIV78002.eamvt78047.proposal.expect
+    variant: body01
+
+- name-code: EAIC78037
+  name: Work SOP Proposal Approver
+  component:
+    name-code: EIC1020
+    text: EAIV78002.eamvt78047.proposal.approver_says
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78038
+  name: Work Use New Version Button
+  component:
+    name-code: EIC1006
+    label: Use the new version
+    on-click: EALC78032
+
+- name-code: EAIC78039
+  name: Work Keep It Button
+  component:
+    name-code: EIC1008
+    label: Keep it as it is
+    on-click: EALC78033
+
+- name-code: EAIC78040
+  name: Work SOP Decide Buttons
+  component:
+    name-code: EIC1012
+    cross-align: start
+    cell-min: 160
+    children-components:
+    - EAIC78038
+    - EAIC78039
+
+- name-code: EAIC78041
+  name: Work SOP Start Button
+  component:
+    name-code: EIC1006
+    label: Start a run
+    on-click: EALC78017
+
+- name-code: EAIC78042
+  name: Work SOP Start Now Button
+  component:
+    name-code: EIC1006
+    label: Start now
+    on-click: EALC78019
+
+- name-code: EAIC78043
+  name: Work SOP Start Planned Button
+  component:
+    name-code: EIC1008
+    label: Start a run
+    on-click: EALC78017
+
+- name-code: EAIC78044
+  name: Work SOP Start Now Buttons
+  component:
+    name-code: EIC1012
+    cross-align: start
+    cell-min: 160
+    children-components:
+    - EAIC78042
+    - EAIC78043
+
+- name-code: EAIC78045
+  name: Work SOP Steps Heading
+  component:
+    name-code: EIC1004
+    label: Steps
+
+- name-code: EAIC78046
+  name: Work SOP Steps
+  component:
+    name-code: EIC1026
+    source: EAIV78002.eamvt78047.steps
+    title-field: name
+    subtitle-field: detail
+    trailing-text-field: times
+    empty-message: No steps yet.
+
+- name-code: EAIC78047
+  name: Work SOP Times Words
+  component:
+    name-code: EIC1020
+    text: 'Times are by step, never by person.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78048
+  name: Work Suggest A Change Button
+  component:
+    name-code: EIC1008
+    label: Suggest a change
+    on-click: EALC78015
+
+- name-code: EAIC78049
+  name: Work SOP Runs Heading
+  component:
+    name-code: EIC1004
+    label: Every run
+
+- name-code: EAIC78050
+  name: Work SOP Run List
+  component:
+    name-code: EIC1026
+    source: EAIV78002.eamvt78047.runs
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78012
+    empty-message: Not used yet
+
+- name-code: EAIC78051
+  name: Work SOP Runs Note
+  component:
+    name-code: EIC1020
+    text: EAIV78002.eamvt78047.runs_note
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78052
+  name: Work SOP Settings Heading
+  component:
+    name-code: EIC1004
+    label: How this SOP behaves
+
+- name-code: EAIC78053
+  name: Work SOP Settings
+  component:
+    name-code: EIC1026
+    source: EAIV78002.eamvt78047.settings
+    title-field: setting
+    subtitle-field: value
+    empty-message: No settings yet.
+
+- name-code: EAIC78054
+  name: Work SOP History Heading
+  component:
+    name-code: EIC1004
+    label: 'What changed, and why'
+
+- name-code: EAIC78055
+  name: Work SOP History
+  component:
+    name-code: EIC1026
+    source: EAIV78002.eamvt78047.history
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78034
+    empty-message: Nothing yet.
+
+- name-code: EAIC78056
+  name: Work SOP Owner Says
+  component:
+    name-code: EIC1020
+    text: EAIV78002.eamvt78047.owner_says
+    variant: body01
+
+- name-code: EAIC78057
+  name: Work Choose Someone Button
+  component:
+    name-code: EIC1008
+    label: Choose someone
+    on-click: EALC78036
+
+- name-code: EAIC78058
+  name: Work Put SOP Away Button
+  component:
+    name-code: EIC1008
+    label: Put it away
+    on-click: EALC78038
+
+- name-code: EAIC78059
+  name: Work SOP Is Away Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: Put away
+    body: Nothing new starts from it.
+
+- name-code: EAIC78060
+  name: Work Bring SOP Back Button
+  component:
+    name-code: EIC1008
+    label: Bring it back
+    on-click: EALC78039
+
+- name-code: EAIC78061
+  name: Work Choose Someone Words
+  component:
+    name-code: EIC1020
+    text: Choose a person in your team.
+    variant: body01
+
+- name-code: EAIC78062
+  name: Work SOP People List
+  component:
+    name-code: EIC1026
+    source: EAIV78002.eamvt78047.people
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78037
+    empty-message: Nobody to choose yet.
+
+- name-code: EAIC78063
+  name: Work Go Back Words
+  component:
+    name-code: EIC1020
+    text: 'The version you go back to becomes the newest one. Nothing is deleted, and work under way keeps its version.'
+    variant: body01
+
+- name-code: EAIC78064
+  name: Work Go Back Reason
+  component:
+    name-code: EIC1009
+    label: Why
+    text-bind: EAIV78045
+    max-lines: 3
+
+- name-code: EAIC78065
+  name: Work Go Back Button
+  component:
+    name-code: EIC1006
+    label: Go back to it
+    on-click: EALC78035
+
+- name-code: EAIC78066
+  name: Work Form Steps Field
+  component:
+    name-code: EIC1009
+    label: Steps
+    text-bind: EAIV78013
+    max-lines: 9
+
+- name-code: EAIC78067
+  name: Work Form Steps Words
+  component:
+    name-code: EIC1020
+    text: 'One step on each line: what | who does it | done means | a person decides, in a sprint, never skipped, or an agent. At most seven.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78068
+  name: Work Form Settings Heading
+  component:
+    name-code: EIC1004
+    label: How this SOP behaves
+
+- name-code: EAIC78069
+  name: Work Form Starts
+  component:
+    name-code: EIC1013
+    options: [Asked, On a date, 'Something is wrong, any time', It repeats]
+    text-bind: EAIV78017
+    label: Starts when
+
+- name-code: EAIC78070
+  name: Work Form Order
+  component:
+    name-code: EIC1013
+    options: [Strict, Flexible]
+    text-bind: EAIV78018
+    label: Order of steps
+
+- name-code: EAIC78071
+  name: Work Form Clock
+  component:
+    name-code: EIC1013
+    options: [No date, A promised date, A date fixed outside, A legal minimum]
+    text-bind: EAIV78019
+    label: Runs against
+
+- name-code: EAIC78072
+  name: Work Form Decides
+  component:
+    name-code: EIC1013
+    options: [Someone inside, The client, An outside authority]
+    text-bind: EAIV78020
+    label: Who decides
+
+- name-code: EAIC78073
+  name: Work Form Proof
+  component:
+    name-code: EIC1013
+    options: [None, A tick, A document, A measured result]
+    text-bind: EAIV78021
+    label: Proof needed
+
+- name-code: EAIC78074
+  name: Work Form Waits
+  component:
+    name-code: EIC1009
+    label: May wait on
+    hint-text: 'Us, The client, A supplier, An authority'
+    text-bind: EAIV78022
+
+- name-code: EAIC78075
+  name: Work Form Seen
+  component:
+    name-code: EIC1013
+    options: [The team, The team and the client, Named people only]
+    text-bind: EAIV78023
+    label: Who may see it
+
+- name-code: EAIC78076
+  name: Work Form After
+  component:
+    name-code: EIC1013
+    options: [Nothing, A care period, Watched, Renewed]
+    text-bind: EAIV78024
+    label: After it is delivered
+
+- name-code: EAIC78077
+  name: Work Form Name Field
+  component:
+    name-code: EIC1009
+    label: What it is called
+    text-bind: EAIV78012
+
+- name-code: EAIC78078
+  name: Work New SOP Why
+  component:
+    name-code: EIC1009
+    label: Why it is written down
+    text-bind: EAIV78014
+    max-lines: 2
+
+- name-code: EAIC78079
+  name: Work Save New SOP Button
+  component:
+    name-code: EIC1006
+    label: Use this SOP
+    on-click: EALC78030
+
+- name-code: EAIC78080
+  name: Work Suggest Words
+  component:
+    name-code: EIC1020
+    text: Change the steps below. The version in use stays until a person approves yours.
+    variant: body01
+
+- name-code: EAIC78081
+  name: Work Suggest What
+  component:
+    name-code: EIC1009
+    label: What changes
+    text-bind: EAIV78015
+
+- name-code: EAIC78082
+  name: Work Suggest Why
+  component:
+    name-code: EIC1009
+    label: What happened
+    text-bind: EAIV78014
+    max-lines: 3
+
+- name-code: EAIC78083
+  name: Work Suggest Expect
+  component:
+    name-code: EIC1009
+    label: What you expect
+    text-bind: EAIV78016
+    max-lines: 2
+
+- name-code: EAIC78084
+  name: Work Send Suggestion Button
+  component:
+    name-code: EIC1006
+    label: Suggest it
+    on-click: EALC78031
+
+- name-code: EAIC78085
+  name: Work Start Run SOP
+  component:
+    name-code: EIC1020
+    text: EAIV78002.eamvt78047.title
+    variant: heading03
+
+- name-code: EAIC78086
+  name: Work Start Run Words
+  component:
+    name-code: EIC1020
+    text: 'Choose the work it is for. Work starts from a story in a committed sprint, or from a sprint, release, epic or project.'
+    variant: body01
+
+- name-code: EAIC78087
+  name: Work Ready Work List
+  component:
+    name-code: EIC1026
+    source: EAIV78002.eamvt78047.ready_work
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78023
+    empty-message: No work is ready to start. Commit a sprint first.
+
+- name-code: EAIC78088
+  name: Work Start Run For
+  component:
+    name-code: EIC1020
+    text: EAIV78030
+    variant: label01
+
+- name-code: EAIC78089
+  name: Work Start Run Title
+  component:
+    name-code: EIC1009
+    label: What it is called
+    hint-text: Optional
+    text-bind: EAIV78031
+
+- name-code: EAIC78090
+  name: Work Start Run Date
+  component:
+    name-code: EIC1009
+    label: Promised or fixed date
+    hint-text: 'YYYY-MM-DD, optional'
+    text-bind: EAIV78032
+
+- name-code: EAIC78091
+  name: Work Start Run Button
+  component:
+    name-code: EIC1006
+    label: Start
+    on-click: EALC78040
+
+- name-code: EAIC78092
+  name: Work Start Now Words
+  component:
+    name-code: EIC1020
+    text: 'For work that cannot wait for the next sprint. You lead it: your name and the time are kept.'
+    variant: body01
+
+- name-code: EAIC78093
+  name: Work Start Now Notice
+  component:
+    name-code: EIC1033
+    kind: warning
+    title: This starts outside the sprint
+    body: Only SOPs set to start when something is wrong can do that. No other work starts without a story in a committed sprint.
+
+- name-code: EAIC78094
+  name: Work Urgent SOP List
+  component:
+    name-code: EIC1026
+    source: EAIV78001.eamvt78052
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78024
+    hide-empty: true
+
+- name-code: EAIC78095
+  name: Work Start Now SOP
+  component:
+    name-code: EIC1020
+    text: EAIV78002.eamvt78047.title
+    variant: label01
+
+- name-code: EAIC78096
+  name: Work Start Now What
+  component:
+    name-code: EIC1009
+    label: What happened
+    text-bind: EAIV78031
+    max-lines: 2
+
+- name-code: EAIC78097
+  name: Work Start Now Button
+  component:
+    name-code: EIC1006
+    label: Start
+    on-click: EALC78041
+
+- name-code: EAIC78098
+  name: Work Run Not Read Notice
+  component:
+    name-code: EIC1033
+    kind: warning
+    title: This could not be read
+    body: 'Your company''s gram did not answer, or its Portfolio does not have this yet. Nothing is lost. Try again in a moment.'
+
+- name-code: EAIC78099
+  name: Work Run Title Text
+  component:
+    name-code: EIC1020
+    text: EAIV78004.eamvt78047.title
+    variant: heading03
+
+- name-code: EAIC78100
+  name: Work Run Sub
+  component:
+    name-code: EIC1020
+    text: EAIV78004.eamvt78047.sub
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78101
+  name: Work Run Started
+  component:
+    name-code: EIC1020
+    text: EAIV78004.eamvt78047.started_says
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78102
+  name: Work Run State
+  component:
+    name-code: EIC1020
+    text: EAIV78004.eamvt78047.state
+    variant: label01
+
+- name-code: EAIC78103
+  name: Work Run Dates
+  component:
+    name-code: EIC1020
+    text: EAIV78004.eamvt78047.date
+    variant: body01
+
+- name-code: EAIC78104
+  name: Work Run Newer Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: A new version is in use
+    body: EAIV78004.eamvt78047.newer_says
+
+- name-code: EAIC78105
+  name: Work See What Changed Button
+  component:
+    name-code: EIC1008
+    label: See what changed
+    on-click: EALC78029
+
+- name-code: EAIC78106
+  name: Work Move Run Button
+  component:
+    name-code: EIC1008
+    label: Move this run to it
+    on-click: EALC78048
+
+- name-code: EAIC78107
+  name: Work Run Newer Buttons
+  component:
+    name-code: EIC1012
+    cross-align: start
+    cell-min: 160
+    children-components:
+    - EAIC78105
+    - EAIC78106
+
+- name-code: EAIC78108
+  name: Work Run Now Heading
+  component:
+    name-code: EIC1004
+    label: Now
+
+- name-code: EAIC78109
+  name: Work Run Now Name
+  component:
+    name-code: EIC1020
+    text: EAIV78004.eamvt78047.now_name
+    variant: heading03
+
+- name-code: EAIC78110
+  name: Work Run Step Of
+  component:
+    name-code: EIC1020
+    text: EAIV78004.eamvt78047.step_of
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78111
+  name: Work Run Now Who
+  component:
+    name-code: EIC1020
+    text: EAIV78004.eamvt78047.now_who
+    variant: label01
+
+- name-code: EAIC78112
+  name: Work Run Now Says
+  component:
+    name-code: EIC1020
+    text: EAIV78004.eamvt78047.now_says
+    variant: body01
+
+- name-code: EAIC78113
+  name: Work Run Done Means
+  component:
+    name-code: EIC1020
+    text: Done means
+    variant: label01
+
+- name-code: EAIC78114
+  name: Work Run Now Means
+  component:
+    name-code: EIC1020
+    text: EAIV78004.eamvt78047.now_means
+    variant: body01
+
+- name-code: EAIC78115
+  name: Work Begin Step Button
+  component:
+    name-code: EIC1008
+    label: Begin this step
+    on-click: EALC78042
+
+- name-code: EAIC78116
+  name: Work Run Note Label
+  component:
+    name-code: EIC1020
+    text: EAIV78004.eamvt78047.note_label
+    variant: label01
+
+- name-code: EAIC78117
+  name: Work Run Note Field
+  component:
+    name-code: EIC1009
+    label: Write it down
+    text-bind: EAIV78033
+    max-lines: 3
+
+- name-code: EAIC78118
+  name: Work Mark Done Button
+  component:
+    name-code: EIC1006
+    label: Mark done
+    on-click: EALC78043
+
+- name-code: EAIC78119
+  name: Work Run Skip Words
+  component:
+    name-code: EIC1020
+    text: 'To skip, write why above. The reason is kept.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78120
+  name: Work Skip Step Button
+  component:
+    name-code: EIC1008
+    label: Skip this step
+    on-click: EALC78044
+
+- name-code: EAIC78121
+  name: Work Run Wait Heading
+  component:
+    name-code: EIC1004
+    label: Waiting on
+
+- name-code: EAIC78122
+  name: Work Run Waits On
+  component:
+    name-code: EIC1013
+    options: [Us, The client, A supplier, An authority]
+    text-bind: EAIV78034
+    label: Who
+
+- name-code: EAIC78123
+  name: Work Run Waits Name
+  component:
+    name-code: EIC1009
+    label: Name
+    hint-text: Optional
+    text-bind: EAIV78035
+
+- name-code: EAIC78124
+  name: Work Step Waits Button
+  component:
+    name-code: EIC1008
+    label: Record the wait
+    on-click: EALC78045
+
+- name-code: EAIC78125
+  name: Work Wait Over Button
+  component:
+    name-code: EIC1008
+    label: No longer waiting
+    on-click: EALC78046
+
+- name-code: EAIC78126
+  name: Work Run Finished Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: Finished
+    body: EAIV78004.eamvt78047.finished_says
+
+- name-code: EAIC78127
+  name: Work Run Lesson
+  component:
+    name-code: EIC1020
+    text: 'Would you change anything for next time?'
+    variant: body01
+
+- name-code: EAIC78128
+  name: Work Run Suggest Button
+  component:
+    name-code: EIC1006
+    label: Suggest a change
+    on-click: EALC78016
+
+- name-code: EAIC78129
+  name: Work Run Steps Heading
+  component:
+    name-code: EIC1004
+    label: Steps
+
+- name-code: EAIC78130
+  name: Work Run Steps
+  component:
+    name-code: EIC1026
+    source: EAIV78004.eamvt78047.steps
+    title-field: name
+    subtitle-field: detail
+    empty-message: No steps yet.
+
+- name-code: EAIC78131
+  name: Work Run Reopen Why
+  component:
+    name-code: EIC1009
+    label: Why the last step is not finished
+    text-bind: EAIV78033
+    max-lines: 2
+
+- name-code: EAIC78132
+  name: Work Reopen Button
+  component:
+    name-code: EIC1008
+    label: Open the last step again
+    on-click: EALC78047
+
+- name-code: EAIC78133
+  name: Work Run People Heading
+  component:
+    name-code: EIC1004
+    label: Private work
+
+- name-code: EAIC78134
+  name: Work Run People Words
+  component:
+    name-code: EIC1020
+    text: Only the people named on it can see more. An owner or an admin sees that it is there.
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78135
+  name: Work Run People List
+  component:
+    name-code: EIC1026
+    source: EAIV78004.eamvt78047.people
+    title-field: title
+    item-actions:
+    - label: Take off
+      on-click: EALC78050
+    empty-message: Nobody is named.
+
+- name-code: EAIC78136
+  name: Work Run Name Label
+  component:
+    name-code: EIC1020
+    text: Name another person
+    variant: label01
+
+- name-code: EAIC78137
+  name: Work Run Team List
+  component:
+    name-code: EIC1026
+    source: EAIV78004.eamvt78047.team
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78049
+    empty-message: Nobody to choose yet.
+
+- name-code: EAIC78138
+  name: Work Run Connected Heading
+  component:
+    name-code: EIC1004
+    label: What this is connected to
+
+- name-code: EAIC78139
+  name: Work Run SOP Button
+  component:
+    name-code: EIC1008
+    label: Open the SOP
+    on-click: EALC78029
+
+- name-code: EAIC78140
+  name: Work Run Link Title
+  component:
+    name-code: EIC1020
+    text: EAIV78004.eamvt78047.link.title
+    variant: label01
+
+- name-code: EAIC78141
+  name: Work Run Link Button
+  component:
+    name-code: EIC1008
+    label: Open the work
+    on-click: EALC78027
+
+- name-code: EAIC78142
+  name: Work Run Problem Button
+  component:
+    name-code: EIC1008
+    label: Open the problem
+    on-click: EALC78028
+
+- name-code: EAIC78143
+  name: Work Report Title Field
+  component:
+    name-code: EIC1009
+    label: What is wrong
+    text-bind: EAIV78036
+
+- name-code: EAIC78144
+  name: Work Report What Field
+  component:
+    name-code: EIC1009
+    label: What happened
+    text-bind: EAIV78037
+    max-lines: 4
+
+- name-code: EAIC78145
+  name: Work Report Release Label
+  component:
+    name-code: EIC1020
+    text: 'Found in, if you know'
+    variant: label01
+
+- name-code: EAIC78146
+  name: Work Report Release List
+  component:
+    name-code: EIC1026
+    source: EAIV78005.eamvt78048
+    title-field: title
+    subtitle-field: since
+    on-item-tap: EALC78022
+    empty-message: No release has gone out yet.
+
+- name-code: EAIC78147
+  name: Work Report Release Chosen
+  component:
+    name-code: EIC1020
+    text: EAIV78039
+    variant: body01
+
+- name-code: EAIC78148
+  name: Work Report Words
+  component:
+    name-code: EIC1020
+    text: This records the problem. It starts no work.
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78149
+  name: Work Report Button
+  component:
+    name-code: EIC1006
+    label: Report it
+    on-click: EALC78051
+
+- name-code: EAIC78150
+  name: Work Problem Not Read Notice
+  component:
+    name-code: EIC1033
+    kind: warning
+    title: This could not be read
+    body: 'Your company''s gram did not answer, or its Portfolio does not have this yet. Nothing is lost. Try again in a moment.'
+
+- name-code: EAIC78151
+  name: Work Problem Title
+  component:
+    name-code: EIC1020
+    text: EAIV78006.eamvt78047.title
+    variant: heading03
+
+- name-code: EAIC78152
+  name: Work Problem State
+  component:
+    name-code: EIC1020
+    text: EAIV78006.eamvt78047.state
+    variant: label01
+
+- name-code: EAIC78153
+  name: Work Problem Opened
+  component:
+    name-code: EIC1020
+    text: EAIV78006.eamvt78047.opened_says
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78154
+  name: Work Problem What
+  component:
+    name-code: EIC1020
+    text: EAIV78006.eamvt78047.what
+    variant: body01
+
+- name-code: EAIC78155
+  name: Work Problem Time Label
+  component:
+    name-code: EIC1020
+    text: Asked to working again
+    variant: label01
+
+- name-code: EAIC78156
+  name: Work Problem Time
+  component:
+    name-code: EIC1020
+    text: EAIV78006.eamvt78047.time
+    variant: body01
+
+- name-code: EAIC78157
+  name: Work Problem Start Button
+  component:
+    name-code: EIC1006
+    label: Start now
+    on-click: EALC78020
+
+- name-code: EAIC78158
+  name: Work It Works Again Button
+  component:
+    name-code: EIC1006
+    label: It works again
+    on-click: EALC78053
+
+- name-code: EAIC78159
+  name: Work Problem Minutes
+  component:
+    name-code: EIC1009
+    label: Minutes from when it was opened until it worked again
+    text-bind: EAIV78040
+
+- name-code: EAIC78160
+  name: Work Add Time Button
+  component:
+    name-code: EIC1008
+    label: Add the time
+    on-click: EALC78054
+
+- name-code: EAIC78161
+  name: Work Time Unknown Button
+  component:
+    name-code: EIC1008
+    label: Nobody noted it
+    on-click: EALC78055
+
+- name-code: EAIC78162
+  name: Work Problem Time Buttons
+  component:
+    name-code: EIC1012
+    cross-align: start
+    cell-min: 160
+    children-components:
+    - EAIC78160
+    - EAIC78161
+
+- name-code: EAIC78163
+  name: Work Problem Events Heading
+  component:
+    name-code: EIC1004
+    label: What happened
+
+- name-code: EAIC78164
+  name: Work Problem Event List
+  component:
+    name-code: EIC1026
+    source: EAIV78006.eamvt78047.events
+    title-field: title
+    subtitle-field: detail
+    empty-message: Nothing written yet.
+
+- name-code: EAIC78165
+  name: Work Problem Line
+  component:
+    name-code: EIC1009
+    label: What happened
+    text-bind: EAIV78041
+    max-lines: 2
+
+- name-code: EAIC78166
+  name: Work Add Line Button
+  component:
+    name-code: EIC1008
+    label: Add it
+    on-click: EALC78052
+
+- name-code: EAIC78167
+  name: Work Problem Cause Heading
+  component:
+    name-code: EIC1004
+    label: Why it happened
+
+- name-code: EAIC78168
+  name: Work Problem Cause Text
+  component:
+    name-code: EIC1020
+    text: EAIV78006.eamvt78047.cause
+    variant: body01
+
+- name-code: EAIC78169
+  name: Work Problem Fix Label
+  component:
+    name-code: EIC1020
+    text: What stops it next time
+    variant: label01
+
+- name-code: EAIC78170
+  name: Work Problem Fix Text
+  component:
+    name-code: EIC1020
+    text: EAIV78006.eamvt78047.fix
+    variant: body01
+
+- name-code: EAIC78171
+  name: Work Problem No Fix Text
+  component:
+    name-code: EIC1020
+    text: EAIV78006.eamvt78047.no_fix
+    variant: body01
+
+- name-code: EAIC78172
+  name: Work Cause Field
+  component:
+    name-code: EIC1009
+    label: Why it happened
+    text-bind: EAIV78042
+    max-lines: 3
+
+- name-code: EAIC78173
+  name: Work Fix Field
+  component:
+    name-code: EIC1009
+    label: What stops it next time
+    text-bind: EAIV78043
+    max-lines: 3
+
+- name-code: EAIC78174
+  name: Work No Fix Field
+  component:
+    name-code: EIC1009
+    label: Or why there is no lasting fix
+    text-bind: EAIV78044
+    max-lines: 2
+
+- name-code: EAIC78175
+  name: Work Fix Release Label
+  component:
+    name-code: EIC1020
+    text: The release the lasting fix is in
+    variant: label01
+
+- name-code: EAIC78176
+  name: Work Fix Release List
+  component:
+    name-code: EIC1026
+    source: EAIV78006.eamvt78047.releases
+    title-field: title
+    on-item-tap: EALC78022
+    empty-message: No release yet.
+
+- name-code: EAIC78177
+  name: Work Fix Release Chosen
+  component:
+    name-code: EIC1020
+    text: EAIV78039
+    variant: body01
+
+- name-code: EAIC78178
+  name: Work Save Cause Button
+  component:
+    name-code: EIC1008
+    label: Save
+    on-click: EALC78056
+
+- name-code: EAIC78179
+  name: Work Fix Story Label
+  component:
+    name-code: EIC1020
+    text: Put the lasting fix in a sprint
+    variant: label01
+
+- name-code: EAIC78180
+  name: Work Fix Sprint List
+  component:
+    name-code: EIC1026
+    source: EAIV78006.eamvt78047.sprints
+    title-field: title
+    on-item-tap: EALC78057
+    empty-message: No sprint to put it in yet.
+
+- name-code: EAIC78181
+  name: Work Problem Connected Heading
+  component:
+    name-code: EIC1004
+    label: What this is connected to
+
+- name-code: EAIC78182
+  name: Work Problem Links
+  component:
+    name-code: EIC1026
+    source: EAIV78006.eamvt78047.links
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78026
+    empty-message: Nothing yet.
+
+- name-code: EAIC78183
+  name: Work Problem To Close
+  component:
+    name-code: EIC1020
+    text: EAIV78006.eamvt78047.to_close
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78184
+  name: Work Close Problem Button
+  component:
+    name-code: EIC1008
+    label: Close it
+    on-click: EALC78058
+
 # What a ceremony has today: no shared audio. Said here in place of a Join button that opened
 # a page with no call (28 Dec 2026). Words PROPOSED.
 - name-code: EAIC76313

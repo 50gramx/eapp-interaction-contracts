@@ -4336,6 +4336,740 @@
     - EAIC28944
     - EAIC28945
 
+- name-code: EAIT78001
+  name: Work Tabs
+  about: 'Under way, SOPs and what is live'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78004
+
+- name-code: EAIT78002
+  name: Work How We Work Not Read
+  about: Said when the operator is older or cannot be reached
+  conditions:
+  - name-code: EAIV78048
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78005
+
+- name-code: EAIT78003
+  name: Work Under Way
+  about: Under Way
+  conditions:
+  - name-code: EAIV78011
+    value: runs
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78006
+    - EAIC78007
+    - EAIC78010
+    - EAIC78011
+    - EAIC78012
+    - EAIC78013
+    - EAIC78014
+    - EAIC78015
+
+- name-code: EAIT78004
+  name: Work SOPs
+  about: SOPs
+  conditions:
+  - name-code: EAIV78011
+    value: sops
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78016
+    - EAIC78017
+    - EAIC78018
+    - EAIC78019
+    - EAIC78020
+
+- name-code: EAIT78005
+  name: Work What Is Live
+  about: What Is Live
+  conditions:
+  - name-code: EAIV78011
+    value: live
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78021
+    - EAIC78022
+    - EAIC78023
+    - EAIC78024
+    - EAIC78025
+    - EAIC78026
+
+- name-code: EAIT78006
+  name: Work SOP Not Read
+  about: Said when the operator is older or cannot be reached
+  conditions:
+  - name-code: EAIV78048
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78027
+
+- name-code: EAIT78007
+  name: Work SOP Head
+  about: SOP Head
+  conditions:
+  - name-code: EAIV78002.eamvt78047.ready
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78028
+    - EAIC78029
+    - EAIC78030
+
+- name-code: EAIT78008
+  name: Work SOP Proposal
+  about: SOP Proposal
+  conditions:
+  - name-code: EAIV78002.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78002.eamvt78047.has_proposal
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78031
+    - EAIC78032
+    - EAIC78033
+    - EAIC78034
+    - EAIC78035
+    - EAIC78036
+    - EAIC78037
+
+- name-code: EAIT78009
+  name: Work SOP Decide
+  about: SOP Decide
+  conditions:
+  - name-code: EAIV78002.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78002.eamvt78047.has_proposal
+    value: 'yes'
+  - name-code: EAIV78002.eamvt78047.may_approve
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78040
+
+- name-code: EAIT78010
+  name: Work SOP Start
+  about: SOP Start
+  conditions:
+  - name-code: EAIV78002.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78002.eamvt78047.urgent
+    value: 'no'
+  - name-code: EAIV78002.eamvt78047.state
+    value: in_use
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78041
+
+- name-code: EAIT78011
+  name: Work SOP Start Now
+  about: SOP Start Now
+  conditions:
+  - name-code: EAIV78002.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78002.eamvt78047.urgent
+    value: 'yes'
+  - name-code: EAIV78002.eamvt78047.state
+    value: in_use
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78044
+
+- name-code: EAIT78012
+  name: Work SOP Steps Tile
+  about: SOP Steps Tile
+  conditions:
+  - name-code: EAIV78002.eamvt78047.ready
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78045
+    - EAIC78046
+    - EAIC78047
+    - EAIC78048
+
+- name-code: EAIT78013
+  name: Work SOP Runs
+  about: SOP Runs
+  conditions:
+  - name-code: EAIV78002.eamvt78047.ready
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78049
+    - EAIC78050
+    - EAIC78051
+
+- name-code: EAIT78014
+  name: Work SOP Behaves
+  about: SOP Behaves
+  conditions:
+  - name-code: EAIV78002.eamvt78047.ready
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78052
+    - EAIC78053
+
+- name-code: EAIT78015
+  name: Work SOP Changed
+  about: SOP Changed
+  conditions:
+  - name-code: EAIV78002.eamvt78047.ready
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78054
+    - EAIC78055
+    - EAIC78056
+    - EAIC78057
+
+- name-code: EAIT78016
+  name: Work SOP Put Away Tile
+  about: SOP Put Away Tile
+  conditions:
+  - name-code: EAIV78002.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78002.eamvt78047.state
+    value: in_use
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78058
+
+- name-code: EAIT78017
+  name: Work SOP Bring Back Tile
+  about: SOP Bring Back Tile
+  conditions:
+  - name-code: EAIV78002.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78002.eamvt78047.state
+    value: put_away
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78059
+    - EAIC78060
+
+- name-code: EAIT78018
+  name: Work Choose Someone
+  about: Choose Someone
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78061
+    - EAIC78062
+
+- name-code: EAIT78019
+  name: Work Go Back
+  about: Go Back
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78063
+    - EAIC78064
+    - EAIC78065
+
+- name-code: EAIT78020
+  name: Work New SOP Form
+  about: New SOP Form
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78077
+    - EAIC78067
+    - EAIC78066
+    - EAIC78078
+    - EAIC78068
+    - EAIC78069
+    - EAIC78070
+    - EAIC78071
+    - EAIC78072
+    - EAIC78073
+    - EAIC78074
+    - EAIC78075
+    - EAIC78076
+    - EAIC78079
+
+- name-code: EAIT78021
+  name: Work Suggest Form
+  about: Suggest Form
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78080
+    - EAIC78081
+    - EAIC78082
+    - EAIC78083
+    - EAIC78067
+    - EAIC78066
+    - EAIC78068
+    - EAIC78069
+    - EAIC78070
+    - EAIC78071
+    - EAIC78072
+    - EAIC78073
+    - EAIC78074
+    - EAIC78075
+    - EAIC78076
+    - EAIC78084
+
+- name-code: EAIT78022
+  name: Work Start Run Form
+  about: Start Run Form
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78085
+    - EAIC78086
+    - EAIC78087
+    - EAIC78088
+    - EAIC78089
+    - EAIC78090
+    - EAIC78091
+
+- name-code: EAIT78023
+  name: Work Start Now Form
+  about: Start Now Form
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78092
+    - EAIC78093
+    - EAIC78094
+    - EAIC78095
+    - EAIC78096
+    - EAIC78097
+
+- name-code: EAIT78024
+  name: Work Run Not Read
+  about: Said when the operator is older or cannot be reached
+  conditions:
+  - name-code: EAIV78048
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78098
+
+- name-code: EAIT78025
+  name: Work Run Head
+  about: Run Head
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78099
+    - EAIC78100
+    - EAIC78101
+    - EAIC78102
+    - EAIC78103
+
+- name-code: EAIT78026
+  name: Work Run Newer
+  about: Run Newer
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78004.eamvt78047.newer
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78104
+    - EAIC78107
+
+- name-code: EAIT78027
+  name: Work Run Now
+  about: Run Now
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78004.eamvt78047.status
+    value: under_way
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78108
+    - EAIC78109
+    - EAIC78110
+    - EAIC78111
+    - EAIC78112
+    - EAIC78113
+    - EAIC78114
+
+- name-code: EAIT78028
+  name: Work Run Begin
+  about: Run Begin
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78004.eamvt78047.status
+    value: under_way
+  - name-code: EAIV78004.eamvt78047.now_begun
+    value: 'no'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78115
+
+- name-code: EAIT78029
+  name: Work Run Record
+  about: Run Record
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78004.eamvt78047.status
+    value: under_way
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78116
+    - EAIC78117
+    - EAIC78118
+
+- name-code: EAIT78030
+  name: Work Run Skip
+  about: Run Skip
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78004.eamvt78047.status
+    value: under_way
+  - name-code: EAIV78004.eamvt78047.now_required
+    value: 'no'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78119
+    - EAIC78120
+
+- name-code: EAIT78031
+  name: Work Run Wait
+  about: Run Wait
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78004.eamvt78047.status
+    value: under_way
+  - name-code: EAIV78004.eamvt78047.now_waiting
+    value: 'no'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78121
+    - EAIC78122
+    - EAIC78123
+    - EAIC78124
+
+- name-code: EAIT78032
+  name: Work Run Wait Over
+  about: Run Wait Over
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78004.eamvt78047.status
+    value: under_way
+  - name-code: EAIV78004.eamvt78047.now_waiting
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78125
+
+- name-code: EAIT78033
+  name: Work Run Finished
+  about: Run Finished
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78004.eamvt78047.finished
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78126
+    - EAIC78127
+    - EAIC78128
+
+- name-code: EAIT78034
+  name: Work Run Steps Tile
+  about: Run Steps Tile
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78129
+    - EAIC78130
+
+- name-code: EAIT78035
+  name: Work Run Reopen
+  about: Run Reopen
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78004.eamvt78047.finished
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78131
+    - EAIC78132
+
+- name-code: EAIT78036
+  name: Work Run People
+  about: Run People
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78004.eamvt78047.private
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78133
+    - EAIC78134
+    - EAIC78135
+    - EAIC78136
+    - EAIC78137
+
+- name-code: EAIT78037
+  name: Work Run Connected
+  about: Run Connected
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78138
+    - EAIC78139
+
+- name-code: EAIT78038
+  name: Work Run Link
+  about: Run Link
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78004.eamvt78047.has_link
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78140
+    - EAIC78141
+
+- name-code: EAIT78039
+  name: Work Run Problem Link
+  about: Run Problem Link
+  conditions:
+  - name-code: EAIV78004.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78004.eamvt78047.incident
+    not: ''
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78142
+
+- name-code: EAIT78040
+  name: Work Report Form
+  about: Report Form
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78143
+    - EAIC78144
+    - EAIC78145
+    - EAIC78146
+    - EAIC78147
+    - EAIC78148
+    - EAIC78149
+
+- name-code: EAIT78041
+  name: Work Problem Not Read
+  about: Said when the operator is older or cannot be reached
+  conditions:
+  - name-code: EAIV78048
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78150
+
+- name-code: EAIT78042
+  name: Work Problem Head
+  about: Problem Head
+  conditions:
+  - name-code: EAIV78006.eamvt78047.id
+    not: ''
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78151
+    - EAIC78152
+    - EAIC78153
+    - EAIC78154
+    - EAIC78155
+    - EAIC78156
+
+- name-code: EAIT78043
+  name: Work Problem Start
+  about: Problem Start
+  conditions:
+  - name-code: EAIV78006.eamvt78047.is_open
+    value: 'yes'
+  - name-code: EAIV78006.eamvt78047.has_run
+    value: 'no'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78157
+
+- name-code: EAIT78044
+  name: Work Problem Works
+  about: Problem Works
+  conditions:
+  - name-code: EAIV78006.eamvt78047.is_open
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78158
+
+- name-code: EAIT78045
+  name: Work Problem Time Missing
+  about: Problem Time Missing
+  conditions:
+  - name-code: EAIV78006.eamvt78047.is_closed
+    value: 'no'
+  - name-code: EAIV78006.eamvt78047.time_known
+    value: 'no'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78159
+    - EAIC78162
+
+- name-code: EAIT78046
+  name: Work Problem Events
+  about: Problem Events
+  conditions:
+  - name-code: EAIV78006.eamvt78047.id
+    not: ''
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78163
+    - EAIC78164
+
+- name-code: EAIT78047
+  name: Work Problem Add Line
+  about: Problem Add Line
+  conditions:
+  - name-code: EAIV78006.eamvt78047.is_closed
+    value: 'no'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78165
+    - EAIC78166
+
+- name-code: EAIT78048
+  name: Work Problem Cause
+  about: Problem Cause
+  conditions:
+  - name-code: EAIV78006.eamvt78047.id
+    not: ''
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78167
+    - EAIC78168
+    - EAIC78169
+    - EAIC78170
+    - EAIC78171
+
+- name-code: EAIT78049
+  name: Work Problem Cause Form
+  about: Problem Cause Form
+  conditions:
+  - name-code: EAIV78006.eamvt78047.is_closed
+    value: 'no'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78172
+    - EAIC78173
+    - EAIC78174
+    - EAIC78175
+    - EAIC78176
+    - EAIC78177
+    - EAIC78178
+
+- name-code: EAIT78050
+  name: Work Problem Fix Story
+  about: Problem Fix Story
+  conditions:
+  - name-code: EAIV78006.eamvt78047.is_closed
+    value: 'no'
+  - name-code: EAIV78006.eamvt78047.has_story
+    value: 'no'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78179
+    - EAIC78180
+
+- name-code: EAIT78051
+  name: Work Problem Connected
+  about: Problem Connected
+  conditions:
+  - name-code: EAIV78006.eamvt78047.id
+    not: ''
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78181
+    - EAIC78182
+
+- name-code: EAIT78052
+  name: Work Problem Close
+  about: Problem Close
+  conditions:
+  - name-code: EAIV78006.eamvt78047.is_closed
+    value: 'no'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78183
+    - EAIC78184
+
 - name-code: EAIT76004
   name: Home All Clear
   about: "Nothing needs you: go on to the sprint"
