@@ -4386,6 +4386,9 @@
     - EAIC78017
     - EAIC78018
     - EAIC78019
+    - EAIC78186
+    - EAIC78187
+    - EAIC78188
     - EAIC78020
 
 - name-code: EAIT78005
@@ -4427,6 +4430,19 @@
     - EAIC78028
     - EAIC78029
     - EAIC78030
+
+- name-code: EAIT78053
+  name: Work SOP Example
+  about: SOP Example
+  conditions:
+  - name-code: EAIV78002.eamvt78047.ready
+    value: 'yes'
+  - name-code: EAIV78002.eamvt78047.example
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78189
 
 - name-code: EAIT78008
   name: Work SOP Proposal
@@ -4590,6 +4606,17 @@
     - EAIC78063
     - EAIC78064
     - EAIC78065
+
+- name-code: EAIT78054
+  name: Work New SOP Example
+  about: New SOP Example
+  conditions:
+  - name-code: EAIV78028
+    not: ''
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78190
 
 - name-code: EAIT78020
   name: Work New SOP Form

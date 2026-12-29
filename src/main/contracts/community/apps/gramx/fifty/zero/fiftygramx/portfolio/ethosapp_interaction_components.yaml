@@ -17794,6 +17794,31 @@
     on-item-tap: EALC78011
     empty-message: Nothing written down yet.
 
+- name-code: EAIC78186
+  name: Work Examples Heading
+  component:
+    name-code: EIC1004
+    label: Examples
+
+- name-code: EAIC78187
+  name: Work Examples Words
+  component:
+    name-code: EIC1020
+    text: 'An example to start from. For law, tax or tender rules, have a qualified person check it.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78188
+  name: Work Example List
+  component:
+    name-code: EIC1026
+    source: EAIV78001.eamvt78054
+    title-field: title
+    subtitle-field: detail
+    trailing-text-field: tag
+    on-item-tap: EALC78061
+    empty-message: Every example is in use.
+
 - name-code: EAIC78020
   name: Work SOPs Put Away
   component:
@@ -17880,6 +17905,14 @@
     name-code: EIC1020
     text: EAIV78002.eamvt78047.starts_says
     variant: body01
+
+- name-code: EAIC78189
+  name: Work SOP Example Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: Example
+    body: EAIV78002.eamvt78047.example_note
 
 - name-code: EAIC78031
   name: Work SOP Proposal Banner
@@ -18236,6 +18269,14 @@
     options: [Nothing, A care period, Watched, Renewed]
     text-bind: EAIV78024
     label: After it is delivered
+
+- name-code: EAIC78190
+  name: Work New SOP Example Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: Example
+    body: EAIV78028
 
 - name-code: EAIC78077
   name: Work Form Name Field

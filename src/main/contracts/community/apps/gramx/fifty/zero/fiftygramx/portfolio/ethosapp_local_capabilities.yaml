@@ -24915,6 +24915,10 @@
       target-map: EAIV78055
       key: EAMVT78015
       value: EAIV78024
+    - command: set-map-value
+      target-map: EAIV78055
+      key: EAMVT78006
+      value: EAIV78027
     - command: mesh-invoke
       error-to: EAIV78047
       on-error:
@@ -26447,6 +26451,84 @@
       - command: return
     - command: call
       capability: EALC78008
+
+# An example fills the form, and nothing is kept until the person uses it. Its settings come with it; one chosen here wins.
+- name-code: EALC78061
+  name: Work Use Example
+  context:
+    expects:
+    - id: ELVT1007
+    - title: ELVT1007
+    - steps_text: ELVT1007
+    - note: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78012
+      value: ''
+    - command: set
+      target: EAIV78013
+      value: ''
+    - command: set
+      target: EAIV78014
+      value: ''
+    - command: set
+      target: EAIV78015
+      value: ''
+    - command: set
+      target: EAIV78016
+      value: ''
+    - command: set
+      target: EAIV78017
+      value: ''
+    - command: set
+      target: EAIV78018
+      value: ''
+    - command: set
+      target: EAIV78019
+      value: ''
+    - command: set
+      target: EAIV78020
+      value: ''
+    - command: set
+      target: EAIV78021
+      value: ''
+    - command: set
+      target: EAIV78022
+      value: ''
+    - command: set
+      target: EAIV78023
+      value: ''
+    - command: set
+      target: EAIV78024
+      value: ''
+    - command: set
+      target: EAIV78025
+      value: ''
+    - command: set
+      target: EAIV78026
+      value: ''
+    - command: set
+      target: EAIV78027
+      value: ''
+    - command: set
+      target: EAIV78028
+      value: ''
+    - command: set
+      target: EAIV78027
+      value: id
+    - command: set
+      target: EAIV78012
+      value: title
+    - command: set
+      target: EAIV78013
+      value: steps_text
+    - command: set
+      target: EAIV78028
+      value: note
+    - command: open-page
+      page: EAIP78004
+      title: New SOP
+      as: panel
 
 - name-code: EALC76330
   name: Forget The Company Left

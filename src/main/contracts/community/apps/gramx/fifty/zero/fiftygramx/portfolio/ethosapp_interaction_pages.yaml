@@ -1316,6 +1316,7 @@
     children-components:
     - EAIT78006
     - EAIT78007
+    - EAIT78053
     - EAIT78008
     - EAIT78009
     - EAIT78010
@@ -1346,6 +1347,7 @@
   composition:
     name-code: EIC1005
     children-components:
+    - EAIT78054
     - EAIT78020
 
 - name-code: EAIP78005
