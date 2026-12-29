@@ -1,116 +1,1571 @@
-- name-code: EALC62001
-  name: Ask Evo
-  context:
-    steps:
-    - command: platform-invoke
-      handler: browser.navigate
-      params:
-        url: https://live.50gramx.com/50/epn/epn_agent_chat
-- name-code: EALC62002
-  name: How It Works
-  context:
-    steps:
-    - command: platform-invoke
-      handler: browser.navigate
-      params:
-        url: https://50gramx.com/fabric/calendar
+# Calendar, first real stage (29 Dec 2026). Design: epn-operators-private operators/calendar/v1/design.
+# What each action does. Requests are built by property name-code, answers read by the lowercased code. Text is
+# copied with string-concat, never with set: set reckons a text like "2026-12-10" as a sum.
 
-# Calendar pages (v3): load the window's events, book an event. Mesh: EAMC62001 (list), EAMC62002 (book).
-- name-code: EALC62003
-  name: Load Agenda
+# Which space the person works in: their own, or a company. The space is read from the platform each time it is
+# sent, never from a held copy: a held one named the company left (29 Dec 2026, Portfolio).
+- name-code: EALC62010
+  name: Find The Space
   context:
     steps:
-    - command: set
-      target: EAIV62001
-      value: agenda
-    - command: call
-      capability: EALC62007
+      - command: set
+        target: EAIV62042
+        value: ''
+      - command: if
+        condition:
+          - EAIV62040.companies_known
+          - equals
+          - true
+        then:
+          - command: list-filter
+            source: EAIV62040.companies
+            by-field: id
+            equals: EAIV62040.working_in
+            assign-to: EAIV62041
+          - command: list-get
+            source: EAIV62041
+            index: 0
+            assign-to: EAIV62114
+          - command: get-map-value
+            target-map: EAIV62114
+            key: kind
+            assign-to: EAIV62042
+      - command: if
+        condition:
+          - EAIV62042
+          - equals
+          - ''
+        then:
+          - command: set
+            target: EAIV62043
+            value: ''
+        else:
+          - command: if
+            condition:
+              - EAIV62042
+              - equals
+              - personal
+            then:
+              - command: set
+                target: EAIV62043
+                value: Your own. Nobody else sees it.
+            else:
+              - command: string-concat
+                target: EAIV62043
+                values:
+                  - EAIV62040.working_in_name
+                  - . Its members see it.
 
-- name-code: EALC62004
-  name: Load Day
+# My calendar. In the person's own space, everything in it; in a company, what they host or are asked to.
+# A page works in one space at a time, so the two are not joined: the person switches (EALC62040).
+- name-code: EALC62011
+  name: Load My Calendar
   context:
     steps:
-    - command: set
-      target: EAIV62001
-      value: day
-    - command: call
-      capability: EALC62007
+      - command: if
+        condition:
+          - EAIV62040.signed_in
+          - not-equals
+          - true
+        then:
+          - command: return
+      - command: if
+        condition:
+          - EAIV62040.working_in
+          - equals
+          - ''
+        then:
+          - command: return
+      - command: call
+        capability: EALC62010
+      - command: set
+        target: EAIV62050
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62050
+        key: EAMVT62001
+        value: EAIV62040.working_in
+      - command: set-map-value
+        target-map: EAIV62050
+        key: EAMVT62075
+        value: EAIV62047
+      - command: set-map-value
+        target-map: EAIV62050
+        key: EAMVT62007
+        value: EAIV62046
+      - command: if
+        condition:
+          - EAIV62048
+          - equals
+          - 'yes'
+        then:
+          - command: set-map-value
+            target-map: EAIV62050
+            key: EAMVT62078
+            value: 'true'
+      - command: if
+        condition:
+          - EAIV62042
+          - not-equals
+          - personal
+        then:
+          - command: set-map-value
+            target-map: EAIV62050
+            key: EAMVT62077
+            value: 'true'
+      - command: mesh-invoke
+        error-to: EAIV62052
+        on-error:
+          - command: set
+            target: EAIV62053
+            value: failed
+          - command: return
+        capability: EAMC62001
+        request: EAIV62050
+        assign-to: EAIV62051
+      - command: if
+        condition:
+          - EAIV62051.eamvt62012
+          - not-equals
+          - ''
+        then:
+          - command: string-concat
+            target: EAIV62052
+            values:
+              - EAIV62051.eamvt62012
+          - command: set
+            target: EAIV62053
+            value: refused
+          - command: return
+      - command: set
+        target: EAIV62117
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62117
+        key: waiting
+        value: EAIV62051.eamvt62089
+      - command: set
+        target: EAIV62118
+        value: EAIV62051.eamvt62092
+      - command: string-concat
+        target: EAIV62116
+        values:
+          - EAIV62051.eamvt62088
+      - command: if
+        condition:
+          - EAIV62116
+          - not-equals
+          - ''
+        then:
+          - command: string-concat
+            target: EAIV62116
+            values:
+              - 'Next up: '
+              - EAIV62116
+      - command: list-length
+        source: EAIV62051.eamvt62081
+        assign-to: EAIV62053
+      - command: if
+        condition:
+          - EAIV62053
+          - equals
+          - 0
+        then:
+          - command: set
+            target: EAIV62053
+            value: empty
+        else:
+          - command: set
+            target: EAIV62053
+            value: ready
 
-- name-code: EALC62005
-  name: Load Week
+# The whole calendar of the company in use.
+- name-code: EALC62012
+  name: Load Company Calendar
   context:
     steps:
-    - command: set
-      target: EAIV62001
-      value: week
-    - command: call
-      capability: EALC62007
+      - command: if
+        condition:
+          - EAIV62040.signed_in
+          - not-equals
+          - true
+        then:
+          - command: return
+      - command: if
+        condition:
+          - EAIV62040.working_in
+          - equals
+          - ''
+        then:
+          - command: return
+      - command: call
+        capability: EALC62010
+      - command: set
+        target: EAIV62055
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62055
+        key: EAMVT62001
+        value: EAIV62040.working_in
+      - command: if
+        condition:
+          - EAIV62042
+          - equals
+          - personal
+        then:
+          - command: set
+            target: EAIV62058
+            value: own
+          - command: return
+      - command: set-map-value
+        target-map: EAIV62055
+        key: EAMVT62075
+        value: EAIV62047
+      - command: set-map-value
+        target-map: EAIV62055
+        key: EAMVT62007
+        value: EAIV62046
+      - command: if
+        condition:
+          - EAIV62048
+          - equals
+          - 'yes'
+        then:
+          - command: set-map-value
+            target-map: EAIV62055
+            key: EAMVT62078
+            value: 'true'
+      - command: mesh-invoke
+        error-to: EAIV62057
+        on-error:
+          - command: set
+            target: EAIV62058
+            value: failed
+          - command: return
+        capability: EAMC62001
+        request: EAIV62055
+        assign-to: EAIV62056
+      - command: if
+        condition:
+          - EAIV62056.eamvt62012
+          - not-equals
+          - ''
+        then:
+          - command: string-concat
+            target: EAIV62057
+            values:
+              - EAIV62056.eamvt62012
+          - command: set
+            target: EAIV62058
+            value: refused
+          - command: return
+      - command: set
+        target: EAIV62117
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62117
+        key: waiting
+        value: EAIV62056.eamvt62089
+      - command: set
+        target: EAIV62118
+        value: EAIV62056.eamvt62092
+      - command: string-concat
+        target: EAIV62116
+        values:
+          - EAIV62056.eamvt62088
+      - command: if
+        condition:
+          - EAIV62116
+          - not-equals
+          - ''
+        then:
+          - command: string-concat
+            target: EAIV62116
+            values:
+              - 'Next up: '
+              - EAIV62116
+      - command: list-length
+        source: EAIV62056.eamvt62081
+        assign-to: EAIV62058
+      - command: if
+        condition:
+          - EAIV62058
+          - equals
+          - 0
+        then:
+          - command: set
+            target: EAIV62058
+            value: empty
+        else:
+          - command: set
+            target: EAIV62058
+            value: ready
 
-- name-code: EALC62006
-  name: Load Month
+# The meetings that wait for the person's answer, in the space in use.
+- name-code: EALC62013
+  name: Load Needs Your Answer
   context:
     steps:
-    - command: set
-      target: EAIV62001
-      value: month
-    - command: call
-      capability: EALC62007
+      - command: if
+        condition:
+          - EAIV62040.signed_in
+          - not-equals
+          - true
+        then:
+          - command: return
+      - command: if
+        condition:
+          - EAIV62040.working_in
+          - equals
+          - ''
+        then:
+          - command: return
+      - command: call
+        capability: EALC62010
+      - command: set
+        target: EAIV62060
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62060
+        key: EAMVT62001
+        value: EAIV62040.working_in
+      - command: set-map-value
+        target-map: EAIV62060
+        key: EAMVT62007
+        value: waiting
+      - command: mesh-invoke
+        error-to: EAIV62062
+        on-error:
+          - command: set
+            target: EAIV62063
+            value: failed
+          - command: return
+        capability: EAMC62001
+        request: EAIV62060
+        assign-to: EAIV62061
+      - command: if
+        condition:
+          - EAIV62061.eamvt62012
+          - not-equals
+          - ''
+        then:
+          - command: string-concat
+            target: EAIV62062
+            values:
+              - EAIV62061.eamvt62012
+          - command: set
+            target: EAIV62063
+            value: refused
+          - command: return
+      - command: set
+        target: EAIV62117
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62117
+        key: waiting
+        value: EAIV62061.eamvt62089
+      - command: set
+        target: EAIV62118
+        value: EAIV62061.eamvt62092
+      - command: string-concat
+        target: EAIV62116
+        values:
+          - EAIV62061.eamvt62088
+      - command: if
+        condition:
+          - EAIV62116
+          - not-equals
+          - ''
+        then:
+          - command: string-concat
+            target: EAIV62116
+            values:
+              - 'Next up: '
+              - EAIV62116
+      - command: list-length
+        source: EAIV62061.eamvt62081
+        assign-to: EAIV62063
+      - command: if
+        condition:
+          - EAIV62063
+          - equals
+          - 0
+        then:
+          - command: set
+            target: EAIV62063
+            value: empty
+        else:
+          - command: set
+            target: EAIV62063
+            value: ready
+- name-code: EALC62014
+  name: Open My Calendar
+  context:
+    steps:
+      - command: set
+        target: EAIV62049
+        value: my
+      - command: call
+        capability: EALC62011
+- name-code: EALC62015
+  name: Open Company Calendar
+  context:
+    steps:
+      - command: set
+        target: EAIV62049
+        value: company
+      - command: call
+        capability: EALC62012
+- name-code: EALC62016
+  name: Load The Calendar Shown
+  context:
+    steps:
+      - command: if
+        condition:
+          - EAIV62049
+          - equals
+          - company
+        then:
+          - command: call
+            capability: EALC62012
+        else:
+          - command: call
+            capability: EALC62011
 
-- name-code: EALC62007
-  name: Load Events
+# Day, 3 days, week, month, agenda.
+- name-code: EALC62017
+  name: Show Day
   context:
     steps:
-    - command: set
-      target: EAIV62002
-      value: {}
-    - command: set-map-value
-      target-map: EAIV62002
-      key: EAMVT62007
-      value: EAIV62001
-    - command: mesh-invoke
-      error-to: EAIV62004
-      on-error:
-        - command: notify
-          text: EAIV62004
-        - command: return
-      capability: EAMC62001
-      request: EAIV62002
-      assign-to: EAIV62003
+      - command: set
+        target: EAIV62046
+        value: day
+      - command: call
+        capability: EALC62016
+- name-code: EALC62018
+  name: Show 3 days
+  context:
+    steps:
+      - command: set
+        target: EAIV62046
+        value: three
+      - command: call
+        capability: EALC62016
+- name-code: EALC62019
+  name: Show Week
+  context:
+    steps:
+      - command: set
+        target: EAIV62046
+        value: week
+      - command: call
+        capability: EALC62016
+- name-code: EALC62020
+  name: Show Month
+  context:
+    steps:
+      - command: set
+        target: EAIV62046
+        value: month
+      - command: call
+        capability: EALC62016
+- name-code: EALC62021
+  name: Show Agenda
+  context:
+    steps:
+      - command: set
+        target: EAIV62046
+        value: agenda
+      - command: call
+        capability: EALC62016
+- name-code: EALC62022
+  name: Show Today
+  context:
+    steps:
+      - command: set
+        target: EAIV62047
+        value: today
+      - command: call
+        capability: EALC62016
+- name-code: EALC62023
+  name: Show Earlier
+  context:
+    steps:
+      - command: if
+        condition:
+          - EAIV62049
+          - equals
+          - company
+        then:
+          - command: string-concat
+            target: EAIV62047
+            values:
+              - EAIV62056.eamvt62084
+        else:
+          - command: string-concat
+            target: EAIV62047
+            values:
+              - EAIV62051.eamvt62084
+      - command: if
+        condition:
+          - EAIV62047
+          - equals
+          - ''
+        then:
+          - command: set
+            target: EAIV62047
+            value: today
+      - command: call
+        capability: EALC62016
+- name-code: EALC62024
+  name: Show Later
+  context:
+    steps:
+      - command: if
+        condition:
+          - EAIV62049
+          - equals
+          - company
+        then:
+          - command: string-concat
+            target: EAIV62047
+            values:
+              - EAIV62056.eamvt62085
+        else:
+          - command: string-concat
+            target: EAIV62047
+            values:
+              - EAIV62051.eamvt62085
+      - command: if
+        condition:
+          - EAIV62047
+          - equals
+          - ''
+        then:
+          - command: set
+            target: EAIV62047
+            value: today
+      - command: call
+        capability: EALC62016
+- name-code: EALC62025
+  name: Show Or Hide Machine Work
+  context:
+    steps:
+      - command: if
+        condition:
+          - EAIV62048
+          - equals
+          - 'yes'
+        then:
+          - command: set
+            target: EAIV62048
+            value: ''
+        else:
+          - command: set
+            target: EAIV62048
+            value: 'yes'
+      - command: call
+        capability: EALC62016
 
-- name-code: EALC62008
-  name: Book Event
+# One meeting, at the time that was tapped. The page reads it when it appears.
+- name-code: EALC62030
+  name: Open Meeting
+  context:
+    expects:
+      - id: ELVT1007
+      - at: ELVT1007
+      - title: ELVT1007
+    steps:
+      - command: string-concat
+        target: EAIV62065
+        values:
+          - id
+      - command: string-concat
+        target: EAIV62066
+        values:
+          - at
+      - command: set
+        target: EAIV62068
+        value: {}
+      - command: set
+        target: EAIV62070
+        value: loading
+      - command: set
+        target: EAIV62071
+        value: ''
+      - command: open-page
+        page: EAIP62004
+        title: title
+- name-code: EALC62031
+  name: Load Meeting
   context:
     steps:
-    - command: set
-      target: EAIV62005
-      value: {}
-    - command: set-map-value
-      target-map: EAIV62005
-      key: EAMVT62015
-      value: EAIV62007
-    - command: set-map-value
-      target-map: EAIV62005
-      key: EAMVT62016
-      value: EAIV62008
-    - command: set-map-value
-      target-map: EAIV62005
-      key: EAMVT62017
-      value: EAIV62009
-    - command: set-map-value
-      target-map: EAIV62005
-      key: EAMVT62018
-      value: EAIV62010
-    - command: mesh-invoke
-      error-to: EAIV62011
-      on-error:
-        - command: notify
-          text: EAIV62011
-        - command: return
-      capability: EAMC62002
-      request: EAIV62005
-      assign-to: EAIV62006
-    - command: set
-      target: EAIV62007
-      value: ""
-    - command: call
-      capability: EALC62007
+      - command: set
+        target: EAIV62067
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62067
+        key: EAMVT62037
+        value: EAIV62040.working_in
+      - command: set-map-value
+        target-map: EAIV62067
+        key: EAMVT62038
+        value: EAIV62065
+      - command: set-map-value
+        target-map: EAIV62067
+        key: EAMVT62098
+        value: EAIV62066
+      - command: mesh-invoke
+        error-to: EAIV62069
+        on-error:
+          - command: set
+            target: EAIV62070
+            value: failed
+          - command: return
+        capability: EAMC62004
+        request: EAIV62067
+        assign-to: EAIV62068
+      - command: if
+        condition:
+          - EAIV62068.eamvt62040
+          - not-equals
+          - ''
+        then:
+          - command: string-concat
+            target: EAIV62069
+            values:
+              - EAIV62068.eamvt62040
+          - command: set
+            target: EAIV62070
+            value: refused
+          - command: return
+      - command: string-concat
+        target: EAIV62071
+        values:
+          - EAIV62068.eamvt62039.my_answer
+      - command: set
+        target: EAIV62070
+        value: ready
+- name-code: EALC62032
+  name: Answer Coming
+  context:
+    steps:
+      - command: set
+        target: EAIV62072
+        value: accepted
+      - command: call
+        capability: EALC62035
+- name-code: EALC62033
+  name: Answer Maybe
+  context:
+    steps:
+      - command: set
+        target: EAIV62072
+        value: tentative
+      - command: call
+        capability: EALC62035
+- name-code: EALC62034
+  name: Answer Not Coming
+  context:
+    steps:
+      - command: set
+        target: EAIV62072
+        value: declined
+      - command: call
+        capability: EALC62035
+- name-code: EALC62035
+  name: Send Answer
+  context:
+    steps:
+      - command: set
+        target: EAIV62073
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62073
+        key: EAMVT62041
+        value: EAIV62040.working_in
+      - command: set-map-value
+        target-map: EAIV62073
+        key: EAMVT62042
+        value: EAIV62065
+      - command: set-map-value
+        target-map: EAIV62073
+        key: EAMVT62044
+        value: EAIV62072
+      - command: mesh-invoke
+        error-to: EAIV62077
+        on-error:
+          - command: notify
+            text: EAIV62077
+            kind: failure
+          - command: return
+        capability: EAMC62005
+        request: EAIV62073
+        assign-to: EAIV62074
+      - command: if
+        condition:
+          - EAIV62074.eamvt62047
+          - not-equals
+          - ''
+        then:
+          - command: notify
+            text: EAIV62074.eamvt62047
+            kind: failure
+          - command: return
+      - command: call
+        capability: EALC62031
+      - command: call
+        capability: EALC62013
+      - command: call
+        capability: EALC62016
+
+# The same answers from a card on Needs your answer.
+- name-code: EALC62036
+  name: Answer Card Coming
+  context:
+    expects:
+      - id: ELVT1007
+      - at: ELVT1007
+    steps:
+      - command: string-concat
+        target: EAIV62065
+        values:
+          - id
+      - command: string-concat
+        target: EAIV62066
+        values:
+          - at
+      - command: set
+        target: EAIV62072
+        value: accepted
+      - command: call
+        capability: EALC62035
+- name-code: EALC62037
+  name: Answer Card Maybe
+  context:
+    expects:
+      - id: ELVT1007
+      - at: ELVT1007
+    steps:
+      - command: string-concat
+        target: EAIV62065
+        values:
+          - id
+      - command: string-concat
+        target: EAIV62066
+        values:
+          - at
+      - command: set
+        target: EAIV62072
+        value: tentative
+      - command: call
+        capability: EALC62035
+- name-code: EALC62038
+  name: Answer Card Not Coming
+  context:
+    expects:
+      - id: ELVT1007
+      - at: ELVT1007
+    steps:
+      - command: string-concat
+        target: EAIV62065
+        values:
+          - id
+      - command: string-concat
+        target: EAIV62066
+        values:
+          - at
+      - command: set
+        target: EAIV62072
+        value: declined
+      - command: call
+        capability: EALC62035
+
+# Nobody is told by email or by Notify yet, so the question does not say they will be.
+- name-code: EALC62039
+  name: Cancel Meeting
+  context:
+    steps:
+      - command: confirm
+        title: Cancel this meeting?
+        message: The record stays.
+        confirm-label: Cancel the meeting
+        cancel-label: Back
+        destructive: true
+      - command: set
+        target: EAIV62075
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62075
+        key: EAMVT62032
+        value: EAIV62040.working_in
+      - command: set-map-value
+        target-map: EAIV62075
+        key: EAMVT62033
+        value: EAIV62065
+      - command: mesh-invoke
+        error-to: EAIV62077
+        on-error:
+          - command: notify
+            text: EAIV62077
+            kind: failure
+          - command: return
+        capability: EAMC62003
+        request: EAIV62075
+        assign-to: EAIV62076
+      - command: if
+        condition:
+          - EAIV62076.eamvt62036
+          - not-equals
+          - ''
+        then:
+          - command: notify
+            text: EAIV62076.eamvt62036
+            kind: failure
+          - command: return
+      - command: call
+        capability: EALC62031
+      - command: call
+        capability: EALC62016
+
+# The switch between the person's own calendar and each company's.
+- name-code: EALC62040
+  name: Show Another Calendar
+  context:
+    expects:
+      - id: ELVT1007
+    steps:
+      - command: platform-invoke
+        handler: person.work-in
+        params:
+          gramx: id
+        assign-to: EAIV62044
+      - command: get-map-value
+        target-map: EAIV62044
+        key: error
+        assign-to: EAIV62045
+      - command: if
+        condition:
+          - EAIV62045
+          - not-equals
+          - ''
+        then:
+          - command: notify
+            text: EAIV62045
+            kind: failure
+          - command: return
+      - command: set
+        target: EAIV62040
+        value: EAIV62044
+      - command: call
+        capability: EALC62041
+      - command: call
+        capability: EALC62010
+      - command: call
+        capability: EALC62051
+      - command: call
+        capability: EALC62013
+      - command: call
+        capability: EALC62016
+
+# A switch forgets what the app holds of the space left: its meetings, names and choices.
+- name-code: EALC62041
+  name: Forget The Space Left
+  context:
+    steps:
+      - command: set
+        target: EAIV62051
+        value: {}
+      - command: set
+        target: EAIV62056
+        value: {}
+      - command: set
+        target: EAIV62061
+        value: {}
+      - command: set
+        target: EAIV62068
+        value: {}
+      - command: set
+        target: EAIV62101
+        value: {}
+      - command: set
+        target: EAIV62095
+        value: {}
+      - command: set
+        target: EAIV62053
+        value: loading
+      - command: set
+        target: EAIV62058
+        value: loading
+      - command: set
+        target: EAIV62063
+        value: loading
+      - command: set
+        target: EAIV62070
+        value: loading
+      - command: set
+        target: EAIV62065
+        value: ''
+      - command: set
+        target: EAIV62066
+        value: ''
+      - command: set
+        target: EAIV62071
+        value: ''
+      - command: set
+        target: EAIV62080
+        value: ''
+      - command: set
+        target: EAIV62088
+        value: ''
+      - command: set
+        target: EAIV62089
+        value: ''
+      - command: set
+        target: EAIV62047
+        value: today
+      - command: set
+        target: EAIV62112
+        value: ''
+      - command: set
+        target: EAIV62116
+        value: ''
+      - command: set
+        target: EAIV62117
+        value: {}
+      - command: set
+        target: EAIV62118
+        value: []
+
+# A new meeting, on the day the calendar shows.
+- name-code: EALC62042
+  name: Open Book
+  context:
+    steps:
+      - command: set
+        target: EAIV62080
+        value: ''
+      - command: set
+        target: EAIV62081
+        value: meeting
+      - command: set
+        target: EAIV62082
+        value: ''
+      - command: set
+        target: EAIV62084
+        value: ''
+      - command: set
+        target: EAIV62085
+        value: ''
+      - command: set
+        target: EAIV62087
+        value: Does not repeat
+      - command: set
+        target: EAIV62088
+        value: ''
+      - command: set
+        target: EAIV62089
+        value: ''
+      - command: set
+        target: EAIV62090
+        value: ''
+      - command: set
+        target: EAIV62091
+        value: ''
+      - command: set
+        target: EAIV62086
+        value: ''
+      - command: set
+        target: EAIV62119
+        value: ''
+      - command: string-concat
+        target: EAIV62083
+        values:
+          - EAIV62051.eamvt62087
+      - command: if
+        condition:
+          - EAIV62049
+          - equals
+          - company
+        then:
+          - command: string-concat
+            target: EAIV62083
+            values:
+              - EAIV62056.eamvt62087
+      - command: open-page
+        page: EAIP62005
+        title: Book
+
+# The form starts on the person's own zone; a change keeps the meeting's.
+- name-code: EALC62043
+  name: Load Book Form
+  context:
+    steps:
+      - command: if
+        condition:
+          - EAIV62040.signed_in
+          - not-equals
+          - true
+        then:
+          - command: return
+      - command: call
+        capability: EALC62010
+      - command: call
+        capability: EALC62051
+      - command: if
+        condition:
+          - EAIV62086
+          - equals
+          - ''
+        then:
+          - command: string-concat
+            target: EAIV62086
+            values:
+              - EAIV62103
+      - command: if
+        condition:
+          - EAIV62083
+          - equals
+          - ''
+        then:
+          - command: call
+            capability: EALC62011
+          - command: string-concat
+            target: EAIV62083
+            values:
+              - EAIV62051.eamvt62086
+
+# Changing a meeting. A repeating one changes as a whole: changing one time alone is not built.
+- name-code: EALC62044
+  name: Open Change
+  context:
+    steps:
+      - command: string-concat
+        target: EAIV62080
+        values:
+          - EAIV62065
+      - command: string-concat
+        target: EAIV62081
+        values:
+          - EAIV62068.eamvt62039.kind
+      - command: string-concat
+        target: EAIV62082
+        values:
+          - EAIV62068.eamvt62039.title
+      - command: string-concat
+        target: EAIV62083
+        values:
+          - EAIV62068.eamvt62039.day
+      - command: string-concat
+        target: EAIV62084
+        values:
+          - EAIV62068.eamvt62039.from
+      - command: string-concat
+        target: EAIV62085
+        values:
+          - EAIV62068.eamvt62039.to
+      - command: string-concat
+        target: EAIV62086
+        values:
+          - EAIV62068.eamvt62039.own_zone
+      - command: string-concat
+        target: EAIV62087
+        values:
+          - EAIV62068.eamvt62039.repeats
+      - command: string-concat
+        target: EAIV62088
+        values:
+          - EAIV62068.eamvt62039.people_names
+      - command: string-concat
+        target: EAIV62119
+        values:
+          - EAIV62068.eamvt62039.people_names
+      - command: set
+        target: EAIV62089
+        value: ''
+      - command: string-concat
+        target: EAIV62090
+        values:
+          - EAIV62068.eamvt62039.note
+      - command: set
+        target: EAIV62091
+        value: ''
+      - command: open-page
+        page: EAIP62005
+        title: Change
+- name-code: EALC62045
+  name: Add Person
+  context:
+    steps:
+      - command: if
+        condition:
+          - EAIV62089
+          - equals
+          - ''
+        then:
+          - command: return
+      - command: if
+        condition:
+          - EAIV62088
+          - equals
+          - ''
+        then:
+          - command: string-concat
+            target: EAIV62088
+            values:
+              - EAIV62089
+        else:
+          - command: string-concat
+            target: EAIV62088
+            values:
+              - EAIV62088
+              - ', '
+              - EAIV62089
+      - command: set
+        target: EAIV62089
+        value: ''
+
+# The answer names the space that kept the meeting; the page repeats it only when it is the one shown.
+- name-code: EALC62046
+  name: Book Meeting
+  context:
+    steps:
+      - command: set
+        target: EAIV62091
+        value: ''
+      - command: require
+        condition:
+          - EAIV62082
+          - not-equals
+          - ''
+        message: Give it a name first
+        target: EAIV62082
+      - command: require
+        condition:
+          - EAIV62083
+          - not-equals
+          - ''
+        message: Say which day, like 2027-01-04.
+        target: EAIV62083
+      - command: require
+        condition:
+          - EAIV62084
+          - not-equals
+          - ''
+        message: Say when it starts, like 10:00.
+        target: EAIV62084
+      - command: require
+        condition:
+          - EAIV62086
+          - not-equals
+          - ''
+        message: Choose the time zone.
+        target: EAIV62086
+      - command: string-concat
+        target: EAIV62092
+        values:
+          - EAIV62083
+          - ' '
+          - EAIV62084
+      - command: set
+        target: EAIV62093
+        value: ''
+      - command: if
+        condition:
+          - EAIV62085
+          - not-equals
+          - ''
+        then:
+          - command: string-concat
+            target: EAIV62093
+            values:
+              - EAIV62083
+              - ' '
+              - EAIV62085
+        else:
+          - command: string-concat
+            target: EAIV62093
+            values:
+              - EAIV62092
+      - command: set
+        target: EAIV62094
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62094
+        key: EAMVT62013
+        value: EAIV62040.working_in
+      - command: set-map-value
+        target-map: EAIV62094
+        key: EAMVT62014
+        value: EAIV62080
+      - command: set-map-value
+        target-map: EAIV62094
+        key: EAMVT62015
+        value: EAIV62082
+      - command: set-map-value
+        target-map: EAIV62094
+        key: EAMVT62016
+        value: EAIV62081
+      - command: set-map-value
+        target-map: EAIV62094
+        key: EAMVT62017
+        value: EAIV62092
+      - command: set-map-value
+        target-map: EAIV62094
+        key: EAMVT62018
+        value: EAIV62093
+      - command: set-map-value
+        target-map: EAIV62094
+        key: EAMVT62019
+        value: EAIV62086
+      - command: set-map-value
+        target-map: EAIV62094
+        key: EAMVT62020
+        value: EAIV62087
+      - command: if
+        condition:
+          - EAIV62088
+          - not-equals
+          - EAIV62119
+        then:
+          - command: set-map-value
+            target-map: EAIV62094
+            key: EAMVT62025
+            value: EAIV62088
+          - command: if
+            condition:
+              - EAIV62088
+              - equals
+              - ''
+            then:
+              - command: set-map-value
+                target-map: EAIV62094
+                key: EAMVT62025
+                value: none
+      - command: set-map-value
+        target-map: EAIV62094
+        key: EAMVT62028
+        value: EAIV62090
+      - command: if
+        condition:
+          - EAIV62090
+          - equals
+          - ''
+        then:
+          - command: set-map-value
+            target-map: EAIV62094
+            key: EAMVT62028
+            value: none
+      - command: set-map-value
+        target-map: EAIV62094
+        key: EAMVT62024
+        value: company
+      - command: if
+        condition:
+          - EAIV62042
+          - equals
+          - personal
+        then:
+          - command: set-map-value
+            target-map: EAIV62094
+            key: EAMVT62024
+            value: personal
+      - command: if
+        condition:
+          - EAIV62042
+          - equals
+          - ''
+        then:
+          - command: set-map-value
+            target-map: EAIV62094
+            key: EAMVT62024
+            value: ''
+      - command: mesh-invoke
+        error-to: EAIV62091
+        on-error:
+          - command: return
+        capability: EAMC62002
+        request: EAIV62094
+        assign-to: EAIV62095
+      - command: if
+        condition:
+          - EAIV62095.eamvt62031
+          - not-equals
+          - ''
+        then:
+          - command: string-concat
+            target: EAIV62091
+            values:
+              - EAIV62095.eamvt62031
+          - command: return
+      - command: string-concat
+        target: EAIV62096
+        values:
+          - 'Kept in '
+          - EAIV62040.working_in_name
+          - '. '
+          - EAIV62095.eamvt62096
+      - command: if
+        condition:
+          - EAIV62095.eamvt62095
+          - not-equals
+          - EAIV62040.working_in
+        then:
+          - command: set
+            target: EAIV62096
+            value: The calendar did not say where it was kept.
+      - command: notify
+        text: EAIV62096
+      - command: close-page
+      - command: if
+        condition:
+          - EAIV62080
+          - not-equals
+          - ''
+        then:
+          - command: call
+            capability: EALC62031
+      - command: call
+        capability: EALC62016
+- name-code: EALC62050
+  name: Open Set Up
+  context:
+    steps:
+      - command: if
+        condition:
+          - EAIV62040.signed_in
+          - not-equals
+          - true
+        then:
+          - command: return
+      - command: call
+        capability: EALC62010
+      - command: call
+        capability: EALC62051
+
+# What the person chose for themselves here, and what the company chose.
+- name-code: EALC62051
+  name: Load Settings
+  context:
+    steps:
+      - command: set
+        target: EAIV62112
+        value: ''
+      - command: set
+        target: EAIV62100
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62100
+        key: EAMVT62108
+        value: EAIV62040.working_in
+      - command: mesh-invoke
+        error-to: EAIV62102
+        on-error:
+          - command: return
+        capability: EAMC62010
+        request: EAIV62100
+        assign-to: EAIV62101
+      - command: string-concat
+        target: EAIV62102
+        values:
+          - EAIV62101.eamvt62117
+      - command: if
+        condition:
+          - EAIV62102
+          - not-equals
+          - ''
+        then:
+          - command: return
+      - command: string-concat
+        target: EAIV62103
+        values:
+          - EAIV62101.eamvt62110
+      - command: string-concat
+        target: EAIV62104
+        values:
+          - EAIV62101.eamvt62111
+      - command: string-concat
+        target: EAIV62105
+        values:
+          - EAIV62101.eamvt62112
+      - command: string-concat
+        target: EAIV62106
+        values:
+          - EAIV62101.eamvt62113
+      - command: string-concat
+        target: EAIV62107
+        values:
+          - EAIV62101.eamvt62114
+      - command: if
+        condition:
+          - EAIV62042
+          - not-equals
+          - personal
+        then:
+          - command: string-concat
+            target: EAIV62112
+            values:
+              - EAIV62101.eamvt62116
+- name-code: EALC62052
+  name: Save My Time
+  context:
+    steps:
+      - command: set
+        target: EAIV62108
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62108
+        key: EAMVT62118
+        value: EAIV62040.working_in
+      - command: set-map-value
+        target-map: EAIV62108
+        key: EAMVT62119
+        value: EAIV62103
+      - command: set-map-value
+        target-map: EAIV62108
+        key: EAMVT62120
+        value: EAIV62104
+      - command: set-map-value
+        target-map: EAIV62108
+        key: EAMVT62121
+        value: EAIV62105
+      - command: set-map-value
+        target-map: EAIV62108
+        key: EAMVT62122
+        value: EAIV62106
+      - command: call
+        capability: EALC62054
+- name-code: EALC62053
+  name: Save How Long Meetings Stay
+  context:
+    steps:
+      - command: set
+        target: EAIV62108
+        value: {}
+      - command: set-map-value
+        target-map: EAIV62108
+        key: EAMVT62118
+        value: EAIV62040.working_in
+      - command: set-map-value
+        target-map: EAIV62108
+        key: EAMVT62123
+        value: EAIV62107
+      - command: call
+        capability: EALC62054
+- name-code: EALC62054
+  name: Send Settings
+  context:
+    steps:
+      - command: set
+        target: EAIV62102
+        value: ''
+      - command: mesh-invoke
+        error-to: EAIV62102
+        on-error:
+          - command: return
+        capability: EAMC62011
+        request: EAIV62108
+        assign-to: EAIV62109
+      - command: string-concat
+        target: EAIV62102
+        values:
+          - EAIV62109.eamvt62133
+      - command: if
+        condition:
+          - EAIV62102
+          - not-equals
+          - ''
+        then:
+          - command: return
+      - command: notify
+        text: Saved
+      - command: call
+        capability: EALC62051
+- name-code: EALC62055
+  name: Open Calendars
+  context:
+    steps:
+      - command: if
+        condition:
+          - EAIV62040.signed_in
+          - not-equals
+          - true
+        then:
+          - command: return
+      - command: call
+        capability: EALC62010
+      - command: set
+        target: EAIV62110
+        value: ''
+      - command: if
+        condition:
+          - EAIV62042
+          - not-equals
+          - ''
+        then:
+          - command: if
+            condition:
+              - EAIV62042
+              - not-equals
+              - personal
+            then:
+              - command: set
+                target: EAIV62110
+                value: 'yes'
+              - command: string-concat
+                target: EAIV62111
+                values:
+                  - 'What '
+                  - EAIV62040.working_in_name
+                  - ' sees of your own calendar'
+- name-code: EALC62056
+  name: Set Your Time Zone
+  context:
+    steps:
+      - command: open-page
+        page: EAIP62007
+        title: Set up
+
+# Evo opens as everywhere else. It is not told which meeting was open, so nothing here says it was.
+- name-code: EALC62060
+  name: Talk To Evo
+  context:
+    steps:
+      - command: platform-invoke
+        handler: epn.nav.open
+        params:
+          org: epn
+          app: epn_agent_chat
+- name-code: EALC62061
+  name: Sign In With Identity
+  context:
+    steps:
+      - command: platform-invoke
+        handler: identity.handoff.start
+        params:
+          action: sign-in
+          scope: sign-in.basic companies
+          brand_id: calendar
+          bundle_id: com.fiftygramx.fifty.zero.calendar
+          app_scheme: fiftygramx-calendar
+        assign-to: EAIV62113
+      - command: get-map-value
+        target-map: EAIV62113
+        key: error
+        assign-to: EAIV62115
+      - command: if
+        condition:
+          - EAIV62115
+          - not-equals
+          - ''
+        then:
+          - command: notify
+            text: EAIV62115
+            kind: failure
+- name-code: EALC62057
+  name: Open Calendars And Sharing
+  context:
+    steps:
+      - command: open-page
+        page: EAIP62006
+        title: Calendars and sharing

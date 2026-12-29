@@ -1,4 +1,4 @@
-# Calendar messages (v3): every property carries its name-code (EAMVT62nnn); names are the operator's own.
+# Calendar messages (v5): every property carries its name-code (EAMVT62nnn); names are the operator's own.
 
 # EAMV62001 - Events request: the operator's own argument names (gramx empty is the person's default gramx).
 - name-code: EAMV62001
@@ -34,6 +34,22 @@
       name: span
       type: ELVT1007
       default: ""
+    - name-code: EAMVT62075
+      name: day
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62076
+      name: tz
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62077
+      name: mine
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62078
+      name: machine
+      type: ELVT1007
+      default: ""
 
 # EAMV62002 - Events answer: the operator's own answer names; error is set when the calendar refuses.
 - name-code: EAMV62002
@@ -59,6 +75,70 @@
       default: ""
     - name-code: EAMVT62012
       name: error
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62079
+      name: tz
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62080
+      name: more
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62081
+      name: rows
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT62082
+      name: weeks
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT62083
+      name: title
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62084
+      name: prev
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62085
+      name: next
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62086
+      name: today
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62087
+      name: day
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62088
+      name: next_up
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62089
+      name: waiting
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62090
+      name: role
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62091
+      name: may_manage
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62092
+      name: people
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT62093
+      name: zone_set
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62094
+      name: week_start
       type: ELVT1007
       default: ""
 
@@ -151,6 +231,14 @@
       name: error
       type: ELVT1007
       default: ""
+    - name-code: EAMVT62095
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62096
+      name: asked_words
+      type: ELVT1007
+      default: ""
 
 # EAMV62005 - Cancel Event request: the operator's own argument names (gramx empty is the person's default gramx).
 - name-code: EAMV62005
@@ -185,6 +273,10 @@
       name: error
       type: ELVT1007
       default: ""
+    - name-code: EAMVT62097
+      name: gramx
+      type: ELVT1007
+      default: ""
 
 # EAMV62007 - Event request: the operator's own argument names (gramx empty is the person's default gramx).
 - name-code: EAMV62007
@@ -200,6 +292,14 @@
       name: id
       type: ELVT1007
       default: ""
+    - name-code: EAMVT62098
+      name: at
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62099
+      name: tz
+      type: ELVT1007
+      default: ""
 
 # EAMV62008 - Event answer: the operator's own answer names; error is set when the calendar refuses.
 - name-code: EAMV62008
@@ -213,6 +313,10 @@
       default: {}
     - name-code: EAMVT62040
       name: error
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62100
+      name: gramx
       type: ELVT1007
       default: ""
 
@@ -257,6 +361,10 @@
       name: error
       type: ELVT1007
       default: ""
+    - name-code: EAMVT62101
+      name: gramx
+      type: ELVT1007
+      default: ""
 
 # EAMV62011 - Free Busy request: the operator's own argument names (gramx empty is the person's default gramx).
 - name-code: EAMV62011
@@ -278,6 +386,10 @@
       default: ""
     - name-code: EAMVT62051
       name: owners
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62102
+      name: tz
       type: ELVT1007
       default: ""
 
@@ -305,6 +417,18 @@
       default: []
     - name-code: EAMVT62056
       name: error
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62103
+      name: tz
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62104
+      name: not_shared
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT62105
+      name: more
       type: ELVT1007
       default: ""
 
@@ -356,6 +480,10 @@
       name: to
       type: ELVT1007
       default: ""
+    - name-code: EAMVT62106
+      name: tz
+      type: ELVT1007
+      default: ""
 
 # EAMV62016 - Export ICS answer: the operator's own answer names; error is set when the calendar refuses.
 - name-code: EAMV62016
@@ -402,6 +530,10 @@
       name: scope
       type: ELVT1007
       default: ""
+    - name-code: EAMVT62107
+      name: tz
+      type: ELVT1007
+      default: ""
 
 # EAMV62018 - Import ICS answer: the operator's own answer names; error is set when the calendar refuses.
 - name-code: EAMV62018
@@ -418,6 +550,222 @@
       type: ELVT1007
       default: ""
     - name-code: EAMVT62074
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV62019 - Settings request: what the caller and this space chose.
+- name-code: EAMV62019
+  name: Settings Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62108
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+# EAMV62020 - Settings answer: keep_days is how long past meetings stay, 0 is always.
+- name-code: EAMV62020
+  name: Settings Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62109
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62110
+      name: tz
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62111
+      name: hours_from
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62112
+      name: hours_to
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62113
+      name: week_start
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62114
+      name: keep_days
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62115
+      name: role
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62116
+      name: may_manage
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62117
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV62021 - Save Settings request: only what is sent changes.
+- name-code: EAMV62021
+  name: Save Settings Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62118
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62119
+      name: tz
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62120
+      name: hours_from
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62121
+      name: hours_to
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62122
+      name: week_start
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62123
+      name: keep_days
+      type: ELVT1007
+      default: ""
+
+# EAMV62022 - Save Settings answer: the settings as they now stand.
+- name-code: EAMV62022
+  name: Save Settings Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62124
+      name: saved
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62125
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62126
+      name: tz
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62127
+      name: hours_from
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62128
+      name: hours_to
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62129
+      name: week_start
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62130
+      name: keep_days
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62131
+      name: role
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62132
+      name: may_manage
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62133
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV62023 - Share Busy request: whether this company sees when the caller is busy, and the times (start-end, unix seconds).
+- name-code: EAMV62023
+  name: Share Busy Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62134
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62135
+      name: 'on'
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62136
+      name: blocks
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62137
+      name: until
+      type: ELVT1007
+      default: ""
+
+# EAMV62024 - Share Busy answer: sharing is yes while it is on.
+- name-code: EAMV62024
+  name: Share Busy Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62138
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62139
+      name: sharing
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62140
+      name: until
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62141
+      name: blocks
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62142
+      name: error
+      type: ELVT1007
+      default: ""
+
+# EAMV62025 - Tidy request: remove past meetings older than the company keeps them.
+- name-code: EAMV62025
+  name: Tidy Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62143
+      name: gramx
+      type: ELVT1007
+      default: ""
+
+# EAMV62026 - Tidy answer: how many were removed, and how many are left for the next time.
+- name-code: EAMV62026
+  name: Tidy Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT62144
+      name: gramx
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62145
+      name: removed
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62146
+      name: left
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT62147
       name: error
       type: ELVT1007
       default: ""

@@ -1,59 +1,333 @@
-# Calendar pages' state (v3). The mesh messages are EAMV62001-62018 (ethosapp_mesh_variables.yaml).
-- name-code: EAIV62001
-  name: Calendar Span
-  type: ELVT1007
-  default: agenda
+# Calendar, first real stage (29 Dec 2026). Design: epn-operators-private operators/calendar/v1/design.
+# What the pages hold. The mesh messages are EAMV62001-62026 (ethosapp_mesh_variables.yaml).
 
-- name-code: EAIV62002
-  name: Events Request
+# The person and their companies, from the platform. working_in is the space every call names.
+- name-code: EAIV62040
+  name: Person
+  type: ELVT1020
+  default:
+    platform-stream: person.state
+- name-code: EAIV62041
+  name: Space Found
+  type: ELVT1018
+  default: []
+- name-code: EAIV62114
+  name: Space In Use
   type: ELVT1021
   default: {}
   modelled: true
-
-- name-code: EAIV62003
-  name: Events Answer
+- name-code: EAIV62042
+  name: Space Kind
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62043
+  name: Whose Calendar
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62044
+  name: Work In Answer
   type: ELVT1021
   default: {}
   modelled: true
-
-- name-code: EAIV62004
-  name: Events Error
+- name-code: EAIV62045
+  name: Work In Error
   type: ELVT1007
   default: ''
 
-- name-code: EAIV62005
-  name: Book Event Request
+# How much a calendar page shows (day, three, week, month, agenda) and from which day.
+- name-code: EAIV62046
+  name: View
+  type: ELVT1007
+  default: day
+- name-code: EAIV62047
+  name: Day Shown
+  type: ELVT1007
+  default: today
+- name-code: EAIV62048
+  name: Machine Work Shown
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62049
+  name: Calendar Page Shown
+  type: ELVT1007
+  default: my
+
+# My Calendar: its request, answer, error, and state (loading, ready, empty, failed).
+- name-code: EAIV62050
+  name: My Calendar Request
   type: ELVT1021
   default: {}
   modelled: true
-
-- name-code: EAIV62006
-  name: Book Event Answer
+- name-code: EAIV62051
+  name: My Calendar Answer
   type: ELVT1021
   default: {}
   modelled: true
+- name-code: EAIV62052
+  name: My Calendar Error
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62053
+  name: My Calendar State
+  type: ELVT1007
+  default: loading
 
-- name-code: EAIV62007
-  name: Event Title
+# Company Calendar: its request, answer, error, and state (loading, ready, empty, failed).
+- name-code: EAIV62055
+  name: Company Calendar Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62056
+  name: Company Calendar Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62057
+  name: Company Calendar Error
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62058
+  name: Company Calendar State
+  type: ELVT1007
+  default: loading
+
+# Needs Your Answer: its request, answer, error, and state (loading, ready, empty, failed).
+- name-code: EAIV62060
+  name: Needs Your Answer Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62061
+  name: Needs Your Answer Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62062
+  name: Needs Your Answer Error
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62063
+  name: Needs Your Answer State
+  type: ELVT1007
+  default: loading
+
+# One meeting: which one, at which of its times, and what the calendar said.
+- name-code: EAIV62065
+  name: Meeting Id
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62066
+  name: Meeting Time Opened
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62067
+  name: Meeting Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62068
+  name: Meeting Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62069
+  name: Meeting Error
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62070
+  name: Meeting State
+  type: ELVT1007
+  default: loading
+- name-code: EAIV62071
+  name: My Answer
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62072
+  name: Answer Chosen
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62073
+  name: Respond Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62074
+  name: Respond Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62075
+  name: Cancel Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62076
+  name: Cancel Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62077
+  name: Action Error
   type: ELVT1007
   default: ''
 
-- name-code: EAIV62008
-  name: Event Kind
+# The booking form. An empty id books a new meeting; an id changes that one.
+- name-code: EAIV62080
+  name: Form Meeting Id
   type: ELVT1007
-  default: session
-
-- name-code: EAIV62009
-  name: Event Start
+  default: ''
+- name-code: EAIV62081
+  name: Form Kind
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62082
+  name: Form Name
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62083
+  name: Form Day
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62084
+  name: Form Starts
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62085
+  name: Form Ends
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62086
+  name: Form Time Zone
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62087
+  name: Form Repeats
+  type: ELVT1007
+  default: Does not repeat
+- name-code: EAIV62088
+  name: Form People
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62089
+  name: Form Person Picked
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62090
+  name: Form About
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62091
+  name: Form Error
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62092
+  name: Form Start Sent
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62093
+  name: Form End Sent
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62094
+  name: Book Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62095
+  name: Book Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62096
+  name: Kept In
   type: ELVT1007
   default: ''
 
-- name-code: EAIV62010
-  name: Event End
+# What the person and this space chose.
+- name-code: EAIV62100
+  name: Settings Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62101
+  name: Settings Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62102
+  name: Settings Error
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62103
+  name: My Time Zone
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62104
+  name: My Working Hours From
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62105
+  name: My Working Hours To
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62106
+  name: My Week Starts On
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62107
+  name: Past Meetings Stay
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62108
+  name: Save Settings Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62109
+  name: Save Settings Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62110
+  name: Company Seen
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62111
+  name: What A Company Sees
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62112
+  name: May Choose For This Space
   type: ELVT1007
   default: ''
 
-- name-code: EAIV62011
-  name: Event Booking Error
+# Sign in with the Identity app on a phone or a computer.
+- name-code: EAIV62113
+  name: Sign In Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62115
+  name: Sign In Error
+  type: ELVT1007
+  default: ''
+
+# Shown on both calendar pages: what is next, how many meetings wait, and whom a meeting can ask.
+- name-code: EAIV62116
+  name: Next Up
+  type: ELVT1007
+  default: ''
+- name-code: EAIV62117
+  name: Waiting Count
+  type: ELVT1021
+  default: {}
+  modelled: true
+- name-code: EAIV62118
+  name: People To Ask
+  type: ELVT1018
+  default: []
+- name-code: EAIV62119
+  name: Form People Before
   type: ELVT1007
   default: ''

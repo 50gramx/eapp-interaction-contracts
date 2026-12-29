@@ -1,121 +1,849 @@
-- name-code: EAIC62001
-  name: Calendar Heading
+# Calendar, first real stage (29 Dec 2026). Design: epn-operators-private operators/calendar/v1/design.
+# Words are the design's own (09_COPY.md), all proposed, for the narrative desk; the few that are not are listed
+# in the design's 13_WORDS_IN_THE_APP.md.
+
+# Signed out.
+- name-code: EAIC62100
+  name: Sign In Notice
   component:
-    name-code: EIC1004
-    label: Calendar
-- name-code: EAIC62002
-  name: What It Does
-  component:
-    name-code: EIC1020
-    text: 'The gramx’s shared calendar: events, sessions, sprints and reminders, kept as the gramx’s own records.'
-    variant: body01
-- name-code: EAIC62003
-  name: What You Get 1
-  component:
-    name-code: EIC1020
-    text: One calendar for the whole gramx.
-    variant: body01
-    color: on-surface-subtle
-- name-code: EAIC62004
-  name: What You Get 2
-  component:
-    name-code: EIC1020
-    text: Reminders and sprints sit beside the work.
-    variant: body01
-    color: on-surface-subtle
-- name-code: EAIC62010
-  name: Where It Stands
-  component:
-    name-code: EIC1020
-    text: Built, and being measured before it opens to everyone.
-    variant: body01
-- name-code: EAIC62011
-  name: Not There Yet
-  component:
-    name-code: EIC1020
-    text: 'Not there yet: Sync with outside calendars is not built.'
-    variant: body01
-    color: on-surface-subtle
-- name-code: EAIC62020
-  name: Ask Evo
+    name-code: EIC1041
+    title: Sign in to see your calendar
+    text: Your events stay in your own space. Identity checks that it is you.
+    tone: info
+- name-code: EAIC62101
+  name: Sign In With Identity
   component:
     name-code: EIC1006
-    label: Ask Evo to start
-    on-click: EALC62001
-- name-code: EAIC62021
-  name: How It Works
-  component:
-    name-code: EIC1008
-    label: How it works and what it costs
-    on-click: EALC62002
+    label: Sign in with Identity
+    on-click: EALC62061
 
-# Calendar views (v3): the events list, the booking form, and the error line.
-- name-code: EAIC62030
-  name: Events List
+# Which calendar is shown, and the switch between them.
+- name-code: EAIC62102
+  name: Whose Calendar
+  component:
+    name-code: EIC1020
+    text: EAIV62043
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC62103
+  name: Whose Calendar Heading
+  component:
+    name-code: EIC1020
+    text: Whose calendar?
+    variant: heading03
+- name-code: EAIC62104
+  name: Calendars To Show
   component:
     name-code: EIC1026
-    source: EAIV62003.eamvt62008
-    title-field: title
-    subtitle-field: when
-    empty-message: 'Nothing is booked in this window.'
-
-- name-code: EAIC62031
-  name: Book Heading
+    source: EAIV62040.companies
+    item-type: list-item
+    title-field: name
+    subtitle-field: kind
+    trailing-text-field: working
+    value-labels:
+      personal: Only you
+      company: Company calendar
+      foundation: Company calendar
+      regional: Company calendar
+      'true': Showing
+      'false': ''
+    on-item-tap: EALC62040
+    hide-empty: true
+- name-code: EAIC62105
+  name: Switch Calendar
   component:
-    name-code: EIC1004
-    label: Book an event
+    name-code: EIC1008
+    label: Calendars and sharing
+    on-click: EALC62057
 
-- name-code: EAIC62032
-  name: Event Title Field
+# How much the page shows, and from which day.
+- name-code: EAIC62106
+  name: View Day
   component:
-    name-code: EIC1009
-    label: Title
-    hint-text: 'What it is called'
-    text-bind: EAIV62007
-
-- name-code: EAIC62033
-  name: Event Kind Field
+    name-code: EIC1008
+    label: Day
+    on-click: EALC62017
+    selected-source: EAIV62046
+    selected-value: day
+- name-code: EAIC62107
+  name: View 3 days
   component:
-    name-code: EIC1009
-    label: Kind
-    hint-text: 'quota-window, session, sprint, pi-planning, reminder, or your own'
-    text-bind: EAIV62008
-
-- name-code: EAIC62034
-  name: Event Start Field
+    name-code: EIC1008
+    label: 3 days
+    on-click: EALC62018
+    selected-source: EAIV62046
+    selected-value: three
+- name-code: EAIC62108
+  name: View Week
   component:
-    name-code: EIC1009
-    label: Start
-    hint-text: 'YYYY-MM-DD HH:MM (UTC)'
-    text-bind: EAIV62009
-
-- name-code: EAIC62035
-  name: Event End Field
+    name-code: EIC1008
+    label: Week
+    on-click: EALC62019
+    selected-source: EAIV62046
+    selected-value: week
+- name-code: EAIC62109
+  name: View Month
   component:
-    name-code: EIC1009
-    label: End
-    hint-text: 'YYYY-MM-DD HH:MM; empty for a reminder'
-    text-bind: EAIV62010
-
-- name-code: EAIC62036
-  name: Book Event Button
+    name-code: EIC1008
+    label: Month
+    on-click: EALC62020
+    selected-source: EAIV62046
+    selected-value: month
+- name-code: EAIC62110
+  name: View Agenda
+  component:
+    name-code: EIC1008
+    label: Agenda
+    on-click: EALC62021
+    selected-source: EAIV62046
+    selected-value: agenda
+- name-code: EAIC62111
+  name: Views
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC62106
+      - EAIC62107
+      - EAIC62108
+      - EAIC62109
+      - EAIC62110
+- name-code: EAIC62112
+  name: Earlier
+  component:
+    name-code: EIC1008
+    label: Earlier
+    on-click: EALC62023
+- name-code: EAIC62113
+  name: Today
+  component:
+    name-code: EIC1008
+    label: Today
+    on-click: EALC62022
+- name-code: EAIC62114
+  name: Later
+  component:
+    name-code: EIC1008
+    label: Later
+    on-click: EALC62024
+- name-code: EAIC62115
+  name: Book
   component:
     name-code: EIC1006
     label: Book
-    on-click: EALC62008
+    on-click: EALC62042
+- name-code: EAIC62116
+  name: Move Between Days
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC62112
+      - EAIC62113
+      - EAIC62114
+      - EAIC62115
+- name-code: EAIC62117
+  name: Machine Work
+  component:
+    name-code: EIC1008
+    label: Machine work
+    on-click: EALC62025
+    selected-source: EAIV62048
+    selected-value: 'yes'
 
-- name-code: EAIC62037
-  name: Book Event Error
+# My Calendar.
+- name-code: EAIC62118
+  name: My Calendar Title
   component:
     name-code: EIC1020
-    text: EAIV62011
+    text: EAIV62051.eamvt62083
+    variant: heading03
+- name-code: EAIC62119
+  name: My Calendar Meetings
+  component:
+    name-code: EIC1026
+    source: EAIV62051.eamvt62081
+    item-type: grouped
+    title-field: title
+    subtitle-field: time
+    caption-field: answer
+    on-item-tap: EALC62030
+    hide-empty: true
+- name-code: EAIC62120
+  name: My Calendar Month From Monday
+  component:
+    name-code: EIC1032
+    source: EAIV62051.eamvt62082
+    columns:
+      - Mon
+      - Tue
+      - Wed
+      - Thu
+      - Fri
+      - Sat
+      - Sun
+    fields:
+      - d1
+      - d2
+      - d3
+      - d4
+      - d5
+      - d6
+      - d7
+    density: compact
+- name-code: EAIC62121
+  name: My Calendar Month From Sunday
+  component:
+    name-code: EIC1032
+    source: EAIV62051.eamvt62082
+    columns:
+      - Sun
+      - Mon
+      - Tue
+      - Wed
+      - Thu
+      - Fri
+      - Sat
+    fields:
+      - d1
+      - d2
+      - d3
+      - d4
+      - d5
+      - d6
+      - d7
+    density: compact
+- name-code: EAIC62122
+  name: My Calendar Month From Saturday
+  component:
+    name-code: EIC1032
+    source: EAIV62051.eamvt62082
+    columns:
+      - Sat
+      - Sun
+      - Mon
+      - Tue
+      - Wed
+      - Thu
+      - Fri
+    fields:
+      - d1
+      - d2
+      - d3
+      - d4
+      - d5
+      - d6
+      - d7
+    density: compact
+- name-code: EAIC62123
+  name: My Calendar Refused
+  component:
+    name-code: EIC1020
+    text: EAIV62052
+    variant: body01
+    color: negative
+- name-code: EAIC62124
+  name: My Calendar Did Not Answer
+  component:
+    name-code: EIC1041
+    title: The calendar did not answer
+    text: EAIV62052
+    tone: danger
+
+# Company Calendar.
+- name-code: EAIC62125
+  name: Company Calendar Title
+  component:
+    name-code: EIC1020
+    text: EAIV62056.eamvt62083
+    variant: heading03
+- name-code: EAIC62126
+  name: Company Calendar Meetings
+  component:
+    name-code: EIC1026
+    source: EAIV62056.eamvt62081
+    item-type: grouped
+    title-field: title
+    subtitle-field: time
+    caption-field: answer
+    on-item-tap: EALC62030
+    hide-empty: true
+- name-code: EAIC62127
+  name: Company Calendar Month From Monday
+  component:
+    name-code: EIC1032
+    source: EAIV62056.eamvt62082
+    columns:
+      - Mon
+      - Tue
+      - Wed
+      - Thu
+      - Fri
+      - Sat
+      - Sun
+    fields:
+      - d1
+      - d2
+      - d3
+      - d4
+      - d5
+      - d6
+      - d7
+    density: compact
+- name-code: EAIC62128
+  name: Company Calendar Month From Sunday
+  component:
+    name-code: EIC1032
+    source: EAIV62056.eamvt62082
+    columns:
+      - Sun
+      - Mon
+      - Tue
+      - Wed
+      - Thu
+      - Fri
+      - Sat
+    fields:
+      - d1
+      - d2
+      - d3
+      - d4
+      - d5
+      - d6
+      - d7
+    density: compact
+- name-code: EAIC62129
+  name: Company Calendar Month From Saturday
+  component:
+    name-code: EIC1032
+    source: EAIV62056.eamvt62082
+    columns:
+      - Sat
+      - Sun
+      - Mon
+      - Tue
+      - Wed
+      - Thu
+      - Fri
+    fields:
+      - d1
+      - d2
+      - d3
+      - d4
+      - d5
+      - d6
+      - d7
+    density: compact
+- name-code: EAIC62130
+  name: Company Calendar Refused
+  component:
+    name-code: EIC1020
+    text: EAIV62057
+    variant: body01
+    color: negative
+- name-code: EAIC62131
+  name: Company Calendar Did Not Answer
+  component:
+    name-code: EIC1041
+    title: The calendar did not answer
+    text: EAIV62057
+    tone: danger
+- name-code: EAIC62132
+  name: Next Up
+  component:
+    name-code: EIC1020
+    text: EAIV62116
+    variant: body01
+- name-code: EAIC62133
+  name: Try Again
+  component:
+    name-code: EIC1008
+    label: Try again
+    on-click: EALC62016
+- name-code: EAIC62134
+  name: Nothing In My Calendar
+  component:
+    name-code: EIC1041
+    title: Nothing here yet
+    text: This page fills up as you use your calendar.
+    tone: info
+- name-code: EAIC62135
+  name: Nothing In Company Calendar
+  component:
+    name-code: EIC1041
+    title: No meetings booked here
+    text: Book one meeting.
+    tone: info
+- name-code: EAIC62136
+  name: No Time Zone Yet
+  component:
+    name-code: EIC1041
+    title: Your time zone
+    text: Not chosen yet, so times are shown in UTC.
+    tone: warn
+- name-code: EAIC62137
+  name: Choose Time Zone
+  component:
+    name-code: EIC1008
+    label: Set up
+    on-click: EALC62056
+
+# Needs your answer.
+- name-code: EAIC62138
+  name: Invitations
+  component:
+    name-code: EIC1026
+    source: EAIV62061.eamvt62081
+    item-type: card
+    title-field: title
+    subtitle-field: said
+    on-item-tap: EALC62030
+    hide-empty: true
+    item-actions:
+      - label: Coming
+        on-click: EALC62036
+        kind: primary
+      - label: Maybe
+        on-click: EALC62037
+        kind: quiet
+      - label: Not coming
+        on-click: EALC62038
+        kind: quiet
+- name-code: EAIC62139
+  name: Nothing Waits
+  component:
+    name-code: EIC1041
+    title: Nothing waits for you
+    text: Invitations from your companies land here.
+    tone: info
+- name-code: EAIC62140
+  name: Invitations Did Not Answer
+  component:
+    name-code: EIC1041
+    title: The calendar did not answer
+    text: EAIV62062
+    tone: danger
+- name-code: EAIC62141
+  name: Try Invitations Again
+  component:
+    name-code: EIC1008
+    label: Try again
+    on-click: EALC62013
+
+# One meeting.
+- name-code: EAIC62142
+  name: Invitations Refused
+  component:
+    name-code: EIC1020
+    text: EAIV62062
+    variant: body01
+    color: negative
+- name-code: EAIC62143
+  name: Meeting Refused
+  component:
+    name-code: EIC1020
+    text: EAIV62069
+    variant: body01
+    color: negative
+- name-code: EAIC62144
+  name: Meeting Name
+  component:
+    name-code: EIC1020
+    text: EAIV62068.eamvt62039.title
+    variant: heading03
+- name-code: EAIC62145
+  name: Meeting Time
+  component:
+    name-code: EIC1020
+    text: EAIV62068.eamvt62039.line
+    variant: body01
+- name-code: EAIC62146
+  name: Meeting Time Zone
+  component:
+    name-code: EIC1020
+    text: EAIV62068.eamvt62039.zone
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC62147
+  name: Meeting About
+  component:
+    name-code: EIC1020
+    text: EAIV62068.eamvt62039.note
+    variant: body01
+- name-code: EAIC62148
+  name: Who Asks
+  component:
+    name-code: EIC1020
+    text: EAIV62068.eamvt62039.asks
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC62149
+  name: Meeting Answers
+  component:
+    name-code: EIC1026
+    source: EAIV62068.eamvt62039.people
+    item-type: list-item
+    title-field: name
+    trailing-text-field: said
+    hide-empty: true
+- name-code: EAIC62150
+  name: Answers Heading
+  component:
+    name-code: EIC1020
+    text: Answers
+    variant: heading03
+- name-code: EAIC62151
+  name: Will You Come Heading
+  component:
+    name-code: EIC1020
+    text: Will you come?
+    variant: heading03
+- name-code: EAIC62152
+  name: Answer Coming
+  component:
+    name-code: EIC1008
+    label: Coming
+    on-click: EALC62032
+    selected-source: EAIV62071
+    selected-value: accepted
+- name-code: EAIC62153
+  name: Answer Maybe
+  component:
+    name-code: EIC1008
+    label: Maybe
+    on-click: EALC62033
+    selected-source: EAIV62071
+    selected-value: tentative
+- name-code: EAIC62154
+  name: Answer Not coming
+  component:
+    name-code: EIC1008
+    label: Not coming
+    on-click: EALC62034
+    selected-source: EAIV62071
+    selected-value: declined
+- name-code: EAIC62155
+  name: Your Answer
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC62152
+      - EAIC62153
+      - EAIC62154
+- name-code: EAIC62156
+  name: Change Meeting
+  component:
+    name-code: EIC1008
+    label: Change
+    on-click: EALC62044
+- name-code: EAIC62157
+  name: Cancel Meeting
+  component:
+    name-code: EIC1008
+    label: Cancel the meeting
+    on-click: EALC62039
+- name-code: EAIC62158
+  name: Meeting Actions
+  component:
+    name-code: EIC1012
+    children-components:
+      - EAIC62156
+      - EAIC62157
+- name-code: EAIC62159
+  name: Meeting Moved
+  component:
+    name-code: EIC1041
+    title: Moved
+    text: EAIV62068.eamvt62039.moved_line
+    tone: warn
+- name-code: EAIC62160
+  name: Meeting Cancelled
+  component:
+    name-code: EIC1041
+    title: Cancelled
+    text: EAIV62068.eamvt62039.cancelled_line
+    tone: info
+- name-code: EAIC62161
+  name: Meeting Did Not Answer
+  component:
+    name-code: EIC1041
+    title: The calendar did not answer
+    text: EAIV62069
+    tone: danger
+- name-code: EAIC62162
+  name: Try Meeting Again
+  component:
+    name-code: EIC1008
+    label: Try again
+    on-click: EALC62031
+
+# Book or change.
+- name-code: EAIC62163
+  name: Booking Name
+  component:
+    name-code: EIC1009
+    label: What is it called?
+    hint-text: ''
+    text-bind: EAIV62082
+- name-code: EAIC62164
+  name: Booking Calendar Heading
+  component:
+    name-code: EIC1020
+    text: Whose calendar?
+    variant: label01
+- name-code: EAIC62165
+  name: Booking Day
+  component:
+    name-code: EIC1009
+    label: Day
+    hint-text: '2027-01-04'
+    text-bind: EAIV62083
+- name-code: EAIC62166
+  name: Booking Starts
+  component:
+    name-code: EIC1009
+    label: Starts
+    hint-text: '10:00'
+    text-bind: EAIV62084
+- name-code: EAIC62167
+  name: Booking Ends
+  component:
+    name-code: EIC1009
+    label: Ends
+    hint-text: '10:30'
+    text-bind: EAIV62085
+- name-code: EAIC62168
+  name: Booking Time Zone
+  component:
+    name-code: EIC1013
+    label: Time zone
+    options:
+      - Asia/Kolkata
+      - Asia/Dubai
+      - Asia/Karachi
+      - Asia/Kathmandu
+      - Asia/Colombo
+      - Asia/Dhaka
+      - Asia/Bangkok
+      - Asia/Jakarta
+      - Asia/Singapore
+      - Asia/Manila
+      - Asia/Hong_Kong
+      - Asia/Shanghai
+      - Asia/Seoul
+      - Asia/Tokyo
+      - Australia/Perth
+      - Australia/Brisbane
+      - Australia/Sydney
+      - Pacific/Auckland
+      - Asia/Riyadh
+      - Asia/Jerusalem
+      - Europe/Istanbul
+      - Africa/Nairobi
+      - Africa/Johannesburg
+      - Africa/Cairo
+      - Africa/Lagos
+      - Europe/Athens
+      - Europe/Berlin
+      - Europe/Paris
+      - Europe/London
+      - Europe/Lisbon
+      - UTC
+      - America/Sao_Paulo
+      - America/Argentina/Buenos_Aires
+      - America/Halifax
+      - America/New_York
+      - America/Bogota
+      - America/Chicago
+      - America/Mexico_City
+      - America/Denver
+      - America/Los_Angeles
+      - America/Anchorage
+      - Pacific/Honolulu
+    text-bind: EAIV62086
+- name-code: EAIC62169
+  name: Booking Repeats
+  component:
+    name-code: EIC1013
+    label: Repeats
+    options:
+      - Does not repeat
+      - Every day
+      - Every week
+      - Every month
+    text-bind: EAIV62087
+- name-code: EAIC62170
+  name: Booking People
+  component:
+    name-code: EIC1009
+    label: Who should come
+    hint-text: Names, with commas between
+    text-bind: EAIV62088
+- name-code: EAIC62171
+  name: Booking Add Person
+  component:
+    name-code: EIC1013
+    label: People
+    options-from: EAIV62118
+    option-field: name
+    text-bind: EAIV62089
+    on-change: EALC62045
+- name-code: EAIC62172
+  name: No Email Invitations
+  component:
+    name-code: EIC1020
+    text: Email invitations are not connected.
+    variant: body01
+    color: on-surface-subtle
+- name-code: EAIC62173
+  name: Booking About
+  component:
+    name-code: EIC1009
+    label: About
+    hint-text: ''
+    text-bind: EAIV62090
+- name-code: EAIC62174
+  name: Booking Refused
+  component:
+    name-code: EIC1020
+    text: EAIV62091
+    variant: body01
+    color: negative
+- name-code: EAIC62175
+  name: Book Button
+  component:
+    name-code: EIC1006
+    label: Book
+    on-click: EALC62046
+- name-code: EAIC62176
+  name: Save Change Button
+  component:
+    name-code: EIC1006
+    label: Save
+    on-click: EALC62046
+
+# Calendars and sharing.
+- name-code: EAIC62177
+  name: What A Company Sees Heading
+  component:
+    name-code: EIC1020
+    text: EAIV62111
+    variant: heading03
+- name-code: EAIC62178
+  name: What A Company Sees
+  component:
+    name-code: EIC1020
+    text: Nothing
+    variant: body01
+- name-code: EAIC62179
+  name: No Switch For Details
+  component:
+    name-code: EIC1020
+    text: Details of your own events are never sent to a company, so there is no switch for it.
     variant: body01
     color: on-surface-subtle
 
-- name-code: EAIC62038
-  name: Events Error
+# Set up.
+- name-code: EAIC62180
+  name: My Time Zone
+  component:
+    name-code: EIC1013
+    label: Your time zone
+    options:
+      - Asia/Kolkata
+      - Asia/Dubai
+      - Asia/Karachi
+      - Asia/Kathmandu
+      - Asia/Colombo
+      - Asia/Dhaka
+      - Asia/Bangkok
+      - Asia/Jakarta
+      - Asia/Singapore
+      - Asia/Manila
+      - Asia/Hong_Kong
+      - Asia/Shanghai
+      - Asia/Seoul
+      - Asia/Tokyo
+      - Australia/Perth
+      - Australia/Brisbane
+      - Australia/Sydney
+      - Pacific/Auckland
+      - Asia/Riyadh
+      - Asia/Jerusalem
+      - Europe/Istanbul
+      - Africa/Nairobi
+      - Africa/Johannesburg
+      - Africa/Cairo
+      - Africa/Lagos
+      - Europe/Athens
+      - Europe/Berlin
+      - Europe/Paris
+      - Europe/London
+      - Europe/Lisbon
+      - UTC
+      - America/Sao_Paulo
+      - America/Argentina/Buenos_Aires
+      - America/Halifax
+      - America/New_York
+      - America/Bogota
+      - America/Chicago
+      - America/Mexico_City
+      - America/Denver
+      - America/Los_Angeles
+      - America/Anchorage
+      - Pacific/Honolulu
+    text-bind: EAIV62103
+- name-code: EAIC62181
+  name: Working Hours Heading
   component:
     name-code: EIC1020
-    text: EAIV62004
+    text: Working hours
+    variant: label01
+- name-code: EAIC62182
+  name: Working Hours From
+  component:
+    name-code: EIC1009
+    label: Starts
+    hint-text: 09:00
+    text-bind: EAIV62104
+- name-code: EAIC62183
+  name: Working Hours To
+  component:
+    name-code: EIC1009
+    label: Ends
+    hint-text: '18:00'
+    text-bind: EAIV62105
+- name-code: EAIC62184
+  name: Week Starts On
+  component:
+    name-code: EIC1013
+    label: Week starts on
+    options:
+      - Monday
+      - Sunday
+      - Saturday
+    text-bind: EAIV62106
+- name-code: EAIC62185
+  name: Save My Time
+  component:
+    name-code: EIC1006
+    label: Save
+    on-click: EALC62052
+- name-code: EAIC62186
+  name: Past Meetings Stay
+  component:
+    name-code: EIC1009
+    label: Days past meetings stay
+    hint-text: 365. 0 keeps them always
+    text-bind: EAIV62107
+- name-code: EAIC62187
+  name: Save Past Meetings Stay
+  component:
+    name-code: EIC1008
+    label: Save
+    on-click: EALC62053
+- name-code: EAIC62188
+  name: Settings Refused
+  component:
+    name-code: EIC1020
+    text: EAIV62102
     variant: body01
-    color: on-surface-subtle
+    color: negative

@@ -1,0 +1,101 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_book_meeting_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Book Meeting capability executes",
+  "capability": "EALC62046",
+  "inputs": {
+    "EAIV62040.working_in": "test-value",
+    "EAIV62080": "test-value",
+    "EAIV62082": "test-value",
+    "EAIV62081": "test-value",
+    "EAIV62092": "test-value",
+    "EAIV62093": "test-value",
+    "EAIV62086": "test-value",
+    "EAIV62087": "test-value",
+    "EAIV62090": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV62095"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62095 is populated",
+    "state": "EAIV62095 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV62040.working_in (EAIV62040.working_in) is set to \"test-value\"": "EAIV62040.working_in",
+    "And EAIV62080 (Form Meeting Id) is set to \"test-value\"": "EAIV62080",
+    "And EAIV62082 (Form Name) is set to \"test-value\"": "EAIV62082",
+    "And EAIV62081 (Form Kind) is set to \"test-value\"": "EAIV62081",
+    "And EAIV62092 (Form Start Sent) is set to \"test-value\"": "EAIV62092",
+    "And EAIV62093 (Form End Sent) is set to \"test-value\"": "EAIV62093",
+    "And EAIV62086 (Form Time Zone) is set to \"test-value\"": "EAIV62086",
+    "And EAIV62087 (Form Repeats) is set to \"test-value\"": "EAIV62087",
+    "And EAIV62090 (Form About) is set to \"test-value\"": "EAIV62090",
+    "When capability EALC62046 (Book Meeting) is invoked": "EALC62046",
+    "Then EAIV62095 (Book Answer) is not empty": "EAIV62095"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV62040.working_in",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62080",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62082",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62081",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62092",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62093",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62086",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62087",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62090",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC62046"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62095"
+    }
+  ]
+}

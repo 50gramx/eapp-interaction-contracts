@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_open_book_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Book capability executes",
+  "capability": "EALC62042",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV62081",
+      "EAIV62087"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62081 is populated; EAIV62087 is populated",
+    "state": "EAIV62081 populated, EAIV62087 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Calendar eApp is open": "EALC62042",
+    "When capability EALC62042 (Open Book) is invoked": "EALC62042",
+    "Then EAIV62081 (Form Kind) is not empty": "EAIV62081",
+    "Then EAIV62087 (Form Repeats) is not empty": "EAIV62087"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC62042"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62081"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62087"
+    }
+  ]
+}

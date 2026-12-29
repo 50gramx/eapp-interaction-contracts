@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_forget_the_space_left_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Forget The Space Left capability executes",
+  "capability": "EALC62041",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV62053",
+      "EAIV62058",
+      "EAIV62063",
+      "EAIV62070",
+      "EAIV62047"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62053 is populated; EAIV62058 is populated; EAIV62063 is populated; EAIV62070 is populated; EAIV62047 is populated",
+    "state": "EAIV62053 populated, EAIV62058 populated, EAIV62063 populated, EAIV62070 populated, EAIV62047 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Calendar eApp is open": "EALC62041",
+    "When capability EALC62041 (Forget The Space Left) is invoked": "EALC62041",
+    "Then EAIV62053 (My Calendar State) is not empty": "EAIV62053",
+    "Then EAIV62058 (Company Calendar State) is not empty": "EAIV62058",
+    "Then EAIV62063 (Needs Your Answer State) is not empty": "EAIV62063",
+    "Then EAIV62070 (Meeting State) is not empty": "EAIV62070",
+    "Then EAIV62047 (Day Shown) is not empty": "EAIV62047"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC62041"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62053"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62058"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62063"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62070"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62047"
+    }
+  ]
+}

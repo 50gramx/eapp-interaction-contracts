@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_load_meeting_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Meeting capability executes",
+  "capability": "EALC62031",
+  "inputs": {
+    "EAIV62040.working_in": "test-value",
+    "EAIV62065": "test-value",
+    "EAIV62066": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV62068",
+      "EAIV62070"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62068 is populated; EAIV62070 is populated",
+    "state": "EAIV62068 populated, EAIV62070 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV62040.working_in (EAIV62040.working_in) is set to \"test-value\"": "EAIV62040.working_in",
+    "And EAIV62065 (Meeting Id) is set to \"test-value\"": "EAIV62065",
+    "And EAIV62066 (Meeting Time Opened) is set to \"test-value\"": "EAIV62066",
+    "When capability EALC62031 (Load Meeting) is invoked": "EALC62031",
+    "Then EAIV62068 (Meeting Answer) is not empty": "EAIV62068",
+    "Then EAIV62070 (Meeting State) is not empty": "EAIV62070"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV62040.working_in",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62065",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62066",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC62031"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62068"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62070"
+    }
+  ]
+}

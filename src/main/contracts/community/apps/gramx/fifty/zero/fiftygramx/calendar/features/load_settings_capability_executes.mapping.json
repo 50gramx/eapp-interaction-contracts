@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_load_settings_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Settings capability executes",
+  "capability": "EALC62051",
+  "inputs": {
+    "EAIV62040.working_in": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV62101"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62101 is populated",
+    "state": "EAIV62101 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV62040.working_in (EAIV62040.working_in) is set to \"test-value\"": "EAIV62040.working_in",
+    "When capability EALC62051 (Load Settings) is invoked": "EALC62051",
+    "Then EAIV62101 (Settings Answer) is not empty": "EAIV62101"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV62040.working_in",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC62051"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62101"
+    }
+  ]
+}

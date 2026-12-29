@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_open_my_calendar_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open My Calendar capability executes",
+  "capability": "EALC62014",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV62049"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62049 is populated",
+    "state": "EAIV62049 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Calendar eApp is open": "EALC62014",
+    "When capability EALC62014 (Open My Calendar) is invoked": "EALC62014",
+    "Then EAIV62049 (Calendar Page Shown) is not empty": "EAIV62049"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC62014"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62049"
+    }
+  ]
+}

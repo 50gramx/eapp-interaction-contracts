@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_send_settings_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Send Settings capability executes",
+  "capability": "EALC62054",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV62109"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62109 is populated",
+    "state": "EAIV62109 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Calendar eApp is open": "EALC62054",
+    "When capability EALC62054 (Send Settings) is invoked": "EALC62054",
+    "Then EAIV62109 (Save Settings Answer) is not empty": "EAIV62109"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC62054"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62109"
+    }
+  ]
+}
