@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_forget_the_company_left_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Forget The Company Left capability executes",
+  "capability": "EALC76330",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV76017"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV76017 is populated",
+    "state": "EAIV76017 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76330",
+    "When capability EALC76330 (Forget The Company Left) is invoked": "EALC76330",
+    "Then EAIV76017 (Reports Increment Words) is not empty": "EAIV76017"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76330"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76017"
+    }
+  ]
+}
