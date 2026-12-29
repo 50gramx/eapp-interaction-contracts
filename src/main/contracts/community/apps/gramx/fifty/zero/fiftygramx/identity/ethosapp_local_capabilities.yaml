@@ -970,9 +970,11 @@
       assign-to: EAIV31072
       value: as-is
       on-item:
+        # One page for a request, however often it is given.
         - command: open-page
           page: EAIP31005
           title: Approve Request
+          once: true
     - command: if
       condition: [EAIV31068.eamvt31061, not-equals, '']
       then:
@@ -1002,6 +1004,14 @@
         - command: notify
           text: EAIV31071.error
         - command: return
+    # Answered: this page closes, wherever it stands and before anything else is opened. Beside the asking
+    # app on an iPad it stayed, still asking (28 and 29 Dec 2026). When another request came meanwhile, the
+    # page is that one's and stays.
+    - command: if
+      condition: [EAIV31071.next, not-equals, waiting]
+      then:
+        - command: close-page
+          page: EAIP31005
     # Empty when the asking app was opened already: there is nothing left to open.
     - command: if
       condition: [EAIV31071.return_to, not-equals, '']
@@ -1010,8 +1020,6 @@
           handler: browser.navigate
           params:
             url: EAIV31071.return_to
-    # Answered: the page closes. Beside the asking app on an iPad it stayed, still asking (28 Dec 2026).
-    - command: close-page
 
 # Decline request: the caller gets a signed refusal, and no presence proof is asked for.
 - name-code: EALC31020
@@ -1029,6 +1037,14 @@
         - command: notify
           text: EAIV31071.error
         - command: return
+    # Answered: this page closes, wherever it stands and before anything else is opened. Beside the asking
+    # app on an iPad it stayed, still asking (28 and 29 Dec 2026). When another request came meanwhile, the
+    # page is that one's and stays.
+    - command: if
+      condition: [EAIV31071.next, not-equals, waiting]
+      then:
+        - command: close-page
+          page: EAIP31005
     # Empty when the asking app was opened already: there is nothing left to open.
     - command: if
       condition: [EAIV31071.return_to, not-equals, '']
@@ -1037,8 +1053,6 @@
           handler: browser.navigate
           params:
             url: EAIV31071.return_to
-    # Answered: the page closes. Beside the asking app on an iPad it stayed, still asking (28 Dec 2026).
-    - command: close-page
 
 # Opening the Approve request page: read the waiting request.
 - name-code: EALC31021

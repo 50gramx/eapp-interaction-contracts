@@ -283,6 +283,14 @@
   type: ELVT1021
   default: {}
 
+# Whether the request on the Approve page has its answer, and what became of it: {answered, says}. An app
+# built before 29 Dec 2026 does not say it, and the page then shows as before.
+- name-code: EAIV31073
+  name: Handoff Answered
+  type: ELVT1020
+  default:
+    platform-stream: identity.handoff.answered
+
 # The person's grams (epn_my_grams EAMV17001 / EAMV17002), and the line above them.
 - name-code: EAIV31322
   name: My Grams Request

@@ -498,6 +498,10 @@
       "class": "control",
       "owner": "identity"
     },
+    "identity.handoff.answered": {
+      "class": "read",
+      "owner": "identity"
+    },
     "identity.handoff.approve": {
       "class": "control",
       "owner": "identity"

@@ -190,10 +190,12 @@
 # The request the Identity app was asked to decide: the caller, the action and the scope, with Approve and Decline.
 - name-code: EAIT31010
   name: Approve Request
-  about: "Approve or decline a request from another app"
+  about: "Approve or decline a request from another app; gone once it is answered"
   conditions:
   - name-code: EAIV31001.signed_in
     value: true
+  - name-code: EAIV31073.answered
+    not: true
   composition:
     name-code: EIC1005
     children-components:
@@ -202,6 +204,17 @@
     - EAIC31038
     - EAIC31039
     - EAIC31040
+
+- name-code: EAIT31330
+  name: Request Answered
+  about: "What became of the request, once the person answered it"
+  conditions:
+  - name-code: EAIV31073.answered
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31344
 
 # Approving needs a passkey on this device (19 Dec 2026): when the Approve step answers no_passkey, the page
 # says so plainly and offers to add one right here; the person then taps Approve again.

@@ -376,6 +376,13 @@
     label: Decline
     on-click: EALC31020
 
+- name-code: EAIC31344
+  name: Request Answered
+  component:
+    name-code: EIC1020
+    text: EAIV31073.says
+    variant: body01
+
 - name-code: EAIC31066
   name: No Passkey On This Device
   component:
