@@ -17111,6 +17111,10 @@
           target-map: EAIV76309
           key: EAMVT62033
           value: EAIV76307
+        - command: set-map-value
+          target-map: EAIV76309
+          key: EAMVT62032
+          value: EAIV27050.working_in
         - command: mesh-invoke
           on-error:
             - command: notify
@@ -17120,6 +17124,11 @@
           capability: EAMC62003
           request: EAIV76309
           assign-to: EAIV76310
+        - command: if
+          condition: [EAIV76310.eamvt62036, not-equals, ""]
+          then:
+            - command: notify
+              text: "The ceremony is cancelled, but it is still on the calendar. Remove it in Calendar."
     - command: call
       capability: EALC27636
 
@@ -18898,10 +18907,41 @@
 
 # Release 34, calendar: a ceremony is booked as a calendar event of the gramx (the calendar app's EAMC62002).
 # The event is the ceremony's time, host and id (its post); attendees and an end time are not passed yet.
+# A ceremony's time is what the clock says where the company works, so it goes with the company's time zone
+# (Settings, General): sent bare it was kept as UTC, and a 09:00 ceremony in Pune stood at 14:30 (29 Dec 2026).
+# With no zone chosen nothing is booked. The company is the one in use, and the answer says which space kept it.
 - name-code: EALC28620
   name: Book Ceremony In Calendar
   context:
     steps:
+    - command: set
+      target: EAIV28622
+      value: ""
+    - command: set
+      target: EAIV76340
+      value: {}
+    - command: set-map-value
+      target-map: EAIV76340
+      key: EAMVT28321
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV28622
+      on-error:
+        - command: notify
+          text: EAIV28622
+        - command: return
+      capability: EAMC27158
+      request: EAIV76340
+      assign-to: EAIV76341
+    - command: if
+      condition: [EAIV76341.eamvt28335, equals, ""]
+      then:
+        - command: set
+          target: EAIV28622
+          value: "Choose the company's time zone in Settings, General first. Then this can be booked at the right hour."
+        - command: notify
+          text: EAIV28622
+        - command: return
     - command: set
       target: EAIV28620
       value: {}
@@ -18937,6 +18977,18 @@
       target-map: EAIV28620
       key: EAMVT62028
       value: Booked from the Portfolio ceremony page.
+    - command: set-map-value
+      target-map: EAIV28620
+      key: EAMVT62019
+      value: EAIV76341.eamvt28335
+    - command: set-map-value
+      target-map: EAIV28620
+      key: EAMVT62013
+      value: EAIV27050.working_in
+    - command: set-map-value
+      target-map: EAIV28620
+      key: EAMVT62024
+      value: company
     - command: mesh-invoke
       error-to: EAIV28622
       on-error:
@@ -18947,6 +18999,16 @@
       capability: EAMC62002
       request: EAIV28620
       assign-to: EAIV28621
+    # The calendar can answer with a refusal (who may book, a time it cannot read). It was recorded as booked.
+    - command: if
+      condition: [EAIV28621.eamvt62031, not-equals, ""]
+      then:
+        - command: string-concat
+          target: EAIV28622
+          values: [EAIV28621.eamvt62031]
+        - command: notify
+          text: EAIV28622
+        - command: return
     - command: set
       target: EAIV76308
       value: {}
@@ -18975,8 +19037,19 @@
       capability: EAMC76300
       request: EAIV76308
       assign-to: EAIV73205
+    # It names the company only when the calendar's answer does.
+    - command: if
+      condition: [EAIV28621.eamvt62095, equals, EAIV27050.working_in]
+      then:
+        - command: string-concat
+          target: EAIV76342
+          values: ["On ", EAIV27050.working_in_name, "’s calendar"]
+      else:
+        - command: string-concat
+          target: EAIV76342
+          values: ["Booked through your calendar."]
     - command: notify
-      text: Booked through your calendar.
+      text: EAIV76342
     - command: call
       capability: EALC27636
 
