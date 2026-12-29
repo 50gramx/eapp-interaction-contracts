@@ -2279,6 +2279,237 @@
     expects: EAMV27444
     returns: EAMV27439
 
+- name-code: EAMC78001
+  name: Work Sop List
+  operator: portfolio.sop.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78001
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78002
+  name: Work Sop Get
+  operator: portfolio.sop.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78002
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78003
+  name: Work Sop Create
+  operator: portfolio.sop.create
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78003
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78004
+  name: Work Sop Set
+  operator: portfolio.sop.set
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78004
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78005
+  name: Work Sop Propose
+  operator: portfolio.sop.propose
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78005
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78006
+  name: Work Sop Decide
+  operator: portfolio.sop.decide
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78006
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78007
+  name: Work Sop Run Start
+  operator: portfolio.sop.run.start
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78007
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78008
+  name: Work Sop Run Urgent
+  operator: portfolio.sop.run.urgent
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78008
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78009
+  name: Work Sop Run Get
+  operator: portfolio.sop.run.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78009
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78010
+  name: Work Sop Run List
+  operator: portfolio.sop.run.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78010
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78011
+  name: Work Sop Run Step
+  operator: portfolio.sop.run.step
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78011
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78012
+  name: Work Sop Run Version
+  operator: portfolio.sop.run.version
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78012
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78013
+  name: Work Sop Run People
+  operator: portfolio.sop.run.people
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78013
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78014
+  name: Work Incident Open
+  operator: portfolio.incident.open
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78014
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78015
+  name: Work Incident List
+  operator: portfolio.incident.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78015
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78016
+  name: Work Incident Get
+  operator: portfolio.incident.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78016
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78017
+  name: Work Incident Note
+  operator: portfolio.incident.note
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78017
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78018
+  name: Work Incident Restored
+  operator: portfolio.incident.restored
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78018
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78019
+  name: Work Incident Cause
+  operator: portfolio.incident.cause
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78019
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78020
+  name: Work Incident Close
+  operator: portfolio.incident.close
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78020
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78021
+  name: Work Live Get
+  operator: portfolio.live.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78021
+    expects: EAMV78001
+    returns: EAMV78002
+
 # EAMC27427 - Inbox Read: Mark an item's comments read for the person: its inbox group is read until a newer comment.
 - name-code: EAMC27427
   name: Inbox Read

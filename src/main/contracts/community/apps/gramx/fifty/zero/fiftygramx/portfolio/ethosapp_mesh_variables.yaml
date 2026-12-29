@@ -8942,6 +8942,252 @@
       type: ELVT1007
       default: ""
 
+# How we work (design 17, 29 Dec 2026): one request and one answer for SOPs, runs, problems, what is live and
+# the path. A field a door does not use stays empty, and the operator ignores it.
+- name-code: EAMV78001
+  name: How We Work Request
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT78001
+    name: by
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78002
+    name: sop
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78003
+    name: name
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78004
+    name: steps
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78005
+    name: stream
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78006
+    name: example
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78007
+    name: why
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78008
+    name: starts
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78009
+    name: order
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78010
+    name: clock
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78011
+    name: decides
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78012
+    name: proof
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78013
+    name: waits
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78014
+    name: seen
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78015
+    name: after
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78016
+    name: owner
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78017
+    name: approver
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78018
+    name: state
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78019
+    name: base_revision
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78020
+    name: what
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78021
+    name: expect
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78022
+    name: run
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78023
+    name: incident
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78024
+    name: sprint
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78025
+    name: decision
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78026
+    name: proposal
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78027
+    name: version
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78028
+    name: note
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78029
+    name: link
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78030
+    name: title
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78031
+    name: date
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78032
+    name: lead
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78033
+    name: people
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78034
+    name: do
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78035
+    name: step
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78036
+    name: waits_on
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78037
+    name: waits_name
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78038
+    name: person
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78039
+    name: release
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78040
+    name: minutes
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78041
+    name: cause
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78042
+    name: fix
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78043
+    name: no_fix
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78044
+    name: fix_release
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78045
+    name: put_away
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78046
+    name: show
+    type: ELVT1007
+    default: ''
+
+- name-code: EAMV78002
+  name: How We Work Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT78047
+    name: view
+    type: ELVT1034
+    default: {}
+  - name-code: EAMVT78048
+    name: rows
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT78049
+    name: waiting
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT78050
+    name: finished
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT78051
+    name: put_away
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT78052
+    name: urgent
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT78053
+    name: problems
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT78054
+    name: examples
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT78055
+    name: summary
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78056
+    name: status
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78057
+    name: empty
+    type: ELVT1007
+    default: ''
+  - name-code: EAMVT78058
+    name: error
+    type: ELVT1007
+    default: ''
+
 - name-code: EAMV27448
   name: Ask For Document Approval Request
   type: ELVT1021
