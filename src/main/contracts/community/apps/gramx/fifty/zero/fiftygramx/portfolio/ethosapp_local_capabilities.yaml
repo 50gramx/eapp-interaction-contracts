@@ -24290,6 +24290,8 @@
       - command: call
         capability: EALC78003
       - command: return
+    - command: call
+      capability: EALC78059
 
 - name-code: EALC78011
   name: Work Open SOP
@@ -26212,6 +26214,240 @@
     - command: call
       capability: EALC78003
 
+# Your path: six stops, each reached by the record of the work. Nothing here can mark one, and nothing
+# is locked behind one: every row opens its page.
+- name-code: EALC78059
+  name: Work Load Path
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+      - command: if
+        condition: [EAIV27050.signed_in, not-equals, true]
+        then:
+        - command: call
+          capability: EALC27770
+        - command: return
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78048
+      value: 'no'
+    - command: set
+      target: EAIV78401
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78401
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: set
+        target: EAIV78048
+        value: 'yes'
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78400
+      request: EAIV78401
+      assign-to: EAIV78400
+
+- name-code: EALC78060
+  name: Work Show Your Path
+  context:
+    steps:
+    - command: set
+      target: EAIV78011
+      value: path
+    - command: call
+      capability: EALC78059
+
+- name-code: EALC78400
+  name: Work Path Not Now
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78402
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78402
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78402
+      key: EAMVT78045
+      value: EAIV78400.eamvt78047.key
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78401
+      request: EAIV78402
+      assign-to: EAIV78400
+
+- name-code: EALC78401
+  name: Work Path Show All
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78402
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78402
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78402
+      key: EAMVT78046
+      value: all
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78401
+      request: EAIV78402
+      assign-to: EAIV78400
+
+- name-code: EALC78402
+  name: Work Path Show One
+  context:
+    steps:
+    - command: set
+      target: EAIV78047
+      value: ''
+    - command: set
+      target: EAIV78402
+      value: {}
+    - command: set-map-value
+      target-map: EAIV78402
+      key: EAMVT78001
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV78402
+      key: EAMVT78046
+      value: one
+    - command: mesh-invoke
+      error-to: EAIV78047
+      on-error:
+      - command: notify
+        text: EAIV78047
+      - command: return
+      capability: EAMC78401
+      request: EAIV78402
+      assign-to: EAIV78400
+
+- name-code: EALC78403
+  name: Work Open Path Stop
+  context:
+    expects:
+    - id: ELVT1007
+    steps:
+    - command: set
+      target: EAIV78010
+      value: id
+    - command: if
+      condition: [EAIV78010, equals, idea]
+      then:
+      - command: call
+        capability: EALC27590
+      - command: return
+    - command: if
+      condition: [EAIV78010, equals, plan]
+      then:
+      - command: open-page
+        page: EAIP27040
+        title: Backlog
+      - command: return
+    - command: if
+      condition: [EAIV78010, equals, build]
+      then:
+      - command: open-page
+        page: EAIP27006
+        title: Sprint board
+      - command: return
+    - command: if
+      condition: [EAIV78010, equals, release]
+      then:
+      - command: open-page
+        page: EAIP27011
+        title: Releases
+      - command: return
+    - command: if
+      condition: [EAIV78010, equals, run]
+      then:
+      - command: call
+        capability: EALC78009
+      - command: return
+    - command: call
+      capability: EALC78008
+
+- name-code: EALC78404
+  name: Work Start Path Offer
+  context:
+    steps:
+    - command: set
+      target: EAIV78010
+      value: EAIV78400.eamvt78047.sop
+    - command: if
+      condition: [EAIV78010, not-equals, '']
+      then:
+      - command: call
+        capability: EALC78011
+        with:
+          id: EAIV78400.eamvt78047.sop
+      - command: return
+    - command: set
+      target: EAIV78010
+      value: EAIV78400.eamvt78047.key
+    - command: if
+      condition: [EAIV78010, equals, idea]
+      then:
+      - command: call
+        capability: EALC27590
+      - command: return
+    - command: if
+      condition: [EAIV78010, equals, plan]
+      then:
+      - command: open-page
+        page: EAIP27040
+        title: Backlog
+      - command: return
+    - command: if
+      condition: [EAIV78010, equals, build]
+      then:
+      - command: open-page
+        page: EAIP27006
+        title: Sprint board
+      - command: return
+    - command: if
+      condition: [EAIV78010, equals, release]
+      then:
+      - command: open-page
+        page: EAIP27011
+        title: Releases
+      - command: return
+    - command: if
+      condition: [EAIV78010, equals, run]
+      then:
+      - command: call
+        capability: EALC78009
+      - command: return
+    - command: call
+      capability: EALC78008
+
 - name-code: EALC76330
   name: Forget The Company Left
   context:
@@ -26417,6 +26653,15 @@
       value: {}
     - command: set
       target: EAIV78068
+      value: {}
+    - command: set
+      target: EAIV78400
+      value: {}
+    - command: set
+      target: EAIV78401
+      value: {}
+    - command: set
+      target: EAIV78402
       value: {}
     # Settings: the answer names its company, and Save waits until the new company's are read.
     - command: set

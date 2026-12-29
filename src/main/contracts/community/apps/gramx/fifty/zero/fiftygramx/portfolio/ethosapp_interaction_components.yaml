@@ -17625,6 +17625,15 @@
     text: EAIV76019
     variant: caption01
     color: on-surface-subtle
+- name-code: EAIC78185
+  name: Work Tab Your Path
+  component:
+    name-code: EIC1008
+    label: Your path
+    on-click: EALC78060
+    selected-source: EAIV78011
+    selected-value: path
+
 - name-code: EAIC78001
   name: Work Tab Under Way
   component:
@@ -17659,6 +17668,7 @@
     cross-align: start
     cell-min: 160
     children-components:
+    - EAIC78185
     - EAIC78001
     - EAIC78002
     - EAIC78003
@@ -19035,6 +19045,143 @@
     name-code: EIC1008
     label: Close it
     on-click: EALC78058
+
+- name-code: EAIC78400
+  name: Work Path Heading
+  component:
+    name-code: EIC1004
+    label: Your path
+
+- name-code: EAIC78401
+  name: Work Path Words
+  component:
+    name-code: EIC1020
+    text: 'One thing at a time, from your own work. Everything stays open.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78402
+  name: Work Path Count
+  component:
+    name-code: EIC1020
+    text: EAIV78400.eamvt78047.count
+    variant: label01
+
+- name-code: EAIC78403
+  name: Work Path New Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: Start with one real piece of work
+    body: Say what you want to build. Evo drafts the first stories and you check them.
+
+- name-code: EAIC78404
+  name: Work Path Offer Banner
+  component:
+    name-code: EIC1041
+    title: You may be ready for this
+    text: EAIV78400.eamvt78047.title
+    tone: neutral
+
+- name-code: EAIC78405
+  name: Work Path Why Label
+  component:
+    name-code: EIC1020
+    text: Why now
+    variant: label01
+
+- name-code: EAIC78406
+  name: Work Path Why
+  component:
+    name-code: EIC1020
+    text: EAIV78400.eamvt78047.why
+    variant: body01
+
+- name-code: EAIC78407
+  name: Work Path Start Button
+  component:
+    name-code: EIC1006
+    label: Start
+    on-click: EALC78404
+
+- name-code: EAIC78408
+  name: Work Path Not Now Button
+  component:
+    name-code: EIC1008
+    label: Not now
+    on-click: EALC78400
+
+- name-code: EAIC78409
+  name: Work Path Offer Buttons
+  component:
+    name-code: EIC1012
+    cross-align: start
+    cell-min: 160
+    children-components:
+    - EAIC78407
+    - EAIC78408
+
+- name-code: EAIC78410
+  name: Work Path Put Away Notice
+  component:
+    name-code: EIC1033
+    kind: info
+    title: Put away for now
+    body: It comes back only if something changes. You can open it below at any time.
+
+- name-code: EAIC78411
+  name: Work Path Stops
+  component:
+    name-code: EIC1026
+    source: EAIV78400.eamvt78048
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC78403
+    empty-message: Your path fills in as work is done.
+
+- name-code: EAIC78412
+  name: Work Path Counted Words
+  component:
+    name-code: EIC1020
+    text: 'It is counted from the record of the work, not from a tick.'
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC78413
+  name: Work Path Show All Button
+  component:
+    name-code: EIC1008
+    label: Show everything
+    on-click: EALC78401
+
+- name-code: EAIC78414
+  name: Work Path Table
+  component:
+    name-code: EIC1032
+    source: EAIV78400.eamvt78048
+    columns: [Stop, What you do, Offered when, Called in SAFe, Where it is]
+    fields: [title, do, when, word, state]
+    column-weights: [2, 4, 3, 3, 2]
+    min-width: 720
+    wrap-columns: [1, 2, 3]
+    empty-message: Your path fills in as work is done.
+
+- name-code: EAIC78415
+  name: Work Path Open Stops
+  component:
+    name-code: EIC1026
+    source: EAIV78400.eamvt78048
+    title-field: title
+    subtitle-field: do
+    on-item-tap: EALC78403
+    hide-empty: true
+
+- name-code: EAIC78416
+  name: Work Path Show One Button
+  component:
+    name-code: EIC1008
+    label: Show one at a time
+    on-click: EALC78402
 
 # What a ceremony has today: no shared audio. Said here in place of a Join button that opened
 # a page with no call (28 Dec 2026). Words PROPOSED.

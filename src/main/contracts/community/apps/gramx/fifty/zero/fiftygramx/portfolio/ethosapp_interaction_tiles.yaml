@@ -5070,6 +5070,91 @@
     - EAIC78183
     - EAIC78184
 
+- name-code: EAIT78400
+  name: Work Path Head
+  about: Path Head
+  conditions:
+  - name-code: EAIV78011
+    value: path
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78400
+    - EAIC78401
+    - EAIC78402
+
+- name-code: EAIT78401
+  name: Work Path New
+  about: Path New
+  conditions:
+  - name-code: EAIV78011
+    value: path
+  - name-code: EAIV78400.eamvt78047.new
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78403
+
+- name-code: EAIT78402
+  name: Work Path Offer
+  about: Path Offer
+  conditions:
+  - name-code: EAIV78011
+    value: path
+  - name-code: EAIV78400.eamvt78047.offer
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78404
+    - EAIC78405
+    - EAIC78406
+    - EAIC78409
+
+- name-code: EAIT78403
+  name: Work Path Put Away
+  about: Path Put Away
+  conditions:
+  - name-code: EAIV78011
+    value: path
+  - name-code: EAIV78400.eamvt78047.put_away
+    value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78410
+
+- name-code: EAIT78404
+  name: Work Path One
+  about: Path One
+  conditions:
+  - name-code: EAIV78011
+    value: path
+  - name-code: EAIV78400.eamvt78047.show
+    value: one
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78411
+    - EAIC78412
+    - EAIC78413
+
+- name-code: EAIT78405
+  name: Work Path All
+  about: Path All
+  conditions:
+  - name-code: EAIV78011
+    value: path
+  - name-code: EAIV78400.eamvt78047.show
+    value: all
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC78414
+    - EAIC78415
+    - EAIC78416
+
 - name-code: EAIT76004
   name: Home All Clear
   about: "Nothing needs you: go on to the sprint"

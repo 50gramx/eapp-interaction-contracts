@@ -2510,6 +2510,28 @@
     expects: EAMV78001
     returns: EAMV78002
 
+- name-code: EAMC78400
+  name: Work Path Get
+  operator: portfolio.path.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78400
+    expects: EAMV78001
+    returns: EAMV78002
+
+- name-code: EAMC78401
+  name: Work Path Set
+  operator: portfolio.path.set
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC78401
+    expects: EAMV78001
+    returns: EAMV78002
+
 # EAMC27427 - Inbox Read: Mark an item's comments read for the person: its inbox group is read until a newer comment.
 - name-code: EAMC27427
   name: Inbox Read

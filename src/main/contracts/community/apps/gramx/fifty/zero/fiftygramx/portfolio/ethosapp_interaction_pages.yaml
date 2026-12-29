@@ -1433,6 +1433,12 @@
     children-components:
     - EAIT78001
     - EAIT78002
+    - EAIT78400
+    - EAIT78401
+    - EAIT78402
+    - EAIT78403
+    - EAIT78404
+    - EAIT78405
     - EAIT78003
     - EAIT78004
     - EAIT78005
