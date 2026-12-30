@@ -2687,6 +2687,9 @@
     - command: set
       target: EAIV72052
       value: ""
+    - command: set
+      target: EAIV76341
+      value: "yes"
     - command: mesh-invoke
       error-to: EAIV27121
       on-error:
@@ -2699,6 +2702,9 @@
     - command: set
       target: EAIV72052
       value: "yes"
+    - command: set
+      target: EAIV76341
+      value: "no"
     - command: set
       target: EAIV27128
       value: EAIV27126.eamvt27182.name
@@ -21719,6 +21725,9 @@
   name: "Load general settings"
   context:
     steps:
+    - command: set
+      target: EAIV76340
+      value: "yes"
     - command: "set"
       target: "EAIV72051"
       value: ""
@@ -21765,6 +21774,9 @@
     - command: "set"
       target: "EAIV72051"
       value: "yes"
+    - command: set
+      target: EAIV76340
+      value: "no"
 
 - name-code: "EALC73050"
   name: "Save general settings"

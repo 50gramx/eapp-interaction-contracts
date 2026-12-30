@@ -6071,3 +6071,14 @@
   name: Company Before Switch
   type: ELVT1007
   default: ''
+
+# Save stays disabled until its Settings form has read what is saved.
+- name-code: EAIV76340
+  name: Settings General Save Locked
+  type: ELVT1007
+  default: 'yes'
+
+- name-code: EAIV76341
+  name: Settings Company Save Locked
+  type: ELVT1007
+  default: 'yes'
