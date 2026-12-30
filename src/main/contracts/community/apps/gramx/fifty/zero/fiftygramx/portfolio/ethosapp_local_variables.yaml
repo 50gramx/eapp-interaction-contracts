@@ -6082,3 +6082,29 @@
   name: Settings Company Save Locked
   type: ELVT1007
   default: 'yes'
+
+# Sprint board: the filter chosen, the cards it leaves, and the stage a move goes to.
+- name-code: EAIV76342
+  name: Board Filter
+  type: ELVT1007
+  default: all
+
+- name-code: EAIV76343
+  name: Board Cards
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV76344
+  name: Board Cards Count
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76345
+  name: Board Move Column
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV76346
+  name: Board Move Column Base
+  type: ELVT1007
+  default: ''

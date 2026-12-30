@@ -802,8 +802,12 @@
   name: Board Columns
   component:
     name-code: EIC1045
-    source: EAIV27064.eamvt27078
+    source: EAIV76343
     group-by: status
+    # A company's own work stages, when it has saved them (the board answer's columns carry ids then);
+    # else these columns by status. An older kit ignores both lines.
+    columns-source: EAIV27064.eamvt27077
+    columns-source-group-by: stage
     columns:
     - {value: planned, label: Planned}
     - {value: committed, label: Committed}
@@ -17656,3 +17660,31 @@
     name-code: EIC1008
     label: Open 50gramx.com
     on-click: EALC27071
+
+# Sprint board: the filter bar above the columns.
+- name-code: EAIC76350
+  name: Board Filter All
+  component:
+    name-code: EIC1008
+    label: All stories
+    on-click: EALC76351
+    selected-source: EAIV76342
+    selected-value: all
+
+- name-code: EAIC76351
+  name: Board Filter Mine
+  component:
+    name-code: EIC1008
+    label: Mine
+    on-click: EALC76352
+    selected-source: EAIV76342
+    selected-value: mine
+
+- name-code: EAIC76352
+  name: Board Filter Row
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC76350
+    - EAIC76351

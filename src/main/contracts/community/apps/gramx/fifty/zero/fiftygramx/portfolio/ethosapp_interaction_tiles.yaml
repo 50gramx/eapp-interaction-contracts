@@ -4387,3 +4387,15 @@
     - EAIC76321
     - EAIC76322
     - EAIC76323
+
+# Sprint board: which cards the columns show.
+- name-code: EAIT76350
+  name: Board Filter
+  about: Show every story, or only your own
+  conditions:
+  - name-code: EAIV76004
+    not: list
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76352

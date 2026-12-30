@@ -1499,6 +1499,8 @@
       capability: EAMC27017
       request: EAIV27063
       assign-to: EAIV27064
+    - command: call
+      capability: EALC76350
     # A board with no columns is a company with no sprint yet; columns with no rows, a sprint with no stories.
     - command: if
       condition: [EAIV27046, equals, ""]
@@ -1604,6 +1606,24 @@
   name: Move Story On Board
   context:
     steps:
+    # A company's own stage is named by its id: one that means done is refused like the Done column.
+    - command: set
+      target: EAIV76345
+      value: []
+    - command: list-filter
+      source: EAIV27064.eamvt27077
+      by-field: id
+      equals: EAIV29131.to
+      assign-to: EAIV76345
+    - command: set
+      target: EAIV76346
+      value: EAIV76345[0].base
+    - command: if
+      condition: [EAIV76346, equals, done]
+      then:
+        - command: notify
+          text: "Accept it on the story page: Accept story is a person's step."
+        - command: return
     - command: if
       condition: [EAIV29131.to, equals, done]
       then:
@@ -23989,6 +24009,9 @@
     - command: set
       target: EAIV31317
       value: ''
+    - command: set
+      target: EAIV76343
+      value: []
     # The board's sprint, and the item last opened (a sprint opened there becomes the board's).
     - command: set
       target: EAIV31318
@@ -24073,3 +24096,47 @@
     - command: set
       target: EAIV76017
       value: All
+
+# Sprint board: the cards the columns show, under the filter chosen. "Mine" goes by the name the
+# gram gives the person's own cards ("You").
+- name-code: EALC76350
+  name: Apply Board Filter
+  context:
+    steps:
+    - command: set
+      target: EAIV76343
+      value: EAIV27064.eamvt27078
+    - command: list-length
+      source: EAIV76343
+      assign-to: EAIV76344
+    - command: if
+      condition: [EAIV76344, greater-than, 0]
+      then:
+      - command: if
+        condition: [EAIV76342, equals, mine]
+        then:
+        - command: list-filter
+          source: EAIV76343
+          by-field: owner_name
+          equals: You
+          assign-to: EAIV76343
+
+- name-code: EALC76351
+  name: Board Filter, All
+  context:
+    steps:
+    - command: set
+      target: EAIV76342
+      value: all
+    - command: call
+      capability: EALC76350
+
+- name-code: EALC76352
+  name: Board Filter, Mine
+  context:
+    steps:
+    - command: set
+      target: EAIV76342
+      value: mine
+    - command: call
+      capability: EALC76350
