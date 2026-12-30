@@ -9055,3 +9055,169 @@
       name: starts
       type: ELVT1007
       default: ""
+
+# Work stages (stages.go): a company's own names for where a story is, over the unchanged status.
+- name-code: EAMV76310
+  name: Stages Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT76310
+      name: by
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV76311
+  name: Stages Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT76311
+      name: stages
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT76312
+      name: retired
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT76313
+      name: saved
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT76314
+      name: revision
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76315
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76316
+      name: summary
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76317
+      name: removed
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76318
+      name: moved
+      type: ELVT1006
+      default: 0
+    - name-code: EAMVT76319
+      name: error
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV76312
+  name: Stages Set Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT76320
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76321
+      name: revision
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76322
+      name: stages
+      type: ELVT1018
+      default: []
+
+- name-code: EAMV76313
+  name: Stage Remove Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT76323
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76324
+      name: revision
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76325
+      name: id
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76326
+      name: to
+      type: ELVT1007
+      default: ""
+
+# The company's data taken out, a page at a time (data_export.go).
+- name-code: EAMV76314
+  name: Export Request
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT76330
+      name: by
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76331
+      name: format
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76332
+      name: cursor
+      type: ELVT1007
+      default: ""
+
+- name-code: EAMV76315
+  name: Export Answer
+  type: ELVT1021
+  modelled: true
+  properties:
+    - name-code: EAMVT76333
+      name: format
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76334
+      name: format_version
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76335
+      name: manifest
+      type: ELVT1034
+      default: {}
+    - name-code: EAMVT76336
+      name: total_rows
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76337
+      name: returned
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76338
+      name: has_more
+      type: ELVT1002
+      default: false
+    - name-code: EAMVT76339
+      name: next_cursor
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76340
+      name: records
+      type: ELVT1018
+      default: []
+    - name-code: EAMVT76341
+      name: content
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76342
+      name: filename
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76343
+      name: content_type
+      type: ELVT1007
+      default: ""
+    - name-code: EAMVT76344
+      name: error
+      type: ELVT1007
+      default: ""

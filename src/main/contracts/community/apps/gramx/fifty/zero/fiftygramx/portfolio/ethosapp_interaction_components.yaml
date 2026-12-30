@@ -17396,6 +17396,8 @@
     - EAIC73419
     - EAIC73420
     - EAIC73421
+    - EAIC76340
+    - EAIC76341
 
 - name-code: EAIC73423
   name: Hand Over Heading
@@ -17688,3 +17690,204 @@
     children-components:
     - EAIC76350
     - EAIC76351
+
+# Settings tabs: Workflow and Data.
+- name-code: EAIC76340
+  name: Settings tab, Workflow
+  component:
+    name-code: EIC1008
+    label: Workflow
+    on-click: EALC76340
+    selected-source: EAIV73272
+    selected-value: workflow
+
+- name-code: EAIC76341
+  name: Settings tab, Data
+  component:
+    name-code: EIC1008
+    label: Data
+    on-click: EALC76341
+    selected-source: EAIV73272
+    selected-value: data
+
+# Settings, Workflow.
+- name-code: EAIC76360
+  name: Stages Heading
+  component:
+    name-code: EIC1004
+    label: Work stages
+
+- name-code: EAIC76361
+  name: Stages Note
+  component:
+    name-code: EIC1020
+    text: "The board shows these as its columns, in this order. Each stage belongs to one of To do, In progress, In review, Blocked or Done. Tap a stage to change it. The owner or an admin can save."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC76362
+  name: Stage List
+  component:
+    name-code: EIC1026
+    source: EAIV76351.eamvt76311
+    title-field: name
+    subtitle-field: base
+    value-labels:
+      to_do: To do
+      in_progress: In progress
+      in_review: In review
+      blocked: Blocked
+      done: Done
+    on-item-tap: EALC76343
+    empty-message: The stages have not loaded.
+
+- name-code: EAIC76363
+  name: Stages Message
+  component:
+    name-code: EIC1020
+    text: EAIV76352
+    variant: body01
+    color: negative
+
+- name-code: EAIC76364
+  name: Edit Stage Heading
+  component:
+    name-code: EIC1020
+    text: EAIV76356
+    variant: heading03
+
+- name-code: EAIC76365
+  name: Edit Stage Name Field
+  component:
+    name-code: EIC1009
+    label: Stage name
+    hint-text: 'Up to 30 characters'
+    text-bind: EAIV76354
+
+- name-code: EAIC76366
+  name: Edit Stage Limit Field
+  component:
+    name-code: EIC1009
+    label: Work limit
+    hint-text: 'Empty for no limit'
+    text-bind: EAIV76355
+
+- name-code: EAIC76367
+  name: Save Stage Button
+  component:
+    name-code: EIC1006
+    label: Save stage
+    on-click: EALC76346
+
+- name-code: EAIC76368
+  name: Remove Stage Target Field
+  component:
+    name-code: EIC1013
+    label: Move its stories to
+    hint-text: Needed only when it holds stories; a stage of the same kind
+    options-from: EAIV76351.eamvt76311
+    option-field: name
+    text-bind: EAIV76357
+
+- name-code: EAIC76369
+  name: Remove Stage Button
+  component:
+    name-code: EIC1008
+    label: Remove stage
+    on-click: EALC76349
+
+- name-code: EAIC76370
+  name: Add Stage Heading
+  component:
+    name-code: EIC1004
+    label: Add a stage
+
+- name-code: EAIC76371
+  name: New Stage Name Field
+  component:
+    name-code: EIC1009
+    label: Stage name
+    hint-text: 'For example Testing'
+    text-bind: EAIV76358
+
+- name-code: EAIC76372
+  name: New Stage Column Field
+  component:
+    name-code: EIC1013
+    label: Belongs to
+    options: ["To do", "In progress", "In review", "Blocked", "Done"]
+    text-bind: EAIV76359
+
+- name-code: EAIC76373
+  name: New Stage Limit Field
+  component:
+    name-code: EIC1009
+    label: Work limit
+    hint-text: 'Empty for no limit'
+    text-bind: EAIV76360
+
+- name-code: EAIC76374
+  name: Add Stage Button
+  component:
+    name-code: EIC1006
+    label: Add stage
+    on-click: EALC76347
+
+# Settings, Data.
+- name-code: EAIC76380
+  name: Export Heading
+  component:
+    name-code: EIC1004
+    label: Export
+
+- name-code: EAIC76381
+  name: Export Note
+  component:
+    name-code: EIC1020
+    text: "Take the company's Portfolio data out as csv (one row per item) or markdown (an outline), then copy it. For the owner or an admin."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC76382
+  name: Export Format Field
+  component:
+    name-code: EIC1013
+    label: Format
+    options: ["csv", "markdown"]
+    text-bind: EAIV76380
+
+- name-code: EAIC76383
+  name: Export Button
+  component:
+    name-code: EIC1006
+    label: Export
+    on-click: EALC76360
+
+- name-code: EAIC76384
+  name: Export Status
+  component:
+    name-code: EIC1020
+    text: EAIV76384
+    variant: body01
+
+- name-code: EAIC76385
+  name: Export Message
+  component:
+    name-code: EIC1020
+    text: EAIV76385
+    variant: body01
+    color: negative
+
+- name-code: EAIC76386
+  name: Export Next Part Button
+  component:
+    name-code: EIC1008
+    label: Get the next part
+    on-click: EALC76361
+
+- name-code: EAIC76387
+  name: Export Copy Button
+  component:
+    name-code: EIC1008
+    label: Copy the export
+    on-click: EALC76362

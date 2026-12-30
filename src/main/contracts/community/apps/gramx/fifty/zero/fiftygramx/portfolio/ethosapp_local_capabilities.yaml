@@ -23579,8 +23579,17 @@
         - command: call
           capability: EALC27554
         else:
-        - command: call
-          capability: EALC27566
+        - command: if
+          condition: [EAIV73272, equals, workflow]
+          then:
+          - command: call
+            capability: EALC76342
+          else:
+          - command: if
+            condition: [EAIV73272, not-equals, data]
+            then:
+            - command: call
+              capability: EALC27566
 - name-code: EALC73309
   name: Open Terms And Install
   context:
@@ -24010,6 +24019,21 @@
       target: EAIV31317
       value: ''
     - command: set
+      target: EAIV76351
+      value: {}
+    - command: set
+      target: EAIV76353
+      value: ''
+    - command: set
+      target: EAIV76383
+      value: ''
+    - command: set
+      target: EAIV76384
+      value: ''
+    - command: set
+      target: EAIV76387
+      value: ''
+    - command: set
       target: EAIV76343
       value: []
     # The board's sprint, and the item last opened (a sprint opened there becomes the board's).
@@ -24140,3 +24164,548 @@
       value: mine
     - command: call
       capability: EALC76350
+
+# Settings, Workflow and Data.
+- name-code: EALC76340
+  name: Settings, Workflow
+  context:
+    steps:
+    - command: set
+      target: EAIV76352
+      value: ''
+    - command: set
+      target: EAIV73272
+      value: workflow
+    - command: call
+      capability: EALC73299
+
+- name-code: EALC76341
+  name: Settings, Data
+  context:
+    steps:
+    - command: set
+      target: EAIV76385
+      value: ''
+    - command: set
+      target: EAIV73272
+      value: data
+    - command: call
+      capability: EALC73299
+
+- name-code: EALC76342
+  name: Load work stages
+  context:
+    steps:
+    - command: if
+      condition: [EAIV27050.handoff, equals, true]
+      then:
+        - command: if
+          condition: [EAIV27050.signed_in, not-equals, true]
+          then:
+            - command: call
+              capability: EALC27770
+            - command: return
+    - command: set
+      target: EAIV27046
+      value: ""
+    - command: set
+      target: EAIV76353
+      value: ""
+    - command: set
+      target: EAIV76357
+      value: ""
+    - command: set
+      target: EAIV76358
+      value: ""
+    - command: set
+      target: EAIV76360
+      value: ""
+    - command: set
+      target: EAIV76350
+      value: {}
+    - command: set-map-value
+      target-map: EAIV76350
+      key: EAMVT76310
+      value: EAIV27050.uid
+    - command: mesh-invoke
+      error-to: EAIV76352
+      on-error:
+      - command: notify
+        text: EAIV76352
+      - command: return
+      capability: EAMC76310
+      request: EAIV76350
+      assign-to: EAIV76351
+
+- name-code: EALC76343
+  name: Pick a stage to change
+  context:
+    expects:
+    - id: ELVT1007
+    - name: ELVT1007
+    - base: ELVT1007
+    - wip: ELVT1007
+    steps:
+    - command: string-concat
+      target: EAIV76353
+      values: [id]
+    - command: string-concat
+      target: EAIV76354
+      values: [name]
+    - command: string-concat
+      target: EAIV76355
+      values: [wip]
+    - command: string-replace
+      target: EAIV76355
+      find: ".0"
+      replace: ""
+    - command: if
+      condition: [EAIV76355, equals, "0"]
+      then:
+      - command: set
+        target: EAIV76355
+        value: ""
+    - command: string-concat
+      target: EAIV76356
+      values: ["Change ", name]
+    - command: set
+      target: EAIV76357
+      value: ""
+    - command: set
+      target: EAIV76352
+      value: ""
+
+# The list to save, one stage a turn: the engine has no loop, so this calls itself. Nothing may follow
+# the call: a capability keeps its own copy of what it wrote, and the later turns change the list.
+- name-code: EALC76345
+  name: Build the stage list and save
+  context:
+    steps:
+    - command: if
+      condition: [EAIV76363, less-than, EAIV76364]
+      then:
+      - command: list-get
+        source: EAIV76351.eamvt76311
+        index: EAIV76363
+        assign-to: EAIV76365
+      - command: set
+        target: EAIV76366
+        value: {}
+      - command: set-map-value
+        target-map: EAIV76366
+        key: id
+        value: EAIV76365.id
+      - command: set-map-value
+        target-map: EAIV76366
+        key: name
+        value: EAIV76365.name
+      - command: set-map-value
+        target-map: EAIV76366
+        key: base
+        value: EAIV76365.base
+      # The limit goes as text: the door reads a whole number, and a number read back can carry ".0".
+      - command: string-concat
+        target: EAIV76367
+        values: [EAIV76365.wip]
+      - command: string-replace
+        target: EAIV76367
+        find: ".0"
+        replace: ""
+      - command: set-map-value
+        target-map: EAIV76366
+        key: wip
+        value: EAIV76367
+      - command: if
+        condition: [EAIV76368, equals, edit]
+        then:
+        - command: if
+          condition: [EAIV76365.id, equals, EAIV76353]
+          then:
+          - command: set-map-value
+            target-map: EAIV76366
+            key: name
+            value: EAIV76354
+          - command: set-map-value
+            target-map: EAIV76366
+            key: wip
+            value: EAIV76355
+      - command: list-append
+        target: EAIV76362
+        value: EAIV76366
+      - command: set
+        target: EAIV76373
+        value: EAIV76363 + 1
+      # A new stage goes after the last one of its own kind.
+      - command: if
+        condition: [EAIV76368, equals, add]
+        then:
+        - command: if
+          condition: [EAIV76375, not-equals, "yes"]
+          then:
+          - command: if
+            condition: [EAIV76365.base, equals, EAIV76361]
+            then:
+            - command: list-get
+              source: EAIV76351.eamvt76311
+              index: EAIV76373
+              assign-to: EAIV76374
+            - command: set
+              target: EAIV76376
+              value: EAIV76374.base
+            - command: if
+              condition: [EAIV76376, not-equals, EAIV76361]
+              then:
+              - command: set
+                target: EAIV76366
+                value: {}
+              - command: set-map-value
+                target-map: EAIV76366
+                key: name
+                value: EAIV76358
+              - command: set-map-value
+                target-map: EAIV76366
+                key: base
+                value: EAIV76361
+              - command: set-map-value
+                target-map: EAIV76366
+                key: wip
+                value: EAIV76360
+              - command: list-append
+                target: EAIV76362
+                value: EAIV76366
+              - command: set
+                target: EAIV76375
+                value: "yes"
+      - command: set
+        target: EAIV76363
+        value: EAIV76373
+      - command: call
+        capability: EALC76345
+      else:
+      - command: if
+        condition: [EAIV76368, equals, add]
+        then:
+        - command: if
+          condition: [EAIV76375, not-equals, "yes"]
+          then:
+          - command: set
+            target: EAIV76366
+            value: {}
+          - command: set-map-value
+            target-map: EAIV76366
+            key: name
+            value: EAIV76358
+          - command: set-map-value
+            target-map: EAIV76366
+            key: base
+            value: EAIV76361
+          - command: set-map-value
+            target-map: EAIV76366
+            key: wip
+            value: EAIV76360
+          - command: list-append
+            target: EAIV76362
+            value: EAIV76366
+          - command: set
+            target: EAIV76375
+            value: "yes"
+      - command: set
+        target: EAIV76369
+        value: {}
+      - command: set-map-value
+        target-map: EAIV76369
+        key: EAMVT76320
+        value: EAIV27050.uid
+      - command: set-map-value
+        target-map: EAIV76369
+        key: EAMVT76321
+        value: EAIV76351.eamvt76314
+      - command: set-map-value
+        target-map: EAIV76369
+        key: EAMVT76322
+        value: EAIV76362
+      # A refusal (a stale revision too) is shown, and the list is read again so the person can retry.
+      - command: mesh-invoke
+        error-to: EAIV76352
+        on-error:
+        - command: notify
+          text: EAIV76352
+        - command: call
+          capability: EALC76342
+        - command: return
+        capability: EAMC76311
+        request: EAIV76369
+        assign-to: EAIV76370
+      - command: notify
+        text: Stages saved
+      - command: call
+        capability: EALC76342
+
+- name-code: EALC76346
+  name: Save the changed stage
+  context:
+    steps:
+    - command: if
+      condition: [EAIV76353, equals, ""]
+      then:
+      - command: set
+        target: EAIV76352
+        value: Tap a stage first.
+      - command: return
+    - command: if
+      condition: [EAIV76354, equals, ""]
+      then:
+      - command: set
+        target: EAIV76352
+        value: Every stage needs a name.
+      - command: return
+    - command: set
+      target: EAIV76368
+      value: edit
+    - command: call
+      capability: EALC76348
+
+- name-code: EALC76347
+  name: Add a stage
+  context:
+    steps:
+    - command: if
+      condition: [EAIV76358, equals, ""]
+      then:
+      - command: set
+        target: EAIV76352
+        value: Give the new stage a name.
+      - command: return
+    - command: set
+      target: EAIV76361
+      value: to_do
+    - command: if
+      condition: [EAIV76359, equals, "In progress"]
+      then:
+      - command: set
+        target: EAIV76361
+        value: in_progress
+    - command: if
+      condition: [EAIV76359, equals, "In review"]
+      then:
+      - command: set
+        target: EAIV76361
+        value: in_review
+    - command: if
+      condition: [EAIV76359, equals, "Blocked"]
+      then:
+      - command: set
+        target: EAIV76361
+        value: blocked
+    - command: if
+      condition: [EAIV76359, equals, "Done"]
+      then:
+      - command: set
+        target: EAIV76361
+        value: done
+    - command: set
+      target: EAIV76368
+      value: add
+    - command: call
+      capability: EALC76348
+
+- name-code: EALC76348
+  name: Start the stage list
+  context:
+    steps:
+    - command: set
+      target: EAIV76352
+      value: ""
+    - command: set
+      target: EAIV76362
+      value: []
+    - command: set
+      target: EAIV76363
+      value: 0
+    - command: set
+      target: EAIV76375
+      value: ""
+    - command: list-length
+      source: EAIV76351.eamvt76311
+      assign-to: EAIV76364
+    - command: if
+      condition: [EAIV76364, equals, 0]
+      then:
+      - command: set
+        target: EAIV76352
+        value: The stages have not loaded yet. Open Workflow again.
+      - command: return
+    - command: call
+      capability: EALC76345
+
+- name-code: EALC76349
+  name: Remove a stage
+  context:
+    steps:
+    - command: if
+      condition: [EAIV76353, equals, ""]
+      then:
+      - command: set
+        target: EAIV76352
+        value: Tap a stage first.
+      - command: return
+    - command: set
+      target: EAIV76352
+      value: ""
+    - command: confirm
+      title: Remove this stage?
+      message: Its stories go to the stage chosen. Their status stays.
+      confirm-label: Remove
+      cancel-label: Keep it
+    - command: set
+      target: EAIV76369
+      value: {}
+    - command: set-map-value
+      target-map: EAIV76369
+      key: EAMVT76323
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV76369
+      key: EAMVT76324
+      value: EAIV76351.eamvt76314
+    - command: set-map-value
+      target-map: EAIV76369
+      key: EAMVT76325
+      value: EAIV76353
+    - command: if
+      condition: [EAIV76357, not-equals, ""]
+      then:
+      - command: list-filter
+        source: EAIV76351.eamvt76311
+        by-field: name
+        equals: EAIV76357
+        assign-to: EAIV76371
+      - command: set
+        target: EAIV76372
+        value: EAIV76371[0].id
+      - command: set-map-value
+        target-map: EAIV76369
+        key: EAMVT76326
+        value: EAIV76372
+    - command: mesh-invoke
+      error-to: EAIV76352
+      on-error:
+      - command: notify
+        text: EAIV76352
+      - command: call
+        capability: EALC76342
+      - command: return
+      capability: EAMC76312
+      request: EAIV76369
+      assign-to: EAIV76370
+    - command: notify
+      text: Stage removed
+    - command: call
+      capability: EALC76342
+
+# Settings, Data: the export. A new export starts from nothing; each part is added to the text.
+- name-code: EALC76360
+  name: Start the export
+  context:
+    steps:
+    - command: set
+      target: EAIV76383
+      value: ""
+    - command: set
+      target: EAIV76384
+      value: ""
+    - command: set
+      target: EAIV76385
+      value: ""
+    - command: set
+      target: EAIV76386
+      value: ""
+    - command: set
+      target: EAIV76387
+      value: ""
+    - command: set
+      target: EAIV76388
+      value: 0
+    - command: set
+      target: EAIV76390
+      value: EAIV76380
+    - command: call
+      capability: EALC76361
+
+- name-code: EALC76361
+  name: Take the next part of the export
+  context:
+    steps:
+    - command: set
+      target: EAIV76385
+      value: ""
+    - command: set
+      target: EAIV76381
+      value: {}
+    - command: set-map-value
+      target-map: EAIV76381
+      key: EAMVT76330
+      value: EAIV27050.uid
+    - command: set-map-value
+      target-map: EAIV76381
+      key: EAMVT76331
+      value: EAIV76390
+    - command: set-map-value
+      target-map: EAIV76381
+      key: EAMVT76332
+      value: EAIV76386
+    # A refused part (the work changed during the export) leaves no half of a file behind.
+    - command: mesh-invoke
+      error-to: EAIV76385
+      on-error:
+      - command: notify
+        text: EAIV76385
+      - command: set
+        target: EAIV76383
+        value: ""
+      - command: set
+        target: EAIV76384
+        value: ""
+      - command: set
+        target: EAIV76386
+        value: ""
+      - command: set
+        target: EAIV76387
+        value: ""
+      - command: return
+      capability: EAMC76313
+      request: EAIV76381
+      assign-to: EAIV76382
+    - command: string-concat
+      target: EAIV76383
+      values: [EAIV76383, EAIV76382.eamvt76341]
+    - command: string-concat
+      target: EAIV76386
+      values: [EAIV76382.eamvt76339]
+    - command: set
+      target: EAIV76389
+      value: EAIV76382.eamvt76337
+    - command: set
+      target: EAIV76388
+      value: EAIV76388 + EAIV76389
+    - command: string-concat
+      target: EAIV76384
+      values: [EAIV76388, " of ", EAIV76382.eamvt76336, " rows taken."]
+    - command: if
+      condition: [EAIV76382.eamvt76338, equals, true]
+      then:
+      - command: set
+        target: EAIV76387
+        value: "yes"
+      else:
+      - command: set
+        target: EAIV76387
+        value: ""
+
+- name-code: EALC76362
+  name: Copy the export
+  context:
+    steps:
+    - command: copy
+      value: EAIV76383
+      notice: Export copied
