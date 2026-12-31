@@ -1390,15 +1390,15 @@
   brand:
     id: calendar
     community-code: 50
-    display-name: "Calendar"
-    product-name: "50GRAMx Calendar"
-    window-title: "Calendar"
+    display-name: "Schedule"
+    product-name: "50GRAMx Schedule"
+    window-title: "Schedule"
     home-app: calendar
     launch-environment: com.50gramx.50.fiftygramx.calendar
     app-icon: brands/calendar/icon.png
     ios:
       team-id: V9YYYP7GU9
-      display-name: "Calendar"
+      display-name: "Schedule"
     site:
       summary: "The gramx’s shared calendar: events, sessions, sprints and reminders, kept as the gramx’s own records."
       category: "Productivity"
