@@ -6310,3 +6310,236 @@
   name: Export Format In Use
   type: ELVT1007
   default: ''
+
+# How we work: SOPs and their runs.
+
+- name-code: EAIV79001
+  name: "How We Work View"
+  type: ELVT1007
+  default: sops
+
+- name-code: EAIV79002
+  name: "How We Work Request"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV79003
+  name: "SOP List Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV79004
+  name: "Run List Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV79005
+  name: "SOP Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV79006
+  name: "Run Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV79007
+  name: "How We Work Action Answer"
+  type: ELVT1021
+  modelled: true
+  default: {}
+
+- name-code: EAIV79008
+  name: "SOP List Message"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79009
+  name: "Run List Message"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79010
+  name: "SOP Message"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79011
+  name: "Run Message"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79012
+  name: "SOP Form Message"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79013
+  name: "Open SOP Id"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79014
+  name: "Open Run Id"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79015
+  name: "Example Chosen"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79016
+  name: "New SOP Name"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79017
+  name: "SOP Steps Text"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79018
+  name: "SOP Change What"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79019
+  name: "SOP Change Why"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79020
+  name: "SOP Change Expected"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79021
+  name: "SOP Decision Note"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79022
+  name: "Version To Go Back To"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79023
+  name: "Go Back Heading"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79024
+  name: "Go Back Reason"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79025
+  name: "Run Work Id"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79026
+  name: "Run Work Chosen"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79027
+  name: "Run Title"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79028
+  name: "Run Date"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79029
+  name: "Run Step Note"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79030
+  name: "Run Waits On"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79031
+  name: "Run Waits Name"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79032
+  name: "Named Person"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79033
+  name: "Named Person Action"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79034
+  name: "Run Step Action"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79035
+  name: "SOP Decision"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79036
+  name: "SOP Set Person Field"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79037
+  name: "Reopen Reason"
+  type: ELVT1007
+  default: ""
+
+- name-code: EAIV79038
+  name: "SOP Setting Starts when"
+  type: ELVT1007
+  default: Asked
+
+- name-code: EAIV79039
+  name: "SOP Setting Order of steps"
+  type: ELVT1007
+  default: Strict
+
+- name-code: EAIV79040
+  name: "SOP Setting Runs against"
+  type: ELVT1007
+  default: "No date"
+
+- name-code: EAIV79041
+  name: "SOP Setting Who decides"
+  type: ELVT1007
+  default: "Someone inside"
+
+- name-code: EAIV79042
+  name: "SOP Setting Proof needed"
+  type: ELVT1007
+  default: None
+
+- name-code: EAIV79043
+  name: "SOP Setting Who may see it"
+  type: ELVT1007
+  default: "The team"
+
+- name-code: EAIV79044
+  name: "SOP Setting After it is delivered"
+  type: ELVT1007
+  default: Nothing
+
+- name-code: EAIV79045
+  name: "SOP Setting May wait on"
+  type: ELVT1007
+  default: Us

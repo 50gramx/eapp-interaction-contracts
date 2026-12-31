@@ -1536,6 +1536,9 @@
 - name-code: EAIT27108
   name: Solution Roadmap Sections
   about: The solution roadmap, a card for each section
+  conditions:
+  - name-code: EAIV74001
+    value: sections
   composition:
     name-code: EIC1005
     children-components:
@@ -1548,6 +1551,9 @@
 - name-code: EAIT74005
   name: Roadmap Solutions
   about: Open the roadmap of another solution
+  conditions:
+  - name-code: EAIV74001
+    value: sections
   composition:
     name-code: EIC1005
     children-components:
@@ -4492,3 +4498,479 @@
     name-code: EIC1005
     children-components:
     - EAIC76387
+
+# How we work: SOPs and their runs.
+
+- name-code: EAIT79001
+  name: "How we work header"
+  about: "The name and the two views"
+  surface: none
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79003
+    - EAIC79004
+
+- name-code: EAIT79002
+  name: "SOPs of the company"
+  about: "How the company does things"
+  conditions:
+  - name-code: EAIV79001
+    value: sops
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79005
+    - EAIC79006
+    - EAIC79007
+    - EAIC79008
+
+- name-code: EAIT79003
+  name: "SOP examples"
+  about: "Four examples to start from"
+  conditions:
+  - name-code: EAIV79001
+    value: sops
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79009
+    - EAIC79010
+    - EAIC79011
+
+- name-code: EAIT79004
+  name: "SOPs put away"
+  about: "SOPs nothing new starts from"
+  conditions:
+  - name-code: EAIV79001
+    value: sops
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79012
+    - EAIC79013
+
+- name-code: EAIT79005
+  name: "Under way"
+  about: "Every piece of work on an SOP and where it is"
+  conditions:
+  - name-code: EAIV79001
+    value: under
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79014
+    - EAIC79015
+    - EAIC79016
+    - EAIC79017
+    - EAIC79018
+    - EAIC79019
+    - EAIC79020
+    - EAIC79021
+
+- name-code: EAIT79006
+  name: "SOP header"
+  about: "Its name, version and who looks after it"
+  surface: none
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79022
+    - EAIC79023
+    - EAIC79024
+    - EAIC79025
+    - EAIC79026
+    - EAIC79027
+    - EAIC79028
+
+- name-code: EAIT79007
+  name: "SOP actions"
+  about: "Start a run or suggest a change"
+  surface: none
+  conditions:
+  - name-code: EAIV79005.eamvt79049.eamvt79023
+    value: in_use
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79032
+
+- name-code: EAIT79008
+  name: "SOP proposal"
+  about: "A better version waiting for a person"
+  conditions:
+  - name-code: EAIV79005.eamvt79049.eamvt79045
+    value: "yes"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79033
+    - EAIC79034
+    - EAIC79035
+    - EAIC79036
+    - EAIC79037
+    - EAIC79038
+    - EAIC79039
+    - EAIC79040
+
+- name-code: EAIT79009
+  name: "Decide on the proposal"
+  about: "For the person who approves"
+  conditions:
+  - name-code: EAIV79005.eamvt79049.eamvt79045
+    value: "yes"
+  - name-code: EAIV79005.eamvt79049.eamvt79040
+    value: "yes"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79041
+    - EAIC79044
+
+- name-code: EAIT79010
+  name: "SOP steps"
+  about: "Its steps and how long each took"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79045
+    - EAIC79046
+    - EAIC79047
+
+- name-code: EAIT79011
+  name: "SOP runs"
+  about: "Every use of this SOP"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79048
+    - EAIC79049
+
+- name-code: EAIT79012
+  name: "SOP settings"
+  about: "How this SOP behaves"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79050
+    - EAIC79051
+
+- name-code: EAIT79013
+  name: "SOP history"
+  about: "Every version, with who and why"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79052
+    - EAIC79053
+
+- name-code: EAIT79014
+  name: "Go back to a version"
+  about: "The reason is kept"
+  conditions:
+  - name-code: EAIV79022
+    not: ""
+  - name-code: EAIV79005.eamvt79049.eamvt79040
+    value: "yes"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79054
+    - EAIC79055
+    - EAIC79056
+    - EAIC79057
+
+- name-code: EAIT79015
+  name: "Put an SOP away"
+  about: "Nothing new starts from it"
+  surface: none
+  conditions:
+  - name-code: EAIV79005.eamvt79049.eamvt79023
+    value: in_use
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79058
+
+- name-code: EAIT79016
+  name: "Bring an SOP back"
+  about: "Use it again"
+  surface: none
+  conditions:
+  - name-code: EAIV79005.eamvt79049.eamvt79023
+    value: put_away
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79059
+
+- name-code: EAIT79017
+  name: "New SOP"
+  about: "Write down how something is done"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79061
+    - EAIC79062
+    - EAIC79063
+    - EAIC79064
+    - EAIC79065
+    - EAIC79066
+    - EAIC79067
+    - EAIC79068
+    - EAIC79069
+    - EAIC79070
+    - EAIC79071
+    - EAIC79060
+    - EAIC79072
+
+- name-code: EAIT79018
+  name: "Suggest a change"
+  about: "What changes, what happened, and the steps as they should be"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79073
+    - EAIC79074
+    - EAIC79075
+    - EAIC79076
+    - EAIC79077
+    - EAIC79078
+    - EAIC79079
+    - EAIC79080
+    - EAIC79081
+    - EAIC79082
+    - EAIC79083
+    - EAIC79084
+    - EAIC79085
+    - EAIC79060
+    - EAIC79086
+
+- name-code: EAIT79019
+  name: "Choose the work"
+  about: "What this run is for"
+  conditions:
+  - name-code: EAIV79005.eamvt79049.eamvt79024
+    value: "no"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79087
+    - EAIC79088
+    - EAIC79089
+    - EAIC79090
+    - EAIC79091
+    - EAIC79060
+    - EAIC79092
+
+- name-code: EAIT79020
+  name: "Start now"
+  about: "This starts outside the sprint"
+  conditions:
+  - name-code: EAIV79005.eamvt79049.eamvt79024
+    value: "yes"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79093
+    - EAIC79094
+    - EAIC79095
+    - EAIC79060
+    - EAIC79096
+
+- name-code: EAIT79021
+  name: "Who looks after it"
+  about: "Choose from the team"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79097
+    - EAIC79060
+    - EAIC79098
+
+- name-code: EAIT79022
+  name: "Run header"
+  about: "What this run is for and where it is"
+  surface: none
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79099
+    - EAIC79100
+    - EAIC79101
+    - EAIC79102
+    - EAIC79103
+    - EAIC79104
+    - EAIC79105
+
+- name-code: EAIT79023
+  name: "A newer version"
+  about: "Offered, never moved by itself"
+  conditions:
+  - name-code: EAIV79006.eamvt79128.eamvt79121
+    value: "yes"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79106
+    - EAIC79107
+
+- name-code: EAIT79024
+  name: Now
+  about: "The step the work is on"
+  conditions:
+  - name-code: EAIV79006.eamvt79128.eamvt79123
+    value: "no"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79108
+    - EAIC79109
+    - EAIC79110
+    - EAIC79111
+    - EAIC79112
+    - EAIC79113
+
+- name-code: EAIT79025
+  name: "Begin the step"
+  about: "Before work on it starts"
+  surface: none
+  conditions:
+  - name-code: EAIV79006.eamvt79128.eamvt79123
+    value: "no"
+  - name-code: EAIV79006.eamvt79128.eamvt79114
+    value: "no"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79114
+
+- name-code: EAIT79026
+  name: "Finish the step"
+  about: "Done means what the step says"
+  surface: none
+  conditions:
+  - name-code: EAIV79006.eamvt79128.eamvt79123
+    value: "no"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79115
+
+- name-code: EAIT79027
+  name: "Skip the step"
+  about: "With a reason, which is kept"
+  surface: none
+  conditions:
+  - name-code: EAIV79006.eamvt79128.eamvt79123
+    value: "no"
+  - name-code: EAIV79006.eamvt79128.eamvt79117
+    value: "no"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79116
+
+- name-code: EAIT79028
+  name: "Record a wait"
+  about: "Who it waits on"
+  conditions:
+  - name-code: EAIV79006.eamvt79128.eamvt79123
+    value: "no"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79117
+    - EAIC79118
+    - EAIC79119
+
+- name-code: EAIT79029
+  name: "End a wait"
+  about: "The wait is over"
+  surface: none
+  conditions:
+  - name-code: EAIV79006.eamvt79128.eamvt79123
+    value: "no"
+  - name-code: EAIV79006.eamvt79128.eamvt79115
+    value: "yes"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79120
+
+- name-code: EAIT79030
+  name: "Run finished"
+  about: "Would you change anything"
+  conditions:
+  - name-code: EAIV79006.eamvt79128.eamvt79123
+    value: "yes"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79121
+    - EAIC79122
+    - EAIC79123
+    - EAIC79124
+
+- name-code: EAIT79031
+  name: "Run steps"
+  about: "Every step of the version this run follows"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79125
+    - EAIC79126
+
+- name-code: EAIT79032
+  name: "Open a step again"
+  about: "With a reason, which is kept"
+  conditions:
+  - name-code: EAIV79006.eamvt79128.eamvt79123
+    value: "yes"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79127
+    - EAIC79128
+
+- name-code: EAIT79033
+  name: "Take back a step"
+  about: "Open the last finished step again"
+  conditions:
+  - name-code: EAIV79006.eamvt79128.eamvt79123
+    value: "no"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79129
+    - EAIC79130
+
+- name-code: EAIT79034
+  name: "Named people"
+  about: "Private work: who can see it"
+  conditions:
+  - name-code: EAIV79006.eamvt79128.eamvt79125
+    value: "yes"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC79131
+    - EAIC79132
+    - EAIC79133
+    - EAIC79134
+
+# The history of the roadmap's sections, with the sections only (the same parts as EAIT27900).
+- name-code: EAIT79500
+  name: Roadmap section history
+  conditions:
+  - name-code: EAIV74001
+    value: sections
+  composition:
+    name-code: EIC1005
+    children-components:
+      - "EAIC28900"
+      - "EAIC28901"
+      - EAIC73320
+      - "EAIC28904"
+      - "EAIC28905"
+      - "EAIC28906"

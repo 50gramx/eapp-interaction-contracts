@@ -639,7 +639,7 @@
     - EAIT74003
     - EAIT27108
     - EAIT74005
-    - EAIT27900
+    - EAIT79500
 
 # The panel that changes one section of the solution roadmap.
 - name-code: EAIP74001
@@ -1534,3 +1534,89 @@
     name-code: EIC1005
     children-components:
     - EAIT73149
+
+# How we work (design 17_LEARNING_SOPS_AND_RUN.md): SOPs, their runs, and everything under way.
+
+- name-code: EAIP79001
+  name: "How we work"
+  navigation:
+    section: ""
+    label: "How we work"
+    icon: checks
+    order: 65
+  on-appear: EALC79003
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT79001
+    - EAIT79002
+    - EAIT79003
+    - EAIT79004
+    - EAIT79005
+
+- name-code: EAIP79002
+  name: SOP
+  on-appear: EALC79007
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT79006
+    - EAIT79007
+    - EAIT79008
+    - EAIT79009
+    - EAIT79010
+    - EAIT79011
+    - EAIT79012
+    - EAIT79013
+    - EAIT79014
+    - EAIT79015
+    - EAIT79016
+
+- name-code: EAIP79003
+  name: Run
+  on-appear: EALC79029
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT79022
+    - EAIT79023
+    - EAIT79024
+    - EAIT79025
+    - EAIT79026
+    - EAIT79027
+    - EAIT79028
+    - EAIT79029
+    - EAIT79030
+    - EAIT79031
+    - EAIT79032
+    - EAIT79033
+    - EAIT79034
+
+- name-code: EAIP79004
+  name: "New SOP"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT79017
+
+- name-code: EAIP79005
+  name: "Suggest a change"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT79018
+
+- name-code: EAIP79006
+  name: "Start a run"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT79019
+    - EAIT79020
+
+- name-code: EAIP79007
+  name: "Who looks after it"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIT79021

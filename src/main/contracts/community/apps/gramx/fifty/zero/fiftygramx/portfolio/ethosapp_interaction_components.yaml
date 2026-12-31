@@ -6315,6 +6315,16 @@
     children-components:
     - EAIC74001
     - EAIC74002
+    - EAIC79500
+
+- name-code: EAIC79500
+  name: Roadmap view Sections
+  component:
+    name-code: EIC1008
+    label: Sections
+    on-click: EALC79500
+    selected-source: EAIV74001
+    selected-value: sections
 
 - name-code: EAIC74013
   name: Roadmap Views Error Text
@@ -17891,3 +17901,1045 @@
     name-code: EIC1008
     label: Copy the export
     on-click: EALC76362
+
+# How we work: SOPs and their runs.
+
+- name-code: EAIC79001
+  name: "How we work tab, SOPs"
+  component:
+    name-code: EIC1008
+    label: SOPs
+    on-click: EALC79004
+    selected-source: EAIV79001
+    selected-value: sops
+
+- name-code: EAIC79002
+  name: "How we work tab, Under way"
+  component:
+    name-code: EIC1008
+    label: "Under way"
+    on-click: EALC79005
+    selected-source: EAIV79001
+    selected-value: under
+
+- name-code: EAIC79003
+  name: "How we work heading"
+  component:
+    name-code: EIC1004
+    label: "How we work"
+
+- name-code: EAIC79004
+  name: "How we work tabs"
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC79001
+    - EAIC79002
+
+- name-code: EAIC79005
+  name: "SOPs intro"
+  component:
+    name-code: EIC1020
+    text: "How we do things: the steps your company follows, who does each one, and how long it really takes."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79006
+  name: "SOPs message"
+  component:
+    name-code: EIC1020
+    text: EAIV79008
+    variant: body01
+    color: negative
+
+- name-code: EAIC79007
+  name: "SOP List"
+  component:
+    name-code: EIC1026
+    source: EAIV79003.eamvt79002
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC79006
+    empty-message: "Nothing written down yet."
+    caption-field: note
+
+- name-code: EAIC79008
+  name: "New SOP Button"
+  component:
+    name-code: EIC1006
+    label: "New SOP"
+    on-click: EALC79008
+
+- name-code: EAIC79009
+  name: "Examples heading"
+  component:
+    name-code: EIC1004
+    label: Examples
+
+- name-code: EAIC79010
+  name: "Examples note"
+  component:
+    name-code: EIC1020
+    text: "An example to start from. For law, tax or tender rules, have a qualified person check it."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79011
+  name: "SOP Examples"
+  component:
+    name-code: EIC1026
+    source: EAIV79003.eamvt79004
+    title-field: title
+    subtitle-field: steps
+    empty-message: "Every example is in use."
+    item-type: card
+    item-actions:
+    - label: "Start from this example"
+      on-click: EALC79010
+
+- name-code: EAIC79012
+  name: "Put away heading"
+  component:
+    name-code: EIC1004
+    label: "Put away"
+
+- name-code: EAIC79013
+  name: "SOPs Put Away"
+  component:
+    name-code: EIC1026
+    source: EAIV79003.eamvt79003
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC79006
+    empty-message: "Nothing is put away."
+
+- name-code: EAIC79014
+  name: "Under way intro"
+  component:
+    name-code: EIC1020
+    text: "Every piece of work, where it is, and what it waits for."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79015
+  name: "Under way message"
+  component:
+    name-code: EIC1020
+    text: EAIV79009
+    variant: body01
+    color: negative
+
+- name-code: EAIC79016
+  name: "Under way heading"
+  component:
+    name-code: EIC1004
+    label: "Under way"
+
+- name-code: EAIC79017
+  name: "Runs Under Way"
+  component:
+    name-code: EIC1026
+    source: EAIV79004.eamvt79133
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC79028
+    empty-message: "Nothing under way. Start from an SOP and it shows here, with who has it now."
+
+- name-code: EAIC79018
+  name: "Waiting on heading"
+  component:
+    name-code: EIC1004
+    label: "Waiting on"
+
+- name-code: EAIC79019
+  name: "Runs Waiting"
+  component:
+    name-code: EIC1026
+    source: EAIV79004.eamvt79134
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC79028
+    empty-message: "Nothing is recorded as waiting."
+
+- name-code: EAIC79020
+  name: "Finished runs heading"
+  component:
+    name-code: EIC1004
+    label: Finished
+
+- name-code: EAIC79021
+  name: "Runs Finished"
+  component:
+    name-code: EIC1026
+    source: EAIV79004.eamvt79135
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC79028
+    empty-message: "Nothing finished yet."
+
+- name-code: EAIC79022
+  name: "SOP message"
+  component:
+    name-code: EIC1020
+    text: EAIV79010
+    variant: body01
+    color: negative
+
+- name-code: EAIC79023
+  name: "SOP title"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79020
+    variant: heading03
+
+- name-code: EAIC79024
+  name: "SOP version"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79022
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79025
+  name: "SOP looked after"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79027
+    variant: body01
+
+- name-code: EAIC79026
+  name: "SOP approver"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79026
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79027
+  name: "SOP starts says"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79041
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79028
+  name: "SOP example note"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79028
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79029
+  name: "Start A Run Button"
+  component:
+    name-code: EIC1006
+    label: "Start a run"
+    on-click: EALC79024
+
+- name-code: EAIC79030
+  name: "Suggest A Change Button"
+  component:
+    name-code: EIC1008
+    label: "Suggest a change"
+    on-click: EALC79011
+
+- name-code: EAIC79031
+  name: "Who Looks After Button"
+  component:
+    name-code: EIC1008
+    label: "Who looks after it"
+    on-click: EALC79018
+
+- name-code: EAIC79032
+  name: "SOP actions row"
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC79029
+    - EAIC79030
+    - EAIC79031
+
+- name-code: EAIC79033
+  name: "Proposal heading"
+  component:
+    name-code: EIC1004
+    label: "A better version is proposed"
+
+- name-code: EAIC79034
+  name: "Proposal title"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79046.eamvt79010
+    variant: heading03
+
+- name-code: EAIC79035
+  name: "Proposal by"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79046.eamvt79013
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79036
+  name: "Proposal from"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79046.eamvt79015
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79037
+  name: "Proposal why"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79046.eamvt79011
+    variant: body01
+
+- name-code: EAIC79038
+  name: "Proposal expect"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79046.eamvt79012
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79039
+  name: "Proposal Changes"
+  component:
+    name-code: EIC1026
+    source: EAIV79005.eamvt79049.eamvt79046.eamvt79016
+    title-field: what
+    subtitle-field: detail
+    empty-message: "No step or setting changes."
+
+- name-code: EAIC79040
+  name: "Proposal approver says"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79046.eamvt79018
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79041
+  name: "Decision note field"
+  component:
+    name-code: EIC1009
+    label: "Note (kept with the decision)"
+    text-bind: EAIV79021
+
+- name-code: EAIC79042
+  name: "Use New Version Button"
+  component:
+    name-code: EIC1006
+    label: "Use the new version"
+    on-click: EALC79013
+
+- name-code: EAIC79043
+  name: "Keep As It Is Button"
+  component:
+    name-code: EIC1008
+    label: "Keep it as it is"
+    on-click: EALC79014
+
+- name-code: EAIC79044
+  name: "Decision buttons"
+  component:
+    name-code: EIC1012
+    cross-align: start
+    children-components:
+    - EAIC79042
+    - EAIC79043
+
+- name-code: EAIC79045
+  name: "Steps heading"
+  component:
+    name-code: EIC1004
+    label: Steps
+
+- name-code: EAIC79046
+  name: "Runs note"
+  component:
+    name-code: EIC1020
+    text: EAIV79005.eamvt79049.eamvt79044
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79047
+  name: "SOP Step List"
+  component:
+    name-code: EIC1026
+    source: EAIV79005.eamvt79049.eamvt79039
+    title-field: name
+    subtitle-field: detail
+    empty-message: "No steps yet."
+    caption-field: times
+
+- name-code: EAIC79048
+  name: "Every run heading"
+  component:
+    name-code: EIC1004
+    label: "Every run"
+
+- name-code: EAIC79049
+  name: "SOP Run List"
+  component:
+    name-code: EIC1026
+    source: EAIV79005.eamvt79049.eamvt79043
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC79028
+    empty-message: "Not used yet."
+
+- name-code: EAIC79050
+  name: "Settings heading"
+  component:
+    name-code: EIC1004
+    label: "How this SOP behaves"
+
+- name-code: EAIC79051
+  name: "SOP Settings List"
+  component:
+    name-code: EIC1026
+    source: EAIV79005.eamvt79049.eamvt79038
+    title-field: setting
+    subtitle-field: value
+    empty-message: "No settings yet."
+
+- name-code: EAIC79052
+  name: "History heading"
+  component:
+    name-code: EIC1004
+    label: "What changed, and why"
+
+- name-code: EAIC79053
+  name: "SOP History List"
+  component:
+    name-code: EIC1026
+    source: EAIV79005.eamvt79049.eamvt79042
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC79016
+    empty-message: "Nothing yet."
+
+- name-code: EAIC79054
+  name: "Go back heading"
+  component:
+    name-code: EIC1020
+    text: EAIV79023
+    variant: heading03
+
+- name-code: EAIC79055
+  name: "Go back note"
+  component:
+    name-code: EIC1020
+    text: "The version you go back to becomes the newest one. Nothing is deleted, and work under way keeps its version."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79056
+  name: "Go back reason field"
+  component:
+    name-code: EIC1009
+    label: Why
+    text-bind: EAIV79024
+
+- name-code: EAIC79057
+  name: "Go Back Button"
+  component:
+    name-code: EIC1008
+    label: "Go back to it"
+    on-click: EALC79017
+
+- name-code: EAIC79058
+  name: "Put Away Button"
+  component:
+    name-code: EIC1008
+    label: "Put it away"
+    on-click: EALC79021
+
+- name-code: EAIC79059
+  name: "Bring Back Button"
+  component:
+    name-code: EIC1008
+    label: "Bring it back"
+    on-click: EALC79022
+
+- name-code: EAIC79060
+  name: "SOP form message"
+  component:
+    name-code: EIC1020
+    text: EAIV79012
+    variant: body01
+    color: negative
+
+- name-code: EAIC79061
+  name: "New SOP name field"
+  component:
+    name-code: EIC1009
+    label: "What it is called"
+    text-bind: EAIV79016
+
+- name-code: EAIC79062
+  name: "New SOP steps note"
+  component:
+    name-code: EIC1020
+    text: "One step on each line: what | who does it | done means | marks. At most seven."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79063
+  name: "New SOP steps field"
+  component:
+    name-code: EIC1009
+    label: Steps
+    text-bind: EAIV79017
+    hint-text: "what | who does it | done means | a person decides, in a sprint, never skipped, or an agent"
+    max-lines: 8
+
+- name-code: EAIC79064
+  name: "New SOP Starts when"
+  component:
+    name-code: EIC1013
+    label: "Starts when"
+    options: [Asked, "On a date", "Something is wrong, any time", "It repeats"]
+    text-bind: EAIV79038
+
+- name-code: EAIC79065
+  name: "New SOP Order of steps"
+  component:
+    name-code: EIC1013
+    label: "Order of steps"
+    options: [Strict, Flexible]
+    text-bind: EAIV79039
+
+- name-code: EAIC79066
+  name: "New SOP Runs against"
+  component:
+    name-code: EIC1013
+    label: "Runs against"
+    options: ["No date", "A promised date", "A date fixed outside", "A legal minimum"]
+    text-bind: EAIV79040
+
+- name-code: EAIC79067
+  name: "New SOP Who decides"
+  component:
+    name-code: EIC1013
+    label: "Who decides"
+    options: ["Someone inside", "The client", "An outside authority"]
+    text-bind: EAIV79041
+
+- name-code: EAIC79068
+  name: "New SOP Proof needed"
+  component:
+    name-code: EIC1013
+    label: "Proof needed"
+    options: [None, "A tick", "A document", "A measured result"]
+    text-bind: EAIV79042
+
+- name-code: EAIC79069
+  name: "New SOP Who may see it"
+  component:
+    name-code: EIC1013
+    label: "Who may see it"
+    options: ["The team", "The team and the client", "Named people only"]
+    text-bind: EAIV79043
+
+- name-code: EAIC79070
+  name: "New SOP After it is delivered"
+  component:
+    name-code: EIC1013
+    label: "After it is delivered"
+    options: [Nothing, "A care period", Watched, Renewed]
+    text-bind: EAIV79044
+
+- name-code: EAIC79071
+  name: "New SOP May wait on"
+  component:
+    name-code: EIC1009
+    label: "May wait on"
+    text-bind: EAIV79045
+    hint-text: "Us, The client, A supplier, An authority"
+
+- name-code: EAIC79072
+  name: "Save New SOP Button"
+  component:
+    name-code: EIC1006
+    label: "Save SOP"
+    on-click: EALC79009
+
+- name-code: EAIC79073
+  name: "Change what field"
+  component:
+    name-code: EIC1009
+    label: "What changes"
+    text-bind: EAIV79018
+    hint-text: "One sentence"
+
+- name-code: EAIC79074
+  name: "Change why field"
+  component:
+    name-code: EIC1009
+    label: "What happened"
+    text-bind: EAIV79019
+    max-lines: 3
+
+- name-code: EAIC79075
+  name: "Change expect field"
+  component:
+    name-code: EIC1009
+    label: "What you expect (an estimate)"
+    text-bind: EAIV79020
+
+- name-code: EAIC79076
+  name: "Change steps note"
+  component:
+    name-code: EIC1020
+    text: "One step on each line: what | who does it | done means | marks. At most seven."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79077
+  name: "Change steps field"
+  component:
+    name-code: EIC1009
+    label: Steps
+    text-bind: EAIV79017
+    hint-text: "what | who does it | done means | a person decides, in a sprint, never skipped, or an agent"
+    max-lines: 8
+
+- name-code: EAIC79078
+  name: "Suggested Starts when"
+  component:
+    name-code: EIC1013
+    label: "Starts when"
+    options: [Asked, "On a date", "Something is wrong, any time", "It repeats"]
+    text-bind: EAIV79038
+
+- name-code: EAIC79079
+  name: "Suggested Order of steps"
+  component:
+    name-code: EIC1013
+    label: "Order of steps"
+    options: [Strict, Flexible]
+    text-bind: EAIV79039
+
+- name-code: EAIC79080
+  name: "Suggested Runs against"
+  component:
+    name-code: EIC1013
+    label: "Runs against"
+    options: ["No date", "A promised date", "A date fixed outside", "A legal minimum"]
+    text-bind: EAIV79040
+
+- name-code: EAIC79081
+  name: "Suggested Who decides"
+  component:
+    name-code: EIC1013
+    label: "Who decides"
+    options: ["Someone inside", "The client", "An outside authority"]
+    text-bind: EAIV79041
+
+- name-code: EAIC79082
+  name: "Suggested Proof needed"
+  component:
+    name-code: EIC1013
+    label: "Proof needed"
+    options: [None, "A tick", "A document", "A measured result"]
+    text-bind: EAIV79042
+
+- name-code: EAIC79083
+  name: "Suggested Who may see it"
+  component:
+    name-code: EIC1013
+    label: "Who may see it"
+    options: ["The team", "The team and the client", "Named people only"]
+    text-bind: EAIV79043
+
+- name-code: EAIC79084
+  name: "Suggested After it is delivered"
+  component:
+    name-code: EIC1013
+    label: "After it is delivered"
+    options: [Nothing, "A care period", Watched, Renewed]
+    text-bind: EAIV79044
+
+- name-code: EAIC79085
+  name: "Suggested May wait on"
+  component:
+    name-code: EIC1009
+    label: "May wait on"
+    text-bind: EAIV79045
+    hint-text: "Us, The client, A supplier, An authority"
+
+- name-code: EAIC79086
+  name: "Send Change Button"
+  component:
+    name-code: EIC1006
+    label: "Suggest it"
+    on-click: EALC79012
+
+- name-code: EAIC79087
+  name: "Ready work note"
+  component:
+    name-code: EIC1020
+    text: "A run hangs on work that is ready: a story in a committed sprint, a sprint, a release, an epic or a project."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79088
+  name: "Ready Work List"
+  component:
+    name-code: EIC1026
+    source: EAIV79005.eamvt79049.eamvt79048
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC79025
+    empty-message: "No work is ready for a run yet."
+
+- name-code: EAIC79089
+  name: "Work chosen"
+  component:
+    name-code: EIC1020
+    text: EAIV79026
+    variant: heading03
+
+- name-code: EAIC79090
+  name: "Run title field"
+  component:
+    name-code: EIC1009
+    label: "Title (optional)"
+    text-bind: EAIV79027
+    hint-text: "The work's own name if empty"
+
+- name-code: EAIC79091
+  name: "Run date field"
+  component:
+    name-code: EIC1009
+    label: "Promised or fixed date (optional)"
+    text-bind: EAIV79028
+    hint-text: YYYY-MM-DD
+
+- name-code: EAIC79092
+  name: "Start Button"
+  component:
+    name-code: EIC1006
+    label: Start
+    on-click: EALC79026
+
+- name-code: EAIC79093
+  name: "Start now heading"
+  component:
+    name-code: EIC1004
+    label: "This starts outside the sprint"
+
+- name-code: EAIC79094
+  name: "Urgent title field"
+  component:
+    name-code: EIC1009
+    label: "What happened"
+    text-bind: EAIV79027
+
+- name-code: EAIC79095
+  name: "Urgent date field"
+  component:
+    name-code: EIC1009
+    label: "Date (optional)"
+    text-bind: EAIV79028
+    hint-text: YYYY-MM-DD
+
+- name-code: EAIC79096
+  name: "Start Now Button"
+  component:
+    name-code: EIC1006
+    label: "Start now"
+    on-click: EALC79027
+
+- name-code: EAIC79097
+  name: "Who note"
+  component:
+    name-code: EIC1020
+    text: "Looks after it: keeps it up to date. Approves: brings a new version into use (an owner or an admin names them)."
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79098
+  name: "Team To Choose"
+  component:
+    name-code: EIC1026
+    source: EAIV79005.eamvt79049.eamvt79047
+    title-field: title
+    subtitle-field: detail
+    empty-message: "Nobody to choose yet."
+    item-type: card
+    item-actions:
+    - label: "Looks after it"
+      on-click: EALC79019
+    - label: Approves
+      on-click: EALC79020
+
+- name-code: EAIC79099
+  name: "Run message"
+  component:
+    name-code: EIC1020
+    text: EAIV79011
+    variant: body01
+    color: negative
+
+- name-code: EAIC79100
+  name: "Run title"
+  component:
+    name-code: EIC1020
+    text: EAIV79006.eamvt79128.eamvt79102
+    variant: heading03
+
+- name-code: EAIC79101
+  name: "Run sub"
+  component:
+    name-code: EIC1020
+    text: EAIV79006.eamvt79128.eamvt79105
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79102
+  name: "Run state"
+  component:
+    name-code: EIC1020
+    text: EAIV79006.eamvt79128.eamvt79106
+    variant: body01
+
+- name-code: EAIC79103
+  name: "Run date"
+  component:
+    name-code: EIC1020
+    text: EAIV79006.eamvt79128.eamvt79107
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79104
+  name: "Run started says"
+  component:
+    name-code: EIC1020
+    text: EAIV79006.eamvt79128.eamvt79108
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79105
+  name: "Open The SOP Button"
+  component:
+    name-code: EIC1008
+    label: "Open the SOP"
+    on-click: EALC79041
+
+- name-code: EAIC79106
+  name: "Newer says"
+  component:
+    name-code: EIC1020
+    text: EAIV79006.eamvt79128.eamvt79122
+    variant: body01
+
+- name-code: EAIC79107
+  name: "Move Run Button"
+  component:
+    name-code: EIC1008
+    label: "Move this run to it"
+    on-click: EALC79037
+
+- name-code: EAIC79108
+  name: "Now step of"
+  component:
+    name-code: EIC1020
+    text: EAIV79006.eamvt79128.eamvt79119
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79109
+  name: "Now name"
+  component:
+    name-code: EIC1020
+    text: EAIV79006.eamvt79128.eamvt79111
+    variant: heading03
+
+- name-code: EAIC79110
+  name: "Now who"
+  component:
+    name-code: EIC1020
+    text: EAIV79006.eamvt79128.eamvt79112
+    variant: body01
+
+- name-code: EAIC79111
+  name: "Now means"
+  component:
+    name-code: EIC1020
+    text: EAIV79006.eamvt79128.eamvt79113
+    variant: body01
+
+- name-code: EAIC79112
+  name: "Now says"
+  component:
+    name-code: EIC1020
+    text: EAIV79006.eamvt79128.eamvt79118
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC79113
+  name: "Step note field"
+  component:
+    name-code: EIC1009
+    label: "Note, proof, their answer, or why"
+    text-bind: EAIV79029
+
+- name-code: EAIC79114
+  name: "Begin Step Button"
+  component:
+    name-code: EIC1008
+    label: Begin
+    on-click: EALC79030
+
+- name-code: EAIC79115
+  name: "Mark Done Button"
+  component:
+    name-code: EIC1006
+    label: "Mark done"
+    on-click: EALC79031
+
+- name-code: EAIC79116
+  name: "Skip Step Button"
+  component:
+    name-code: EIC1008
+    label: "Skip this step"
+    on-click: EALC79032
+
+- name-code: EAIC79117
+  name: "Waits on field"
+  component:
+    name-code: EIC1013
+    label: "Waiting on"
+    options-from: EAIV79006.eamvt79128.eamvt79120
+    text-bind: EAIV79030
+
+- name-code: EAIC79118
+  name: "Waits name field"
+  component:
+    name-code: EIC1009
+    label: "Who exactly (optional)"
+    text-bind: EAIV79031
+
+- name-code: EAIC79119
+  name: "Record Wait Button"
+  component:
+    name-code: EIC1008
+    label: "Waiting on"
+    on-click: EALC79034
+
+- name-code: EAIC79120
+  name: "Resume Button"
+  component:
+    name-code: EIC1008
+    label: "No longer waiting"
+    on-click: EALC79035
+
+- name-code: EAIC79121
+  name: "Run finished heading"
+  component:
+    name-code: EIC1004
+    label: Finished
+
+- name-code: EAIC79122
+  name: "Finished says"
+  component:
+    name-code: EIC1020
+    text: EAIV79006.eamvt79128.eamvt79124
+    variant: body01
+
+- name-code: EAIC79123
+  name: "Lesson question"
+  component:
+    name-code: EIC1020
+    text: "Would you change anything for next time?"
+    variant: body01
+
+- name-code: EAIC79124
+  name: "Lesson Button"
+  component:
+    name-code: EIC1008
+    label: "Open the SOP to suggest a change"
+    on-click: EALC79042
+
+- name-code: EAIC79125
+  name: "Run steps heading"
+  component:
+    name-code: EIC1004
+    label: Steps
+
+- name-code: EAIC79126
+  name: "Run Step List"
+  component:
+    name-code: EIC1026
+    source: EAIV79006.eamvt79128.eamvt79109
+    title-field: name
+    subtitle-field: detail
+    empty-message: "No steps yet."
+
+- name-code: EAIC79127
+  name: "Reopen reason field"
+  component:
+    name-code: EIC1009
+    label: "Why open the last step again"
+    text-bind: EAIV79037
+
+- name-code: EAIC79128
+  name: "Reopen Button"
+  component:
+    name-code: EIC1008
+    label: "Open the last step again"
+    on-click: EALC79033
+
+- name-code: EAIC79129
+  name: "Take back reason field"
+  component:
+    name-code: EIC1009
+    label: "Why open the last step again"
+    text-bind: EAIV79037
+
+- name-code: EAIC79130
+  name: "Take Back Button"
+  component:
+    name-code: EIC1008
+    label: "Open the last step again"
+    on-click: EALC79033
+
+- name-code: EAIC79131
+  name: "Named heading"
+  component:
+    name-code: EIC1004
+    label: "Private work"
+
+- name-code: EAIC79132
+  name: "Named People"
+  component:
+    name-code: EIC1026
+    source: EAIV79006.eamvt79128.eamvt79126
+    title-field: title
+    empty-message: "Nobody else is named."
+    trailing-action-label: Remove
+    on-trailing-tap: EALC79039
+
+- name-code: EAIC79133
+  name: "Add named heading"
+  component:
+    name-code: EIC1004
+    label: "Name another person"
+
+- name-code: EAIC79134
+  name: "People To Name"
+  component:
+    name-code: EIC1026
+    source: EAIV79006.eamvt79128.eamvt79127
+    title-field: title
+    subtitle-field: detail
+    on-item-tap: EALC79038
+    empty-message: "Nobody to choose yet."
