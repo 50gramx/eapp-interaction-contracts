@@ -17,7 +17,7 @@ const recorded = at((s) => s.capability === 'EAMC76300');
 const sent = (key) => steps.slice(0, booked).find((s) => s.command === 'set-map-value' && s['target-map'] === 'EAIV28620' && s.key === key)?.value;
 
 test('the time goes with the zone the company works in, and none is guessed', () => {
-  const zone = 'EAIV76341.eamvt28335';
+  const zone = 'EAIV76348.eamvt28335';
   assert.equal(sent('EAMVT62019'), zone);
   const read = at((s) => s.capability === 'EAMC27158');
   const stop = at((s) => s.command === 'if' && s.condition[0] === zone && s.condition[1] === 'equals' && s.condition[2] === '');
