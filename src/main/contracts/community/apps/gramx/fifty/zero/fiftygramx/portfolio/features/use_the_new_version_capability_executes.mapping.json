@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_use_the_new_version_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Use the new version capability executes",
+  "capability": "EALC79013",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV79035"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79035 is populated",
+    "state": "EAIV79035 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC79013",
+    "When capability EALC79013 (Use the new version) is invoked": "EALC79013",
+    "Then EAIV79035 (SOP Decision) is not empty": "EAIV79035"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC79013"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79035"
+    }
+  ]
+}

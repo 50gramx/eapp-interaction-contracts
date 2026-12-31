@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_an_sop_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open an SOP capability executes",
+  "capability": "EALC79006",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV79013"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79013 is populated",
+    "state": "EAIV79013 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC79006",
+    "When capability EALC79006 (Open an SOP) is invoked": "EALC79006",
+    "Then EAIV79013 (Open SOP Id) is not empty": "EAIV79013"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC79006"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79013"
+    }
+  ]
+}

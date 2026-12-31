@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_sops_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load SOPs capability executes",
+  "capability": "EALC79001",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV79003"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79003 is populated",
+    "state": "EAIV79003 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC79001 (Load SOPs) is invoked": "EALC79001",
+    "Then EAIV79003 (SOP List Answer) is not empty": "EAIV79003"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC79001"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79003"
+    }
+  ]
+}

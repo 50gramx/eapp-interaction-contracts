@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_runs_under_way_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load runs under way capability executes",
+  "capability": "EALC79002",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV79004"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79004 is populated",
+    "state": "EAIV79004 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC79002 (Load runs under way) is invoked": "EALC79002",
+    "Then EAIV79004 (Run List Answer) is not empty": "EAIV79004"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC79002"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79004"
+    }
+  ]
+}

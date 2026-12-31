@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_change_who_is_named_on_the_run_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Change who is named on the run capability executes",
+  "capability": "EALC79040",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV79014": "test-value",
+    "EAIV79032": "test-value",
+    "EAIV79033": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV79007"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79007 is populated",
+    "state": "EAIV79007 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV79014 (Open Run Id) is set to \"test-value\"": "EAIV79014",
+    "And EAIV79032 (Named Person) is set to \"test-value\"": "EAIV79032",
+    "And EAIV79033 (Named Person Action) is set to \"test-value\"": "EAIV79033",
+    "When capability EALC79040 (Change who is named on the run) is invoked": "EALC79040",
+    "Then EAIV79007 (How We Work Action Answer) is not empty": "EAIV79007"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79014",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79032",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79033",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC79040"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79007"
+    }
+  ]
+}

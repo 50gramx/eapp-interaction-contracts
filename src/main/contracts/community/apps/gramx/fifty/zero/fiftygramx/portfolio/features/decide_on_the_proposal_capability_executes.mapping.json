@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_decide_on_the_proposal_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Decide on the proposal capability executes",
+  "capability": "EALC79015",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV79013": "test-value",
+    "EAIV79035": "test-value",
+    "EAIV79005.eamvt79049.eamvt79046.eamvt79009": "test-value",
+    "EAIV79021": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV79007"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79007 is populated",
+    "state": "EAIV79007 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV79013 (Open SOP Id) is set to \"test-value\"": "EAIV79013",
+    "And EAIV79035 (SOP Decision) is set to \"test-value\"": "EAIV79035",
+    "And EAIV79005.eamvt79049.eamvt79046.eamvt79009 (EAIV79005.eamvt79049.eamvt79046.eamvt79009) is set to \"test-value\"": "EAIV79005",
+    "And EAIV79021 (SOP Decision Note) is set to \"test-value\"": "EAIV79021",
+    "When capability EALC79015 (Decide on the proposal) is invoked": "EALC79015",
+    "Then EAIV79007 (How We Work Action Answer) is not empty": "EAIV79007"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79013",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79035",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79005.eamvt79049.eamvt79046.eamvt79009",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79021",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC79015"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79007"
+    }
+  ]
+}

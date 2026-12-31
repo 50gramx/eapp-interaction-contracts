@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_the_work_a_run_is_for_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick the work a run is for capability executes",
+  "capability": "EALC79025",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV79025"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79025 is populated",
+    "state": "EAIV79025 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC79025",
+    "When capability EALC79025 (Pick the work a run is for) is invoked": "EALC79025",
+    "Then EAIV79025 (Run Work Id) is not empty": "EAIV79025"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC79025"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79025"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_name_a_person_on_the_run_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Name a person on the run capability executes",
+  "capability": "EALC79038",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV79032",
+      "EAIV79033"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79032 is populated; EAIV79033 is populated",
+    "state": "EAIV79032 populated, EAIV79033 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC79038",
+    "When capability EALC79038 (Name a person on the run) is invoked": "EALC79038",
+    "Then EAIV79032 (Named Person) is not empty": "EAIV79032",
+    "Then EAIV79033 (Named Person Action) is not empty": "EAIV79033"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC79038"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79032"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79033"
+    }
+  ]
+}

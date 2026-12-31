@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_name_who_approves_it_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Name who approves it capability executes",
+  "capability": "EALC79020",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV79036",
+      "EAIV79032"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79036 is populated; EAIV79032 is populated",
+    "state": "EAIV79036 populated, EAIV79032 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC79020",
+    "When capability EALC79020 (Name who approves it) is invoked": "EALC79020",
+    "Then EAIV79036 (SOP Set Person Field) is not empty": "EAIV79036",
+    "Then EAIV79032 (Named Person) is not empty": "EAIV79032"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC79020"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79036"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79032"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_record_a_wait_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Record a wait capability executes",
+  "capability": "EALC79034",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV79034"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79034 is populated",
+    "state": "EAIV79034 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC79034",
+    "When capability EALC79034 (Record a wait) is invoked": "EALC79034",
+    "Then EAIV79034 (Run Step Action) is not empty": "EAIV79034"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC79034"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79034"
+    }
+  ]
+}

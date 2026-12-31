@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_start_from_an_example_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Start from an example capability executes",
+  "capability": "EALC79010",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV79015": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV79015",
+      "EAIV79007"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79015 is populated; EAIV79007 is populated",
+    "state": "EAIV79015 populated, EAIV79007 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV79015 (Example Chosen) is set to \"test-value\"": "EAIV79015",
+    "When capability EALC79010 (Start from an example) is invoked": "EALC79010",
+    "Then EAIV79015 (Example Chosen) is not empty": "EAIV79015",
+    "Then EAIV79007 (How We Work Action Answer) is not empty": "EAIV79007"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79015",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC79010"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79015"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79007"
+    }
+  ]
+}

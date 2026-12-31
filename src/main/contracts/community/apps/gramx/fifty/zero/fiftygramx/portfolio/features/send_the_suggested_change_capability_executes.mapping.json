@@ -1,0 +1,136 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_send_the_suggested_change_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Send the suggested change capability executes",
+  "capability": "EALC79012",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV79013": "test-value",
+    "EAIV79018": "test-value",
+    "EAIV79019": "test-value",
+    "EAIV79020": "test-value",
+    "EAIV79017": "hello from scenario test",
+    "EAIV79038": "test-value",
+    "EAIV79039": "test-value",
+    "EAIV79040": "test-value",
+    "EAIV79041": "test-value",
+    "EAIV79042": "test-value",
+    "EAIV79045": "test-value",
+    "EAIV79043": "test-value",
+    "EAIV79044": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV79007"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79007 is populated",
+    "state": "EAIV79007 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV79013 (Open SOP Id) is set to \"test-value\"": "EAIV79013",
+    "And EAIV79018 (SOP Change What) is set to \"test-value\"": "EAIV79018",
+    "And EAIV79019 (SOP Change Why) is set to \"test-value\"": "EAIV79019",
+    "And EAIV79020 (SOP Change Expected) is set to \"test-value\"": "EAIV79020",
+    "And EAIV79017 (SOP Steps Text) is set to \"hello from scenario test\"": "EAIV79017",
+    "And EAIV79038 (SOP Setting Starts when) is set to \"test-value\"": "EAIV79038",
+    "And EAIV79039 (SOP Setting Order of steps) is set to \"test-value\"": "EAIV79039",
+    "And EAIV79040 (SOP Setting Runs against) is set to \"test-value\"": "EAIV79040",
+    "And EAIV79041 (SOP Setting Who decides) is set to \"test-value\"": "EAIV79041",
+    "And EAIV79042 (SOP Setting Proof needed) is set to \"test-value\"": "EAIV79042",
+    "And EAIV79045 (SOP Setting May wait on) is set to \"test-value\"": "EAIV79045",
+    "And EAIV79043 (SOP Setting Who may see it) is set to \"test-value\"": "EAIV79043",
+    "And EAIV79044 (SOP Setting After it is delivered) is set to \"test-value\"": "EAIV79044",
+    "When capability EALC79012 (Send the suggested change) is invoked": "EALC79012",
+    "Then EAIV79007 (How We Work Action Answer) is not empty": "EAIV79007"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79013",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79018",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79019",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79020",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79017",
+      "value": "hello from scenario test"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79038",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79039",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79040",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79041",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79042",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79045",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79043",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79044",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC79012"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79007"
+    }
+  ]
+}

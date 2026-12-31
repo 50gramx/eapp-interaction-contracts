@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_a_run_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open a run capability executes",
+  "capability": "EALC79028",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV79014"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79014 is populated",
+    "state": "EAIV79014 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC79028",
+    "When capability EALC79028 (Open a run) is invoked": "EALC79028",
+    "Then EAIV79014 (Open Run Id) is not empty": "EAIV79014"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC79028"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79014"
+    }
+  ]
+}

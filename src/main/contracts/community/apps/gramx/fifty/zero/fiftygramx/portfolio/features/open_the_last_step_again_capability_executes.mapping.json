@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_open_the_last_step_again_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open the last step again capability executes",
+  "capability": "EALC79033",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV79034"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79034 is populated",
+    "state": "EAIV79034 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC79033",
+    "When capability EALC79033 (Open the last step again) is invoked": "EALC79033",
+    "Then EAIV79034 (Run Step Action) is not empty": "EAIV79034"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC79033"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79034"
+    }
+  ]
+}

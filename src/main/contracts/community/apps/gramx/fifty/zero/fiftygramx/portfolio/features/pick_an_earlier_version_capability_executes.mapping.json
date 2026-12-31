@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_pick_an_earlier_version_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Pick an earlier version capability executes",
+  "capability": "EALC79016",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV79022"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79022 is populated",
+    "state": "EAIV79022 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC79016",
+    "When capability EALC79016 (Pick an earlier version) is invoked": "EALC79016",
+    "Then EAIV79022 (Version To Go Back To) is not empty": "EAIV79022"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC79016"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79022"
+    }
+  ]
+}

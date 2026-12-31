@@ -1,0 +1,87 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_write_an_sop_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Write an SOP capability executes",
+  "capability": "EALC79008",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV79038",
+      "EAIV79039",
+      "EAIV79040",
+      "EAIV79041",
+      "EAIV79042",
+      "EAIV79043",
+      "EAIV79044",
+      "EAIV79045"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79038 is populated; EAIV79039 is populated; EAIV79040 is populated; EAIV79041 is populated; EAIV79042 is populated; EAIV79043 is populated; EAIV79044 is populated; EAIV79045 is populated",
+    "state": "EAIV79038 populated, EAIV79039 populated, EAIV79040 populated, EAIV79041 populated, EAIV79042 populated, EAIV79043 populated, EAIV79044 populated, EAIV79045 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC79008",
+    "When capability EALC79008 (Write an SOP) is invoked": "EALC79008",
+    "Then EAIV79038 (SOP Setting Starts when) is not empty": "EAIV79038",
+    "Then EAIV79039 (SOP Setting Order of steps) is not empty": "EAIV79039",
+    "Then EAIV79040 (SOP Setting Runs against) is not empty": "EAIV79040",
+    "Then EAIV79041 (SOP Setting Who decides) is not empty": "EAIV79041",
+    "Then EAIV79042 (SOP Setting Proof needed) is not empty": "EAIV79042",
+    "Then EAIV79043 (SOP Setting Who may see it) is not empty": "EAIV79043",
+    "Then EAIV79044 (SOP Setting After it is delivered) is not empty": "EAIV79044",
+    "Then EAIV79045 (SOP Setting May wait on) is not empty": "EAIV79045"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC79008"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79038"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79039"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79040"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79041"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79042"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79043"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79044"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79045"
+    }
+  ]
+}

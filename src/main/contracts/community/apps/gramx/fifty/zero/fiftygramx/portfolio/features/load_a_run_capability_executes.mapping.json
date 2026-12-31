@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_a_run_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load a run capability executes",
+  "capability": "EALC79029",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV79014": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV79006"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79006 is populated",
+    "state": "EAIV79006 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV79014 (Open Run Id) is set to \"test-value\"": "EAIV79014",
+    "When capability EALC79029 (Load a run) is invoked": "EALC79029",
+    "Then EAIV79006 (Run Answer) is not empty": "EAIV79006"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79014",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC79029"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79006"
+    }
+  ]
+}

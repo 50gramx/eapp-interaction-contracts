@@ -1,0 +1,73 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_start_the_run_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Start the run capability executes",
+  "capability": "EALC79026",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV79013": "test-value",
+    "EAIV79025": "test-value",
+    "EAIV79027": "test-value",
+    "EAIV79028": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV79007"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV79007 is populated",
+    "state": "EAIV79007 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV79013 (Open SOP Id) is set to \"test-value\"": "EAIV79013",
+    "And EAIV79025 (Run Work Id) is set to \"test-value\"": "EAIV79025",
+    "And EAIV79027 (Run Title) is set to \"test-value\"": "EAIV79027",
+    "And EAIV79028 (Run Date) is set to \"test-value\"": "EAIV79028",
+    "When capability EALC79026 (Start the run) is invoked": "EALC79026",
+    "Then EAIV79007 (How We Work Action Answer) is not empty": "EAIV79007"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79013",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79025",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79027",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV79028",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC79026"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV79007"
+    }
+  ]
+}
