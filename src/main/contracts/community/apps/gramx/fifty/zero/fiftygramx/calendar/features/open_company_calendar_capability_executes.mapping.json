@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_open_company_calendar_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Company Calendar capability executes",
+  "capability": "EALC62015",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV62049"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62049 is populated",
+    "state": "EAIV62049 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Schedule eApp is open": "EALC62015",
+    "When capability EALC62015 (Open Company Calendar) is invoked": "EALC62015",
+    "Then EAIV62049 (Calendar Page Shown) is not empty": "EAIV62049"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC62015"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62049"
+    }
+  ]
+}

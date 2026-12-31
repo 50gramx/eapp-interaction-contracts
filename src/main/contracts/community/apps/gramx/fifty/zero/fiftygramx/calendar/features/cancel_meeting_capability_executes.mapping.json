@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_cancel_meeting_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Cancel Meeting capability executes",
+  "capability": "EALC62039",
+  "inputs": {
+    "EAIV62040.working_in": "test-value",
+    "EAIV62065": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV62076"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62076 is populated",
+    "state": "EAIV62076 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV62040.working_in (EAIV62040.working_in) is set to \"test-value\"": "EAIV62040.working_in",
+    "And EAIV62065 (Meeting Id) is set to \"test-value\"": "EAIV62065",
+    "When capability EALC62039 (Cancel Meeting) is invoked": "EALC62039",
+    "Then EAIV62076 (Cancel Answer) is not empty": "EAIV62076"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV62040.working_in",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62065",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC62039"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62076"
+    }
+  ]
+}

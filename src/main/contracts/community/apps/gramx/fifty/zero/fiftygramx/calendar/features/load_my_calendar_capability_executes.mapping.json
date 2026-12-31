@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_load_my_calendar_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load My Calendar capability executes",
+  "capability": "EALC62011",
+  "inputs": {
+    "EAIV62040.working_in": "test-value",
+    "EAIV62047": "test-value",
+    "EAIV62046": "test-value",
+    "EAIV62051.eamvt62089": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV62051"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62051 is populated",
+    "state": "EAIV62051 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV62040.working_in (EAIV62040.working_in) is set to \"test-value\"": "EAIV62040.working_in",
+    "And EAIV62047 (Day Shown) is set to \"test-value\"": "EAIV62047",
+    "And EAIV62046 (View) is set to \"test-value\"": "EAIV62046",
+    "And EAIV62051.eamvt62089 (EAIV62051.eamvt62089) is set to \"test-value\"": "EAIV62051",
+    "When capability EALC62011 (Load My Calendar) is invoked": "EALC62011",
+    "Then EAIV62051 (My Calendar Answer) is not empty": "EAIV62051"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV62040.working_in",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62047",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62046",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62051.eamvt62089",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC62011"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62051"
+    }
+  ]
+}

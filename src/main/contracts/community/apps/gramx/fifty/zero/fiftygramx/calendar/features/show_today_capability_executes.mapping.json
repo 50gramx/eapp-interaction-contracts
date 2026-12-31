@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_show_today_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Show Today capability executes",
+  "capability": "EALC62022",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV62047"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62047 is populated",
+    "state": "EAIV62047 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Schedule eApp is open": "EALC62022",
+    "When capability EALC62022 (Show Today) is invoked": "EALC62022",
+    "Then EAIV62047 (Day Shown) is not empty": "EAIV62047"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC62022"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62047"
+    }
+  ]
+}

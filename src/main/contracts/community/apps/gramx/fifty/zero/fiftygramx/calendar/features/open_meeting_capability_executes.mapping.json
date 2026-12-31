@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_open_meeting_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Open Meeting capability executes",
+  "capability": "EALC62030",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV62070"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62070 is populated",
+    "state": "EAIV62070 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Schedule eApp is open": "EALC62030",
+    "When capability EALC62030 (Open Meeting) is invoked": "EALC62030",
+    "Then EAIV62070 (Meeting State) is not empty": "EAIV62070"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC62030"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62070"
+    }
+  ]
+}

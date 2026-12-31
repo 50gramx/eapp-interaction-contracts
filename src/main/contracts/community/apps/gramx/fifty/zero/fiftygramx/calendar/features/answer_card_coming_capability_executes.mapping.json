@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_answer_card_coming_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Answer Card Coming capability executes",
+  "capability": "EALC62036",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV62072"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62072 is populated",
+    "state": "EAIV62072 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Schedule eApp is open": "EALC62036",
+    "When capability EALC62036 (Answer Card Coming) is invoked": "EALC62036",
+    "Then EAIV62072 (Answer Chosen) is not empty": "EAIV62072"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC62036"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62072"
+    }
+  ]
+}

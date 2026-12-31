@@ -1,0 +1,52 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_load_needs_your_answer_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Needs Your Answer capability executes",
+  "capability": "EALC62013",
+  "inputs": {
+    "EAIV62040.working_in": "test-value",
+    "EAIV62061.eamvt62089": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV62061"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62061 is populated",
+    "state": "EAIV62061 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV62040.working_in (EAIV62040.working_in) is set to \"test-value\"": "EAIV62040.working_in",
+    "And EAIV62061.eamvt62089 (EAIV62061.eamvt62089) is set to \"test-value\"": "EAIV62061",
+    "When capability EALC62013 (Load Needs Your Answer) is invoked": "EALC62013",
+    "Then EAIV62061 (Needs Your Answer Answer) is not empty": "EAIV62061"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV62040.working_in",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62061.eamvt62089",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC62013"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62061"
+    }
+  ]
+}

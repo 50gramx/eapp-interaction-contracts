@@ -1,10 +1,12 @@
 # Calendar: a 50GRAMx fabric service as its own app (founder, 7 Dec 2026).
-# Its store app is the brand "calendar" in ../../ethosapps.yaml. This eApp is
-# its first screen; the service's real screens grow from here.
+# Its store app is the brand "calendar" in ../../ethosapps.yaml, shown to people as "Schedule".
+# 1.1.0 (29 Dec 2026): the first real stage of the approved design. One space at a time, the person's own or one
+# company's, with a clear switch. Not here because it does not work yet: email invitations, reminders, outside accounts.
+# Display name is "Schedule" (founder, 31 Dec 2026, matching ../../ethosapps.yaml); internal name-code stays `calendar`.
 name-code: calendar
-name: Calendar
+name: Schedule
 org: fiftygramx
-version: 1.0.0
+version: 1.1.0
 about: 'The gramx’s shared calendar: events, sessions, sprints and reminders, kept as the gramx’s own records.'
 icon: calendar_month
 platform: core
@@ -13,6 +15,40 @@ color-scheme: two-tone
 keywords:
 - calendar
 - people
+
+# The company at the top of the menu; a tap opens Calendars and sharing, where the calendar shown is switched.
+navigation:
+  company:
+    variable: EAIV62040
+    field: working_in_name
+    empty: Calendars and sharing
+    page: EAIP62006
+  # The phone's bottom bar: Evo in the middle. On a tablet the menu is a rail of icons.
+  centre-action:
+    icon: mic
+    label: Evo
+    capability: EALC62060
+  tablet: rail
+top-bar:
+  actions:
+    - id: evo
+      icon: mic
+      label: Evo
+      kind: ink
+      capability: EALC62060
+    - id: new
+      icon: plus
+      label: Book
+      capability: EALC62042
+  avatar:
+    variable: EAIV62040
+    field: name
+
+# Control handlers this eApp calls: switching the space, and signing in with the Identity app.
+rights:
+  control:
+    - person.work-in
+    - identity.handoff.start
 
 # The gramx that publishes each operator this app needs (23 Dec 2026, D130). The app's in-app
 # gram asks that gramx for the device copy and trusts no other owner. Taken from the operator's

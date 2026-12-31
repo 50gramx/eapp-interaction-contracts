@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_sign_in_with_identity_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Sign In With Identity capability executes",
+  "capability": "EALC62061",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV62113"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62113 is populated",
+    "state": "EAIV62113 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Schedule eApp is open": "EALC62061",
+    "When capability EALC62061 (Sign In With Identity) is invoked": "EALC62061",
+    "Then EAIV62113 (Sign In Answer) is not empty": "EAIV62113"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC62061"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62113"
+    }
+  ]
+}

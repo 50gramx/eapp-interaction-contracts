@@ -1,50 +1,698 @@
-- name-code: EAIT62001
-  name: What It Does
-  about: What the service does and what you get
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC62001
-    - EAIC62002
-    - EAIC62003
-    - EAIC62004
-- name-code: EAIT62002
-  name: Where It Stands
-  about: Status, said plainly
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC62010
-    - EAIC62011
-- name-code: EAIT62003
-  name: Start
-  about: Ask Evo, or read how it works
-  composition:
-    name-code: EIC1005
-    children-components:
-    - EAIC62020
-    - EAIC62021
+# Calendar, first real stage (29 Dec 2026). Design: epn-operators-private operators/calendar/v1/design.
+# Tiles, each with the state it belongs to.
 
-# Calendar views (v3): the events in the window, and booking an event.
-- name-code: EAIT62004
-  name: Events
-  about: The events in this window
+# Signed out: on a phone or a computer the Identity app signs the person in; on the web, Identity's own tiles do.
+- name-code: EAIT62010
+  name: Sign In First
+  about: Sign in before the calendar opens
+  conditions:
+    - name-code: EAIV62040.signed_in
+      not: true
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC62030
-    - EAIC62038
+      - EAIC62100
+- name-code: EAIT62011
+  name: Sign In With Identity
+  about: Sign in with the Identity app on this device
+  conditions:
+    - name-code: EAIV62040.signed_in
+      not: true
+    - name-code: EAIV62040.handoff
+      value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62101
+- name-code: EAIT62012
+  name: Sign In With Passkey
+  about: Sign in with a passkey on this device
+  conditions:
+    - name-code: EAIV62040.signed_in
+      not: true
+    - name-code: EAIV62040.handoff
+      not: true
+    - name-code: EAIV62040.passkey
+      value: true
+  uses:
+    app: fiftygramx/identity
+    tile: EAIT31005
+    gives:
+      EAIV31001: EAIV62040
+    then: EALC62011
+- name-code: EAIT62013
+  name: Sign In
+  about: Sign in
+  conditions:
+    - name-code: EAIV62040.signed_in
+      not: true
+    - name-code: EAIV62040.handoff
+      not: true
+  uses:
+    app: fiftygramx/identity
+    tile: EAIT31001
+    gives:
+      EAIV31001: EAIV62040
+    then: EALC62011
 
-- name-code: EAIT62005
+# Whose calendar is shown, always in sight, and the switch.
+- name-code: EAIT62014
+  name: Calendars To Show
+  about: Your own calendar and each company's
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62103
+      - EAIC62104
+- name-code: EAIT62015
+  name: Whose Calendar
+  about: Whose calendar this is
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62102
+- name-code: EAIT62016
+  name: Choose A Company
+  about: 'The person is in their own calendar: choose a company'
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62042
+      value: personal
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62103
+      - EAIC62104
+- name-code: EAIT62017
+  name: Switch Calendar
+  about: Show another calendar
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62105
+- name-code: EAIT62018
+  name: Views
+  about: Day, 3 days, week, month or agenda, and which days
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62111
+      - EAIC62116
+- name-code: EAIT62019
+  name: Company Views
+  about: Switch, days shown, and which days
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62042
+      not: personal
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62105
+      - EAIC62111
+      - EAIC62116
+- name-code: EAIT62020
+  name: Machine Work
+  about: Show or hide what your grams booked
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62117
+- name-code: EAIT62021
+  name: My Calendar Title
+  about: The days shown and what is next
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62053
+      not: loading
+    - name-code: EAIV62053
+      not: failed
+    - name-code: EAIV62053
+      not: refused
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62118
+      - EAIC62132
+- name-code: EAIT62022
+  name: My Calendar Month From Monday
+  about: The month, a week in each row
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62046
+      value: month
+    - name-code: EAIV62053
+      value: ready
+    - name-code: EAIV62051.eamvt62094
+      value: Monday
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62120
+- name-code: EAIT62023
+  name: My Calendar Month From Sunday
+  about: The month, a week in each row
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62046
+      value: month
+    - name-code: EAIV62053
+      value: ready
+    - name-code: EAIV62051.eamvt62094
+      value: Sunday
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62121
+- name-code: EAIT62024
+  name: My Calendar Month From Saturday
+  about: The month, a week in each row
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62046
+      value: month
+    - name-code: EAIV62053
+      value: ready
+    - name-code: EAIV62051.eamvt62094
+      value: Saturday
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62122
+- name-code: EAIT62025
+  name: My Calendar Meetings
+  about: The meetings, by day
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62053
+      value: ready
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62119
+- name-code: EAIT62026
+  name: My Calendar Empty
+  about: Nothing in these days
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62053
+      value: empty
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62134
+- name-code: EAIT62027
+  name: My Calendar Failed
+  about: The calendar did not answer
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62053
+      value: failed
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62124
+      - EAIC62133
+- name-code: EAIT62028
+  name: My Calendar Refused
+  about: Why it cannot be seen
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62053
+      value: refused
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62123
+- name-code: EAIT62029
+  name: My Calendar No Time Zone
+  about: The person has not chosen a time zone here
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62053
+      not: loading
+    - name-code: EAIV62053
+      not: failed
+    - name-code: EAIV62053
+      not: refused
+    - name-code: EAIV62051.eamvt62093
+      not: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62136
+      - EAIC62137
+- name-code: EAIT62030
+  name: Company Calendar Title
+  about: The days shown and what is next
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62058
+      not: loading
+    - name-code: EAIV62058
+      not: failed
+    - name-code: EAIV62058
+      not: refused
+    - name-code: EAIV62042
+      not: personal
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62125
+      - EAIC62132
+- name-code: EAIT62031
+  name: Company Calendar Month From Monday
+  about: The month, a week in each row
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62046
+      value: month
+    - name-code: EAIV62058
+      value: ready
+    - name-code: EAIV62056.eamvt62094
+      value: Monday
+    - name-code: EAIV62042
+      not: personal
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62127
+- name-code: EAIT62032
+  name: Company Calendar Month From Sunday
+  about: The month, a week in each row
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62046
+      value: month
+    - name-code: EAIV62058
+      value: ready
+    - name-code: EAIV62056.eamvt62094
+      value: Sunday
+    - name-code: EAIV62042
+      not: personal
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62128
+- name-code: EAIT62033
+  name: Company Calendar Month From Saturday
+  about: The month, a week in each row
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62046
+      value: month
+    - name-code: EAIV62058
+      value: ready
+    - name-code: EAIV62056.eamvt62094
+      value: Saturday
+    - name-code: EAIV62042
+      not: personal
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62129
+- name-code: EAIT62034
+  name: Company Calendar Meetings
+  about: The meetings, by day
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62058
+      value: ready
+    - name-code: EAIV62042
+      not: personal
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62126
+- name-code: EAIT62035
+  name: Company Calendar Empty
+  about: Nothing in these days
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62058
+      value: empty
+    - name-code: EAIV62042
+      not: personal
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62135
+- name-code: EAIT62036
+  name: Company Calendar Failed
+  about: The calendar did not answer
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62058
+      value: failed
+    - name-code: EAIV62042
+      not: personal
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62131
+      - EAIC62133
+- name-code: EAIT62037
+  name: Company Calendar Refused
+  about: Why it cannot be seen
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62058
+      value: refused
+    - name-code: EAIV62042
+      not: personal
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62130
+- name-code: EAIT62038
+  name: Company Calendar No Time Zone
+  about: The person has not chosen a time zone here
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62058
+      not: loading
+    - name-code: EAIV62058
+      not: failed
+    - name-code: EAIV62058
+      not: refused
+    - name-code: EAIV62056.eamvt62093
+      not: 'yes'
+    - name-code: EAIV62042
+      not: personal
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62136
+      - EAIC62137
+- name-code: EAIT62039
+  name: Invitations
+  about: One card for each meeting that waits
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62063
+      value: ready
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62138
+- name-code: EAIT62040
+  name: Nothing Waits
+  about: No invitation waits
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62063
+      value: empty
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62139
+- name-code: EAIT62041
+  name: Invitations Failed
+  about: The calendar did not answer
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62063
+      value: failed
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62140
+      - EAIC62141
+- name-code: EAIT62042
+  name: Invitations Refused
+  about: Why they cannot be seen
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62063
+      value: refused
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62142
+- name-code: EAIT62043
+  name: Meeting Cancelled
+  about: The meeting was cancelled; its record stays
+  conditions:
+    - name-code: EAIV62070
+      value: ready
+    - name-code: EAIV62068.eamvt62039.status
+      value: cancelled
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62160
+- name-code: EAIT62044
+  name: Meeting Moved
+  about: The meeting moved and asks again
+  conditions:
+    - name-code: EAIV62070
+      value: ready
+    - name-code: EAIV62068.eamvt62039.moved_line
+      not: ''
+    - name-code: EAIV62068.eamvt62039.may_answer
+      value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62159
+- name-code: EAIT62045
+  name: Meeting
+  about: What it is and when
+  conditions:
+    - name-code: EAIV62070
+      value: ready
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62144
+      - EAIC62145
+      - EAIC62146
+      - EAIC62102
+      - EAIC62148
+      - EAIC62147
+- name-code: EAIT62046
+  name: Will You Come
+  about: Your answer
+  conditions:
+    - name-code: EAIV62070
+      value: ready
+    - name-code: EAIV62068.eamvt62039.may_answer
+      value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62151
+      - EAIC62155
+- name-code: EAIT62047
+  name: Meeting Answers
+  about: Who comes
+  conditions:
+    - name-code: EAIV62070
+      value: ready
+    - name-code: EAIV62068.eamvt62039.has_people
+      value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62150
+      - EAIC62149
+- name-code: EAIT62048
+  name: Meeting Actions
+  about: Move or cancel
+  conditions:
+    - name-code: EAIV62070
+      value: ready
+    - name-code: EAIV62068.eamvt62039.may_change
+      value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62158
+- name-code: EAIT62049
+  name: Meeting Failed
+  about: The calendar did not answer
+  conditions:
+    - name-code: EAIV62070
+      value: failed
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62161
+      - EAIC62162
+- name-code: EAIT62050
+  name: Meeting Refused
+  about: Why it cannot be seen
+  conditions:
+    - name-code: EAIV62070
+      value: refused
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62143
+- name-code: EAIT62051
+  name: Booking Form
+  about: What, whose calendar, when, and who
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62163
+      - EAIC62164
+      - EAIC62102
+      - EAIC62165
+      - EAIC62166
+      - EAIC62167
+      - EAIC62168
+      - EAIC62169
+- name-code: EAIT62052
+  name: Booking People
+  about: Who should come, in a company
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62042
+      not: personal
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62171
+      - EAIC62170
+      - EAIC62172
+- name-code: EAIT62053
+  name: Booking About
+  about: About, and book
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62173
+      - EAIC62174
+- name-code: EAIT62054
   name: Book
-  about: Book an event in the gramx's calendar
+  about: Book it
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62080
+      value: ''
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC62031
-    - EAIC62032
-    - EAIC62033
-    - EAIC62034
-    - EAIC62035
-    - EAIC62036
-    - EAIC62037
+      - EAIC62175
+- name-code: EAIT62055
+  name: Save Change
+  about: Save the change
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62080
+      not: ''
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62176
+- name-code: EAIT62056
+  name: What A Company Sees
+  about: What this company sees of your own calendar
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62110
+      value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62177
+      - EAIC62178
+- name-code: EAIT62057
+  name: Never Details
+  about: Own details are never sent
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62179
+- name-code: EAIT62058
+  name: Your Time
+  about: Zone, working hours and week
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62102
+      - EAIC62180
+      - EAIC62181
+      - EAIC62182
+      - EAIC62183
+      - EAIC62184
+      - EAIC62185
+- name-code: EAIT62059
+  name: Past Meetings Stay
+  about: How long the company keeps past meetings
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+    - name-code: EAIV62112
+      value: 'yes'
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62186
+      - EAIC62187
+- name-code: EAIT62060
+  name: Settings Refused
+  about: Why it was not saved
+  conditions:
+    - name-code: EAIV62040.signed_in
+      value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+      - EAIC62188

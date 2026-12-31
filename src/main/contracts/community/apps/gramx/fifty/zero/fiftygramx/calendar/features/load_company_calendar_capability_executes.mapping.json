@@ -1,0 +1,66 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "calendar_load_company_calendar_capability_executes",
+  "app": "calendar",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load Company Calendar capability executes",
+  "capability": "EALC62012",
+  "inputs": {
+    "EAIV62040.working_in": "test-value",
+    "EAIV62047": "test-value",
+    "EAIV62046": "test-value",
+    "EAIV62056.eamvt62089": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV62056"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV62056 is populated",
+    "state": "EAIV62056 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV62040.working_in (EAIV62040.working_in) is set to \"test-value\"": "EAIV62040.working_in",
+    "And EAIV62047 (Day Shown) is set to \"test-value\"": "EAIV62047",
+    "And EAIV62046 (View) is set to \"test-value\"": "EAIV62046",
+    "And EAIV62056.eamvt62089 (EAIV62056.eamvt62089) is set to \"test-value\"": "EAIV62056",
+    "When capability EALC62012 (Load Company Calendar) is invoked": "EALC62012",
+    "Then EAIV62056 (Company Calendar Answer) is not empty": "EAIV62056"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV62040.working_in",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62047",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62046",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV62056.eamvt62089",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC62012"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV62056"
+    }
+  ]
+}
