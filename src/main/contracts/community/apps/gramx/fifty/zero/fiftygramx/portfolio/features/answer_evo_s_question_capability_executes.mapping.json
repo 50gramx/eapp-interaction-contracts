@@ -1,0 +1,80 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_answer_evo_s_question_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Answer Evo's Question capability executes",
+  "capability": "EALC76331",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV27126.eamvt27182.gramx": "test-value",
+    "EAIV31211": "test-value",
+    "EAIV76335": "test-value",
+    "EAIV31214": "test-value",
+    "EAIV76336.eamvt28613": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV76336"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV76336 is populated",
+    "state": "EAIV76336 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV27126.eamvt27182.gramx (EAIV27126.eamvt27182.gramx) is set to \"test-value\"": "EAIV27126",
+    "And EAIV31211 (Scope Session Id) is set to \"test-value\"": "EAIV31211",
+    "And EAIV76335 (Your Answer) is set to \"test-value\"": "EAIV76335",
+    "And EAIV31214 (Scope Session) is set to \"test-value\"": "EAIV31214",
+    "And EAIV76336.eamvt28613 (EAIV76336.eamvt28613) is set to \"test-value\"": "EAIV76336",
+    "When capability EALC76331 (Answer Evo's Question) is invoked": "EALC76331",
+    "Then EAIV76336 (Scope Answer Answer) is not empty": "EAIV76336"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV27126.eamvt27182.gramx",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31211",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV76335",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV31214",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV76336.eamvt28613",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC76331"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76336"
+    }
+  ]
+}

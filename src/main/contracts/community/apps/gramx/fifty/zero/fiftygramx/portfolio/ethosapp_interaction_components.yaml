@@ -11336,7 +11336,7 @@
   name: "Button Send Invitation"
   component:
     name-code: "EIC1006"
-    label: "Send invitation"
+    label: "Save invitation"
     on-click: "EALC27561"
 - name-code: "EAIC28111"
   name: "Invite Summary"
@@ -13793,8 +13793,8 @@
     kind: stacked-area
     source: EAIV27607.eamvt28495.cfd
     x-field: day
-    series-fields: done,in_progress,blocked,failed,committed,planned
-    series-names: Done,In progress,Blocked,Failed,Committed,Planned
+    series-fields: done,in_review,in_progress,blocked,failed,committed,planned
+    series-names: Done,In review,In progress,Blocked,Failed,Committed,Planned
     title: Cumulative flow, stories by status
     x-header: Day
 
@@ -18943,3 +18943,18 @@
     subtitle-field: detail
     on-item-tap: EALC79038
     empty-message: "Nobody to choose yet."
+
+# Check Evo's draft: the answer to Evo's question (design 09_COPY.md in.answer, in.answerBtn).
+- name-code: EAIC76330
+  name: Answer To Evo Field
+  component:
+    name-code: EIC1009
+    label: Your answer
+    text-bind: EAIV76335
+
+- name-code: EAIC76331
+  name: Answer Evo Button
+  component:
+    name-code: EIC1006
+    label: Answer
+    on-click: EALC76331
