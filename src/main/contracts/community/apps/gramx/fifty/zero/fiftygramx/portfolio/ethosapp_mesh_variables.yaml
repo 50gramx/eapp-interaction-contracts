@@ -9221,3 +9221,722 @@
       name: error
       type: ELVT1007
       default: ""
+
+# How we work: SOPs and their runs (sop.go, sop_run.go). A field is only ever added at the END of a message.
+
+- name-code: EAMV79001
+  name: "SOP List Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79001
+    name: by
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79002
+  name: "SOP List Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79002
+    name: rows
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79003
+    name: put_away
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79004
+    name: examples
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79005
+    name: empty
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79006
+    name: error
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79003
+  name: "SOP Get Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79007
+    name: sop
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79008
+    name: by
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79006
+  name: "SOP Proposal"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79009
+    name: id
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79010
+    name: title
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79011
+    name: why
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79012
+    name: expect
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79013
+    name: by_name
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79014
+    name: status
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79015
+    name: from
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79016
+    name: changes
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79017
+    name: approver_name
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79018
+    name: approver_says
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79005
+  name: "SOP View"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79019
+    name: id
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79020
+    name: title
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79021
+    name: version
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79022
+    name: version_says
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79023
+    name: state
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79024
+    name: urgent
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79025
+    name: revision
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79026
+    name: approver_name
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79027
+    name: owner_says
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79028
+    name: example_note
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79029
+    name: steps_text
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79030
+    name: starts
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79031
+    name: order
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79032
+    name: clock
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79033
+    name: decides
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79034
+    name: proof
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79035
+    name: waits
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79036
+    name: seen
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79037
+    name: after
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79038
+    name: settings
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79039
+    name: steps
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79040
+    name: may_approve
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79041
+    name: starts_says
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79042
+    name: history
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79043
+    name: runs
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79044
+    name: runs_note
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79045
+    name: has_proposal
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79046
+    name: proposal
+    type: EAMV79006
+  - name-code: EAMVT79047
+    name: people
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79048
+    name: ready_work
+    type: ELVT1018
+    default: []
+
+- name-code: EAMV79004
+  name: "SOP Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79049
+    name: view
+    type: EAMV79005
+  - name-code: EAMVT79050
+    name: summary
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79051
+    name: error
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79007
+  name: "SOP Create Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79052
+    name: by
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79053
+    name: name
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79054
+    name: steps
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79055
+    name: example
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79056
+    name: starts
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79057
+    name: order
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79058
+    name: clock
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79059
+    name: decides
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79060
+    name: proof
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79061
+    name: waits
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79062
+    name: seen
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79063
+    name: after
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79009
+  name: "SOP Set Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79064
+    name: by
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79065
+    name: sop
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79066
+    name: owner
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79067
+    name: approver
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79068
+    name: state
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79069
+    name: base_revision
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79010
+  name: "SOP Propose Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79070
+    name: by
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79071
+    name: sop
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79072
+    name: what
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79073
+    name: why
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79074
+    name: expect
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79075
+    name: steps
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79076
+    name: starts
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79077
+    name: order
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79078
+    name: clock
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79079
+    name: decides
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79080
+    name: proof
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79081
+    name: waits
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79082
+    name: seen
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79083
+    name: after
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79011
+  name: "SOP Decide Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79084
+    name: by
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79085
+    name: sop
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79086
+    name: decision
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79087
+    name: proposal
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79088
+    name: version
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79089
+    name: note
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79012
+  name: "Run Start Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79090
+    name: by
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79091
+    name: sop
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79092
+    name: link
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79093
+    name: title
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79094
+    name: date
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79015
+  name: "Run Urgent Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79095
+    name: by
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79096
+    name: sop
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79097
+    name: title
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79098
+    name: date
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79016
+  name: "Run Get Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79099
+    name: run
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79100
+    name: by
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79014
+  name: "Run View"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79101
+    name: id
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79102
+    name: title
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79103
+    name: revision
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79104
+    name: sop_id
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79105
+    name: sub
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79106
+    name: state
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79107
+    name: date
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79108
+    name: started_says
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79109
+    name: steps
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79110
+    name: now_step
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79111
+    name: now_name
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79112
+    name: now_who
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79113
+    name: now_means
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79114
+    name: now_begun
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79115
+    name: now_waiting
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79116
+    name: now_decides
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79117
+    name: now_required
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79118
+    name: now_says
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79119
+    name: step_of
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79120
+    name: waits_on
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79121
+    name: newer
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79122
+    name: newer_says
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79123
+    name: finished
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79124
+    name: finished_says
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79125
+    name: private
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79126
+    name: people
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79127
+    name: team
+    type: ELVT1018
+    default: []
+
+- name-code: EAMV79013
+  name: "Run Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79128
+    name: view
+    type: EAMV79014
+  - name-code: EAMVT79129
+    name: summary
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79130
+    name: status
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79131
+    name: error
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79017
+  name: "Run List Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79132
+    name: by
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79018
+  name: "Run List Answer"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79133
+    name: rows
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79134
+    name: waiting
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79135
+    name: finished
+    type: ELVT1018
+    default: []
+  - name-code: EAMVT79136
+    name: empty
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79137
+    name: error
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79019
+  name: "Run Step Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79138
+    name: by
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79139
+    name: run
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79140
+    name: do
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79141
+    name: note
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79142
+    name: waits_on
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79143
+    name: waits_name
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79144
+    name: base_revision
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79021
+  name: "Run Version Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79145
+    name: by
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79146
+    name: run
+    type: ELVT1007
+    default: ""
+
+- name-code: EAMV79022
+  name: "Run People Request"
+  type: ELVT1021
+  modelled: true
+  properties:
+  - name-code: EAMVT79147
+    name: by
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79148
+    name: run
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79149
+    name: person
+    type: ELVT1007
+    default: ""
+  - name-code: EAMVT79150
+    name: do
+    type: ELVT1007
+    default: ""

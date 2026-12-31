@@ -2392,3 +2392,148 @@
     method: EAMC76313
     expects: EAMV76314
     returns: EAMV76315
+
+# How we work: SOPs and their runs (sop.go, sop_run.go).
+
+- name-code: EAMC79001
+  name: "SOP List"
+  operator: portfolio.sop.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79001
+    expects: EAMV79001
+    returns: EAMV79002
+
+- name-code: EAMC79002
+  name: "SOP Get"
+  operator: portfolio.sop.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79002
+    expects: EAMV79003
+    returns: EAMV79004
+
+- name-code: EAMC79003
+  name: "SOP Create"
+  operator: portfolio.sop.create
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79003
+    expects: EAMV79007
+    returns: EAMV79004
+
+- name-code: EAMC79004
+  name: "SOP Set"
+  operator: portfolio.sop.set
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79004
+    expects: EAMV79009
+    returns: EAMV79004
+
+- name-code: EAMC79005
+  name: "SOP Propose"
+  operator: portfolio.sop.propose
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79005
+    expects: EAMV79010
+    returns: EAMV79004
+
+- name-code: EAMC79006
+  name: "SOP Decide"
+  operator: portfolio.sop.decide
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79006
+    expects: EAMV79011
+    returns: EAMV79004
+
+- name-code: EAMC79007
+  name: "Run Start"
+  operator: portfolio.sop.run.start
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79007
+    expects: EAMV79012
+    returns: EAMV79013
+
+- name-code: EAMC79008
+  name: "Run Urgent"
+  operator: portfolio.sop.run.urgent
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79008
+    expects: EAMV79015
+    returns: EAMV79013
+
+- name-code: EAMC79009
+  name: "Run Get"
+  operator: portfolio.sop.run.get
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79009
+    expects: EAMV79016
+    returns: EAMV79013
+
+- name-code: EAMC79010
+  name: "Run List"
+  operator: portfolio.sop.run.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79010
+    expects: EAMV79017
+    returns: EAMV79018
+
+- name-code: EAMC79011
+  name: "Run Step"
+  operator: portfolio.sop.run.step
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79011
+    expects: EAMV79019
+    returns: EAMV79013
+
+- name-code: EAMC79012
+  name: "Run Version"
+  operator: portfolio.sop.run.version
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79012
+    expects: EAMV79021
+    returns: EAMV79013
+
+- name-code: EAMC79013
+  name: "Run People"
+  operator: portfolio.sop.run.people
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC79013
+    expects: EAMV79022
+    returns: EAMV79013
