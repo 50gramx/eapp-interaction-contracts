@@ -4387,3 +4387,108 @@
     - EAIC76321
     - EAIC76322
     - EAIC76323
+
+# Sprint board: which cards the columns show.
+- name-code: EAIT76350
+  name: Board Filter
+  about: Show every story, or only your own
+  conditions:
+  - name-code: EAIV76004
+    not: list
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76352
+
+# Settings, Workflow: the stages, the one tapped, and a new one.
+- name-code: EAIT76360
+  name: Work stages
+  about: "The company's stages in board order"
+  conditions:
+  - name-code: EAIV73272
+    value: workflow
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76360
+    - EAIC76361
+    - EAIC76362
+    - EAIC76363
+
+- name-code: EAIT76361
+  name: Change a stage
+  about: Rename, limit or remove the stage tapped
+  conditions:
+  - name-code: EAIV73272
+    value: workflow
+  - name-code: EAIV76353
+    not: ""
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76364
+    - EAIC76365
+    - EAIC76366
+    - EAIC76367
+    - EAIC76368
+    - EAIC76369
+
+- name-code: EAIT76362
+  name: Add a stage
+  about: A new stage after the others of its kind
+  conditions:
+  - name-code: EAIV73272
+    value: workflow
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76370
+    - EAIC76371
+    - EAIC76372
+    - EAIC76373
+    - EAIC76374
+
+# Settings, Data: the export.
+- name-code: EAIT76370
+  name: Export
+  about: "Take the company's data out"
+  conditions:
+  - name-code: EAIV73272
+    value: data
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76380
+    - EAIC76381
+    - EAIC76382
+    - EAIC76383
+    - EAIC76384
+    - EAIC76385
+
+- name-code: EAIT76371
+  name: Export next part
+  about: Shown while more remains
+  conditions:
+  - name-code: EAIV73272
+    value: data
+  - name-code: EAIV76387
+    value: "yes"
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76386
+
+- name-code: EAIT76372
+  name: Export copy
+  about: Shown once every part is taken
+  conditions:
+  - name-code: EAIV73272
+    value: data
+  - name-code: EAIV76387
+    value: ""
+  - name-code: EAIV76383
+    not: ""
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC76387

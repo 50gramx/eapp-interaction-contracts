@@ -2347,3 +2347,48 @@
     method: EAMC76300
     expects: EAMV76301
     returns: EAMV27385
+
+# Work stages and the data export (stages.go, data_export.go).
+- name-code: EAMC76310
+  name: Work Stages
+  operator: portfolio.settings.stages.list
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC76310
+    expects: EAMV76310
+    returns: EAMV76311
+
+- name-code: EAMC76311
+  name: Save Work Stages
+  operator: portfolio.settings.stages.set
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC76311
+    expects: EAMV76312
+    returns: EAMV76311
+
+- name-code: EAMC76312
+  name: Remove Work Stage
+  operator: portfolio.settings.stages.remove
+  mode: action
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC76312
+    expects: EAMV76313
+    returns: EAMV76311
+
+- name-code: EAMC76313
+  name: Export Data
+  operator: portfolio.data.export
+  mode: read_only
+  scope: gramx
+  mesh:
+    context: discover
+    method: EAMC76313
+    expects: EAMV76314
+    returns: EAMV76315

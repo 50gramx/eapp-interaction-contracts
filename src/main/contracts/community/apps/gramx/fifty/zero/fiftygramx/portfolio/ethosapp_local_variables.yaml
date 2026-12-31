@@ -6071,3 +6071,242 @@
   name: Company Before Switch
   type: ELVT1007
   default: ''
+
+# Save stays disabled until its Settings form has read what is saved.
+- name-code: EAIV76340
+  name: Settings General Save Locked
+  type: ELVT1007
+  default: 'yes'
+
+- name-code: EAIV76341
+  name: Settings Company Save Locked
+  type: ELVT1007
+  default: 'yes'
+
+# Sprint board: the filter chosen, the cards it leaves, and the stage a move goes to.
+- name-code: EAIV76342
+  name: Board Filter
+  type: ELVT1007
+  default: all
+
+- name-code: EAIV76343
+  name: Board Cards
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV76344
+  name: Board Cards Count
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76345
+  name: Board Move Column
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV76346
+  name: Board Move Column Base
+  type: ELVT1007
+  default: ''
+
+# Settings, Workflow: the work stages, the one being changed and the list being saved.
+- name-code: EAIV76350
+  name: Stages Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV76351
+  name: Stages Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV76352
+  name: Stages Message
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76353
+  name: Edit Stage Id
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76354
+  name: Edit Stage Name
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76355
+  name: Edit Stage Limit
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76356
+  name: Edit Stage Heading
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76357
+  name: Remove Stage Target Name
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76358
+  name: New Stage Name
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76359
+  name: New Stage Column
+  type: ELVT1007
+  default: 'To do'
+
+- name-code: EAIV76360
+  name: New Stage Limit
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76361
+  name: New Stage Base
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76362
+  name: Stage List To Save
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV76363
+  name: Stage Index
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76364
+  name: Stage Count
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76365
+  name: Stage Item
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV76366
+  name: Stage Row
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV76367
+  name: Stage Row Limit
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76368
+  name: Stage Change
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76369
+  name: Stages Save Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV76370
+  name: Stages Save Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV76371
+  name: Remove Stage Target
+  type: ELVT1018
+  default: []
+
+- name-code: EAIV76372
+  name: Remove Stage Target Id
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76373
+  name: Next Stage Index
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76374
+  name: Next Stage
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV76375
+  name: New Stage Placed
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76376
+  name: Next Stage Base
+  type: ELVT1007
+  default: ''
+
+# Settings, Data: the export being taken, page by page.
+
+- name-code: EAIV76380
+  name: Export Format
+  type: ELVT1007
+  default: csv
+
+- name-code: EAIV76381
+  name: Export Request
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV76382
+  name: Export Answer
+  type: ELVT1021
+  default: {}
+  modelled: true
+
+- name-code: EAIV76383
+  name: Export Text
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76384
+  name: Export Status
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76385
+  name: Export Message
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76386
+  name: Export Cursor
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76387
+  name: Export Has More
+  type: ELVT1007
+  default: ''
+
+- name-code: EAIV76388
+  name: Export Rows Taken
+  type: ELVT1007
+  default: '0'
+
+- name-code: EAIV76389
+  name: Export Rows In Page
+  type: ELVT1007
+  default: '0'
+
+- name-code: EAIV76390
+  name: Export Format In Use
+  type: ELVT1007
+  default: ''

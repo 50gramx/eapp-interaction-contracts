@@ -143,6 +143,7 @@
     - EAIT76005
     - EAIT76007
     - EAIT76008
+    - EAIT76350
     - EAIT27050
     - EAIT76009
     - EAIT29101
@@ -298,6 +299,12 @@
     - EAIT27137
     - EAIT27138
     - EAIT73085
+    - EAIT76360
+    - EAIT76361
+    - EAIT76362
+    - EAIT76370
+    - EAIT76371
+    - EAIT76372
 
 
 # Release 5 (strategy documents): generated screens and pickers.
