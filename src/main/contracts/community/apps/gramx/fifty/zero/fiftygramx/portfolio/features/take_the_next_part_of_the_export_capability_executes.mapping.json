@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_take_the_next_part_of_the_export_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Take the next part of the export capability executes",
+  "capability": "EALC76361",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV76390": "test-value",
+    "EAIV76386": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV76382"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV76382 is populated",
+    "state": "EAIV76382 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV76390 (Export Format In Use) is set to \"test-value\"": "EAIV76390",
+    "And EAIV76386 (Export Cursor) is set to \"test-value\"": "EAIV76386",
+    "When capability EALC76361 (Take the next part of the export) is invoked": "EALC76361",
+    "Then EAIV76382 (Export Answer) is not empty": "EAIV76382"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV76390",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV76386",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC76361"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76382"
+    }
+  ]
+}

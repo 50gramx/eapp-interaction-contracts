@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_add_a_stage_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Add a stage capability executes",
+  "capability": "EALC76347",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV76361",
+      "EAIV76368"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV76361 is populated; EAIV76368 is populated",
+    "state": "EAIV76361 populated, EAIV76368 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76347",
+    "When capability EALC76347 (Add a stage) is invoked": "EALC76347",
+    "Then EAIV76361 (New Stage Base) is not empty": "EAIV76361",
+    "Then EAIV76368 (Stage Change) is not empty": "EAIV76368"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76347"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76361"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76368"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_board_filter_mine_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Board Filter, Mine capability executes",
+  "capability": "EALC76352",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV76342"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV76342 is populated",
+    "state": "EAIV76342 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76352",
+    "When capability EALC76352 (Board Filter, Mine) is invoked": "EALC76352",
+    "Then EAIV76342 (Board Filter) is not empty": "EAIV76342"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76352"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76342"
+    }
+  ]
+}

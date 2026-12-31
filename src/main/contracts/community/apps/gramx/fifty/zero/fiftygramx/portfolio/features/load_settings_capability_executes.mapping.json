@@ -9,13 +9,14 @@
   "inputs": {},
   "expected": {
     "outputs": [
+      "EAIV76341",
       "EAIV27126",
       "EAIV72052"
     ]
   },
   "conformance": {
-    "behavioral": "EAIV27126 is populated; EAIV72052 is populated",
-    "state": "EAIV27126 populated, EAIV72052 populated",
+    "behavioral": "EAIV76341 is populated; EAIV27126 is populated; EAIV72052 is populated",
+    "state": "EAIV76341 populated, EAIV27126 populated, EAIV72052 populated",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -23,6 +24,7 @@
   "textToCodeMapping": {
     "Given the Portfolio eApp is open": "EALC27121",
     "When capability EALC27121 (Load Settings) is invoked": "EALC27121",
+    "Then EAIV76341 (Settings Company Save Locked) is not empty": "EAIV76341",
     "Then EAIV27126 (Settings Answer) is not empty": "EAIV27126",
     "Then EAIV72052 (Settings Limit Loaded) is not empty": "EAIV72052"
   },
@@ -30,6 +32,11 @@
     {
       "type": "when",
       "capability": "EALC27121"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76341"
     },
     {
       "type": "then",

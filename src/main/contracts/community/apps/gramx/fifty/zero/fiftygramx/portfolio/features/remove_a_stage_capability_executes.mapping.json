@@ -1,0 +1,59 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_remove_a_stage_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Remove a stage capability executes",
+  "capability": "EALC76349",
+  "inputs": {
+    "EAIV27050.uid": "test-value",
+    "EAIV76351.eamvt76314": "test-value",
+    "EAIV76353": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV76370"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV76370 is populated",
+    "state": "EAIV76370 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "And EAIV76351.eamvt76314 (EAIV76351.eamvt76314) is set to \"test-value\"": "EAIV76351",
+    "And EAIV76353 (Edit Stage Id) is set to \"test-value\"": "EAIV76353",
+    "When capability EALC76349 (Remove a stage) is invoked": "EALC76349",
+    "Then EAIV76370 (Stages Save Answer) is not empty": "EAIV76370"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV76351.eamvt76314",
+      "value": "test-value"
+    },
+    {
+      "type": "given",
+      "variable": "EAIV76353",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC76349"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76370"
+    }
+  ]
+}

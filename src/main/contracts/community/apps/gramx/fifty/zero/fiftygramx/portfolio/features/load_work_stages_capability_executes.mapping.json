@@ -1,0 +1,45 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_load_work_stages_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Load work stages capability executes",
+  "capability": "EALC76342",
+  "inputs": {
+    "EAIV27050.uid": "test-value"
+  },
+  "expected": {
+    "outputs": [
+      "EAIV76351"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV76351 is populated",
+    "state": "EAIV76351 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
+    "When capability EALC76342 (Load work stages) is invoked": "EALC76342",
+    "Then EAIV76351 (Stages Answer) is not empty": "EAIV76351"
+  },
+  "steps": [
+    {
+      "type": "given",
+      "variable": "EAIV27050.uid",
+      "value": "test-value"
+    },
+    {
+      "type": "when",
+      "capability": "EALC76342"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76351"
+    }
+  ]
+}

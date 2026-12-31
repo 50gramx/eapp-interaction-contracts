@@ -1,0 +1,38 @@
+{
+  "schema": "epn.scenario.mapping/1",
+  "scenario_id": "portfolio_save_the_changed_stage_capability_executes",
+  "app": "portfolio",
+  "org": "fiftygramx",
+  "community": 50,
+  "scenario": "Save the changed stage capability executes",
+  "capability": "EALC76346",
+  "inputs": {},
+  "expected": {
+    "outputs": [
+      "EAIV76368"
+    ]
+  },
+  "conformance": {
+    "behavioral": "EAIV76368 is populated",
+    "state": "EAIV76368 populated",
+    "visual": "n/a",
+    "structural": "n/a",
+    "experience": "n/a"
+  },
+  "textToCodeMapping": {
+    "Given the Portfolio eApp is open": "EALC76346",
+    "When capability EALC76346 (Save the changed stage) is invoked": "EALC76346",
+    "Then EAIV76368 (Stage Change) is not empty": "EAIV76368"
+  },
+  "steps": [
+    {
+      "type": "when",
+      "capability": "EALC76346"
+    },
+    {
+      "type": "then",
+      "assert": "not-empty",
+      "variable": "EAIV76368"
+    }
+  ]
+}
