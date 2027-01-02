@@ -3525,6 +3525,42 @@
     children-components:
     - EAIC73225
 
+# A story put into a sprint that is already running stays "planned", and the service says it may start
+# (next_step.action). Without these two the page said "Ask Evo to start" and had no button (2 Jan 2027).
+- name-code: EAIT73190
+  name: Agent Can Start In A Running Sprint
+  about: "Added to a committed sprint and given to Evo"
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  - name-code: EAIV27054.eamvt27044.status
+    value: planned
+  - name-code: EAIV27054.eamvt27044.next_step.action
+    value: start
+  - name-code: EAIV27054.eamvt27044.owner_kind
+    value: operator
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC28803
+
+- name-code: EAIT73191
+  name: Person Can Start In A Running Sprint
+  about: "Added to a committed sprint and given to this person"
+  conditions:
+  - name-code: EAIV27017
+    value: story
+  - name-code: EAIV27054.eamvt27044.status
+    value: planned
+  - name-code: EAIV27054.eamvt27044.next_step.action
+    value: start
+  - name-code: EAIV27054.eamvt27044.owner_kind
+    value: person
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC73225
+
 - name-code: EAIT73071
   name: Person Can Hand In
   about: "A person is working on it"

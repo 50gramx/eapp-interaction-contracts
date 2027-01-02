@@ -20531,6 +20531,10 @@
         value: "Evo can do this one"
     - command: call
       capability: EALC27084
+    # Evo's id is for the call only: it stayed in the "Or an operator" field.
+    - command: set
+      target: EAIV27070
+      value: ""
 
 - name-code: EALC73236
   name: Start My Story
