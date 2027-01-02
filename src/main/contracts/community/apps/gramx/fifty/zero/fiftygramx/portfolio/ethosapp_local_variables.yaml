@@ -1622,7 +1622,8 @@
 - name-code: EAIV73263
   name: Item Tab
   type: ELVT1007
-  default: activity
+  default:
+    value: activity
 - name-code: EAIV73264
   name: Item Change Refused
   type: ELVT1007
@@ -1895,7 +1896,8 @@
 - name-code: EAIV74001
   name: Roadmap View
   type: ELVT1007
-  default: nnl
+  default:
+    value: nnl
 
 - name-code: EAIV74002
   name: Roadmap Epics
@@ -6087,7 +6089,8 @@
 - name-code: EAIV76342
   name: Board Filter
   type: ELVT1007
-  default: all
+  default:
+    value: all
 
 - name-code: EAIV76343
   name: Board Cards
@@ -6316,7 +6319,8 @@
 - name-code: EAIV79001
   name: "How We Work View"
   type: ELVT1007
-  default: sops
+  default:
+    value: sops
 
 - name-code: EAIV79002
   name: "How We Work Request"
