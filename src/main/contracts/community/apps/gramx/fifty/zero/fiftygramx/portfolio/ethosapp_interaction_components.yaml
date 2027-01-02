@@ -14369,7 +14369,7 @@
 - name-code: EAIC31313
   name: Keep Story Button
   component:
-    name-code: EIC1006
+    name-code: EIC1008
     label: Keep this one
     on-click: EALC31305
 
@@ -14410,7 +14410,7 @@
   component:
     name-code: EIC1031
     value: EAIV31202.eamvt28622
-    label: In the backlog
+    label: More stories, kept for the backlog
     status: neutral
 
 - name-code: EAIC28712

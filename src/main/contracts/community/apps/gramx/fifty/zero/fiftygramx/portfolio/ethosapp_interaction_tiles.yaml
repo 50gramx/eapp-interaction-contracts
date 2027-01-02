@@ -3460,23 +3460,46 @@
 # Only when there is a draft to review (25 Dec 2026: the edit, accept and reject parts stood there with no draft).
 - name-code: EAIT73076
   name: Draft To Review
-  about: "Evo's draft, to edit, accept or reject"
+  about: "Evo's draft: its stories, a tap chooses one to edit"
   conditions:
   - name-code: EAIV31202.eamvt28613
     value: review
   composition:
     name-code: EIC1005
     children-components:
-    - EAIC28711
     - EAIC31310
-    - EAIC31311
+    - EAIC28711
+
+# Only once a story is tapped (2 Jan 2027: empty fields and Keep this one stood there for no story).
+- name-code: EAIT76331
+  name: Draft Story Edit
+  about: "The tapped story: change it, or leave it out"
+  conditions:
+  - name-code: EAIV31202.eamvt28613
+    value: review
+  - name-code: EAIV31310
+    not: ""
+  composition:
+    name-code: EIC1005
+    children-components:
     - EAIC31304
+    - EAIC31311
     - EAIC31300
     - EAIC31301
     - EAIC31302
     - EAIC31303
-    - EAIC31314
     - EAIC73318
+
+- name-code: EAIT76332
+  name: Draft Decision
+  about: "Accept the kept stories, or reject the draft"
+  conditions:
+  - name-code: EAIV31202.eamvt28613
+    value: review
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31314
     - EAIC31306
     - EAIC31308
     - EAIC31309
