@@ -11471,7 +11471,7 @@
     name-code: EIC1013
     label: "Permission"
     hint-text: "What the agent may do"
-    options: ["estimate", "propose", "move", "plan", "run"]
+    options: ["Propose", "Move", "Run"]
     text-bind: "EAIV27574"
 - name-code: "EAIC28137"
   name: "Agent Level Text"
@@ -11479,7 +11479,7 @@
     name-code: EIC1013
     label: "Level"
     hint-text: "Off, suggest for a person to decide, or act by itself"
-    options: ["off", "suggest", "act"]
+    options: ["Off", "Suggest", "Act"]
     text-bind: "EAIV27575"
 - name-code: "EAIC28138"
   name: "Button Save Agent"
