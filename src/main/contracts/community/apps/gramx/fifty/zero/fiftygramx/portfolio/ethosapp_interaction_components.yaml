@@ -11085,7 +11085,7 @@
     title-field: "person"
     subtitle-field: "roles_detail"
     on-item-tap: "EALC27557"
-    empty-message: "Nobody has a role yet. The first owner claims the company."
+    empty-message: "Getting the people and their roles. If nobody shows, open Roles again."
 
 - name-code: "EAIC28083"
   name: "Roles Edit Header"
@@ -15526,7 +15526,7 @@
   component:
     name-code: EIC1009
     label: Item key
-    hint-text: 'Changing it keeps old keys working'
+    hint-text: 'The letters new items start with, like KLN. Items keep the key they have.'
     text-bind: EAIV72040
 
 - name-code: EAIC73051
