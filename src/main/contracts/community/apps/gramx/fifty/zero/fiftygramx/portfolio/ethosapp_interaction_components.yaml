@@ -14446,7 +14446,7 @@
 - name-code: EAIC28715
   name: Start Empty From Draft Button
   component:
-    name-code: EIC1006
+    name-code: EIC1008
     label: Start empty from this draft
     on-click: EALC31202
 
