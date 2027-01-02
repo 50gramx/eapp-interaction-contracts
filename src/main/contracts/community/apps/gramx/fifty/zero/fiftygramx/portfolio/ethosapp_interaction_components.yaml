@@ -17875,7 +17875,7 @@
   name: Export Note
   component:
     name-code: EIC1020
-    text: "Take the company's Portfolio data out as csv (one row per item) or markdown (an outline), then copy it. For the owner or an admin."
+    text: "Take the company's Portfolio data out, then copy it. Csv is one row per item, markdown is an outline. Everything is every record with its description, comments and history, one on each line. For the owner or an admin."
     variant: body01
     color: on-surface-subtle
 
@@ -17884,7 +17884,7 @@
   component:
     name-code: EIC1013
     label: Format
-    options: ["csv", "markdown"]
+    options: ["csv", "markdown", "everything"]
     text-bind: EAIV76380
 
 - name-code: EAIC76383
