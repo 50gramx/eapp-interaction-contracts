@@ -6163,7 +6163,8 @@
 - name-code: EAIV76359
   name: New Stage Column
   type: ELVT1007
-  default: 'To do'
+  default:
+    value: "To do"
 
 - name-code: EAIV76360
   name: New Stage Limit
@@ -6260,7 +6261,8 @@
 - name-code: EAIV76380
   name: Export Format
   type: ELVT1007
-  default: csv
+  default:
+    value: "csv"
 
 - name-code: EAIV76381
   name: Export Request
