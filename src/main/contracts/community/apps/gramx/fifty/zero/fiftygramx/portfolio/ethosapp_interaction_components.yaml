@@ -837,7 +837,7 @@
     source: EAIV27064.eamvt27078
     columns: [Status, Story, Owner, Estimate, Work may start]
     column-types: [status, text, text, number, text]
-    fields: [status, title, owner, estimate, gate_open]
+    fields: [status, title, owner_name, estimate, gate_open]
     empty-message: No stories yet. Write the first one below.
 
 - name-code: EAIC27136
@@ -853,7 +853,7 @@
     source: EAIV27065.eamvt27073
     columns: [Owner, Kind, Estimate, Capacity, Over]
     column-types: [text, text, number, number, number]
-    fields: [owner, owner_kind, estimate, capacity, over]
+    fields: [owner_name, kind_says, estimate, capacity, over]
     empty-message: Nobody owns a story here yet.
 
 - name-code: EAIC27138
@@ -15307,7 +15307,7 @@
     name-code: EIC1032
     source: EAIV27074.eamvt27065
     columns: [Story, Proposed owner, Kind, Proposed by, Why]
-    fields: [title, owner, owner_kind, proposed_by, why]
+    fields: [title, owner_name, kind_says, proposed_by_name, why]
     empty-message: No open proposal. Ask Evo to plan this epic.
 
 - name-code: EAIC28996
