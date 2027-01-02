@@ -2752,8 +2752,6 @@
     children-components:
     - "EAIC28125"
     - "EAIC28126"
-    - "EAIC28127"
-    - "EAIC28128"
 - name-code: "EAIT27137"
   name: "Document approval rules"
   about: "Who approves each kind of document"

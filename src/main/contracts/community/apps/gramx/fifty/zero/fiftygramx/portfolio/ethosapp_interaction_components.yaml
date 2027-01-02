@@ -11417,12 +11417,15 @@
   component:
     name-code: "EIC1004"
     label: "Sign-in and security"
+# 2 Jan 2027: nothing read the methods and session length saved here, so the form (EAIC28127 and
+# EAIC28128) is off the page until sign-in follows them.
 - name-code: "EAIC28126"
   name: "Sign In Text"
   component:
-    name-code: "EIC1009"
-    label: "Sign-in methods, comma-separated"
-    text-bind: "EAIV27568"
+    name-code: EIC1020
+    text: "A company cannot set its own sign-in methods or session length yet. Each person signs in with their own account."
+    variant: body01
+    color: on-surface-subtle
 - name-code: "EAIC28127"
   name: "Session Days Text"
   component:
@@ -14183,7 +14186,7 @@
   name: "Sign-in and Security Button"
   component:
     name-code: EIC1006
-    label: "Sign-in and security"
+    label: "Open your account"
     on-click: EALC27715
 
 - name-code: EAIC28668
