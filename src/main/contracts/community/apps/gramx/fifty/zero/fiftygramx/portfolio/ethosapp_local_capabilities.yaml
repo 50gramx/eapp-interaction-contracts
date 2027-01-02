@@ -21616,6 +21616,8 @@
     - command: platform-invoke
       handler: person.sign-out
       assign-to: EAIV76400
+    - command: open-page
+      page: EAIP27043
 
 # Sign in on this device (phone and tablet): the Identity app signs the person in through a handoff, and
 # its answer comes back on the return link. The web keeps its passkey tile; the handler refuses on web.

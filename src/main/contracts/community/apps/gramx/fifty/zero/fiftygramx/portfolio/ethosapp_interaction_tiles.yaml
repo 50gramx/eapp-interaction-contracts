@@ -2539,9 +2539,14 @@
     - EAIC28052
     - EAIC28053
     - EAIC73293
+# Home's tiles wait for a sign-in (2 Jan 2027): signed out, each said "This did not load" under the
+# sign-in card. not: false, so a page still finding out who is here keeps them.
 - name-code: "EAIT27123"
   name: "Needs you"
   about: "What needs this person first"
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: false
   composition:
     name-code: "EIC1005"
     children-components:
@@ -2551,6 +2556,9 @@
 - name-code: "EAIT27124"
   name: "This sprint"
   about: "The active sprint's health, and the gates waiting"
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: false
   composition:
     name-code: "EIC1005"
     children-components:
@@ -2561,6 +2569,9 @@
 - name-code: "EAIT27160"
   name: "My work today"
   about: "The stories that are yours and not finished"
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: false
   composition:
     name-code: "EIC1005"
     children-components:
@@ -2569,6 +2580,9 @@
 - name-code: "EAIT27125"
   name: "Ceremony and cost"
   about: "The next ceremony and what the work has cost"
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: false
   composition:
     name-code: "EIC1005"
     children-components:
@@ -3471,6 +3485,9 @@
 
 - name-code: EAIT31204
   name: Pilot Scorecard
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: false
   composition:
     name-code: EIC1005
     children-components:
@@ -3481,6 +3498,9 @@
 - name-code: "EAIT27200"
   name: "Evo and sprint"
   about: "Home's first section: Evo's invitation and the sprint's health"
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: false
   composition:
     name-code: "EIC1005"
     children-components:
@@ -4326,6 +4346,8 @@
   name: Home For Release Train Engineer
   about: "Agents working now, for the release train engineer"
   conditions:
+  - name-code: EAIV27050.signed_in
+    not: false
   - name-code: EAIV27529.eamvt28250
     value: rte
   composition:
@@ -4338,6 +4360,8 @@
   name: Home For Product Manager
   about: "Roadmap changes, acceptance and feedback, for a product manager"
   conditions:
+  - name-code: EAIV27050.signed_in
+    not: false
   - name-code: EAIV27529.eamvt28250
     value: pm
   composition:
@@ -4354,6 +4378,8 @@
   name: Home For Portfolio Manager
   about: "Epics for go or no-go, spend and themes off track, for the portfolio manager"
   conditions:
+  - name-code: EAIV27050.signed_in
+    not: false
   - name-code: EAIV27529.eamvt28250
     value: lpm
   composition:
@@ -4371,6 +4397,8 @@
   name: Home For Architect
   about: "Decisions proposed and runway behind features, for an architect"
   conditions:
+  - name-code: EAIV27050.signed_in
+    not: false
   - name-code: EAIV27529.eamvt28250
     value: architect
   composition:
@@ -4385,6 +4413,8 @@
   name: Home All Clear
   about: "Nothing needs you: go on to the sprint"
   conditions:
+  - name-code: EAIV27050.signed_in
+    not: false
   - name-code: EAIV27529.eamvt28238
     value: "0"
   composition:
