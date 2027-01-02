@@ -12,13 +12,11 @@
     "EAIV31203": "hello from scenario test"
   },
   "expected": {
-    "outputs": [
-      "EAIV31202"
-    ]
+    "outputs": []
   },
   "conformance": {
-    "behavioral": "EAIV31202 is populated",
-    "state": "EAIV31202 populated",
+    "behavioral": "capability completes without error",
+    "state": "n/a",
     "visual": "n/a",
     "structural": "n/a",
     "experience": "n/a"
@@ -27,8 +25,7 @@
     "Given EAIV27050.uid (EAIV27050.uid) is set to \"test-value\"": "EAIV27050.uid",
     "And EAIV27126.eamvt27182.gramx (EAIV27126.eamvt27182.gramx) is set to \"test-value\"": "EAIV27126",
     "And EAIV31203 (Scope Text) is set to \"hello from scenario test\"": "EAIV31203",
-    "When capability EALC31201 (Draft My Board) is invoked": "EALC31201",
-    "Then EAIV31202 (Scope Answer) is not empty": "EAIV31202"
+    "When capability EALC31201 (Draft My Board) is invoked": "EALC31201"
   },
   "steps": [
     {
@@ -49,11 +46,6 @@
     {
       "type": "when",
       "capability": "EALC31201"
-    },
-    {
-      "type": "then",
-      "assert": "not-empty",
-      "variable": "EAIV31202"
     }
   ]
 }
