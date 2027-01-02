@@ -3425,11 +3425,12 @@
   composition:
     name-code: EIC1005
     children-components:
+    - EAIC28702
     - EAIC28706
     - EAIC73317
     - EAIC31201
+    # Start empty from this draft needs a draft: it is on the review page (EAIT31203) only.
     - EAIC28708
-    - EAIC28715
 
 - name-code: EAIT31203
   name: Draft Review

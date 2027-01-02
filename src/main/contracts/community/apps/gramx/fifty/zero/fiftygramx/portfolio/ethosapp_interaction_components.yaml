@@ -14215,7 +14215,7 @@
   name: First Run Intro
   component:
     name-code: EIC1020
-    text: Tell Evo about the project, or start empty. Nothing is saved until you accept it.
+    text: Tell Evo about the project in a few words. Evo drafts a first sprint with stories. Nothing is saved until you accept it.
     variant: body01
     color: on-surface-subtle
 
@@ -14276,7 +14276,7 @@
 - name-code: EAIC28709
   name: Check Draft Button
   component:
-    name-code: EIC1006
+    name-code: EIC1008
     label: Check Evo's draft
     on-click: EALC31206
 
