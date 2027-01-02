@@ -15,6 +15,21 @@
     - EAIC31003
 
 
+- name-code: EAIT31029
+  name: Sign In With Microsoft
+  about: "Sign in with the company's Microsoft account (shown where the build names the Microsoft organisation)"
+  conditions:
+  - name-code: EAIV31001.signed_in
+    not: true
+  - name-code: EAIV31001.microsoft
+    value: true
+  composition:
+    name-code: EIC1005
+    children-components:
+    - EAIC31067
+    - EAIC31068
+
+
 - name-code: EAIT31005
   name: Passkey
   about: "Sign in with a passkey (shown when this device offers passkeys)"

@@ -19,6 +19,22 @@
     label: Continue with Google
     on-click: EALC31001
 
+- name-code: EAIC31067
+  name: Continue With Microsoft
+  component:
+    name-code: EIC1008
+    label: Continue with Microsoft
+    on-click: EALC31022
+
+# Why a sign-in that left this tab came back signed out; empty otherwise.
+- name-code: EAIC31068
+  name: Sign-in Problem
+  component:
+    name-code: EIC1020
+    text: EAIV31001.problem
+    variant: body01
+    color: on-surface-subtle
+
 - name-code: EAIC31004
   name: Signed-in Name
   component:

@@ -311,6 +311,23 @@
       EAIV31001: EAIV27050
     then: EALC27001
 
+# Microsoft beside Google. No `then`: the Google tile above already reloads once signed in.
+- name-code: EAIT27913
+  name: Sign In With Microsoft
+  about: Sign in with your company's Microsoft account
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: true
+  - name-code: EAIV27050.handoff
+    not: true
+  - name-code: EAIV27050.microsoft
+    value: true
+  uses:
+    app: fiftygramx/identity
+    tile: EAIT31029
+    gives:
+      EAIV31001: EAIV27050
+
 # Shown on Themes when the person is signed in and Portfolio could not be
 # reached for them; the gram's reason is shown as it was said.
 - name-code: EAIT27061
@@ -3392,6 +3409,21 @@
     gives:
       EAIV31001: EAIV27050
     then: EALC27547
+
+# Microsoft beside Google. No `then`: the Google tile above already reloads once signed in.
+- name-code: EAIT27914
+  name: Sign In Home With Microsoft
+  about: Sign in with your company's Microsoft account
+  conditions:
+  - name-code: EAIV27050.signed_in
+    not: true
+  - name-code: EAIV27050.microsoft
+    value: true
+  uses:
+    app: fiftygramx/identity
+    tile: EAIT31029
+    gives:
+      EAIV31001: EAIV27050
 
 # Settings: accounts and keys. Sign-in and security opens the identity app; the keys
 # line says the vault app is not released yet; Works with opens the linked-services page.
