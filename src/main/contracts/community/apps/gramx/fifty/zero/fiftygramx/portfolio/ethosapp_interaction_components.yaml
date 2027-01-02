@@ -16549,6 +16549,27 @@
     label: Terms and install
     on-click: EALC73309
 
+- name-code: EAIC76400
+  name: Signed In Heading
+  component:
+    name-code: EIC1004
+    label: Your sign-in
+
+- name-code: EAIC76401
+  name: Signed In Name
+  component:
+    name-code: EIC1020
+    text: EAIV27050.name
+    variant: body01
+    color: on-surface-subtle
+
+- name-code: EAIC76402
+  name: Button Sign Out
+  component:
+    name-code: EIC1008
+    label: Sign out
+    on-click: EALC76400
+
 - name-code: EAIC73276
   name: Product Vision buttons, Save positioning
   component:

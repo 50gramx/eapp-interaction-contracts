@@ -134,6 +134,11 @@
   default:
     platform-stream: person.state
 
+- name-code: EAIV76400
+  name: Sign Out Answer
+  type: ELVT1021
+  default: {}
+
 - name-code: EAIV27052
   name: Needs Setup
   type: ELVT1007

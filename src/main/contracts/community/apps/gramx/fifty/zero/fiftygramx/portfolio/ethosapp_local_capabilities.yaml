@@ -21607,6 +21607,16 @@
             - command: call
               capability: EALC28900
 
+# Sign out of this browser or device (2 Jan 2027: the only way out was the Identity app). The pages
+# then show the sign-in card.
+- name-code: EALC76400
+  name: Sign Out
+  context:
+    steps:
+    - command: platform-invoke
+      handler: person.sign-out
+      assign-to: EAIV76400
+
 # Sign in on this device (phone and tablet): the Identity app signs the person in through a handoff, and
 # its answer comes back on the return link. The web keeps its passkey tile; the handler refuses on web.
 - name-code: EALC27760

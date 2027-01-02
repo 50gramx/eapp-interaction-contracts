@@ -1,7 +1,7 @@
 name-code: portfolio
 name: Portfolio
 org: fiftygramx
-version: 1.0.138
+version: 1.0.139
 about: Plan software from strategy to story, give each story an owner, and start work only from a committed sprint.
 icon: work
 platform: core
@@ -69,6 +69,7 @@ top-bar:
   avatar:
     variable: EAIV27050
     field: name
+    page: EAIP27016 # Settings, which has Sign out (2 Jan 2027: pressing the picture did nothing)
   load:
     - EALC28831
     - EALC27112
@@ -102,6 +103,7 @@ not-installed:
 rights:
   control:
     - person.work-in
+    - person.sign-out
     - epn.gramx.create
     - epn.gramx.work_in
     - identity.handoff.start
