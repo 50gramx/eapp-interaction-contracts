@@ -17204,6 +17204,25 @@
       capability: EAMC27186
       request: EAIV27612
       assign-to: EAIV27613
+    # Where Evo's summary stands, in one line under the button; a newer line is not replaced.
+    - command: if
+      condition: [EAIV28628, equals, ""]
+      then:
+      - command: set
+        target: EAIV28633
+        value: EAIV27613.eamvt28512.evo_status
+      - command: if
+        condition: [EAIV28633, equals, "asking"]
+        then:
+        - command: set
+          target: EAIV28628
+          value: "Evo is working on the summary. Tap Check Evo's summary in a minute, or write it below by hand."
+      - command: if
+        condition: [EAIV28633, equals, "cannot"]
+        then:
+        - command: string-concat
+          target: EAIV28628
+          values: ["Evo could not summarise: ", EAIV27613.eamvt28512.evo_reason, ". Your notes are kept."]
     # A saved summary stands in the edit fields, so changing one line and saving does not drop the
     # others (25 Dec 2026). Only into empty fields: nothing a person has typed is replaced.
     - command: string-concat
@@ -22302,11 +22321,17 @@
         target: EAIV28628
         value: "Evo's summary is in the edit fields below. Change it, leave out what you do not want, then Save summary. Nothing is a decision until you Publish."
     - command: if
+      condition: [EAIV28633, equals, "asking"]
+      then:
+      - command: set
+        target: EAIV28628
+        value: "Evo is still working on the summary. Your notes are kept. Check again in a minute."
+    - command: if
       condition: [EAIV28633, equals, "cannot"]
       then:
       - command: string-concat
         target: EAIV28628
-        values: ["Evo could not summarise: ", EAIV27613.eamvt28512.evo_reason, ". Write the summary below by hand."]
+        values: ["Evo could not summarise: ", EAIV27613.eamvt28512.evo_reason, ". Your notes are kept."]
 
 - name-code: "EALC73097"
   name: "Levels: keep items hidden"
